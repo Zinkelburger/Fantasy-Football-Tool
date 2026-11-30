@@ -36,7 +36,8 @@ SEARCH = {
     HERE / "schedule": [HERE / "schedule", HERE],
     REPO / "engine" / "weather": [REPO / "engine" / "weather", HERE],
     # weekly.yml runs site/build_site.py, which imports engine/draft_board.py
-    REPO / "site": [REPO / "site", REPO / "engine"],
+    # and site/test_build_site.py imports build_deploy.py from the repo root
+    REPO / "site": [REPO / "site", REPO / "engine", REPO],
 }
 ENTRY_POINTS = ["build_week", "mcp_server", "lineup_lint", "inseason", "season_log", "weekly_sources"]
 WORKFLOWS = REPO / ".github" / "workflows"
