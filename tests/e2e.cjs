@@ -304,6 +304,9 @@ test('Claude advice renders streamed output and sends current draft context', as
   assert.match(await page.locator('#ai-stamp').innerText(), /1 pick since/);
   await page.waitForTimeout(5100);
   await page.locator('#btn-ask').click();
+  // The status still reads "Answered by" from the previous answer, so it is no
+  // signal that this request went out: wait for the request itself first.
+  for (let i = 0; i < 150 && calls < 2; i++) await page.waitForTimeout(100);
   await page.waitForFunction(() => document.querySelector('#ai-status').textContent.startsWith('Answered by'));
   assert.equal(calls, 2);
   assert.match(request.messages[1].content, /previous answer, at pick 4, ranked: 1\. Bijan Robinson \(RB\) — Stable 2\. Puka Nacua \(WR\) — Upside/);
