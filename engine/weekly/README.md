@@ -12,6 +12,8 @@ python mcp_server.py            # the MCP server (Claude Code starts it from .mc
 python -m unittest test_weekly  # no venv needed
 ```
 Interpreter: `.venv-league-sim/bin/python` or `engine/league-sim/.venv/bin/python`
+(both carry nflreadpy, polars, numpy and mcp); `engine/mcp_launch.sh weekly` picks
+whichever exists.
 
 From the repo root, run the full regression suite with the weekly environment:
 
@@ -22,7 +24,6 @@ PATH="$PWD/.venv-league-sim/bin:$PATH" npm test
 This includes offline news/rankings failure cases and MCP stdio integration
 tests, plus the browser end-to-end suite. Live feeds can have coverage gaps;
 check their source manifests and warnings before using an empty result.
-(nflreadpy, polars, numpy, mcp); `engine/mcp_launch.sh weekly` picks whichever exists.
 
 ## What gets computed
 
@@ -39,11 +40,12 @@ check their source manifests and warnings before using an empty result.
 | `fftiers.py` | the same `ecr_*.csv` | Keyless fallback: Boris Chen's public bucket, the same FantasyPros consensus **plus tiers**. Gitignored — third-party data, regenerated on demand. |
 | `subvertadown.py` | `engine/weekly/cache/subvertadown_flex_<season>_wkNN.json` | Subvertadown's weekly RB/WR/TE ranks, depth slot and projected points: one model beside the FantasyPros consensus. **0.5 PPR, not our standard scoring** — compare ranks, not points. Members-only content for personal use, so cache only: never in `data/weekly/`, never committed or published. |
 | `build_week.py` | `data/weekly/latest.json`, `week_<season>_wkNN.json` | The bundle `site/build_site.py` turns into the weekly page. |
-| `advisor.py` | – | Pure functions: projection blend, exact lineup optimiser, positional needs, drop candidates, add/drop proposals. |
-| `espn_league.py` | – | ESPN read (settings, rosters, free agents, matchup, projections) and write (lineup, add/drop, waiver claim). |
-| `power_rankings.py` | – | Every league roster scored the same way: best lineup by season value, that lineup's opportunity score (usage EP, no ESPN input), RB/WR/TE bench depth, backup QB, this week's optimal projection, record and points for. Backup QBs are kept out of bench depth on purpose — only one QB starts and QB scoring is on its own scale — and shown in their own column. `python power_rankings.py [--week N] [--starters] [--json]`; also the `power_rankings` MCP tool. |
+| `expert_order.py` | – | Pure functions behind `my_roster`, `team_roster`, `lineup_recommendation`, `free_agents`, `waiver_recommendations`: allowed facts per player (expert rank/tier, Vegas line, past opportunity, roster %), the expert-order lineup (toss-ups, FLX board or UNDECIDED, NO ANSWER without a ranking) and the shortlist order. No projection reaches output or decides an order. |
+| `advisor.py` | – | Kickoff slotting (`reslot_by_kickoff`, `timing_note`) and lineup move lists used by `expert_order.py`. Its old projection blend/optimiser/proposal functions remain only for their unit tests; no tool calls them. |
+| `espn_league.py` | – | ESPN read (settings, rosters, free agents, matchup, draft) and write (lineup, add/drop, waiver claim). ESPN's projection field is read with the roster but dropped before any tool output (`mcp_server.evidence_attacher`). |
+| `power_rankings.py` | – | Every league team ordered by record, then points for, with how many of its players sit inside this week's FantasyPros lines (QB12/RB24/WR24/TE12). No projection, no ESPN value. `python power_rankings.py [--week N] [--starters] [--json]`; also the `power_rankings` MCP tool. |
 
-`.github/workflows/weekly.yml` runs `build_week.py` Tuesday 10:00 UTC
+`.github/workflows/weekly.yml` runs `build_week.py` Tuesday 15:00 UTC
 and Saturday 12:00 UTC and commits `data/weekly/`; Cloudflare Pages
 redeploys foss.football from the push.
 
@@ -79,8 +81,12 @@ accept week/season and reject a bundle from another week.
 Your league (ESPN read): `league_settings`, `my_roster`,
 `lineup_recommendation`, `free_agents`, `waiver_recommendations`,
 `propose_transaction`, `power_rankings`, `team_roster(team_id, week)`.
-The latter shows any team's current roster and legal optimal lineup with locks,
-using the same recipe as your own. No lineup writes or proposals are made.
+The latter shows any team's current roster with the same allowed facts and the
+lineup expert order would start (locks retained). No lineup writes or proposals
+are made. None of these tools shows or sorts by a projection (owner's rule):
+the facts are the FantasyPros expert rank/tier for the decision week, the Vegas
+line and implied total, past opportunity (what past usage was worth; not a
+forecast), roster % and its change, and ESPN tags labelled as tags.
 
 ESPN write, gated: `execute_transaction(token, confirmed=True)` and
 `apply_lineup(token, confirmed=True)`. The token comes from the
@@ -99,15 +105,62 @@ remain for explicitly requested live-game analysis. Draft corpus sweeps are a
 separate workflow. The GitHub workflow above builds weekly data; it does not
 run this personalized research or deliver a report by itself.
 
-## Projection recipe (advisor.py)
+## Ordering (expert_order.py)
+
+One comparison, `expert_order.compare(a, b, boards)`, returns a-better,
+b-better, toss-up or undecided; `start_sit`, `lineup_recommendation` and every
+candidate order derive from it (the full table is in its docstring):
 
 ```
-ep_adj = ewma_ep × clip(sqrt(team_implied / 22.5), 0.8, 1.2)
-proj   = mean(espn_proj, ep_adj)        K / D-ST: espn_proj
-proj  ×= injury multiplier (QUESTIONABLE .8, DOUBTFUL .15, OUT/IR 0)
-proj   = 0 on bye
-value  = mean(espn_proj, ewma_ep)       no matchup/injury: for waivers
+same position   better positional rank; same positional tier = toss-up;
+                ranked beats unranked; neither ranked = undecided
+across positions (FantasyPros FLX board, keyless copy covers ~ranks 20-95)
+                both on the board: better FLX rank, same FLX tier = toss-up
+                off the board, above his position's best board player
+                  = above the board's top (beats every board player)
+                off the board, below his position's worst board player (or not
+                  ranked) = below the board's bottom (loses to every board player)
+                off the board inside his position's range = between his
+                  position's neighbours; any overlap with the other player = undecided
+                two above / two below at different positions, or no usable FLX
+                  board = undecided
+slot choice     the unbeaten candidate takes the slot; an occupant nobody beats
+                stays (toss-up / undecided never move him); a beaten occupant is
+                always replaced, and an undecided slot with an unavailable
+                occupant is filled ("filled, order undecided") -- never left empty
+no usable ranking (missing / stale / future-dated / undated / other week's
+                sidecar / no readable rank) = NO ANSWER for every slot: current
+                lineup kept, NO moves, no token (lineup_lint has the fixes that need
+                no ranking); a missing single board = NO ANSWER for its slots,
+                named in the header
+token           only after lineup_lint of the proposed lineup is not FAIL/ERROR;
+                single use; 3 h; bound to the roster; never for a past week
+shortlist       expert rank (ranked first), then past opportunity, then roster %
+                and its change; no blended score
 ```
-The lineup optimiser is exact over the roster's eligible slots, keeps
-locked players where they are, and lists the moves as one ESPN ROSTER
-transaction.
+The 2026 season log is why: starting the higher expert rank beat the actual
+lineups, and expert rank beat usage expected points on within-position rank in
+13 of 16 position-weeks. The result is a draft: `lineup_lint` clears a lineup,
+and `apply_lineup` lints the result itself.
+
+## Offseason checklist (once a year, after the Super Bowl)
+
+Every season default in this directory comes from `common.current_season()`
+(the Sleeper state `week_status` reports); no code path defaults to a literal
+year, and an offline run whose saved state is from last season stops with an
+error rather than reusing it. The only hand-maintained season lists are the
+model fit seasons. Until they are refit, any output scoring a season more
+than one past the newest fit season says "fit through <year>".
+
+1. `ep_model.py`: add the finished season to `FIT_SEASONS`, set `HOLDOUT` to
+   it, then refit: `.venv-league-sim/bin/python engine/weekly/ep_model.py fit`
+   (writes `model/ep_coefficients.json`).
+2. `team_context.py`: add it to `BASELINE_SEASONS`, then
+   `.venv-league-sim/bin/python engine/weekly/team_context.py fit`
+   (writes `model/team_context_baseline.json`).
+3. Text that names the baseline range ("2021-2025 team-games" in
+   `start_sit.py`, `mcp_server.py` and `team_context.py` docstrings) describes
+   the shipped baseline; update it with step 2.
+4. Run the suite (`python -m unittest discover -s engine/weekly`): the
+   September-of-next-season tests in `test_guard_fixes.py` (`NextSeason`)
+   check that the defaults ask for the new season.

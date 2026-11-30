@@ -1,0 +1,18 @@
+[Unit]
+Description=Fantasy engine: kickoff-keyed lineup lint gate (every 15 min; decides, usually does nothing)
+
+[Timer]
+# Every quarter hour. kickoff_gate.py runs the lint only inside the fantasy
+# season, when a starter kicks off within 3 h and no passing lint covers it.
+OnCalendar=*-*-* *:00/15:00
+AccuracySec=1min
+# Catch up at once after a power-off (Persistent) and two minutes after login
+# (OnStartupSec, user manager start). After suspend, an elapsed OnCalendar
+# timer fires on resume. The gate always decides from the current time, so a
+# catch-up run lints an open window immediately and never a closed one.
+Persistent=true
+OnStartupSec=2min
+Unit=ff-inseason-gate.service
+
+[Install]
+WantedBy=timers.target

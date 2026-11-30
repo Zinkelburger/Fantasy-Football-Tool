@@ -23,7 +23,8 @@ from typing import Annotated, Literal
 from mcp.server.mcpserver import MCPServer
 from mcp.server.mcpserver.exceptions import ToolError
 from mcp.types import ToolAnnotations
-from pydantic import Field
+from mcp.server.mcpserver import Context
+from pydantic import BaseModel, Field
 from receiving_opportunity import ReceivingOpportunity
 
 from common import (CACHE, DATA, ESPN_SLOTS, SKILL, TEAMS, load_env, nfl_state,
@@ -48,7 +49,8 @@ mcp = MCPServer("ff-weekly", version="1.0.0", instructions=(
 ))
 READ_ONLY = ToolAnnotations(readOnlyHint=True, destructiveHint=False, idempotentHint=True, openWorldHint=True)
 PROPOSALS = CACHE / "proposals.json"
-PROPOSAL_TTL = 24 * 3600
+PROPOSAL_TTL = 24 * 3600          # add/drop previews
+LINEUP_TTL = 3 * 3600             # lineup moves go stale fast (inactives, swaps)
 
 
 # ------------------------------------------------------------ helpers
@@ -59,9 +61,22 @@ def _latest() -> dict:
     return json.loads(p.read_text())
 
 
+_LAST_STATE: dict = {}
+
+
 def _state() -> tuple[int, int]:
     st = nfl_state()
+    _LAST_STATE.clear()
+    _LAST_STATE.update(st)          # week_status shows a cache note without a second fetch
     return st["season"], st["week"]
+
+
+def _state_week() -> int | None:
+    """The NFL week state, or None when it cannot be read (never raises)."""
+    try:
+        return int(_state()[1])
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def _week(week: int, season: int = 0) -> tuple[int, int]:
@@ -137,11 +152,130 @@ def _ecr_index(season: int, week: int) -> dict:
     idx = {}
     for r in _read_csv(DATA / f"ecr_{week_key(season, week)}.csv"):
         v = {"rank": _ecr_float(r.get("rank_ecr")), "tier": _ecr_float(r.get("tier")),
-             "sd": _ecr_float(r.get("rank_std"))}
+             "sd": _ecr_float(r.get("rank_std")), "min": _ecr_float(r.get("rank_min")),
+             "max": _ecr_float(r.get("rank_max"))}
         idx[(_norm_name(r["name"]), r["pos"])] = v
         if r["pos"] == "DST" and r.get("team"):
             idx[(r["team"], "DST")] = v
     return idx
+
+
+ECR_MAX_AGE_DAYS = 7
+
+
+def _file_stamp(path: Path, season: int, week: int, weekly: bool = True) -> str:
+    """'name: weeks 1-7 on file, written <utc>' plus 'STALE: ...' when the newest
+    week on file is older than the last week before the decision week. Every
+    answer built from a data file carries this line (missing is said, never
+    silently treated as empty)."""
+    from datetime import datetime, timezone
+    if not path.exists():
+        return f"{path.name}: MISSING (nothing from this file is in the answer)"
+    written = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).strftime("%Y-%m-%d %H:%MZ")
+    if not weekly:
+        return f"{path.name}: written {written}"
+    weeks = sorted({int(r["week"]) for r in _read_csv(path) if str(r.get("week") or "").isdigit()
+                    and (not r.get("season") or str(r.get("season")) == str(season))})
+    if not weeks:
+        return f"{path.name}: no {season} rows (written {written}); MISSING for this answer"
+    out = f"{path.name}: weeks {weeks[0]}-{weeks[-1]} on file, written {written}"
+    if weeks[-1] < week - 1:
+        out += (f"; STALE: decision week {week} needs week {week - 1}, newest is week {weeks[-1]} "
+                f"({week - 1 - weeks[-1]} week(s) missing)")
+    return out
+
+
+def _evidence_inputs(season: int, week: int) -> list[str]:
+    """Where the shown facts came from, with week/date and STALE."""
+    out = _inputs_line(season, week, ["opportunity_{season}_weekly.csv"])
+    n = len(_lines_week(season, week))
+    out.append(f"  lines_{season}.csv: {n} team rows for week {week}"
+               + ("" if n else " -- MISSING: no line for this week; matchup terms are absent"))
+    ecr = _ecr_state(season, week)
+    out.append(f"  {ecr['path']}: " + (f"{ecr['rows']} rows, generated {ecr['generated_at']}"
+                                       if ecr["ok"] else ecr["problem"]))
+    return out + _model_notes(season)
+
+
+def _inputs_line(season: int, week: int, names: list[str]) -> list[str]:
+    return ["Inputs (file, weeks on file, written; STALE = older than the decision week needs):"] + [
+        "  " + _file_stamp(DATA / n.format(season=season), season, week) for n in names]
+
+
+def _ecr_state(season: int, week: int, board: str | None = None, now=None) -> dict:
+    """Is this week's expert-ranking file usable? {ok, path, generated_at, rows,
+    board_rows, newest_week, problem}. Missing file, no rows for the board, or a
+    file more than ECR_MAX_AGE_DAYS old is a problem stated in plain words; an
+    answer that needs the ranking must refuse rather than order by name."""
+    from datetime import datetime, timezone
+    now = now or datetime.now(timezone.utc)
+    path = DATA / f"ecr_{week_key(season, week)}.csv"
+    rows = _read_csv(path)
+    mf = path.with_suffix(".sources.json")
+    meta, meta_problem = {}, None
+    if not mf.exists():
+        meta_problem = f"{mf.name} is missing: where and when the ranking came from is unknown"
+    else:
+        try:
+            meta = json.loads(mf.read_text())
+            if not isinstance(meta, dict):
+                raise ValueError("not an object")
+        except ValueError:
+            meta, meta_problem = {}, f"{mf.name} is unreadable: where and when the ranking came from is unknown"
+    gen = meta.get("generated_at")      # never the file's mtime: unknown provenance is stale
+    if not meta_problem and (str(meta.get("season")) != str(season) or str(meta.get("week")) != str(week)):
+        meta_problem = (f"{mf.name} says season {meta.get('season')!r} week {meta.get('week')!r}, not {season} "
+                        f"week {week}: the ranking may be another week's")
+
+    def numeric(r):
+        try:
+            x = float(r.get("rank_ecr"))
+        except (TypeError, ValueError):
+            return False
+        return x == x and x not in (float("inf"), float("-inf"))
+    rows = [r for r in rows if numeric(r)] if rows else rows
+    raw_rows = len(_read_csv(path))
+    weeks = []
+    for p in DATA.glob(f"ecr_{season}_wk*.csv"):
+        m = re.search(r"wk(\d+)\.csv$", p.name)
+        if m:
+            weeks.append(int(m.group(1)))
+    newest = max(weeks) if weeks else None
+    board_rows = sum(1 for r in rows if r.get("pos") == board) if board else len(rows)
+    problem = None
+    if raw_rows and not rows:
+        problem = (f"the week {week} expert ranking file has {raw_rows} rows but no readable rank: "
+                   "NO EXPERT RANKING; refresh it")
+    elif not rows:
+        problem = (f"NO EXPERT RANKING FILE for {season} week {week} (data/weekly/{path.name}); newest local "
+                   f"ranking file is {'week ' + str(newest) if newest else 'none'}. Run refresh_week(week={week}) "
+                   "or fantasypros.py; an older week is never used")
+    elif meta_problem:
+        problem = f"STALE (unknown provenance) expert ranking for week {week}: {meta_problem}; refresh it"
+    elif board and not board_rows:
+        problem = f"the week {week} expert ranking file has no {board} rows (generated {gen or 'unknown'})"
+    else:
+        try:
+            when = datetime.fromisoformat(str(gen).replace("Z", "+00:00"))
+            if when.tzinfo is None:
+                when = when.replace(tzinfo=timezone.utc)
+            age = (now - when).total_seconds() / 86400
+        except (TypeError, ValueError):
+            age = None
+        if age is None:
+            # Absent or unreadable: an unknown age is stale (never the file's mtime).
+            problem = ((f"the week {week} expert ranking file's generated_at is unreadable ({gen!r})" if gen
+                        else f"the week {week} expert ranking file's sources.json has no generated_at")
+                       + ": an unknown age counts as stale; refresh it")
+        elif age < -1 / 24:
+            problem = (f"the week {week} expert ranking file's generated_at {gen} is in the future: "
+                       "unknown provenance counts as stale; refresh it")
+        elif age > ECR_MAX_AGE_DAYS:
+            problem = (f"STALE expert ranking: the week {week} file was generated {gen}, {age:.0f} days ago "
+                       f"(over {ECR_MAX_AGE_DAYS}); refresh it before relying on the order")
+    return {"ok": problem is None, "path": f"data/weekly/{path.name}", "generated_at": gen, "rows": len(rows),
+            "board_rows": board_rows, "newest_week": newest, "problem": problem,
+            "source": meta.get("source")}
 
 
 def _ecr_str(e: dict) -> str:
@@ -164,20 +298,17 @@ def _lines_week(season: int, week: int) -> dict[str, dict]:
     return out
 
 
-def _byes(season: int, week: int) -> set[str]:
-    import polars as pl
-    p = CACHE / f"schedules_{season}.parquet"
-    if not p.exists():
-        return set()
-    s = pl.read_parquet(p).filter(pl.col("week") == week)
-    playing = set(s["home_team"].to_list()) | set(s["away_team"].to_list())
-    return set(TEAMS) - playing
+def _byes(season: int, week: int) -> set[str] | None:
+    """Teams on bye; None when the schedule is missing, unreadable or has no rows
+    for the week (unknown, never 'no byes'). Same reader as lineup_lint."""
+    import lineup_lint
+    return lineup_lint.byes_for(season, week)
 
 
 def _bye_map(season: int, week: int, horizon: int = 2) -> dict[str, int]:
     out = {}
     for w in range(week + 1, week + 1 + horizon):
-        for t in _byes(season, w):
+        for t in _byes(season, w) or ():
             out.setdefault(t, w)
     return out
 
@@ -187,14 +318,22 @@ def _league(season: int):
     return espn_league.League(season)
 
 
-def projector(season: int, week: int):
-    """(league, settings, attach): attach(espn_row) -> row with proj/value,
-    the same recipe for every roster in the league (advisor.project)."""
+def evidence_attacher(season: int, week: int):
+    """(league, settings, attach): attach(espn_row) -> the row with only the facts
+    the owner allows for advice (expert_order.py): `ecr` (this week's positional
+    FantasyPros rank/tier), `ecr_flx` (FLX board), `past` (past opportunity:
+    what usage was worth; not a forecast), `matchup` (Vegas line), `flags` (bye,
+    ESPN tag, no line, locked/played). ESPN's projection and every model
+    projection are dropped here, before any tool can show or sort by them."""
+    import expert_order
     lg = _league(season)
     s = lg.settings()
     fmt = s["scoring_format"]
     opp = _opportunity(season)
-    xw = _crosswalk()
+    try:
+        xw = _crosswalk()
+    except Exception:  # noqa: BLE001 - name join instead
+        xw = {}
     by_name = {(_norm_name(r["name"]), r["pos"]): r for r in opp.values()}
     lines = _lines_week(season, week)
     byes = _byes(season, week)
@@ -205,20 +344,60 @@ def projector(season: int, week: int):
         row = opp.get(gsis) if gsis else None
         if row is None:
             row = by_name.get((_norm_name(p["name"]), p["pos"]))
-        return advisor.project(p, row, lines.get(p["team"]), fmt,
-                               on_bye=p["team"] in byes,
-                               ecr=(ecr.get((_norm_name(p["name"]), p["pos"]))
-                                    or ecr.get((p.get("team"), p["pos"]))))
+        q = expert_order.clean(p)
+        line = lines.get(p.get("team"))
+        flags = []
+        if byes is None:
+            flags.append("bye unknown (schedule unreadable)")
+        elif p.get("team") in byes:
+            flags.append("BYE")
+        if (p.get("injury") or "ACTIVE") != "ACTIVE":
+            flags.append(f"ESPN tag {p['injury']} (not an official status)")
+        if line is None and not (byes and p.get("team") in byes):
+            flags.append("no line yet")
+        if p.get("locked"):
+            flags.append("locked")
+            if p.get("espn_actual") is not None:
+                flags.append(f"played: {p['espn_actual']:.1f} actual")
+        key = (_norm_name(p["name"]), p["pos"])
+        q.update({
+            "ecr": ecr.get(key) or ecr.get((p.get("team"), p["pos"])),
+            "ecr_flx": ecr.get((key[0], "FLX")) if p["pos"] in ("RB", "WR", "TE") else None,
+            "past": {"ewma_ep": row.get(f"ewma_ep_{fmt}") if row else None,
+                     "last_ep": row.get(f"last_ep_{fmt}") if row else None,
+                     "last_pts": row.get(f"last_pts_{fmt}") if row else None,
+                     "games": row.get("games") if row else None},
+            "matchup": {"opp": line.get("opp"), "home": line.get("home"), "imp_own": line.get("imp_own"),
+                        "imp_opp": line.get("imp_opp"), "spread": line.get("spread"), "total": line.get("total"),
+                        "kickoff": line.get("kickoff")} if line else None,
+            "flags": flags})
+        return q
 
     return lg, s, attach
 
 
-def _projected_roster(season: int, week: int):
-    """(league, settings, my roster with projections, free agents with projections)."""
-    lg, s, attach = projector(season, week)
+def _evidence_roster(season: int, week: int):
+    """(league, settings, my roster, free agents), each row with allowed facts only."""
+    lg, s, attach = evidence_attacher(season, week)
     roster = [attach(p) for p in lg.my_roster(week)]
     fas = [attach(p) for p in lg.free_agents(week) if p.get("team")]   # unsigned players are not pickups
     return lg, s, roster, fas
+
+
+def _flx_floor(season: int, week: int) -> dict:
+    """expert_order.flx_floor of the week's ranking file (what the FLX board covers)."""
+    import expert_order
+    return expert_order.flx_floor(_read_csv(DATA / f"ecr_{week_key(season, week)}.csv"))
+
+
+def _ranking_boards(season: int, week: int) -> tuple[dict, dict]:
+    """(state of the week's ranking file, board -> usable). A missing or stale file
+    makes every board unusable: NO ANSWER, never a fallback."""
+    st = _ecr_state(season, week)
+    boards = {}
+    for b in ("QB", "RB", "WR", "TE", "K", "DST", "FLX"):
+        boards[b] = bool(st["ok"]) and _ecr_state(season, week, b)["ok"]
+    return st, boards
 
 
 def _stale_note(season: int) -> str | None:
@@ -230,49 +409,182 @@ def _stale_note(season: int) -> str | None:
         return None
 
 
-def _with_stale(season: int, text: str) -> str:
+USAGE_FILES = ("advanced_usage_{season}_weekly.csv", "opportunity_{season}_weekly.csv")
+
+
+def _model_notes(season: int) -> list[str]:
+    """'... fit through <year>' for each hand-fitted model more than one season
+    behind the season being scored (ep_model, team_context baseline)."""
+    out = []
+    try:
+        import ep_model
+        import team_context
+        for note in (ep_model.staleness_note(season), team_context.baseline_note(season)):
+            if note:
+                out.append("MODEL: " + note)
+    except Exception:  # noqa: BLE001 - a freshness hint must never break a read
+        pass
+    return out
+
+
+def _with_stale(season: int, text: str, week: int = 0, files=USAGE_FILES) -> str:
+    """Append the finished-games gap and each usage file's weeks/date, with
+    STALE when the newest week is older than the decision week needs (the
+    current NFL week when none is given)."""
     note = _stale_note(season)
-    return f"{text}\n{note}" if note else text
+    try:
+        week = week or _state()[1]
+        stamps = _inputs_line(season, week, list(files))
+    except Exception:  # noqa: BLE001 - a freshness hint must never break a read
+        stamps = []
+    return "\n".join([text] + ([note] if note else []) + stamps + _model_notes(season))
 
 
 def _fmt_player(p: dict, with_sources: bool = True) -> str:
-    m = p.get("matchup") or {}
-    opp = f"{'' if m.get('home') else '@'}{m.get('opp')} (imp {m.get('imp_own')})" if m else "no game"
-    src = p.get("sources", {})
-    bits = [f"{p['name']:24} {p['pos']:3} {p.get('team') or '?':4} {p.get('slot_name') or '':6}",
-            f"id={p['id']}" if p.get("id") is not None else "",
-            f"proj {p['proj']:5.1f}", f"value {p.get('value') if p.get('value') is not None else '-':>5}",
-            opp]
-    if with_sources:
-        def r1(v):
-            return f"{v:.1f}" if isinstance(v, float) else v
-        bits.append(f"espn {r1(src.get('espn_proj'))} | ewmaEP {r1(src.get('ewma_ep'))} | lastEP/pts "
-                    f"{r1(src.get('last_ep'))}/{r1(src.get('last_pts'))}")
-        if src.get("ecr"):
-            bits.append("ECR " + _ecr_str(src["ecr"]))
-    if p.get("flags"):
-        bits.append("[" + ", ".join(p["flags"]) + "]")
-    return "  ".join(str(b) for b in bits if b != "")
+    """Allowed facts only (expert_order.facts): expert rank/tier, Vegas line, past
+    opportunity, roster %, flags. Never a projection or ESPN's value."""
+    import expert_order
+    return expert_order.facts(p, with_past=with_sources)
+
+
+class _ProposalLock:
+    """Exclusive lock on proposals.json for read-modify-write (fcntl, same host)."""
+    def __enter__(self):
+        import fcntl
+        PROPOSALS.parent.mkdir(parents=True, exist_ok=True)
+        self.f = open(PROPOSALS.with_suffix(".lock"), "a+")
+        fcntl.flock(self.f, fcntl.LOCK_EX)
+        return self
+
+    def __exit__(self, *exc):
+        import fcntl
+        fcntl.flock(self.f, fcntl.LOCK_UN)
+        self.f.close()
+
+
+def _read_props() -> dict:
+    """The proposals file as {token: entry}. Entries that are not objects with a
+    numeric ts are skipped (and dropped on the next save). A file that is not a
+    JSON object is moved aside to proposals.json.corrupt-<utc> (never silently
+    destroyed) and read as empty. Call under _ProposalLock when writing back."""
+    import os
+    if not PROPOSALS.exists():
+        return {}
+    try:
+        data = json.loads(PROPOSALS.read_text())
+    except (ValueError, OSError):
+        data = None
+    if not isinstance(data, dict):
+        stamp = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+        try:
+            os.replace(PROPOSALS, PROPOSALS.with_name(f"{PROPOSALS.name}.corrupt-{stamp}"))
+        except OSError:
+            pass
+        return {}
+    return {k: v for k, v in data.items() if isinstance(v, dict) and isinstance(v.get("ts"), (int, float))
+            and not isinstance(v.get("ts"), bool) and isinstance(v.get("kind"), str)}
+
+
+def _write_props(props: dict) -> None:
+    import os
+    tmp = PROPOSALS.with_suffix(".tmp")
+    tmp.write_text(json.dumps(props, indent=1))
+    os.replace(tmp, PROPOSALS)                    # atomic: never a half-written token file
 
 
 def _save_proposal(kind: str, payload: dict, week: int) -> str:
-    props = json.loads(PROPOSALS.read_text()) if PROPOSALS.exists() else {}
+    """A new single-use token for this exact payload (a fresh nonce: an identical
+    preview later is a new proposal needing a new approval)."""
+    import os
     now = time.time()
-    props = {k: v for k, v in props.items() if now - v["ts"] < PROPOSAL_TTL}
-    token = hashlib.sha1(json.dumps({"k": kind, "p": payload, "w": week}, sort_keys=True).encode()).hexdigest()[:10]
-    props[token] = {"kind": kind, "payload": payload, "week": week, "ts": now}
-    PROPOSALS.write_text(json.dumps(props, indent=1))
+    token = hashlib.sha1(json.dumps({"k": kind, "p": payload, "w": week, "n": os.urandom(8).hex()},
+                                    sort_keys=True).encode()).hexdigest()[:10]
+    with _ProposalLock():
+        props = {k: v for k, v in _read_props().items() if now - v["ts"] < PROPOSAL_TTL}
+        props[token] = {"kind": kind, "payload": payload, "week": week, "ts": now}
+        _write_props(props)
+    try:  # durable copy: proposals.json forgets after 24 h (engine/weekly/season_log.py)
+        import season_log
+        season_log.record_proposal(_state()[0], token, kind, week, payload, payload.get("guard"))
+    except Exception:  # noqa: BLE001 - logging never blocks a preview
+        pass
     return token
 
 
-def _load_proposal(token: str) -> dict:
-    props = json.loads(PROPOSALS.read_text()) if PROPOSALS.exists() else {}
-    p = props.get(token)
+def _check_proposal(token: str, p: dict | None) -> dict:
     if not p:
         raise RuntimeError("unknown or expired proposal token; preview it again")
-    if time.time() - p["ts"] > PROPOSAL_TTL:
-        raise RuntimeError("proposal expired; preview it again")
+    if p.get("used"):
+        raise RuntimeError(f"proposal token already used ({p['used']}): one approval sends at most once; "
+                           "preview it again for a new token")
+    try:  # the durable record: hand-removing "used" from proposals.json cannot re-arm a token
+        import season_log
+        done = season_log.executed_at(_state()[0], token)
+    except Exception:  # noqa: BLE001 - the proposals file still decides
+        done = None
+    if done:
+        raise RuntimeError(f"proposal token already used ({done}, season log): one approval sends at most once; "
+                           "preview it again for a new token")
+    if p["ts"] - time.time() > 60:
+        raise RuntimeError("proposal token is dated in the future: refused; preview it again")
+    ttl = LINEUP_TTL if p.get("kind") == "lineup" else PROPOSAL_TTL
+    if time.time() - p["ts"] > ttl:
+        raise RuntimeError(f"proposal expired (older than {ttl // 3600} h); preview it again")
     return p
+
+
+def _load_proposal(token: str) -> dict:
+    return _check_proposal(token, _read_props().get(token))
+
+
+def _consume_proposal(token: str) -> dict:
+    """Mark the token used, atomically, BEFORE the write is sent. A second (or
+    concurrent) use is refused; a send that then fails needs a new proposal."""
+    from datetime import datetime, timezone
+    with _ProposalLock():
+        props = _read_props()
+        p = _check_proposal(token, props.get(token))
+        p["used"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        props[token] = p
+        _write_props(props)
+    try:
+        import season_log
+        season_log.mark_executed(_state()[0], token)
+    except Exception:  # noqa: BLE001 - proposals.json already holds the use
+        pass
+    return p
+
+
+def _guard_status(season: int, week: int) -> list[str]:
+    """Days since the last good weekly build, this week's last lineup lint, and the
+    overdue-lint banner (engine/weekly/schedule/README.md). Never raises."""
+    from datetime import datetime, timezone
+    out = []
+    try:
+        d = json.loads((DATA / "latest.json").read_text())
+        built = datetime.fromisoformat(str(d["generated"]).replace("Z", "+00:00"))
+        days = (datetime.now(timezone.utc) - built).total_seconds() / 86400
+        out.append(f"last successful weekly build: {days:.1f} days ago ({d['generated']})"
+                   + ("  <- over 4 days: the scheduled build may be failing (gh run list --workflow weekly.yml)"
+                      if days > 4 else ""))
+    except Exception:  # noqa: BLE001
+        out.append("last successful weekly build: unknown (latest.json unreadable)")
+    try:
+        import season_log
+        run = season_log.last_lint(season, week)
+        out.append(f"lineup lint this week: {run['ts']} {run['verdict']} ({run['phase']}, {run['source']})"
+                   + (f" -- {run['scope']}" if run.get("scope") else
+                      "" if run["verdict"] in season_log.CLEARING and run["source"] == "live" else
+                      " -- the lineup still fails: fix it and lint again" if run["verdict"] == "FAIL" else
+                      " -- saved replay, not the current lineup" if run["source"] != "live" else
+                      " -- not a completed check (ERROR/UNVERIFIED): lint again") if run
+                   else f"lineup lint this week: none recorded for week {week} -> lineup_lint(week={week})")
+        banner = season_log.overdue_banner(season, week)
+        if banner:
+            out.insert(0, banner)
+    except Exception:  # noqa: BLE001
+        out.append("lineup lint this week: season log unreadable (unknown, not a pass)")
+    return out
 
 
 # ------------------------------------------------------------ tools: status
@@ -295,8 +607,10 @@ def week_status(week: int = 0, season: int = 0) -> str:
     current_season, current_week = _state()
     season, week = _week(week, season)
     env = load_env()
+    st_note = _LAST_STATE.get("note")
     out = [f"NFL season {current_season}, week {current_week} (Sleeper state; it rolls over "
-           "Tuesday night, so on Monday it still names the week being finished)",
+           "Tuesday night, so on Monday it still names the week being finished)"
+           + (f" -- {st_note}" if st_note else ""),
            schedule_view.decision_week_hint(current_season, current_week),
            f"Decision: season {season}, week {week}. As of {now_iso()}."]
     stale = _stale_note(season)
@@ -312,6 +626,9 @@ def week_status(week: int = 0, season: int = 0) -> str:
             out.append(f"  -> stale season/week for this decision: do not use latest as week {week}")
     else:
         out.append("data/weekly/latest.json missing -> run refresh_week()")
+    guard = _guard_status(season, week)
+    out = ([g for g in guard if g.startswith("ENGINE HAS NOT")] + out
+           + [g for g in guard if not g.startswith("ENGINE HAS NOT")])
     try:
         requested = _bundle(season, week)
         out.append(f"requested-week bundle: {requested['label']}, built {requested['generated']}")
@@ -642,6 +959,10 @@ def injury_check(
         status = ic.current_status(cur, cur_state) if game else "schedule_unavailable"
         if not verified_identity:
             status = "identity_unverified"
+        published = None
+        if cur_state == "available" and cur_report is not None:
+            published = ic.designations_published(
+                cur_report, datetime.fromisoformat(game["kickoff_utc"]) if game and game.get("kickoff_utc") else None)
         item = {
             "name": p["name"], "found": verified_identity, "team": team, "pos": p["pos"],
             "status": status, "decision_week": game["week"] if game else decision_week,
@@ -652,7 +973,13 @@ def injury_check(
             "news_source": posts[0]["url"] if posts else None,
             "report_freshness": (cur_report or {}).get("retrieval"),
             "official_report_next_game_state": cur_state,
+            # False = a midweek practice report: no game statuses yet, so not listed /
+            # blank designation is unknown, never clean (guards treat it as practice_only).
+            "designations_published": published,
         }
+        if published is False and status in ("not_listed", "listed_without_designation"):
+            item["summary"] += (" Game statuses are not posted yet (practice report only): "
+                                "not listed or a blank designation is unknown, not clearance.")
         if not verified_identity:
             item["summary"] = "Identity/team supplied by caller, not verified. " + item["summary"]
         if detail:
@@ -682,12 +1009,27 @@ def refresh_week(week: int = 0) -> str:
     """Re-fetch lines, stats, injuries, depth charts and expert consensus
     ranks, and rebuild data/weekly/latest.json for the given week
     (0 = current). Consensus needs no key: without FANTASYPROS_API_KEY it
-    comes from the public fftiers bucket, with tiers."""
+    comes from the public fftiers bucket, with tiers. Also snapshots the
+    local-only sources (club reports, Subvertadown, First Down) and reports
+    each source's result, FAILED ones included: a failure is never silent."""
+    import contextlib
+    import sys
     import build_week
+    import weekly_sources
     season, week = _week(week)
-    d = build_week.build(season, week, refresh=True)
-    return (f"rebuilt {d['label']} at {d['generated']}: {len(d['skill'])} skill rows, "
-            f"{len(d['lines'])} team lines, {len(d['injuries'])} injury rows")
+    status: list = []
+    # The build prints progress; on the MCP stdio transport stdout is the protocol.
+    with contextlib.redirect_stdout(sys.stderr):
+        d = build_week.build(season, week, refresh=True, local_sources=True, status=status)
+    out = [f"rebuilt {d['label']} at {d['generated']}: {len(d['skill'])} skill rows, "
+           f"{len(d['lines'])} team lines, {len(d['injuries'])} injury rows",
+           "sources (one line each; FAILED = that source was not refreshed):"]
+    out += ["  " + line for line in weekly_sources.summary_lines(status)] or ["  no source status recorded"]
+    failed = weekly_sources.required_failures(status)
+    if failed:
+        out.append("REQUIRED source failed: " + ", ".join(s["source"] for s in failed)
+                   + " -- answers that need it will say it is missing")
+    return "\n".join(out)
 
 
 # ------------------------------------------------------------ tools: public data
@@ -724,7 +1066,9 @@ def vegas_lines(week: int = 0, refresh: bool = False) -> str:
                    f"{away} {a['imp_own']:5} | {h['kickoff']} from {h['source']}{' (STALE)' if h['stale'] else ''}"
                    + (f" | other sources total/{home} spread: {others}" if others else ""))
     byes = _byes(season, week)
-    if byes:
+    if byes is None:
+        out.append("  byes: unknown (schedule cache missing or unreadable)")
+    elif byes:
         out.append("  bye: " + ", ".join(sorted(byes)))
     return "\n".join(out)
 
@@ -740,21 +1084,25 @@ def start_sit(
 ) -> dict:
     """START HERE for "should I start A or B?" One call, no judgment needed.
 
-    For each player, from data only: live ESPN identity/team/projection,
-    official club injury report (via injury_check), this week's line
-    (Odds API median + ESPN, with retrieval time), his last-N-game usage
-    (targets, carries, snap %), the team's results and offence by week,
-    and the official report for the QB and his top usage teammates
-    (teammates are taken from the play-by-play usage file, never from
+    For each player, from data only: live ESPN identity/team, this week's
+    Vegas line (Odds API median + ESPN, with retrieval time), FantasyPros
+    expert consensus rank and tier, his opportunity score and actual
+    points for each of the last N games, usage (targets, carries, snap %),
+    official club injury report (via injury_check), the team's results
+    and offence by week, and the official report for the QB and his top
+    usage teammates (taken from the play-by-play usage file, never from
     memory; anyone ESPN now lists elsewhere is dropped).
 
-    `answer` is the whole report in plain text: quote it. The default pick
-    follows a fixed published rule (highest adjusted projection among
-    players not officially Out/Doubtful whose game has not started; a gap
-    under 1.0 is a toss-up). `not_in_projection` lists facts the number
-    ignores. Then run the exact `next_calls` (Reddit, weather) and report
-    what they add; do not add players, teams or numbers that are not in
-    this output. No ESPN write happens here.
+    NO PROJECTIONS: none is computed or shown, and none may be quoted
+    from another tool. Cite the Vegas line, the expert tier and past
+    usage. `answer` is the whole report in plain text: quote it. The
+    order is the FantasyPros consensus among players not officially
+    Out/Doubtful whose game has not started; the same tier is a toss-up.
+    `to_check` lists facts the order does not settle. Then run every
+    `next_calls` entry: the Reddit brief is required, and the answer
+    gives one line per player on what people there are saying. Do not
+    add players, teams or numbers that are not in tool output. No ESPN
+    write happens here.
     """
     import lines as lines_mod
     import schedule_view
@@ -770,7 +1118,8 @@ def start_sit(
     if asked and not 2 <= len(asked) <= 4:
         raise InputError("Compare 2–4 players")
     now = datetime.now(timezone.utc)
-    lg, settings, attach = projector(season, week)
+    lg = _league(season)
+    settings = lg.settings()
     fmt = settings["scoring_format"]
     rosters = lg.rosters(week)
     owners = {t["id"]: t["name"] for t in settings["teams"]}
@@ -780,7 +1129,9 @@ def start_sit(
     except Exception:  # noqa: BLE001 - rostered identities still resolve
         pass
     if pos_filter:
-        chosen = [p for p in rosters[settings["my_team_id"]] if p["pos"] == pos_filter][:4]
+        # Every rostered player at the position (six at most, the Reddit brief's
+        # limit): a cut at four silently dropped the bench end of the room.
+        chosen = [p for p in rosters[settings["my_team_id"]] if p["pos"] == pos_filter][:6]
         if len(chosen) < 2:
             raise InputError(f"You roster fewer than two {pos_filter}s; name the players instead")
     else:
@@ -809,7 +1160,12 @@ def start_sit(
         xw = _crosswalk()
     except Exception:  # noqa: BLE001
         xw = {}
-    opp_rows = _opportunity(season)
+    opp_weekly = _read_csv(DATA / f"opportunity_{season}_weekly.csv")
+    ecr_idx = _ecr_index(season, week)
+    # One board for the whole comparison: positional when every player
+    # shares a position, FantasyPros' FLX ranking otherwise.
+    board = chosen[0]["pos"] if len({p["pos"] for p in chosen}) == 1 else "FLX"
+    ranking = _ecr_state(season, week, board, now)
 
     def checks(names: list[str], team: str) -> list[dict]:
         out = []
@@ -839,10 +1195,6 @@ def start_sit(
                          if _norm_name(u["name"]) == _norm_name(p["name"])), gsis)
         line = lines_live["teams"].get(team)
         own = checks([p["name"]], team)[0]
-        designation = ((own.get("official_report_next_game") or {}).get("designation") or "")
-        opp_row = opp_rows.get(gsis) if gsis else None
-        proj = ss.projection(p.get("espn_proj"), (opp_row or {}).get(f"ewma_ep_{fmt}"),
-                             (line or {}).get("imp_own"), designation)
         # Teammates: top usage on this team, minus anyone ESPN lists elsewhere.
         mates, moved = [], []
         for pid in ss.top_teammates(tu, {gsis} if gsis else set(), teammates):
@@ -867,23 +1219,29 @@ def start_sit(
             "line": line and {k: line[k] for k in ("total", "spread", "imp_own", "imp_opp", "source",
                                                    "retrieved_at", "stale", "by_source")},
             "status": own["status"], "injury_summary": own["summary"],
+            "designations_published": own.get("designations_published"),
             "final_report": timeline.get("final_report_with_designation"),
             "inactives": timeline.get("inactives_about"),
             "espn_tag": p.get("injury"),
+            # Positional rank always; the FLX entry beside it (absent for the elite the
+            # keyless FLX board omits). expert_order.cross_order compares them.
+            "ecr": ecr_idx.get((_norm_name(p["name"]), p["pos"])) or ecr_idx.get((team, p["pos"])),
+            "ecr_flx": ecr_idx.get((_norm_name(p["name"]), "FLX")) if p["pos"] in ("RB", "WR", "TE") else None,
             "usage": ss.player_usage(tu, gsis),
-            "projection": proj,
+            "opportunity": ss.opportunity_by_week(opp_weekly, gsis, tu["weeks"], fmt),
             "team_results": ss.results(games, team, week, last),
             "offense_by_week": ss.offense_by_week(tc_rows, team, tc_weeks),
             "teammates": mates, "teammates_dropped_moved": moved,
         }
-        row["not_in_projection"] = ss.not_in_projection(row, mates, line)
+        row["to_check"] = ss.to_check(row, mates, line)
         results.append(row)
 
-    decision = ss.decide(results, now)
+    decision = ss.decide(results, now, ranking=ranking, floor=_flx_floor(season, week))
     swap = ss.swap_window(results, decision["pick"])
     flagged = [m["name"] for r in results for m in r["teammates"] if ss.teammate_flag(m)]
+    # The compared players first, every one of them; flagged teammates fill what is left.
     reddit_names = list(dict.fromkeys([r["name"] for r in results] + flagged))[:6]
-    next_calls = [f"ff-reddit.research_brief(players={reddit_names!r}, focus='weekly', days=3)"]
+    next_calls = [f"ff-reddit.research_brief(players={reddit_names!r}, focus='weekly', days=4)"]
     next_calls += [f"ff-weather.game_weather(week={week}, season={season}, team={t!r})"
                    for t in dict.fromkeys(r["team"] for r in results)]
 
@@ -894,9 +1252,14 @@ def start_sit(
         return "/".join("-" if x is None else f"{x:g}{suffix}" for x in xs)
     text = [f"START/SIT {season} week {week} ({fmt} scoring): " + " vs ".join(r["name"] for r in results)
             + f"   as of {now.isoformat(timespec='minutes')}",
-            f"Rule: highest adjusted projection among players not officially Out/Doubtful and not locked; "
-            f"gap under {ss.TOSS_UP:g} = toss-up. News, Reddit and teammate injuries are NOT in the number.",
-            f"DEFAULT PICK: {decision['text']}"]
+            f"Order: FantasyPros expert consensus ({board} board) among players not officially Out/Doubtful "
+            f"and not locked; same tier = toss-up. No projection is computed or shown: cite the Vegas line, "
+            f"expert tier and past usage. News, Reddit and teammate injuries are not in the order.",
+            f"EXPERT ORDER: {decision['text']}",
+            f"Expert ranking file: {ranking['path']} ({ranking['rows']} rows, {ranking['board_rows']} {board}; "
+            f"generated {ranking['generated_at'] or 'unknown'})" + (f" -- {ranking['problem']}" if ranking["problem"] else "")]
+    text += _inputs_line(season, week, ["advanced_usage_{season}_weekly.csv", "opportunity_{season}_weekly.csv",
+                                        "team_context_{season}.csv"]) + _model_notes(season)
     if swap:
         text.append(f"Timing: {swap}")
     for r in results:
@@ -907,15 +1270,20 @@ def start_sit(
                     f"fantasy owner {r['fantasy_owner']}" + (f", slot {r['slot']}" if r["slot"] else ""))
         if ln:
             others = "; ".join(f"{n} {v['total']}/{v['spread']:+g}" for n, v in ln["by_source"].items() if n != ln["source"])
-            text.append(f"  line: total {ln['total']}, {r['team']} {ln['spread']:+g}, implied {r['team']} {ln['imp_own']} vs "
-                        f"{r['opp']} {ln['imp_opp']} ({ln['source']}, retrieved {ln['retrieved_at']}"
+            text.append(f"  Vegas: {r['team']} implied {ln['imp_own']} vs {r['opp']} {ln['imp_opp']}, total {ln['total']}, "
+                        f"{r['team']} {ln['spread']:+g} ({ln['source']}, retrieved {ln['retrieved_at']}"
                         f"{', STALE' if ln['stale'] else ''})" + (f"; other sources total/spread: {others}" if others else ""))
         else:
-            text.append("  line: none found")
+            text.append("  Vegas: no line found")
+        text.append(f"  FantasyPros: {ss.ecr_text(r['ecr'], r['pos'])}"
+                    + (f"; FLX{r['ecr_flx']['rank']:.0f}" if (r.get("ecr_flx") or {}).get("rank") is not None
+                       else ("; not on the FLX board" if board == "FLX" else "")))
+        o = r["opportunity"]
+        text.append(f"  opportunity score ({fmt}) wks {seq(o['weeks'])}: {seq(o['opportunity'])}; "
+                    f"actual points {seq(o['points'])}  (what his usage was worth that game; not a projection)")
         text.append(f"  injury ({r['status']}): {r['injury_summary']}")
         text.append(f"  usage wks {seq(u['weeks'])}: targets {seq(u['targets'])}, carries {seq(u['carries'])}, "
                     f"snap {seq(u['snap_pct'], '%')}; target share {pct(u['target_share'])}, carry share {pct(u['carry_share'])}")
-        text.append(f"  projection: {ss.projection_text(r['projection'])}")
         text.append(f"  team results: {', '.join(r['team_results']) or 'none on file'}")
         for o in r["offense_by_week"]:
             text.append(f"  offence {o}")
@@ -925,17 +1293,74 @@ def start_sit(
                         + ("" if m["in_espn_pool"] else " [not in ESPN league pool; team unverified]"))
         if r["teammates_dropped_moved"]:
             text.append(f"  dropped (on another team per ESPN): {'; '.join(r['teammates_dropped_moved'])}")
-        for f in r["not_in_projection"]:
-            text.append(f"  not in projection: {f}")
+        for f in r["to_check"]:
+            text.append(f"  check: {f}")
     text.append("")
     text.append("Line sources: " + "; ".join(f"{s['source']} {s['status']} {s['retrieved_at'] or '-'}"
                                              for s in lines_live["sources"]))
     text.append("Next: " + " | ".join(next_calls))
-    text.append("p = percentile among 2021-2025 team-games (higher is better). Projections are not win probabilities.")
+    text.append("Reddit is required: the answer gives one line per player on what people are saying, with the "
+                "post date. For anyone in players_without_selected_evidence, read filtered_titles, then run "
+                "search_reddit(query='<surname>', sort='relevance', days=10) once before saying Reddit is quiet.")
+    text.append("p = percentile among 2021-2025 team-games (higher is better). Expert tiers are not win probabilities.")
     for r in results:
         r["kickoff_utc"] = r["kickoff_utc"].isoformat() if r["kickoff_utc"] else None
     return {"answer": "\n".join(text), "decision": decision, "timing": swap, "players": results,
-            "line_sources": lines_live["sources"], "next_calls": next_calls}
+            "line_sources": lines_live["sources"], "next_calls": next_calls, "ranking_file": ranking}
+
+
+@mcp.tool(annotations=READ_ONLY)
+def game_recap(
+    team: Annotated[str, Field(max_length=3, description="Either team in the game, nflverse code (CAR, LA, WAS).")],
+    week: Annotated[int, Field(ge=1, le=18, description="The finished game's week.")],
+    season: Annotated[int, Field(ge=0, le=2100)] = 0,
+) -> dict:
+    """START HERE for "what happened in X's game?" / "why did X's D/ST or
+    player bust?". Facts from the saved play-by-play, no network:
+
+    score by quarter and the pregame line, each offence's run/pass split,
+    sacks and giveaways (muffed kicks charged to the receiving side), every
+    QB who dropped back with when he first did and the score then (a
+    backup down 30 in the 4th is mop-up, not a benching), rushing and
+    receiving leaders, and in game order every TD, turnover, muff, blocked
+    kick, return/defensive score, missed kick and injury in the play text.
+
+    Play-by-play says what happened, not why. The answer is not finished
+    until you run `next_calls`: the postgame threads (r/nfl and both team
+    subreddits) for the narrative — benchings, injuries, coaching — and,
+    for a D/ST or player question, the league's actual points. Quote what
+    the threads say with dates; say plainly what nothing confirmed.
+    """
+    import game_recap as gr
+    import polars as pl
+    if not season:
+        season = _state()[0]
+    t = norm_team(team.strip())
+    if t not in TEAMS:
+        raise InputError(f"Unknown team {team!r}; use an nflverse code such as CAR, LA or WAS")
+    path = CACHE / f"pbp_{season}.parquet"
+    if not path.exists():
+        raise InputError(f"No saved play-by-play for {season}; run refresh_week() first")
+    r = gr.recap(pl.read_parquet(path), t, week)
+    if r is None:
+        return {"answer": f"No play-by-play for {t} in {season} week {week}: a bye, an unplayed game, "
+                          "or the weekly build has not pulled it yet (refresh_week).", "next_calls": []}
+    opp = r["home"] if t == r["away"] else r["away"]
+    try:
+        line = schedule(team=t, weeks=str(week), season=season).splitlines()[-1].strip()
+    except Exception:  # noqa: BLE001 - the recap stands without it
+        line = None
+    names = f"{TEAMS[r['away']]} {TEAMS[r['home']]}"
+    next_calls = [
+        f"ff-reddit.search_reddit(query='Post Game Thread {names}', subreddits='nfl,{r['away']},{r['home']}', "
+        f"days=10, sort='relevance')  -> then read_research_thread on the postgame threads (comments)",
+        f"ff-reddit.search_reddit(query='{names}', subreddits='nfl,fantasyfootball,{r['away']},{r['home']}', "
+        f"days=10, sort='relevance')  -> recaps, grades, coach quotes, injury news",
+        f"ff-weekly.league_points(names='{TEAMS[t]} D/ST, {TEAMS[opp]} D/ST', weeks='{week}')  "
+        "-> only for a D/ST question",
+    ]
+    return {"answer": gr.text(r, line) + "\n\nNext (required): " + " | ".join(next_calls),
+            "recap": r, "next_calls": next_calls}
 
 
 @mcp.tool(annotations=READ_ONLY)
@@ -1041,7 +1466,7 @@ def player_lookup(name: str, week: int = 0, season: int = 0, weekly: bool = Fals
         if ln:
             out.append(f"  week {week}: {'' if ln['home'] else '@'}{ln['opp']}, implied {ln['imp_own']} vs {ln['imp_opp']}, "
                        f"total {ln['total']}, {'dome' if ln['dome'] else 'outdoors'}, {ln['kickoff']}")
-        elif r["team"] in byes:
+        elif byes is not None and r["team"] in byes:
             out.append(f"  week {week}: BYE")
         else:
             out.append(f"  week {week}: no line on file (schedule(team) shows the game)")
@@ -1100,10 +1525,12 @@ def dst_rankings(week: int = 0, season: int = 0, horizon: int = 1, team: str = "
     horizon=1 (default) is the saved weekly bundle, the published method.
     horizon=N (2-6) adds a planning table for weeks week..week+N-1: each
     defence's opponent implied total per week and the average, from posted
-    lines where they exist and otherwise the August preseason team-strength
-    prior (labelled). Use it for "hold this defence or stream?" — the
-    far weeks are priors, not lines, and move once lines post. team=
-    limits the planning table to one defence.
+    lines where they exist and otherwise the in-season forecast (this
+    season's posted lines + nfelo's current ratings, labelled *). Use it
+    for "hold this defence or stream?" — forecast weeks are not lines and
+    move once lines post. The August preseason prior is never used once
+    the season has a posted line. team= limits the planning table to one
+    defence.
     """
     import schedule_view
     season, week = _week(week, season)
@@ -1133,15 +1560,17 @@ def dst_rankings(week: int = 0, season: int = 0, horizon: int = 1, team: str = "
                     cells.append(f"wk{r['week']} BYE")
                     continue
                 v = r["imp_opp"]
-                pre |= r["imp_source"] == "preseason prior"
+                est = r["imp_source"].startswith("forecast") or r["imp_source"] == "preseason prior"
+                pre |= est
                 cells.append(f"wk{r['week']} {'vs' if r['home'] else '@'}{r['opp']} "
-                             + ("?" if v is None else f"{v:.1f}{'*' if r['imp_source'] == 'preseason prior' else ''}"))
+                             + ("?" if v is None else f"{v:.1f}{'*' if est else ''}"))
                 if v is not None:
                     vals.append(v)
             rows.append((sum(vals) / len(vals) if vals else 99, t, cells))
         rows.sort()
         out.append(f"D/ST planning, weeks {week}-{last}: opponent implied points per week "
-                   f"(* = preseason prior, not a line), sorted by the average")
+                   f"(* = estimate, not a line), sorted by the average")
+        out.append("  * " + schedule_view.forecast_note(season))
         out += [f"  {t:4} avg {avg:5.1f}  " + " | ".join(cells) for avg, t, cells in rows]
     return "\n".join(out)
 
@@ -1150,7 +1579,10 @@ def dst_rankings(week: int = 0, season: int = 0, horizon: int = 1, team: str = "
 def kicker_rankings(week: int = 0, season: int = 0) -> str:
     """Kicker slots ranked by own-offence implied total (+0.7 dome)."""
     d = _bundle(*_week(week, season))
-    out = [f"{d['label']} K — own implied total, descending, dome +0.7"]
+    out = [f"{d['label']} K — own implied total, descending, dome +0.7; bundle built "
+           f"{d.get('generated', 'unknown')} (saved lines, not a live odds read)",
+           "HOLD your kicker unless he is on bye, officially Out/IR or released (findings 04/28: kicker "
+           "scoring does not persist). This order is for filling a hole, not a reason to swap."]
     for i, r in enumerate(d["k"], 1):
         out.append(f"  {i:>2} {r['abbr']:4} {'vs' if r['home'] else '@ '} {r['opp']:12} {r['imp']:5.1f}"
                    f"{' dome' if r['dome'] else ''}{'  (played)' if r.get('played') else ''}")
@@ -1509,7 +1941,8 @@ def schedule(team: str = "", weeks: str = "", week: int = 0, season: int = 0) ->
     team="MIA": that team's weeks (default all 18; weeks="4-9" narrows) with
     opponent, home/away, kickoff (ET), roof, final score if played, byes,
     and implied points for and against — from the posted line when there is
-    one, else labelled as the August preseason team-strength prior. Answers
+    one, else labelled as an in-season forecast (this season's lines +
+    nfelo ratings; the August prior only before any line posts). Answers
     "who does X play", "what was the score", "bye week", "good matchups
     ahead". No team: one week's slate with scores and byes (week= or the
     current week).
@@ -1749,7 +2182,9 @@ def firstdown_rankings(position: str = "RB", top: int = 30, names: str = "") -> 
     pos = position.upper()
     rows = firstdown.select(data["rows"], pos)
     out = [f"First Down Vegas-props {pos} {season} week {data['week']} (standard scoring), "
-           f"snapshot generated {data['generated_at']}, from {data.get('source_file')}"]
+           f"snapshot generated {data['generated_at']}, from {data.get('source_file')}",
+           "  NOTE: these are projected points built from player props: a model projection. The owner's "
+           "rule is never to cite one for advice; use it only if the user asks for First Down by name."]
     note = firstdown.freshness(data)
     if note:
         out.append(f"  STALE: {note}")
@@ -1839,47 +2274,48 @@ def league_points(position: str = "", weeks: str = "", names: str = "",
 
 @mcp.tool(annotations=READ_ONLY)
 def power_rankings(week: int = 0) -> str:
-    """Every team in the league ranked by roster strength: the best
-    lineup by season value (no matchup or injury term), bench depth,
-    this week's optimal projection, record and points scored so far."""
+    """Every team in the league: record and points for so far (what happened),
+    plus how many of its players are inside this week's FantasyPros expert
+    top tier lines (QB12/RB24/WR24/TE12). Ordered by record, then points for.
+    No projection of any kind, no win probability."""
     import power_rankings as pr
     season, week = _week(week)
     return (pr.report(pr.league_rankings(season, week))
-            + "\nRoster strength and projections, not a chance of winning: a point "
-              "lead is not a win probability. standings() has the playoff race.")
+            + "\nRecord and points are results; expert counts are this week's FantasyPros ranks. "
+              "Neither is a chance of winning. standings() has the playoff race.")
 
 
 @mcp.tool(annotations=READ_ONLY)
 def my_roster(week: int = 0) -> str:
-    """Your roster with this week's projection per player, its sources
-    (ESPN projection, usage-based expected points, matchup), injury
-    flags, bye, and lock status; plus your matchup."""
+    """Your roster for the decision week with the facts allowed for advice: this
+    week's FantasyPros expert rank/tier, the Vegas line and implied total, past
+    opportunity (what past usage was worth; not a forecast), roster %, ESPN tag
+    and bye/lock flags; plus your matchup's score so far. No projection."""
+    import expert_order
     season, week = _week(week)
-    lg, s, roster, _ = _projected_roster(season, week)
+    lg, s, roster, _ = _evidence_roster(season, week)
     m = lg.matchup(week)
-    order = sorted(roster, key=lambda p: (p.get("slot") in (20, 21), p.get("slot") or 0, -p["proj"]))
+    order = sorted(roster, key=lambda p: (p.get("slot") in (20, 21), p.get("slot") or 0,
+                                          expert_order.shortlist_key(p)))
     out = [f"{s['league']} week {week} — your roster (team {s['my_team_id']}), {s['scoring_format']} scoring"]
     if m:
-        out.append(f"matchup: vs {m['opponent']} (ESPN live proj {m['my_projected']} vs {m['opp_projected']}; "
-                   f"scored {m['my_points']} vs {m['opp_points']})")
+        out.append(f"matchup: vs {m['opponent']} (scored so far {m['my_points']} vs {m['opp_points']})")
     out += [_fmt_player(p) for p in order]
-    starters = [p for p in roster if p.get("slot") not in (20, 21)]
-    out.append(f"current starters total proj: {sum(p['proj'] for p in starters):.1f} "
-               "(a projection gap is not a win probability)")
+    out += _evidence_inputs(season, week)
     return "\n".join(out)
 
 
 @mcp.tool(annotations=READ_ONLY)
 def team_roster(team_id: int, week: int = 0) -> str:
-    """Read any league team's roster and legal optimal lineup using the same model as yours.
-
-    Get team_id from league_settings. Current live roster, not a historical
-    roster reconstruction. Pass the decision week explicitly. Retains locks;
-    exposes bench alternatives, projections and injury tags. No win probability,
-    proposal token or ESPN write. Verify injuries with practice_report.
-    """
+    """Read any league team's roster with the same allowed facts as yours (expert
+    rank/tier, Vegas line, past opportunity, ESPN tags) and the lineup expert
+    order would start (same rules as lineup_recommendation). Get team_id from
+    league_settings. Current live roster, not a historical reconstruction. Pass
+    the decision week explicitly. No projection, win probability, proposal token
+    or ESPN write. Verify injuries with practice_report."""
+    import expert_order
     season, week = _week(week)
-    lg, settings, attach = projector(season, week)
+    lg, settings, attach = evidence_attacher(season, week)
     teams = {t['id']: t['name'] for t in settings['teams']}
     if team_id not in teams:
         raise InputError("Unknown team_id; read league_settings first")
@@ -1887,63 +2323,135 @@ def team_roster(team_id: int, week: int = 0) -> str:
     if team_id not in rosters:
         raise InputError("Requested team's roster is unavailable")
     roster = [attach(p) for p in rosters[team_id]]
-    current = sum(p['proj'] for p in roster if p.get('slot') not in (20, 21))
-    res = advisor.optimal_lineup(roster, settings['slots'])
+    st, boards = _ranking_boards(season, week)
+    res = expert_order.expert_lineup(roster, settings['slots'], boards, _flx_floor(season, week))
     out = [f"{teams[team_id]} — {season} decision week {week}, {settings['scoring_format']}; "
            f"live roster read {now_iso()}",
            "ESPN injury tags may lag; confirm current official status with practice_report.",
-           f"Current starters: {current:.1f} projected points; legal optimal: {res['total']:.1f}",
            "Current roster:"]
     out += [_fmt_player(p) for p in roster]
-    out.append("Legal optimal starters (locks retained):")
-    out += [f"  {ESPN_SLOTS.get(slot, slot)}: {p['name']} ({p['proj']:.1f})" if p
+    out.append("Starters by expert order (locks retained):")
+    out += [f"  {ESPN_SLOTS.get(slot, slot)}: {p['name']} ({expert_order.ecr_text(p)})" if p
             else f"  {ESPN_SLOTS.get(slot, slot)}: empty" for slot, p in res['starters']]
+    out += [f"  note: {n}" for n in res["notes"] + res["undecided"]]
     out += advisor.timing_note(res['starters'])
-    out.append("Point totals are not a calibrated chance of winning. No changes made.")
+    out.append("Expert ranks are not a chance of winning. No changes made.")
     return "\n".join(out)
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
 def lineup_recommendation(week: int = 0) -> str:
-    """A DRAFT lineup optimized from saved projections/ESPN tags, not an injury-verified verdict.
-    Check injury_check(roster='mine', week=...) before final advice. The slot moves to get
-    there, and the close calls worth a second look. Returns a token for
-    apply_lineup. Nothing is changed."""
+    """A DRAFT lineup by this week's FantasyPros expert order (start_sit's rule: best
+    rank among available players; same tier = toss-up and the current starter stays;
+    flex by the FLX board or UNDECIDED; a missing/stale ranking is NO ANSWER and the
+    current starter stays). Never a projection, never name order. Excludes bye,
+    no-team and ESPN Out/IR/suspended players; open slots hold the latest kickoffs
+    (LINEUP-SLOTTING). Not injury-verified: lineup_lint is what clears a lineup, and
+    apply_lineup lints the result itself. Returns a token for apply_lineup. Nothing
+    is changed."""
+    import expert_order
+    import guards
     season, week = _week(week)
-    lg, s, roster, _ = _projected_roster(season, week)
-    res = advisor.optimal_lineup(roster, s["slots"])
-    cur = sum(p["proj"] for p in roster if p.get("slot") not in (20, 21))
-    out = [f"week {week} DRAFT lineup by model projection: {res['total']:.1f} proj (current lineup {cur:.1f})",
-           f"Current official injuries/role changes are not verified here. Next: injury_check(roster='mine', week={week}, season={season}); resolve material conflicts before final advice."]
+    lg, s, roster, _ = _evidence_roster(season, week)
+    st, boards = _ranking_boards(season, week)
+    res = expert_order.expert_lineup(roster, s["slots"], boards, _flx_floor(season, week))
+    import lineup_lint as ll
+    past = ll.past_week_problem(s, week, _state_week())
+    bad_boards = sorted(b for b, ok in boards.items() if not ok)
+    out = [f"week {week} DRAFT lineup by FantasyPros expert order (expert_order.compare; no projection)",
+           f"Expert ranking file: {st['path']} ({st['rows']} rows, generated {st['generated_at'] or 'unknown'})"
+           + (f" -- {st['problem']}: NO ANSWER for every slot, current lineup kept, no moves proposed"
+              if not st["ok"] else
+              (f" -- no usable {', '.join(bad_boards)} board(s): NO ANSWER for "
+               + ", ".join(res.get("no_answer") or ["the slots that need them"]) if bad_boards else "")),
+           f"Current official injuries/role changes are not verified here. Next: injury_check(roster='mine', "
+           f"week={week}, season={season}); resolve material conflicts before final advice."]
     for slot, p in res["starters"]:
-        out.append(f"  {ESPN_SLOTS.get(slot, slot):6} " + (_fmt_player(p) if p else "(empty — no eligible healthy player)"))
+        out.append(f"  {ESPN_SLOTS.get(slot, slot):6} " + (_fmt_player(p) if p else "(empty — no available eligible player)"))
+    if res["notes"]:
+        out.append("slot notes:")
+        out += [f"  {n}" for n in res["notes"]]
+    if res["undecided"]:
+        out.append("undecided (no expert order covers these; each candidate's facts are above or on the bench):")
+        out += [f"  {n}" for n in res["undecided"]]
     timing = advisor.timing_note(res["starters"])
     if timing:
-        out.append("open slots hold the latest kickoffs (same points, more room to "
-                   "replace a late scratch):")
+        out.append("open slots hold the latest kickoffs (same starters, more room to replace a late scratch):")
         out += timing
     out.append("bench:")
-    for p in sorted(res["bench"], key=lambda p: -p["proj"]):
+    for p in sorted(res["bench"], key=expert_order.shortlist_key):
         out.append("         " + _fmt_player(p, with_sources=False))
-    # Close calls: bench player within 2 pts of a starter he could replace.
-    close = []
-    for p in res["bench"]:
-        for slot, st in res["starters"]:
-            if st and slot in p["eligible_slots"] and abs(st["proj"] - p["proj"]) <= 2.0 and p["proj"] > 0:
-                close.append(f"  {p['name']} ({p['proj']}) vs {st['name']} ({st['proj']}) at {ESPN_SLOTS.get(slot)}")
-    if close:
-        out.append("close calls (read the news before trusting a coin flip):")
-        out += close
     if res["moves"]:
-        token = _save_proposal("lineup", {"moves": res["moves"]}, week)
         out.append("moves:")
         out += [f"  {m['name']}: {m['from']} -> {m['to']}"
-                + ("  (slot timing only, no points change)" if m.get("timing") else "")
+                + ("  (slot timing only, same starters)" if m.get("timing") else "")
                 for m in res["moves"]]
-        out.append(f"approval_required: true; proposal_token: {token}. Show these exact moves first. Call apply_lineup only after explicit user approval; no ESPN change made.")
+        # A token only for a lineup that passes lineup_lint: lint the proposal first.
+        verdict, lint_text = None, ""
+        if past:
+            verdict = "PAST"
+        else:
+            try:
+                import sys
+                lint_res, _ = ll.check_moves(season, week, res["moves"], server=sys.modules[__name__])
+                verdict, lint_text = lint_res["verdict"], guards.table(lint_res)
+            except Exception as e:  # noqa: BLE001
+                verdict, lint_text = "ERROR", f"lint could not run ({type(e).__name__})"
+        if verdict in ("PASS", "WARN", "UNVERIFIED"):
+            token = _save_proposal("lineup", {"moves": res["moves"], "roster_hash": guards.roster_hash(roster)}, week)
+            out.append(f"lineup_lint of this proposal: {verdict}" + (" (UNVERIFIED is not a pass: say what is unknown)"
+                                                                     if verdict == "UNVERIFIED" else ""))
+            out.append(f"approval_required: true; proposal_token: {token}. Show these exact moves first. Call apply_lineup only after explicit user approval; no ESPN change made.")
+        else:
+            out.append("NO TOKEN: " + (past if past else f"the lineup after these moves is {verdict} in lineup_lint")
+                       + "; nothing to apply. Fix the lint findings first:")
+            out += [lint_text] if lint_text else []
     else:
-        out.append("no moves: the current lineup is already optimal")
+        out.append("no moves: expert order keeps the current lineup")
+    out.append(f"Safety check: lineup_lint(week={week}) -- the lint (byes, official Out/Doubtful, empty "
+               "slots, unknown status near kickoff) is what clears a lineup; apply_lineup runs it too.")
+    out += _evidence_inputs(season, week)
+    try:
+        import season_log
+        banner = season_log.overdue_banner(season, week)
+        if banner:
+            out.insert(0, banner)
+    except Exception:  # noqa: BLE001 - a banner must never break the tool
+        pass
     return "\n".join(out)
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
+def lineup_lint(
+    week: Annotated[int, Field(ge=0, le=18, description="Decision week; 0 uses the current week.")] = 0,
+    phase: Literal["adhoc", "tue", "thu", "sun", "mon"] = "adhoc",
+) -> dict:
+    """Deterministic pre-lock check of YOUR current ESPN lineup. Rules, not projections.
+
+    verdict FAIL (exit 2): empty slot, starter with no NFL team (NO_NFL_TEAM), starter on
+    bye, official Out/Doubtful, ESPN Out/IR/Susp with no official row, ESPN Out/IR/Susp
+    newer than the club report or inside the inactives window (ESPN_TAG_NEWER), or
+    (phase thu/sun/mon) unknown status within 3 h of kickoff. Each comes with a fix:
+    the eligible healthy bench player with the best points per game to date, or a
+    HOLE to fill from the wire.
+    WARN (1): Questionable starter with an undesignated bench alternative (acknowledge;
+    never an auto-swap), late-week DNP (DNP_LATE), an old ESPN tag the club report
+    overrules (ESPN_TAG_CONFLICT), a coming week with no healthy non-bye player for a
+    slot (BYE_LOOKAHEAD), slot-timing moves (LINEUP-SLOTTING), stale inputs.
+    UNVERIFIED (3): something load-bearing is unknown (a midweek practice report with
+    no game status is unknown); never report it as a pass.
+    ERROR (4): an input read failed. phase=thu checks Thursday's game only and says
+    so (`scope`). Quote `table`. A fix_token is a lineup proposal for apply_lineup
+    (3 h, bound to this roster) and still needs explicit user approval; nothing is
+    sent to ESPN here.
+    """
+    import guards
+    import lineup_lint as ll
+    season, week = _week(week)
+    import sys
+    res = ll.run(season, week, phase, save_token=_save_proposal, server=sys.modules[__name__])
+    res["table"] = guards.table(res)
+    return res
 
 
 def _availability(lg, settings: dict, fas: list[dict], week: int, names: list[str]) -> list[str]:
@@ -1976,14 +2484,15 @@ def _availability(lg, settings: dict, fas: list[dict], week: int, names: list[st
 @mcp.tool(annotations=READ_ONLY)
 def free_agents(
     position: Literal["", "QB", "RB", "WR", "TE", "K", "DST"] = "",
-    top: Annotated[int, Field(ge=1, le=50, description="Maximum model shortlist rows; ignored for named availability checks.")] = 10,
+    top: Annotated[int, Field(ge=1, le=50, description="Maximum shortlist rows (per position when no position is given, at least 2); ignored for named availability checks.")] = 10,
     week: Annotated[int, Field(ge=0, le=18, description="Decision week; use the week established for this question.")] = 0,
     names: Annotated[str, Field(max_length=486, description="1–6 comma-separated names for live availability only; no projection data required.")] = "",
 ) -> str:
     """Is a named player available? names='A,B' gives live ownership/waivers/unknown.
 
-    Without names, browse a bounded shortlist by model value with projections
-    and ownership trends. These are candidates, not researched pickup advice.
+    Without names, browse a bounded shortlist ordered by this week's FantasyPros
+    expert rank, then past opportunity, then roster % (no projection). These are
+    candidates, not researched pickup advice.
     For D/ST use dst_rankings for ordering. Returned ESPN ids identify proposals;
     seeing availability does not authorize a transaction."""
     season, week = _week(week)
@@ -1997,49 +2506,78 @@ def free_agents(
         s, fas = lg.settings(), lg.free_agents(week)
         return "\n".join([f"{season} week {week} LIVE availability ({s['scoring_format']}); checked {now_iso()}"]
                          + _availability(lg, s, fas, week, asked))
-    _, s, _, fas = _projected_roster(season, week)
+    import expert_order
+    _, s, _, fas = _evidence_roster(season, week)
+    st, boards = _ranking_boards(season, week)
     if position:
         fas = [p for p in fas if p["pos"] == position.upper()]
-    fas.sort(key=lambda p: -(p.get("value") or 0))
-    out = [f"week {week} free agents{' ' + position.upper() if position else ''} by model value ({s['scoring_format']}); research shortlist, not final advice"]
-    for p in fas[:top]:
-        w = " WAIVERS" if p.get("waiver") else ""
-        out.append(_fmt_player(p) + f"  own {p['pct_owned']}% ({p['pct_change']:+.1f}){w}")
-    hot = sorted(fas, key=lambda p: -p.get("pct_change", 0))[:8]
-    out.append("ownership trends (not pickup rankings; may repeat players above):")
-    out += [f"  {p['name']:24} {p['pos']:3} {p['team'] or '?':4} {p['pct_change']:+.1f}% -> {p['pct_owned']}%  value {p.get('value')}"
-            for p in hot if p.get("pct_change", 0) > 0]
+    fas.sort(key=expert_order.shortlist_key)
+    positions = [position.upper()] if position else expert_order.POS_ORDER
+    per = top if position else max(2, top // 3)
+    out = [f"week {week} free agents{' ' + position.upper() if position else ''} ({s['scoring_format']}): "
+           "research shortlist, not final advice",
+           "Order within each position: this week's FantasyPros expert rank (ranked first), then past "
+           "opportunity (what past usage was worth; not a forecast), then roster % and its change. No projection."]
+    if not st["ok"]:
+        out.append(f"Expert ranking: {st['problem']} -- no expert order this week; the list falls to past "
+                   "opportunity and roster %, which are not a pickup ranking")
+    for pos in positions:
+        rows = [p for p in fas if p["pos"] == pos][:per]
+        if not rows:
+            continue
+        out.append(f"{pos}:")
+        out += ["  " + _fmt_player(p) + (" WAIVERS" if p.get("waiver") else "") for p in rows]
+    hot = sorted(fas, key=lambda p: -(p.get("pct_change") or 0))[:8]
+    out.append("roster % risers (ownership trend, not a pickup ranking; may repeat players above):")
+    out += [f"  {p['name']:24} {p['pos']:3} {p['team'] or '?':4} {p['pct_change']:+.1f}% -> {p['pct_owned']}%"
+            for p in hot if (p.get("pct_change") or 0) > 0]
+    out += _evidence_inputs(season, week)
     return "\n".join(out)
 
 
 @mcp.tool(annotations=READ_ONLY)
 def waiver_recommendations(week: int = 0) -> str:
-    """MODEL SHORTLIST, not finished pickup advice: positional needs, drop candidates, and ranked
-    add/drop proposals with the value gained. Use propose_transaction
-    on the one you want to ask the user about."""
+    """Waiver SHORTLIST, not finished pickup advice. Holes first (finding 22: fill
+    holes): starting slots this week or in the next two that no healthy non-bye
+    player covers. For every position: the best free agents by this week's
+    FantasyPros expert rank (then past opportunity, then roster %), side by side
+    with your own players at that position. Facts only, labelled; no projection
+    and no single blended score. Use propose_transaction on the move the user
+    wants (its drop_guard runs there)."""
+    import expert_order
+    import guards
     season, week = _week(week)
-    _, s, roster, fas = _projected_roster(season, week)
-    lineup = advisor.optimal_lineup(roster, s["slots"])
-    needs = advisor.positional_needs(roster, fas, s["slots"], _bye_map(season, week))
-    drops = advisor.drop_candidates(roster, lineup, fas)
-    props = advisor.proposals(roster, lineup, fas, s["slots"])
-    out = [f"week {week} waiver MODEL SHORTLIST ({s['scoring_format']}; waivers {s['waiver_type']})",
-           "Before recommending: verify official injuries, current role/handcuff value and drop cost. Model value does not include all narrative evidence.", "needs:"]
-    out += [f"  [{n['urgency']}] {n['pos']:3} {n['kind']:8} {n['detail']}" for n in needs] or ["  none flagged"]
-    out.append("possible drops by model surplus only (verify role/handcuff value first; surplus = value over replacement level at position):")
-    out += [f"  {p['name']:24} {p['pos']:3} value {p.get('value')} surplus {p['surplus']:+.1f} own {p['pct_owned']}%"
-            for p in drops[:6]] or ["  none (every bench player beats the wire)"]
-    out.append("proposals:")
-    for p in props:
-        out.append(f"  +{p['add']} ({p['add_pos']} {p['add_team']}, value {p['add_value']}, proj {p['add_proj']}"
-                   f"{', WAIVERS' if p['waiver'] else ''})  -{p['drop']} ({p['drop_pos']}, value {p['drop_value']})"
-                   f"  delta {p['delta']:+.1f}  ids add={p['add_id']} drop={p['drop_id']}"
-                   + (f"  notes: {'; '.join(p['notes'])}" if p["notes"] else ""))
-    if not props:
-        out.append("  nothing on the wire beats a drop candidate by more than 0.5")
+    _, s, roster, fas = _evidence_roster(season, week)
+    st, boards = _ranking_boards(season, week)
+    slots = {int(k): v for k, v in s["slots"].items()}
+    out = [f"week {week} waiver SHORTLIST ({s['scoring_format']}; waivers {s['waiver_type']})",
+           "Before recommending: verify official injuries (injury_check), role and drop cost. The facts below "
+           "are expert rank/tier, Vegas line, past opportunity (past usage, not a forecast) and roster %."]
+    if not st["ok"]:
+        out.append(f"Expert ranking: {st['problem']} -- no expert order this week")
+    rows = [{**p, "espn_tag": p.get("injury") or "ACTIVE"} for p in roster]
+    holes = []
+    for w in range(week, min(18, week + 2) + 1):
+        byes = _byes(season, w)
+        for pos in sorted(guards.holes_from_roster(rows, slots, byes, {})):
+            holes.append((w, pos))
+    out.append("holes (a starting slot with no healthy non-bye player; ESPN tags, verify with injury_check):")
+    out += [f"  week {w}: {pos}" for w, pos in holes] or ["  none"]
+    for pos in expert_order.POS_ORDER:
+        mine = sorted((p for p in roster if p["pos"] == pos), key=expert_order.shortlist_key)
+        wire = [p for p in sorted(fas, key=expert_order.shortlist_key) if p["pos"] == pos][:5]
+        if not mine and not wire:
+            continue
+        mark = " (HOLE)" if any(p == pos for _, p in holes) else ""
+        out.append(f"{pos}{mark} -- yours:")
+        out += ["    " + _fmt_player(p) for p in mine]
+        out.append(f"{pos} -- best on the wire:")
+        out += ["    " + _fmt_player(p) + (" WAIVERS" if p.get("waiver") else "") for p in wire] or ["    none"]
+    out.append("K: hold unless your kicker is on bye, Out/IR or released (findings 04/28). "
+               "D/ST: dst_rankings (lowest opponent implied total, finding 27).")
     if not s.get("ir_slots"):
-        out.append("league has no IR slot: a player out for the season holds a bench spot "
-                   "until dropped, which is why he can appear as a drop candidate")
+        out.append("league has no IR slot: a player out for the season holds a bench spot until dropped")
+    out += _evidence_inputs(season, week)
     return "\n".join(out)
 
 
@@ -2057,16 +2595,41 @@ def _pick(pool: list[dict], name: str) -> tuple[dict | None, str | None]:
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=False, idempotentHint=False, openWorldHint=True))
 def propose_transaction(add_id: int = 0, drop_id: int = 0, bid: int = -1, week: int = 0,
-                        add_name: str = "", drop_name: str = "") -> str:
+                        add_name: str = "", drop_name: str = "",
+                        override: Annotated[str, Field(max_length=200, description=(
+                            "Per-rule overrides the USER chose, comma-separated RULE or RULE:reason, e.g. "
+                            "'G1_PRODUCER:role_lost, G3_CHURN_SEASON'. Reasons: G1_PRODUCER injured_multiweek "
+                            "(official club report Out only) | role_lost (needs override_note) | user; other "
+                            "rules: user. G1_UNVERIFIED/GUARD_ERROR cannot be overridden."))] = "",
+                        override_note: str = "") -> str:
     """Preview exact player identities, week and optional bid for an add/drop,
     and get the question to put to the user plus a token. Does
     not send anything.
 
     Name the players (add_name / drop_name, matched against the available
     pool and your roster) or pass ESPN ids (id=... in free_agents,
-    my_roster and waiver_recommendations)."""
+    my_roster and waiver_recommendations).
+
+    drop_guard runs on every preview (guards.py): dropping a producer (top
+    QB12/RB30/WR30/TE12 by points to date or opportunity), a kicker-for-kicker
+    swap, or churn (3rd non-hole add in a week, >10 in a season, re-dropping
+    a recent add) returns needs-override, and that token cannot be executed.
+    Overrides are per rule (no catch-all): pass override='<RULE>:<reason>' for each
+    rule only when the user explicitly chose to override that named rule; role_lost
+    needs override_note citing the depth_chart change. The token binds the exact
+    overrides and the question names every overridden rule. "The guard could not
+    read its inputs" (G1_UNVERIFIED, GUARD_ERROR) is never overridable."""
+    import guards
     season, week = _week(week)
-    lg, s, roster, fas = _projected_roster(season, week)
+    try:
+        guards.parse_overrides(override)
+    except ValueError as exc:
+        raise InputError(str(exc)) from exc
+    lg, s, roster, fas = _evidence_roster(season, week)
+    import lineup_lint as ll
+    past = ll.past_week_problem(s, week, _state_week())
+    if past:
+        return f"NOT a valid decision week: {past}. No proposal made."
     if add_name and not add_id:
         add, why = _pick(fas, add_name)
         if add is None:
@@ -2090,53 +2653,247 @@ def propose_transaction(add_id: int = 0, drop_id: int = 0, bid: int = -1, week: 
         return f"{drop['name']} is locked (game underway); pick another drop"
     payload = {"add_id": add_id, "drop_id": drop_id or None, "waiver": bool(add.get("waiver")),
                "bid": bid if bid >= 0 else None}
+    guard = _drop_guard(lg, s, roster, add, drop, season, week, override, override_note)
+    # The verdict and the exact per-rule overrides travel inside the token's payload
+    # (the token is a hash of it); execute refuses needs-override or a mismatch.
+    rules = guard.get("rules", [])
+    payload["guard"] = {"verdict": guard["verdict"], "override": guard.get("override"),
+                        "overrides": guard.get("overrides") or {},
+                        "override_note": guard.get("override_note"),
+                        "rules": [r["code"] for r in rules],
+                        "outstanding": [r["code"] for r in rules if not r.get("overridden")],
+                        "add": {"name": add["name"], "pos": add.get("pos")},
+                        "drop": {"name": drop["name"], "pos": drop.get("pos")} if drop else None,
+                        "hole": guard.get("hole")}
     # Public preview is an allowlist, never the authenticated HTTP body.
     preview = {"league": s.get("league"), "fantasy_team_id": s.get("my_team_id"),
                "season": season, "week": week, "action": "claim" if payload["waiver"] else "add",
                "add": {"id": add_id, "name": add["name"], "team": add.get("team")},
-               "drop": {"id": drop_id, "name": drop["name"]} if drop else None, "bid": payload["bid"]}
+               "drop": {"id": drop_id, "name": drop["name"]} if drop else None, "bid": payload["bid"],
+               "drop_guard": guard["verdict"], "overrides": guard.get("overrides") or {}}
+    payload["roster_hash"] = guards.roster_hash(roster)      # refused at execution if the roster changed
     token = _save_proposal("add_drop", payload, week)
-    q = (f"Do you want to {'claim' if payload['waiver'] else 'pick up'} {add['name']} ({add['pos']} {add['team']}, "
-         f"proj {add['proj']}, value {add.get('value')})"
-         + (f" and drop {drop['name']} ({drop['pos']}, value {drop.get('value')})" if drop else "")
-         + (f" with waiver bid {payload['bid']}" if payload['bid'] is not None else "") + "?")
+    guard_lines = guards.guard_text(guard) + [
+        "  inputs: league points as read above (live ESPN; the guard lists the weeks read); "
+        + _file_stamp(DATA / f"opportunity_{season}.csv", season, week, weekly=False) + "; "
+        + _file_stamp(DATA / f"opportunity_{season}_weekly.csv", season, week)]
+    if guard["verdict"] == "needs-override":
+        return "\n".join(guard_lines + [
+            f"proposal_token: {token} is NOT executable (drop_guard needs-override). No ESPN change made.",
+            "Tell the user which rule fired and why. Do not ask to execute this token.",
+            "Exact action preview:", json.dumps(preview, indent=1)])
+    # Never an ESPN projection or model value in the question (owner's standing rule).
+    over = guards.override_question(guard)
+    q = (f"Do you want to {'claim' if payload['waiver'] else 'pick up'} {add['name']} "
+         f"({add.get('pos')} {add.get('team') or 'no NFL team'})"
+         + (f" and drop {drop['name']} ({drop.get('pos')} {drop.get('team') or 'no NFL team'})" if drop else "")
+         + (f" with waiver bid {payload['bid']}" if payload['bid'] is not None else "")
+         + (f", {over}" if over else "") + "?")
     return "\n".join([f"ASK THE USER: {q}",
                       f"approval_required: true; proposal_token: {token}. No ESPN change made.",
                       "Only after explicit approval of this exact preview: execute_transaction with this token and confirmed=True.",
+                      *guard_lines,
                       "Exact action preview:", json.dumps(preview, indent=1)])
 
 
+def _drop_guard(lg, s, roster, add, drop, season, week, override="", override_note="") -> dict:
+    """guards.drop_guard on live inputs. A failure to collect inputs is
+    needs-override (unknown is never 'safe'), never a silent allow."""
+    import guards
+    import lineup_lint as ll
+
+    def official_status(name):
+        res = injury_check(names=name, week=week, season=season)
+        return (res.get("players") or [{}])[0].get("status")
+    try:
+        import sys
+        ctx = ll.drop_context(lg, s, roster, add, drop, season, week, override, override_note,
+                              official_status=official_status, server=sys.modules[__name__])
+        g = guards.drop_guard(ctx)
+        g["hole"] = add.get("pos") in ctx.get("holes", set())
+        return g
+    except ValueError:
+        raise
+    except Exception as e:  # noqa: BLE001
+        # The guard could not read its inputs: never overridable, never executable.
+        return {"verdict": "needs-override", "override": None, "overrides": {}, "info": [],
+                "rules": [{"code": "GUARD_ERROR", "blocking": True, "overridden": False,
+                           "accepts": [], "evidence": {},
+                           "detail": f"drop_guard could not collect its inputs ({type(e).__name__}); "
+                                     "fix the input and preview again"}]}
+
+
+class _Confirm(BaseModel):
+    """What the server asks the user directly (MCP elicitation, form mode)."""
+    confirm: bool = Field(description="Yes: send exactly this to ESPN now")
+
+
+async def _server_confirm(ctx, message: str) -> tuple[bool | None, str]:
+    """Ask the user through the client (MCP elicitation) when the client supports it.
+
+    (True, note) the user confirmed; (False, note) the user declined or cancelled:
+    nothing is sent; (None, note) the client cannot be asked: the existing token +
+    confirmed=True flow stands and the note says the server did not verify it."""
+    fallback = ("confirmation was NOT verified by the server ({why}); it rests on the agent passing "
+                "confirmed=True after the user approved this exact preview")
+    if ctx is None:
+        return None, fallback.format(why="no client session")
+    try:
+        caps = ctx.client_capabilities
+        if not (caps and getattr(caps, "elicitation", None)):
+            return None, fallback.format(why="the client does not support elicitation")
+        res = await ctx.elicit(message, _Confirm)
+    except Exception as e:  # noqa: BLE001 - a client that cannot answer falls back, never silently sends
+        return None, fallback.format(why=f"elicitation failed: {type(e).__name__}")
+    if res.action == "accept" and getattr(res, "data", None) is not None and res.data.confirm:
+        return True, "confirmed by the user through the client (server-verified elicitation)"
+    return False, f"the user did not confirm when asked directly ({res.action})"
+
+
+def _roster_changed(pay: dict, live: list[dict]) -> str | None:
+    """Refusal text when the roster/lineup differs from the one the proposal was computed on."""
+    import guards
+    want = pay.get("roster_hash")
+    if not want:
+        return "not sent: this proposal carries no roster state (made before roster binding); preview it again"
+    now = guards.roster_hash(live)
+    if now != want:
+        return (f"not sent: your roster or lineup changed since this proposal was made (state {want} -> {now}); "
+                "preview it again")
+    return None
+
+
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=True))
-def execute_transaction(token: str, confirmed: bool = False) -> str:
+async def execute_transaction(token: str, confirmed: bool = False, ctx: Context | None = None) -> str:
     """Send a previewed add/drop to ESPN. Requires the token from
     propose_transaction and confirmed=True, which you may only pass after
-    the user explicitly approved that exact proposal."""
+    the user explicitly approved that exact proposal. The token is bound to the
+    roster it was computed on (refused if the roster changed). When the client
+    supports it, the server also asks the user directly before sending."""
     if not confirmed:
         return "not sent: confirmed=False (ask the user first)"
-    p = _load_proposal(token)
+    try:
+        p = _load_proposal(token)
+    except RuntimeError as e:
+        return f"not sent: {e}"
     if p["kind"] != "add_drop":
-        return "that token is a lineup proposal; use apply_lineup"
+        return "not sent: that token is a lineup proposal; use apply_lineup"
+    pay = p["payload"]
+    guard = pay.get("guard")
+    if not guard:
+        return "not sent: this proposal has no drop_guard verdict; preview it again with propose_transaction"
+    import guards
+    rules = guard.get("rules") or []
+    blocked = set(guard.get("outstanding") or []) | (set(rules) & guards.NEVER_OVERRIDE)
+    if guard.get("verdict") == "needs-override" or blocked:
+        return ("not sent: drop_guard verdict needs-override (" + ", ".join(sorted(blocked) or rules) + "). "
+                "Only if the user explicitly chooses to override a named rule, preview again with "
+                "override='<RULE>:<reason>' for that rule.")
+    if set(rules) - set(guard.get("overrides") or {}):
+        # Every rule that fires is blocking: each one needs its own named override in the token.
+        return "not sent: the token's overrides do not name every rule that fired; preview it again"
     season, _ = _state()
     lg = _league(season)
-    pay = p["payload"]
-    res = lg.add_drop(pay["add_id"], pay["drop_id"], p["week"], waiver=pay["waiver"],
-                      bid=pay["bid"], dry_run=False)
-    return "sent to ESPN:\n" + json.dumps(res.get("response"), indent=1)[:2000]
+    import lineup_lint as ll
+    past = ll.past_week_problem(lg.settings(), p["week"], _state_week())
+    if past:
+        return f"not sent: {past}"
+    changed = _roster_changed(pay, lg.my_roster(p["week"]))
+    if changed:
+        return changed
+    a, d = guard.get("add") or {}, guard.get("drop") or {}
+    ok, note = await _server_confirm(ctx, (
+        f"Send to ESPN: {'claim' if pay['waiver'] else 'add'} {a.get('name')} ({a.get('pos')})"
+        + (f", drop {d.get('name')} ({d.get('pos')})" if pay.get("drop_id") else "")
+        + (f", waiver bid {pay['bid']}" if pay.get("bid") is not None else "")
+        + f", week {p['week']}" + (f"; overriding {', '.join(guard.get('overrides') or {})}" if guard.get("overrides") else "")
+        + "?"))
+    if ok is False:
+        return f"not sent: {note}"
+    try:
+        _consume_proposal(token)          # single use, recorded before anything is sent
+    except RuntimeError as e:
+        return f"not sent: {e}"
+    try:
+        res = lg.add_drop(pay["add_id"], pay["drop_id"], p["week"], waiver=pay["waiver"],
+                          bid=pay["bid"], dry_run=False)
+    except Exception as e:  # noqa: BLE001
+        return (f"send to ESPN failed ({type(e).__name__}: {str(e)[:200]}). Check ESPN before retrying: "
+                "this token is now used, so a retry needs a new proposal (propose_transaction).")
+    resp = res.get("response") if isinstance(res.get("response"), dict) else {}
+    # A waiver claim is only a claim until ESPN processes it: log it pending and let
+    # the Tuesday reconcile settle it from the transaction feed (season_log.settle_claims).
+    status = "pending" if pay["waiver"] or str(resp.get("status") or "EXECUTED").upper() != "EXECUTED" \
+        else "executed"
+    try:
+        import season_log
+        season_log.mark_executed(season, token)
+        season_log.record_txn(season, p["week"], {"id": pay["add_id"], **(guard.get("add") or {})},
+                              {"id": pay["drop_id"], **(guard.get("drop") or {})} if pay.get("drop_id") else None,
+                              via_tool=True, token=token, guard={"verdict": guard.get("verdict"),
+                                                                 "rules": rules,
+                                                                 "overrides": guard.get("overrides") or {}},
+                              hole=guard.get("hole"), kind="WAIVER" if pay["waiver"] else "FREEAGENT",
+                              source="execute_transaction", status=status,
+                              claim_id=resp.get("id") if status == "pending" else None,
+                              espn_tx_id=resp.get("id") if status == "executed" else None)
+    except Exception:  # noqa: BLE001 - the move is sent; logging must not mask that
+        pass
+    head = ("claim submitted to ESPN (pending until waivers process; logged as pending, not as an add):\n"
+            if status == "pending" else "sent to ESPN:\n")
+    return head + f"({note})\n" + json.dumps(res.get("response"), indent=1)[:2000]
 
 
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=False, destructiveHint=True, idempotentHint=False, openWorldHint=True))
-def apply_lineup(token: str, confirmed: bool = False) -> str:
-    """Send the lineup moves from lineup_recommendation to ESPN. Requires
-    that token and confirmed=True after the user approved the moves."""
+async def apply_lineup(token: str, confirmed: bool = False, ctx: Context | None = None) -> str:
+    """Send the lineup moves from lineup_recommendation or a lineup_lint fix to
+    ESPN. Requires that token and confirmed=True after the user approved the
+    moves. Lineup tokens live 3 hours and are bound to the roster they were
+    computed on. The resulting lineup is linted first (live data): a FAIL or an
+    unreadable input refuses the write and returns the lint table. When the
+    client supports it, the server also asks the user directly before sending."""
     if not confirmed:
         return "not sent: confirmed=False (ask the user first)"
-    p = _load_proposal(token)
+    try:
+        p = _load_proposal(token)
+    except RuntimeError as e:
+        return f"not sent: {e}"
     if p["kind"] != "lineup":
-        return "that token is an add/drop proposal; use execute_transaction"
+        return "not sent: that token is an add/drop proposal; use execute_transaction"
+    import sys
+    import guards
+    import lineup_lint as ll
     season, _ = _state()
-    lg = _league(season)
-    res = lg.set_lineup(p["payload"]["moves"], p["week"], dry_run=False)
-    return "sent to ESPN:\n" + json.dumps(res.get("response"), indent=1)[:2000]
+    past = ll.past_week_problem(_league(season).settings(), p["week"], _state_week())
+    if past:
+        return f"not sent: {past}"
+    res, before = ll.check_moves(season, p["week"], p["payload"].get("moves") or [], server=sys.modules[__name__])
+    if before is None:
+        return "not sent: the lineup could not be checked (" + (res.get("error") or "read failed") + ")\n" \
+            + guards.table(res)
+    changed = _roster_changed(p["payload"], before)
+    if changed:
+        return changed
+    if res["verdict"] in ("FAIL", "ERROR"):
+        return ("not sent: the lineup after these moves fails lineup_lint (final lineups go through the lint):\n"
+                + guards.table(res))
+    ok, note = await _server_confirm(ctx, "Send these lineup moves to ESPN for week "
+                                     f"{p['week']}? " + "; ".join(f"{m.get('name')}: {m.get('from')} -> {m.get('to')}"
+                                                                  for m in p["payload"]["moves"]))
+    if ok is False:
+        return f"not sent: {note}"
+    try:
+        _consume_proposal(token)          # single use, recorded before anything is sent
+    except RuntimeError as e:
+        return f"not sent: {e}"
+    try:
+        lg = _league(season)
+        sent = lg.set_lineup(p["payload"]["moves"], p["week"], dry_run=False)
+    except Exception as e:  # noqa: BLE001
+        return (f"send to ESPN failed ({type(e).__name__}: {str(e)[:200]}). Check ESPN before retrying: "
+                "this token is now used, so a retry needs a new proposal (lineup_recommendation or lineup_lint).")
+    return (f"sent to ESPN ({note}):\n" + json.dumps(sent.get("response"), indent=1)[:2000]
+            + "\nlineup_lint of the resulting lineup:\n" + guards.table(res))
 
 
 if __name__ == "__main__":

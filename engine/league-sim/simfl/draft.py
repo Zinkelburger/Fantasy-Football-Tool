@@ -13,7 +13,9 @@ from .config import LeagueConfig
 from .models import PlayerSeason, Team
 
 # Nobody sane drafts a 3rd QB or a 2nd kicker in a 12-team league.
-POS_CAPS = {"QB": 2, "RB": 8, "WR": 8, "TE": 2, "K": 1}
+# DST only exists in leagues that start one (config.OWNER_LEAGUE); with no
+# D/ST in the pool the cap is inert.
+POS_CAPS = {"QB": 2, "RB": 8, "WR": 8, "TE": 2, "K": 1, "DST": 1}
 
 
 class DraftState:
@@ -24,9 +26,12 @@ class DraftState:
         self.available: list[PlayerSeason] = sorted(pool, key=lambda p: p.draft_rank)
         self._taken: set[str] = set()
         self.overall_pick = 0
+        self._need_cache: tuple = (None, None, None)
+        self.order: list[PlayerSeason] = []   # every pick so far, in order
 
     def take(self, player: PlayerSeason) -> None:
         self._taken.add(player.pid)
+        self.order.append(player)
         self.available = [p for p in self.available if p.pid != player.pid]
 
     def picks_remaining(self, team: Team) -> int:
@@ -46,6 +51,14 @@ class DraftState:
         need += ["FLEX"] * max(0, lg.starters["FLEX"] - max(0, flex_pool - flex_used))
         return need
 
+    def need_set(self, team: Team) -> set[str]:
+        """set(unfilled_starters(team)), cached for the current pick (the
+        roster cannot change until the pick is made). Pure speed-up."""
+        key = (self.overall_pick, team.idx, len(team.roster))
+        if self._need_cache[0] != key:
+            self._need_cache = (key, set(self.unfilled_starters(team)), None)
+        return self._need_cache[1]
+
     def eligible_positions(self, team: Team) -> set[str]:
         """Positions this team may draft right now."""
         remaining = self.picks_remaining(team)
@@ -60,8 +73,9 @@ class DraftState:
         for pos, cap in POS_CAPS.items():
             if team.count_pos(pos) >= cap:
                 continue
-            # Kickers wait for the endgame (the family does this right).
-            if pos == "K" and remaining > 2:
+            # Kickers (and D/STs) wait for the endgame (the family does
+            # this right).
+            if pos in ("K", "DST") and remaining > 2:
                 continue
             out.add(pos)
         return out

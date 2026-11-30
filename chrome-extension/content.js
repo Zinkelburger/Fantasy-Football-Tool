@@ -12,27 +12,33 @@ const RESEND_MS = 10000;
 function sendDataToServer(data) {
   if (!data || !data.type) return;
 
-  const serialized = JSON.stringify(data.players);
+  // Compare the WHOLE payload, not only `players`: the same names can carry
+  // new pick numbers or positions, and the draft clock has no players at all
+  // (a commissioner undo lowers its pick and must still go out).
+  const serialized = JSON.stringify(data);
   const prev = lastSent.get(data.type);
   if (prev && prev.body === serialized && Date.now() - prev.at < RESEND_MS) return;
   lastSent.set(data.type, { body: serialized, at: Date.now() });
 
   // Mirror into extension storage so the static web app can read it via
   // bridge.js. Storage persists, so the web app tab does not need to be
-  // open while the draft page is scraped.
+  // open while the draft page is scraped. Every field the scraper read
+  // (players, picks, positions, ids, or the clock's pick/round/…) is kept;
+  // only `type` is dropped, since it is the storage key.
+  const stored = {};
+  for (const key of Object.keys(data)) if (key !== 'type') stored[key] = data[key];
+  stored.updatedAt = Date.now();
   try {
     if (chrome.storage && chrome.storage.local) {
-      chrome.storage.local.set({
-        ['ffda_' + data.type]: {
-          site: data.site,
-          players: data.players,
-          updatedAt: Date.now(),
-        },
-      });
+      chrome.storage.local.set({ ['ffda_' + data.type]: stored });
     }
   } catch (e) {
     // Extension context invalidated (extension reloaded); ignore.
   }
+
+  // The Go desktop app only understands player lists; it rejects anything
+  // else (e.g. draft_clock) with a 400.
+  if (!Array.isArray(data.players)) return;
 
   // Also POST to the Go desktop app if it happens to be running.
   fetch('http://localhost:8000', {

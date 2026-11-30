@@ -84,19 +84,101 @@ suspect during August; re-fetch the morning of a draft.
   weekly; run the command again before drafting.
 - **2026-09-06 refresh:** samples through September 5. Standard sample: 1,606
   mocks, August 29–September 5. Josh Jacobs ADP 54.1; RJ Harvey ADP 121.4.
+- **Draft morning:** `engine/draft_data.sh` runs the whole chain in order
+  (ranks → ESPN league settings → position rooms → bundle →
+  `engine/draft_preflight.py`); `--offline` skips the rank fetch. Any failing
+  step stops it with a non-zero exit (`--no-espn` skips the ESPN read on
+  purpose). There is no marks step: Buy/Fade marks were removed from the
+  product on 2026-11-30 (finding 42).
+- **Season:** the bundle's `season` is the board's season (`SOURCES.json`
+  `season`, else the year of `fetched_at`). Every season-named input is looked
+  up from it, never from a year in code: `position_room_<season>*.csv`
+  (written for that season by `analysis/position_room.py`),
+  `roster_<season>.parquet`, `depth_<season>.csv`, last season's
+  `opportunity_<season-1>.csv` and `data/gems/gems_<season>.jsonl`. A missing
+  file falls back to the newest earlier season's with a warning, recorded in
+  `checks.seasonFiles` (gems never fall back). `update_ranks.py` records the
+  calendar year as the season and writes `adp_<season>.csv`; the preflight's
+  current season is the calendar year of `--today`/now unless `--season`.
+- **Price for every row** (`engine/draft_board.py`, shared by the bundle, the
+  rooms and the preflight). First of: `board` (that format's FFC
+  ADP) → `sleeper` (`Sleeper_ADP`, else the `Sleeper_Rank` order, QB/RB/WR/TE
+  only) → `espn` (`ESPN_Rank`, overall) → `ffc_half`/`ffc_ppr`/`ffc_std`
+  (another format's FFC ADP, nearest first) → `none`. Only `board` is the
+  board rank; the rest are labelled fallbacks for the tail FFC's 15-round
+  sample does not reach, never shown or sorted as the Rank column.
+- **Team for every row:** the freshest dated claim among this format's FFC row
+  (dated by `fetched_at`), another format's FFC row, `Team_Src`/`Team_Asof`
+  from `update_ranks.py`, the note header's "as of" date and the weekly depth
+  chart. An unranked row's old Team with no source is "carried" and loses to
+  any dated claim (Najee Harris: carried LAC lost to the PPR feed's NYG).
+  Claims dated after the board fetch + 7 days are ignored (`--team-asof`),
+  so a late-season rebuild does not mix in-season teams into a preseason board.
+  `update_ranks.py` now writes `Sleeper_ADP`, `Team_Src`, `Team_Asof` and
+  refreshes an unranked row's team from another FFC format, then Sleeper.
+- **Bundle contract** (`webapp/data/players-data.js`, schema `ff-data/2`;
+  every older field unchanged). Per player: `price` (number or null),
+  `priceSrc` (above), `priceFallback` (`priceSrc !== "board"`), `team`/`bye`
+  (resolved), `teamSrc` (`ffc`, `ffc_std|half|ppr`, `sleeper`, `note`,
+  `depth`, `carried`), `teamAsof` (date or null), `teamBoard` (the CSV's own
+  Team, only when it lost), `teamConflict` (`[{src, team, asof}]`, only when
+  sources disagree). Top level: `season` (above); `rankSources`
+  (`SOURCES.json`); `notes` (always `{}`: the per-player prose notes were retired on
+  2026-11-30, so no note text reaches the page or the Ask AI prompt),
+  `notesRetired` (true), `notesSeason`, and counts only: `notesFiles`,
+  `notesPrevSeason`, `notesUndated`;
+  `gems` (`data/gems/gems_<season>.jsonl` as `{season, file, count, dropped,
+  malformed, byName}`, or null when that file does not exist); `league`
+  (`data/draft_league.json`, from ESPN via the preflight, or null); `rules`
+  (`data/draft_rules.json`, or null); `positions` (`board`, `absent` with
+  reasons: K and DST are not on the board); `checks` (`seasonFiles`
+  fallbacks, team cutoff/changes/conflicts/carried, price chain);
+  `manifest` (every input's sha256, size and content-derived as-of date,
+  plus `boardSha256`); `build` (`contentHash` = sha256 of the bundle JSON
+  without `build`; `generatedAt` = newest input date or `SOURCE_DATE_EPOCH`,
+  never the wall clock). There are no `fmarks` fields: the marks were
+  removed. Same inputs → identical bytes; `python3 webapp/build_data.py
+  --check` verifies.
+- **Preflight** (`engine/draft_preflight.py`; the full table and thresholds
+  are in its docstring). Among others: S1 league season = bundle season =
+  current season (FAIL otherwise); D1 the league's draft date is still ahead;
+  F1/F6 board ADP fetched within 36 h before the draft / 48 h of now; P1/P2
+  board-price coverage of the league's picks and some price for every likely
+  pick; A1 Ask AI answers one tiny prompt through `local_server.py` (`--no-ai`
+  skips it; the decision card needs no AI); R1 (`--recheck`, near draft time)
+  the ESPN draft settings are unchanged since the morning.
+- **Marks (research only):** `analysis/findings_marks.py` and
+  `findings_marks_2026{,_half,_ppr}.csv` still exist for research and are
+  not read by the bundle, the site or the preflight (finding 42). The marks
+  shown on draft day 2026 are frozen in
+  `research/season-review-2026/marks_draftday_2026-09-06.csv`.
 - **Historical FantasyPros export:**
   `engine/reddit-scraper/FantasyPros_2026_Overall_ADP_Rankings.csv` was downloaded
   August 3 and remains input to the scraper pool. It is no longer the current
-  draft-board source. `build_player_csv.py` is for rebuilding that pool; use
-  `--no-board`, or follow any full rebuild with `engine/update_ranks.py`.
+  draft-board source. The pool is maintained by `expand_pool.py` (appends
+  every player on the current ESPN depth-chart snapshot who is not already
+  in the pool; it only adds rows) and `refresh_pool.py` (corrects Team and
+  Bye against Sleeper's live roster and reports players no longer on an
+  active roster). Before writing, both check the would-be pool against the
+  resolver's invariants (`resolve_names.pool_invariant_violations`: no two
+  players share a full name; every full name, with and without suffix, and
+  every nickname resolves to its own player; no `non_players.json` entry is
+  a pool player; each curated first name belongs to exactly one player)
+  and exit 2 without writing on any violation; `--dry-run` only reports.
+  `build_player_csv.py` was deleted on 2026-11-30.
 
 ## 4. r/fantasyfootball corpus
 
-- **Gives us:** the per-player draft notes in `data/notes/*.md`.
-- **Refresh:** `sweep_subreddit` from the MCP server (or `python -c "import mcp_server as S; print(S.sweep_subreddit(top=120, hot=120, new=250, days=30, min_comments=15))"` in `engine/reddit-scraper`), then distil and rewrite notes per the README there
-  (~4 minutes, needs Reddit API creds in `.env`; see `engine/reddit-scraper/README.md`).
+- **Gives us:** gem candidates for the gems log (`data/gems/gems_<season>.jsonl`:
+  one player's role stated as a checkable mechanism, graded later against
+  usage data). The per-player prose notes in `data/notes/*.md` were retired on
+  2026-11-30; the 2026 files remain as a record and are not shown anywhere.
+- **Refresh:** `sweep_subreddit` from the MCP server (or `python -c "import mcp_server as S; print(S.sweep_subreddit(top=120, hot=120, new=250, days=30, min_comments=15))"` in `engine/reddit-scraper`), then find and log gems per the README there
+  (needs Reddit API creds in `.env`; see `engine/reddit-scraper/README.md`).
 - **Not committed** — Reddit's API terms don't allow republishing scraped
-  comments, and this repo is public. Only the generated summaries ship.
+  comments, and this repo is public. The committed gems log carries a
+  paraphrased claim, a permalink and a check; verbatim quotes stay in a
+  gitignored local file.
 - **Last swept: 2026-09-04** — 1,392 posts, 116,219 comments. r/fantasyfootball
   plus DynastyFF, fantasyfootballadvice, Fantasy_Football, and 20 team subreddits
   (team subs use `require_relevance`, which skipped ~120 off-topic posts each).

@@ -9,6 +9,9 @@
 #   engine/mcp_launch.sh youtube  -> engine/youtube/mcp_server.py
 #   engine/mcp_launch.sh weather  -> engine/weather/mcp_server.py
 #   engine/mcp_launch.sh setup [name...]   build/sync venvs only, no launch
+#   engine/mcp_launch.sh check [name...]   import each server offline (sockets
+#                                          blocked), never build or launch; exit 1
+#                                          if any fails. Default: all four.
 #
 # If no venv exists, the first one listed is created from the server's
 # requirements.txt, so a fresh clone works out of the box. A venv is re-synced
@@ -32,7 +35,7 @@ resolve() {
     weather) DIR="$ROOT/engine/weather"   # reads the weekly engine's schedule cache
             REQ="$ROOT/engine/weekly/requirements.txt"
             VENVS=("$ROOT/.venv-league-sim" "$ROOT/engine/league-sim/.venv") ;;
-    *) echo "usage: $0 reddit|weekly|youtube|weather | setup [name...]" >&2; exit 2 ;;
+    *) echo "usage: $0 reddit|weekly|youtube|weather | setup [name...] | check [name...]" >&2; exit 2 ;;
   esac
 }
 
@@ -73,6 +76,42 @@ ensure_venv() {
   exec 9>&-
   PY="$v/bin/python"
 }
+
+# Import one server's module with the network blocked and __name__ != "__main__",
+# so mcp.run() never starts. Uses an existing venv only (no build, no pip).
+check_one() {
+  local v="" cand
+  for cand in "${VENVS[@]}"; do
+    if [ -x "$cand/bin/python" ]; then v="$cand"; break; fi
+  done
+  if [ -z "$v" ]; then echo "$1: FAIL no venv (run: $0 setup $1)" >&2; return 1; fi
+  if [ -e "$v/.ff-building" ]; then echo "$1: FAIL venv build was interrupted (run: $0 setup $1)" >&2; return 1; fi
+  if (cd "$DIR" && "$v/bin/python" - "$DIR" >&2 <<'PY'
+import socket, sys, importlib.util
+def _blocked(*a, **k):
+    raise OSError("network blocked by mcp_launch.sh check")
+socket.socket.connect = _blocked
+socket.create_connection = _blocked
+socket.getaddrinfo = _blocked
+sys.path.insert(0, sys.argv[1])
+spec = importlib.util.spec_from_file_location("ff_mcp_check", sys.argv[1] + "/mcp_server.py")
+mod = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(mod)
+tools = getattr(getattr(mod, "mcp", None), "_tool_manager", None)
+n = len(tools.list_tools()) if tools else "?"
+print(f"imported offline, {n} tools", file=sys.stderr)
+PY
+  ); then echo "$1: ok" >&2; return 0; fi
+  echo "$1: FAIL import (see the traceback above)" >&2; return 1
+}
+
+if [ "${1:-}" = "check" ]; then
+  shift
+  names=("$@"); [ ${#names[@]} -gt 0 ] || names=(reddit weekly youtube weather)
+  rc=0
+  for n in "${names[@]}"; do resolve "$n"; check_one "$n" || rc=1; done
+  exit $rc
+fi
 
 if [ "${1:-}" = "setup" ]; then
   shift

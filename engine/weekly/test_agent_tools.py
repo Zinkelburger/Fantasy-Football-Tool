@@ -1,6 +1,7 @@
 """Query layer, schedule, history, standings, league points, findings and the
 compact text views agents read. Offline: every test builds its own files."""
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -16,6 +17,7 @@ import player_history as ph
 import schedule_view as sv
 import standings
 import target_share as ts
+import team_strength as strength
 
 
 def write_csv(path, rows):
@@ -51,6 +53,10 @@ class Files(unittest.TestCase):
         p = patch.object(sv, "PRESEASON", self.market)
         p.start()
         self.addCleanup(p.stop)
+        for name, value in (("DATA", self.data), ("CACHE", self.cache)):
+            p = patch.object(strength, name, value)
+            p.start()
+            self.addCleanup(p.stop)
         pl.DataFrame([
             game(1, "LA", "DET", 20, 27, 3.0, 50.0),
             game(1, "BUF", "MIA", 30, 10, -6.0, 48.0),
@@ -110,18 +116,49 @@ class DataQuery(Files):
 
 
 class Schedule(Files):
-    def test_implied_sources_are_line_then_nflverse_then_prior(self):
+    def test_implied_sources_are_line_then_nflverse_then_forecast(self):
         self.assertEqual(sv.team_weeks(2026, "DET", 1, 1)[0]["imp_own"], 26.5)
         self.assertEqual(sv.team_weeks(2026, "DET", 1, 1)[0]["imp_source"], "line")
         rows = {r["week"]: r for r in sv.team_weeks(2026, "LA", 1, 3)}
         # no posted line for LA: the nflverse spread (home DET -3, total 50)
         self.assertEqual((rows[1]["imp_own"], rows[1]["imp_source"]), (23.5, "nflverse line"))
         self.assertEqual(rows[2]["bye"], True)
-        # week 3 has no line and no nflverse spread: preseason prior, averaged.
-        self.assertEqual(rows[3]["imp_source"], "preseason prior")
-        self.assertEqual(rows[3]["imp_own"], (26.0 + 25.0) / 2)
+        # week 3 has no line and no nflverse spread: the in-season forecast
+        # from posted lines, never the August prior once a line exists.
+        self.assertEqual(rows[3]["imp_source"], "forecast (no nfelo)")
         det = sv.team_weeks(2026, "DET", 2, 2)[0]
         self.assertEqual((det["imp_own"], det["imp_source"]), (25.0, "nflverse line"))
+
+    def test_august_prior_only_before_the_first_posted_line(self):
+        (self.data / "lines_2026.csv").unlink()
+        row = sv.team_weeks(2026, "LA", 3, 3)[0]
+        self.assertEqual(row["imp_source"], "preseason prior")
+        self.assertEqual(row["imp_own"], (26.0 + 25.0) / 2)
+
+    def test_forecast_margin_comes_from_nfelo(self):
+        (self.data / "nfelo_2026.json").write_text(json.dumps({
+            "season": 2026, "week": 2, "retrieved_at": "2026-09-22T00:00:00Z",
+            "hfa_elo": 50.0, "ratings": {"LA": 1600.0, "MIA": 1450.0}}))
+        # Saved Sleeper state says decision week 2: week-2 ratings are current.
+        (self.cache / "nfl_state.json").write_text(json.dumps({"season": 2026, "week": 2}))
+        own, against, label = strength.forecast(2026, 3, "LA", "MIA", True)
+        self.assertEqual(label, "forecast (nfelo wk2, retrieved 2026-09-22)")
+        # 150 Elo + 50 home = 200 Elo = 8 points, split around the fitted total.
+        self.assertAlmostEqual(own - against, 8.0, delta=0.11)
+        self.assertIn("nfelo ratings week 2", sv.team_text(2026, "LA", 3, 3))
+        self.assertNotIn("STALE", sv.forecast_note(2026))
+        # Decision week 3 with week-2 ratings: the label and the forecast note say STALE.
+        (self.cache / "nfl_state.json").write_text(json.dumps({"season": 2026, "week": 3}))
+        self.assertEqual(strength.forecast(2026, 3, "LA", "MIA", True)[2],
+                         "forecast (nfelo wk2, retrieved 2026-09-22, STALE)")
+        note = sv.forecast_note(2026)
+        self.assertIn("nfelo ratings week 2 retrieved 2026-09-22; STALE for decision week 3", note)
+        self.assertIn("not a game line", note)
+
+    def test_forecast_uses_only_lines_before_the_week(self):
+        f = strength.fit(2026, 2)
+        self.assertEqual(f["through_week"], 1)
+        self.assertIsNone(strength.fit(2026, 1))
 
     def test_team_text_labels_prior_and_results(self):
         text = sv.team_text(2026, "LA", 1, 3)

@@ -26,12 +26,17 @@ you are either browsing or running a draft by hand in Manual mode.
   never changes behind the pane you are looking at.
 - **Players**: Team and the note-preview column are dropped, so rank, name,
   position, site rank and the target marker fit without sideways scrolling.
+  Row tags (no ADP and its fallback price, team changed, backs up your RB)
+  still show under each name; long names
+  wrap rather than push Rating off screen.
+- The extension badge stays visible, compact (it used to be hidden).
   In Manual mode the site-rank column is dropped too, to make room for the
   Picked and +Team buttons.
 - **Board**: team columns stop shrinking at 64px and the grid pans sideways
   with the round numbers pinned to the left edge. The tab scrolls as one
   page, so the grid gets full height under the outlook rather than a
-  one-round strip.
+  one-round strip. Outlook names wrap inside their cells so "Cost of
+  waiting" stays on screen at 390px.
 - **Team**: fills the screen; the desktop collapse control is hidden.
 - Help, Settings and the round-by-round guide open as full-screen sheets, and
   the help dialog's key table reflows into stacked pairs instead of running
@@ -39,6 +44,9 @@ you are either browsing or running a draft by hand in Manual mode.
 - Nothing on any view scrolls the page horizontally.
 - Rotating into landscape crosses back to the stacked two-pane layout and
   back again without stranding you on a hidden pane.
+
+- At 390 px the decision card's Next-pick and Wait columns give way so the
+  player, rank and value fit without clipping (`tests/e2e.cjs` "screens…").
 
 ## Verify against
 - `webapp/style.css` — the `@media (max-width: 860px)` and

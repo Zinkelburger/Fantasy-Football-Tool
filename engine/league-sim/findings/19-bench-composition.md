@@ -1,7 +1,21 @@
 # 19 — Bench RBs are real lottery tickets, but hoarding them buys almost nothing
 
-**Confidence: Medium-High** for the null. Same-engine paired design.
-The descriptive split is solid.
+> **Simulator caveat, 2026-11-30.** The draft-card backtest found a
+> simulator defect: week-1 lineups were set before any free-agent
+> pickup, so a team missing a starter played week 1 with the slot empty
+> ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md)). In the default 15-round league the sanity layer always drafts
+> a kicker, so the backtest builder measured the effect there as small
+> (−3.7 to +2.5 all-play ×1000 per strategy). This finding is among the
+> most exposed mechanically: any strategy gap smaller than about 5
+> all-play ×1000 could move. Its conclusions are unchanged until a rerun
+> with `fill_holes_before_week1` on (BACKLOG B26).
+> Exposure here: the headline gain from an RB-tilted bench is +0.5 points
+> of all-play (≈ +5 ×1000), right at that threshold, so it could move.
+> The 21% vs 13% lottery-ticket split is real data and cannot.
+
+**Confidence: Low** for the null (simulator v3, not citable until rerun
+in v5, BACKLOG B18). **Medium** for the descriptive split (data).
+Relabelled 2026-11-30; it was "Medium-High".
 
 ## The number
 

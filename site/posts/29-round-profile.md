@@ -1,8 +1,18 @@
 # 29 — What hits, round by round (same answer in PPR)
 
-**Confidence: Medium-High** (1,489 drafted players over eight draft
+**Confidence: High** (for the round-by-round hit rates and that they hold in every format: 1,489 drafted players over eight draft
 boards, scored three ways; the late-pick age profile is Medium — new
 this year, so 2026 is its first real test)
+
+> **Updated 30 November 2026.** The round table and the late-RB result
+> are unchanged. Two things this post leans on have moved: our
+> touchdown-luck and targets findings are still true in every scoring
+> format, but [finding 42](#/blog/42-marks-vs-price) found neither one
+> shown to be a draft-day edge once you compare players at the same
+> price (touchdown luck looks priced in; targets are unproven); and
+> the simulation findings listed at the end (Zero RB, the QB-round
+> sweep) now run at Low confidence, because they used an older version
+> of our simulator.
 
 ## TL;DR
 
@@ -32,9 +42,9 @@ total), standard scoring, 2018-2025:
 *only 7 early TEs in eight years — that cell is Kelce/Andrews/Bowers.
 
 QB and TE stay startable absurdly deep because "startable" means
-top-12 at those positions — which is exactly why we tell you to
-[never pay up for a tight end](#/blog/05-never-pay-up-for-te) and to
-[relax about quarterback](#/blog/06-qb-timing). RB and WR fall off a
+top-12 at those positions — which is exactly why a useful
+[tight end is easy to find late](#/blog/05-never-pay-up-for-te) and why
+you can [relax about quarterback](#/blog/06-qb-timing). RB and WR fall off a
 cliff after round 8: from round 9 on, five of six picks there return
 nothing you'd start.
 
@@ -54,7 +64,8 @@ value](#/blog/13-handcuffs-are-free-insurance) — your starter's
 direct backup pays exactly in the weeks you need him. Draft the
 handcuff for that reason; don't draft random RBs for a hit rate they
 don't have. Deliberately loading the bench with RBs
-[bought about 1% of championships](#/blog/19-bench-composition).
+[bought about 1% of championships](#/blog/19-bench-composition) in an
+older simulator run, a weak result.
 
 ## What a good late pick looks like
 
@@ -90,12 +101,19 @@ the analyses under 0.5PPR and full PPR:
 - [Targets predict next season](#/blog/17-buy-targets-not-efficiency)
   in every format — the effect is smaller in PPR only because PPR
   scoring already pays for volume every week.
+- Neither of those two is shown to be a reason to buy or fade a player
+  on draft day: compared with players who cost the same pick, touchdown
+  luck looks priced in and the targets signal is unproven
+  ([finding 42](#/blog/42-marks-vs-price)).
 - [Hot finishes predict nothing](#/blog/15-late-season-momentum-myth)
   in every format.
 
 The one thing we have not yet re-run under PPR is the simulation
 family (zero-RB, QB-round sweeps, bench composition) — those model
-our standard family league. Queued.
+our standard family league. Queued, and several of them ran on an
+older version of our simulator and now carry Low confidence anyway
+([01](#/blog/01-robust-rb-wins), [02](#/blog/02-zero-rb-is-a-trap),
+[14](#/blog/14-qb-round-sweep)).
 
 ## The 2025 scorecard
 

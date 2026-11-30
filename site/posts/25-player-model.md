@@ -1,6 +1,6 @@
 # 25 — We graded our projections against the draft board. The board won.
 
-**Confidence: High** (this corrects an earlier mistake of ours, and the answer comes out the same at all four positions)
+**Confidence: High** (this corrects an earlier mistake of ours, and the answer comes out the same at all four positions; Low for the one thing that still edged the board, the board-plus-model average, which won by 0.006 give or take 0.005)
 
 ## TL;DR
 
@@ -32,7 +32,7 @@ Every list graded on the same players, always on a season the model was never tr
 
 The board beats our model at all four positions. Averaging the two edges the board alone, but barely: across 32 position-seasons it won by 0.006 with a margin of error of 0.005, ahead in 18 of them. That's a hint, not a finding — and we since tested that hint properly. [Simulating 9,000 leagues](#/blog/32-draft-sim) showed the blend is actually *worse* to draft with: pure ADP won titles 20.7% of the time, a quarter-model tilt 18.7%, a half-and-half blend 14.8%. Every step toward the model made drafting worse, so don't use the blend either.
 
-**So the honest advice is to draft off the board.** Use our projections to pick between players you already rate about the same, not to move a player up or down a round.
+**So the honest advice is to draft off the board.** At most the model is context for choosing between players the board already prices the same; it should never move a player up or down a round. We have since stopped publishing its projections.
 
 There's a real reason the market wins. A draft price in August already contains training-camp reports, depth charts, new coordinators, holdouts, and the rookies drafted to take somebody's job. Our model sees last season's stat line, contracts, and age. It is playing with fewer cards.
 
@@ -42,7 +42,7 @@ Retraining the model on only draftable players didn't close the gap. Handing the
 
 Then we tried the idea that seemed most likely to work: **the depth chart.** For a receiver, where does he sit in his own team's receiver room, and how far back is the next guy?
 
-It turned out to be a real predictor. Being the clear lead back on your team is worth a lot, and a big gap back to the next man at your position is the strongest version of that signal at every position. Adding it made our standalone model meaningfully better.
+It turned out to be a real predictor. Being the clear lead back on your team is worth a lot, and a big gap back to the next man at your position helps at every position, most of all at quarterback. Adding it made our standalone model meaningfully better.
 
 But it added nothing on top of the draft board — for a reason we should have seen coming. We were reading the depth chart *off the draft board* in the first place. Asking "is he his team's WR1?" means checking which teammate is drafted earlier. The model was rediscovering what the board had already told it.
 

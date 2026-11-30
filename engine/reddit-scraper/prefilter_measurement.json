@@ -1,0 +1,328 @@
+{
+ "corpus": {
+  "posts": 1573,
+  "comments": 151400,
+  "post_units": 6539
+ },
+ "leave_one_out_recall": "14/14",
+ "leave_one_phrase_out_recall": "10/14",
+ "distiller_cited_survival": {
+  "role_or_injury_claim_comments": "775/2096",
+  "share": 0.37,
+  "contrast_sentiment_or_market_only": "166/1613",
+  "contrast_share": 0.103
+ },
+ "independent_wording_survival": {
+  "note": "the verifier's phrases informed the rebuilt rules; not independent any more",
+  "all": "657/687",
+  "share": 0.956,
+  "by_phrase": {
+   "snap count": "96/96",
+   "percent of snaps": "3/3",
+   "route participation": "18/18",
+   "short yardage": "110/110",
+   "third/passing down": "63/63",
+   "named starter": "107/112",
+   "lead/rb1 role": "28/28",
+   "pecking order": "116/140",
+   "split/timeshare": "120/121",
+   "ir/pup": "15/15"
+  }
+ },
+ "precision": {
+  "gem_like": 47,
+  "n": 150,
+  "share": 0.313,
+  "labels": "prefilter_precision_labels.json",
+  "definition": "gem-like = states one named player's role or availability as a mechanism (alignment, depth chart, workload share, target role, a usage number, an injury or suspension with its cause), forward-looking, and checkable in weekly usage data. Whether it disagrees with the price or the room was NOT judged, so this is an upper bound on the share of true gems."
+ },
+ "in_sample_recall": "14/14",
+ "comments_surviving": 9282,
+ "comments_surviving_share": 0.0613,
+ "comments_surviving_with_players_from_parent_or_title": 2595,
+ "post_units_surviving": 399,
+ "survivors_by_rule": {
+  "role concept": 6867,
+  "two weak role words + context": 2396,
+  "team-voiced role change, cheap player": 19
+ },
+ "survivors_by_subreddit": {
+  "fantasyfootball": 5037,
+  "DynastyFF": 1493,
+  "fantasyfootballadvice": 792,
+  "Fantasy_Football": 392,
+  "eagles": 149,
+  "KansasCityChiefs": 142,
+  "GreenBayPackers": 140,
+  "Texans": 90,
+  "ravens": 88,
+  "raiders": 87,
+  "steelers": 83,
+  "detroitlions": 79,
+  "Patriots": 79,
+  "Colts": 77,
+  "NYGiants": 76,
+  "buffalobills": 73,
+  "CHIBears": 72,
+  "miamidolphins": 59,
+  "bengals": 56,
+  "buccaneers": 53,
+  "Seahawks": 52,
+  "AZCardinals": 47,
+  "Jaguars": 23,
+  "49ers": 21,
+  "LosAngelesRams": 13,
+  "cowboys": 9
+ },
+ "labelled": [
+  {
+   "player": "Emanuel Wilson",
+   "unit": "p6zxd49",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "usage number",
+    "workload role"
+   ],
+   "player_named": false,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "workload role#9"
+   ],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Matthew Golden",
+   "unit": "p7hedr2",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "alignment",
+    "depth chart",
+    "usage number"
+   ],
+   "player_named": false,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "alignment#0",
+    "alignment#1"
+   ],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Tre Tucker",
+   "unit": [
+    "1vlzwks",
+    "para:Tre Tucker"
+   ],
+   "survives": true,
+   "alternate": false,
+   "concepts": [],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Christian Watson",
+   "unit": "p62skih",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "usage number"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "usage number#3"
+   ],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Chuba Hubbard",
+   "unit": "p7fopff",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "usage number",
+    "workload role"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "workload role#4"
+   ],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Stefon Diggs",
+   "unit": "p69rd69",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "target role"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "target role#3"
+   ],
+   "survives_leave_one_phrase_out": false
+  },
+  {
+   "player": "Isaiah Likely",
+   "unit": "p7f8ae6",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "target role"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "target role#0"
+   ],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Eli Stowers",
+   "unit": [
+    "1vz4aky",
+    "title"
+   ],
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "availability"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "availability#10"
+   ],
+   "survives_leave_one_phrase_out": false
+  },
+  {
+   "player": "Jaylen Warren",
+   "unit": "p61slo8",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "depth chart"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Tony Pollard",
+   "unit": "p7lvifh",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "workload role"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "workload role#3"
+   ],
+   "survives_leave_one_phrase_out": false
+  },
+  {
+   "player": "Denzel Boston",
+   "unit": "p7rrm58",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "alignment",
+    "depth chart"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "alignment#8"
+   ],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Jalen Coker",
+   "unit": "p7l3vg5",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "usage number"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Alec Pierce",
+   "unit": "p61057e",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "availability"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "availability#0"
+   ],
+   "survives_leave_one_phrase_out": false
+  },
+  {
+   "player": "Kenneth Walker",
+   "unit": "p71g3vg",
+   "survives": true,
+   "alternate": false,
+   "concepts": [
+    "workload role"
+   ],
+   "player_named": true,
+   "concepts_only_this_gem": [],
+   "survives_leave_one_out": true,
+   "phrases_only_this_gem": [
+    "workload role#0"
+   ],
+   "survives_leave_one_phrase_out": true
+  },
+  {
+   "player": "Isaiah Likely",
+   "unit": "p7r9kpn",
+   "survives": true,
+   "alternate": true,
+   "concepts": [
+    "target role"
+   ],
+   "player_named": true
+  },
+  {
+   "player": "Tre Tucker",
+   "unit": "p7bzvyy",
+   "survives": true,
+   "alternate": true,
+   "concepts": [
+    "alignment"
+   ],
+   "player_named": true
+  }
+ ],
+ "limits": "Leave-one-out recall and independent-wording survival are the estimates of recall; the 14 were found by hindsight, so in-sample recall is a fit. Precision is one labeller's reading of a random sample. The prefilter will miss gems; reading a whole thread remains the fallback when a specific question matters."
+}

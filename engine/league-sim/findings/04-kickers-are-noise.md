@@ -1,5 +1,19 @@
 # 04 — Early-season kicker scoring predicts nothing
 
+> **Simulator caveat, 2026-11-30.** The draft-card backtest found a
+> simulator defect: week-1 lineups were set before any free-agent
+> pickup, so a team missing a starter played week 1 with the slot empty
+> ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md)). In the default 15-round league the sanity layer always drafts
+> a kicker, so the backtest builder measured the effect there as small
+> (−3.7 to +2.5 all-play ×1000 per strategy). This finding is among the
+> most exposed mechanically: any strategy gap smaller than about 5
+> all-play ×1000 could move. Its conclusions are unchanged until a rerun
+> with `fill_holes_before_week1` on (BACKLOG B26).
+> Exposure here: the headline (week-1 and weeks-1–4 kicker rank vs rest of
+> season) is measured on real NFL kicker data, not simulated, so the
+> defect cannot move it; only simulated kicker-strategy numbers that cite
+> this page could.
+
 **Confidence: High.** Descriptive, every kicker 2020–2025.
 
 A hot start tells you nothing about a kicker. The top scorer after

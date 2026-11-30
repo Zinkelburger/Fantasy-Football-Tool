@@ -1,6 +1,7 @@
 """Command-line interface.
 
-  python -m simfl fetch                         # warm data caches
+  python -m simfl fetch [--season 2014-2025]    # the only command that downloads
+  python -m simfl audit                         # cached seasons: complete? retrieved when?
   python -m simfl draft   --year 2023 --hero zero_rb --seat 5
   python -m simfl season  --year 2023 --hero zero_rb --seat 5
   python -m simfl mc      --year 2023 --hero zero_rb -n 200
@@ -41,8 +42,20 @@ def parse_years(spec: str) -> list[int]:
 
 def cmd_fetch(args):
     from .data import fetch_all
-    fetch_all(SEASONS, DEFAULT_SCORING)
-    print("caches warm for", SEASONS)
+    years = parse_years(args.season) if args.season else SEASONS
+    fetch_all(years, DEFAULT_SCORING, refresh=args.refresh, allow_partial=args.partial_ok)
+    print("fetched what was missing for", years)
+
+
+def cmd_audit(args):
+    from .data import audit_cache
+    bad = 0
+    for r in audit_cache():
+        flag = "complete" if r["complete"] else ("PARTIAL" if r["schedule_known"] else "no schedule to check")
+        bad += not r["complete"]
+        print(f"{r['file']:32s} weeks {r['weeks']:6s} of {r['expected_last_week']}  {flag:10s} "
+              f"short {r['short_weeks'] or '-'}  retrieved {r['retrieved']}")
+    print(f"{bad} file(s) not verified complete")
 
 
 def _one_season(args):
@@ -178,7 +191,13 @@ def main():
     ap = argparse.ArgumentParser(prog="simfl", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("fetch").set_defaults(fn=cmd_fetch)
+    p = sub.add_parser("fetch", help="download missing caches (the only network path)")
+    p.add_argument("--season", default="", help="e.g. 2026 or 2014-2025 (default: config.SEASONS)")
+    p.add_argument("--refresh", action="store_true", help="refetch even if cached")
+    p.add_argument("--partial-ok", action="store_true",
+                   help="allow a season in progress (written as weekly_<year>.partial.parquet)")
+    p.set_defaults(fn=cmd_fetch)
+    sub.add_parser("audit").set_defaults(fn=cmd_audit)
 
     for name, fn in [("draft", cmd_draft), ("season", cmd_season)]:
         p = sub.add_parser(name)

@@ -52,39 +52,66 @@ class Usage(unittest.TestCase):
         self.assertNotIn("x", ss.top_teammates(tu, set(), 6))
 
 
-class Projection(unittest.TestCase):
-    def test_terms_and_official_designation(self):
-        p = ss.projection(5.4, 4.5, 22.5, "")
-        self.assertEqual((p["matchup_factor"], p["usage_ep_adj"], p["blend"], p["adjusted"]),
-                         (1.0, 4.5, 4.95, 4.95))
-        self.assertEqual(ss.projection(5.0, None, 30, "Questionable")["adjusted"], 4.0)
-        self.assertEqual(ss.projection(5.0, 5.0, 10, "OUT")["adjusted"], 0.0)
-        self.assertEqual(ss.projection(5.0, 5.0, 10, "")["matchup_factor"], 0.8)   # clipped
-        self.assertIsNone(ss.projection(None, None, 20, "")["adjusted"])
-        self.assertIn("-> 4.0", ss.projection_text(ss.projection(5.0, None, 30, "questionable")))
+class Opportunity(unittest.TestCase):
+    def test_per_week_scores_align_with_team_weeks(self):
+        rows = [{"player_id": "wr", "week": "2", "ep_std": "8.04", "pts_std": "12.3"},
+                {"player_id": "wr", "week": "4", "ep_std": "6", "pts_std": "0"},
+                {"player_id": "x", "week": "3", "ep_std": "9", "pts_std": "9"}]
+        o = ss.opportunity_by_week(rows, "wr", [2, 3, 4], "std")
+        self.assertEqual(o["opportunity"], [8.0, None, 6.0])
+        self.assertEqual(o["points"], [12.3, None, 0.0])
+        self.assertEqual(ss.opportunity_by_week(rows, None, [2], "std")["opportunity"], [None])
+
+    def test_ecr_text(self):
+        self.assertEqual(ss.ecr_text({"rank": 5, "tier": 1, "sd": 1.4, "min": 3, "max": 7}, "WR"),
+                         "WR5, tier 1 (experts ranged 3-7, sd 1.4)")
+        self.assertIn("unranked", ss.ecr_text(None, "FLX"))
 
 
-def player(name, adj, status="not_listed", ko=None, locked=False):
+def player(name, rank, status="not_listed", ko=None, locked=False, tier=None):
     return {"name": name, "status": status, "kickoff_utc": ko, "locked": locked,
-            "projection": {"adjusted": adj}}
+            "ecr": None if rank is None else {"rank": rank, "tier": tier if tier is not None else rank}}
+
+
+OK = {"ok": True, "generated_at": "2026-10-07T12:00:00Z"}   # a checked, current ranking file
 
 
 class Decide(unittest.TestCase):
     NOW = datetime(2026, 10, 8, 12, tzinfo=timezone.utc)
 
-    def test_highest_eligible_and_toss_up(self):
-        d = ss.decide([player("A", 4.7), player("B", 4.9)], self.NOW)
-        self.assertEqual((d["pick"], d["gap"], d["toss_up"]), ("B", 0.2, True))
-        d = ss.decide([player("A", 7.0), player("B", 4.9)], self.NOW)
-        self.assertEqual((d["pick"], d["toss_up"]), ("A", False))
+    def test_best_expert_rank_and_same_tier_toss_up(self):
+        d = ss.decide([player("A", 20, tier=4), player("B", 12, tier=3)], self.NOW, ranking=OK)
+        self.assertEqual((d["pick"], d["toss_up"]), ("B", False))
+        d = ss.decide([player("A", 14, tier=3), player("B", 12, tier=3)], self.NOW, ranking=OK)
+        self.assertEqual((d["pick"], d["toss_up"]), ("B", True))
+        self.assertIn("B #12 T3 > A #14 T3", d["text"])
+
+    def test_unranked_players_come_last(self):
+        d = ss.decide([player("A", None), player("B", 40, tier=8)], self.NOW, ranking=OK)
+        self.assertEqual((d["pick"], d["toss_up"]), ("B", False))
+        self.assertIn("A unranked", d["text"])
+        # Nobody ranked: no pick at all, never the alphabetical first (bug 5).
+        d = ss.decide([player("A", None), player("B", None)], self.NOW, ranking=OK)
+        self.assertIsNone(d["pick"])
+        self.assertTrue(d["refused"])
+        self.assertIn("NO ANSWER", d["text"])
 
     def test_out_doubtful_and_started_games_excluded(self):
         started = self.NOW - timedelta(hours=1)
-        d = ss.decide([player("A", 9, "out"), player("B", 8, "doubtful"),
-                       player("C", 7, ko=started), player("D", 2)], self.NOW)
+        d = ss.decide([player("A", 1, "out"), player("B", 2, "doubtful"),
+                       player("C", 3, ko=started), player("D", 30)], self.NOW, ranking=OK)
         self.assertEqual(d["pick"], "D")
         self.assertEqual(len(d["excluded"]), 3)
-        self.assertIsNone(ss.decide([player("A", 9, "out")], self.NOW)["pick"])
+        self.assertIsNone(ss.decide([player("A", 1, "out")], self.NOW, ranking=OK)["pick"])
+
+    def test_unreadable_or_old_ranking_date_is_stale_no_answer(self):
+        ps = [player("A", 1, tier=1), player("B", 2, tier=2)]
+        for gen in (None, "", "garbage", "2026-09-01T00:00:00Z"):
+            with self.subTest(generated_at=gen):
+                d = ss.decide(ps, self.NOW, ranking={"ok": True, "generated_at": gen})
+                self.assertIsNone(d["pick"])
+                self.assertIn("NO ANSWER", d["text"])
+        self.assertEqual(ss.decide(ps, self.NOW, ranking=OK)["pick"], "A")
 
     def test_swap_window_uses_inactives_before_other_kickoff(self):
         early = datetime(2026, 10, 11, 13, 30, tzinfo=timezone.utc)

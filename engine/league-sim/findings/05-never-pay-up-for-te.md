@@ -9,12 +9,33 @@ drafts agree. **Medium** for the trend claim: three seasons.
 > Finding 33 asks the harder question — "did the early TE beat the
 > *WR/RB you'd have taken at that exact pick*?" — and answers yes
 > too: rounds 1–4 TEs beat their same-pick alternatives 69% of the
-> time and busted at half the rate. Both findings agree **rounds 5–9
-> are the trap** and that the wire is thinning. This page's "never
-> spend an early pick on one" is too strong. Read the rule as *elite
-> door (rounds 1–4) or wait door (round 10+), never the middle*. The
-> case study below is a round-6-and-later mistake, not an argument
-> against McBride at his price.
+> time and busted at half the rate. This page's "never spend an early
+> pick on one" is too strong, and the wire is thinning.
+>
+> **Updated 2026-11-30.** This box used to say both findings agree
+> "rounds 5–9 are the trap" and to read the rule as "rounds 1–4 or
+> round 10+, never the middle". Finding 33 withdrew that rule: its
+> same-pick net is positive in rounds 5–9, the round-5 and round-6
+> title-sim arms were its best (unresolved), and findings 11 and 36 find
+> no middle-round penalty. The supported rule is: take a TE when the
+> board says he is the value, at any round, and never pay a premium to
+> guarantee one. The case study below is about paying above the board
+> for a TE, not about a round band.
+
+> **Draft-card backtest, corrected 2026-11-30** ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md), preregistered;
+> all-play ×1000 against plain board order, family / sharp / league
+> rooms, 12 / 12 / 6 seasons). The first run had a simulator defect
+> (week-1 lineups were set before any free-agent pickup) and is
+> superseded.
+> The tested TE timing gate (hold a TE priced after the current pick in
+> rounds 5–9) never changed a pick, so it is evidence neither for nor
+> against a TE round rule.
+> Fill every starting slot (K and D/ST last) ships because a complete
+> lineup needs it, not for a measured gain: alone it was −5.6 [−14.4,
+> +3.1], −4.7 [−17.2, +7.9] and +7.0 [−5.6, +19.5].
+> Inside this simulator no draft rule can be told apart from taking the
+> next player on the board, at a resolution of roughly 0.15–0.3 wins a
+> season; no gate survives Holm adjustment across the 23 contrasts.
 
 Every season, half or more of the year's top-8 tight ends cost a
 round-8-or-later pick — or nothing at all. So never spend an early

@@ -20,9 +20,9 @@ and open [the local dashboard](http://localhost:8765/).
 | `webapp/` | the draft tool — static web app, deployed to draftassistant.football |
 | `site/` | foss.football — weekly rankings, 2026 board, research posts |
 | `chrome-extension/` | tracks your live draft and syncs picks into the tool ([Chrome store](https://chromewebstore.google.com/detail/draft-assistant-player-ex/neakbjfmpdmpnibgjeljflnmionbjidi)) |
-| `engine/` | everything that produces numbers and notes (see below) |
+| `engine/` | everything that produces the numbers (see below) |
 | `data/weekly/` | in-season bundle: Vegas lines, opportunity scores, D/ST + K ranks, injury report (rebuilt Tue + Sat by `.github/workflows/weekly.yml`) |
-| `data/` | shared data: `ranks/` board CSVs, `notes/` per-player summaries, `juicebox/` external rankings |
+| `data/` | shared data: `ranks/` board CSVs, `gems/` graded Reddit gems, `notes/` the retired 2026 per-player summaries (a record, not shown), `juicebox/` external rankings |
 | `research/` | one-off studies: kicker/DST/injury prediction, opportunity scores, the reddit-notes backtest |
 | `archive/` | superseded code — the original Go desktop tool, the 2024 Python tool, season snapshots |
 | `docs/` | `DATA-SOURCES.md` (external feeds + staleness) and `SITE_PLAN.md` (the six products) |
@@ -32,8 +32,8 @@ Inside `engine/`:
 
 | path | what it is |
 |---|---|
-| `engine/league-sim/` | the stats engine: season + weekly models, league simulator, findings 01–28 |
-| `engine/reddit-scraper/` | pipeline that turns r/fantasyfootball discussion into the per-player notes; in-season `research_brief` / `read_research_thread` for bounded weekly research; separate live-game tools |
+| `engine/league-sim/` | the stats engine: season + weekly models, league simulator, the numbered findings (index in `findings/README.md`) |
+| `engine/reddit-scraper/` | finds and logs Reddit gems (one player's role stated as a checkable mechanism, graded later against usage data in `data/gems/`); in-season `research_brief` / `read_research_thread` for bounded weekly research; separate live-game tools |
 | `engine/weekly/` | the in-season engine: opportunity scores (finding 39), lines, injuries, and the `ff-weekly` MCP server for start/sit, waivers and ESPN roster moves (see its README) |
 | `engine/youtube/` | `ff-youtube` MCP server: YouTube channel uploads, search and transcripts, e.g. a sports-medicine doctor's injury breakdowns (see its README) |
 | `engine/update_ranks.py` | refreshes all scoring-format boards from FFC plus ESPN/Sleeper comparisons (twice weekly via GitHub Actions) |
@@ -56,12 +56,14 @@ decisions to focused, cached Reddit discovery and verified original reporting.
 The scheduled GitHub build refreshes weekly data; personalized research and
 report delivery require an agent run.
 
-## Generating notes
+## Reddit gems
 
-The note for each player is generated with the scripts in
-`engine/reddit-scraper/` — see its README for the season checklist. The finished
-notes land in `data/notes/` and are bundled into the webapp by
-`webapp/build_data.py`.
+Per-player prose notes were retired on 2026-11-30. The scripts in
+`engine/reddit-scraper/` now find and log gems (one player's role stated as a
+checkable mechanism) in `data/gems/gems_<season>.jsonl`; see that README for
+the August checklist. `webapp/build_data.py` bundles the current season's gems
+(claim, date and link, never quotes). The 2026 files in `data/notes/` remain as
+a record and are not shown.
 
 ## Me vouching for it
 

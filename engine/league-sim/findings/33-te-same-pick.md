@@ -1,11 +1,40 @@
 # 33 — Should you draft a TE at all? The same-pick test
 
-**Confidence: Medium-High** for the head-to-head — consistent across
+> **Rewritten 2026-11-30** (season review, section 4). The old headline
+> said "never rounds 5–9". This page's own evidence does not support
+> that: the same-pick net is positive in every round band, including
+> rounds 5–9 (section 3), and in the title sim the round-5 and round-6
+> arms were the best two arms tested, though unresolved (section 6).
+> [Finding 11](11-audit-your-own-drafts.md) found the dead-zone rule
+> backwards in the league's real drafts, and
+> [finding 36](36-draft-order.md) found TE timing flat. The headline and
+> guidance below are now what the evidence supports. Whether the draft
+> card's TE gate helps is a separate question; the earlier backtest's TE
+> result is not evidence either way (its port had the rule reversed).
+
+> **Draft-card backtest, corrected 2026-11-30** ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md), preregistered;
+> all-play ×1000 against plain board order, family / sharp / league
+> rooms, 12 / 12 / 6 seasons). The first run had a simulator defect
+> (week-1 lineups were set before any free-agent pickup) and is
+> superseded.
+> The tested TE timing gate (hold a TE priced after the current pick in
+> rounds 5–9) never changed a pick, so it is evidence neither for nor
+> against a TE round rule.
+> Fill every starting slot (K and D/ST last) ships because a complete
+> lineup needs it, not for a measured gain: alone it was −5.6 [−14.4,
+> +3.1], −4.7 [−17.2, +7.9] and +7.0 [−5.6, +19.5].
+> Inside this simulator no draft rule can be told apart from taking the
+> next player on the board, at a resolution of roughly 0.15–0.3 wins a
+> season; no gate survives Holm adjustment across the 23 contrasts.
+
+**Confidence: Medium** for the head-to-head — consistent across
 all three formats and 8 drafts, but 26 early picks concentrated in a
 few players. **High** for the hit-rate cliff — n=139, and it matches
-finding 29's independent cut.
+finding 29's independent cut. **No rule about TE timing is supported**:
+every pre-committed timing lost or tied the board (section 6).
 
-Yes, draft one, through one of two doors.
+Yes, draft one. Take him when the board says he is the value, at any
+round. Do not pay a premium to get one.
 
 "A WR or RB at that pick is obviously better than a TE" fails the
 data. From 2018–2025, the TEs drafted in rounds 1–4 out-returned the
@@ -14,18 +43,21 @@ the rate (8% vs 20–24%). The market only lets two or three
 heavily-vetted TEs go early each year while early WR/RBs bust
 constantly.
 
-The hit odds fall off a cliff after round 4 (86% → 53% → 30% → 16%
-top-6), so rounds 5–9 charge a real pick for round-12 odds. The whole
-effect scales with receptions: weakest in our standard league,
-strongest in full PPR.
+The odds of a top-6 season fall steeply after round 4 (86% → 53% →
+30% → 16% top-6). That is an expectation, not a ban: the price falls
+with the odds, and the same-pick net stays positive in rounds 5–9
+(+17 and +11, inside what the yardstick's pro-TE biases can produce,
+so read those bands as "about even"). The whole effect scales with
+receptions: weakest in our standard league, strongest in full PPR.
 
-Section 6 tested titles and narrowed the advice. Pre-committing to
-*any* TE timing lost to simply taking the board: reaching for the
-elite TE cost 3.7 points of title rate, paying his exact market price
-cost ~1.7, and only taking him at a discount was free. So the rule is
-not "buy the elite TE." It is **let him come to you: take him when the
-board says he's the value, never pay a premium to guarantee you get
-one, and never spend rounds 5–9 on the position.**
+Section 6 tested titles. Pre-committing to *any* TE timing lost to
+simply taking the board: reaching for the elite TE cost 3.7 points of
+title rate, paying his exact market price cost ~1.7, and taking him at
+a discount was free. The round-5 and round-6 arms were +0.6 and +0.8
+(±0.8), the best of the sweep and not distinguishable from the board.
+So the rule is **let the board decide: take a TE when he is the best
+player left, never pay a premium to guarantee one, and do not punt the
+position without a plan.**
 
 ## The yardstick
 
@@ -121,25 +153,37 @@ manufacture. The R1–4 and R10+ numbers are too big for that excuse.
 | R10–13 | 58 | 7% | 14% | 64% |
 
 (Half/PPR within a few points everywhere — the cliff is
-format-proof.) Past round 6, TE ADP carries almost no information: a
-round-7 TE and a round-12 TE are the same lottery ticket at different
-prices. That is what kills the middle. The round 5–9 TE offers
-round-12 odds at a round-5-to-9 price, and the modest same-pick edge
-in section 3 doesn't cover walking out of the meat of the draft with a
-52-to-64%-chance non-starter as your only TE. Hence the two doors:
+format-proof.) Past round 6, TE ADP carries little information: a
+round-7 TE and a round-12 TE have similar top-6 odds at different
+prices. This page used to turn that into a ban on rounds 5–9 (the
+"hallway"). The evidence does not support the ban:
 
-1. **Elite door** — one of the ~2-3 consensus elite TEs, rounds 1–4.
-   Historically fine-to-good on points; best of all in PPR. But see
-   section 6: take it only when he *falls* to you, never by reaching.
-2. **Wait door** — nothing until round 10+, ideally two darts or a
-   streaming plan (finding 05). Best net value per pick; 1-in-7
-   top-6 odds per dart, so the plan matters more than the name.
-3. **Never the hallway between** (rounds 5–9).
+- Section 3's same-pick net is positive in rounds 5–6 (+17) and 7–9
+  (+11). Those numbers are inside what the yardstick's biases can
+  manufacture, so they read as "about even", not as a trap.
+- Section 6's title sim has the round-5 and round-6 arms as its best
+  two (+0.6 and +0.8 ± 0.8 vs the board), the opposite of a trap.
+- In the league's real drafts the dead-zone rule came out backwards
+  (+0.59 SD, [finding 11](11-audit-your-own-drafts.md)), and the
+  forced-timing sweep in [finding 36](36-draft-order.md) is flat.
 
-Section 6 adds the rule that governs all three: **whichever door you
-end up at, get there by following the board, not by deciding in
-advance.** Every pre-committed version of these doors lost title rate
-to a drafter who simply took the best player available.
+What the cliff does support: a round-5-to-9 TE is a coin flip at best
+to be a starter, so do not expect an elite season from him, and a
+second dart later is cheap insurance. The three tiers below are
+descriptions of where the market puts tight ends, not rules:
+
+1. **Elite** — the ~2-3 consensus elite TEs, rounds 1–4. Historically
+   fine-to-good on points; best in PPR. Section 6: take one only when
+   he falls to you, never by reaching.
+2. **Late** — round 10+, ideally two darts or a streaming plan
+   (finding 05). Best net value per pick; 1-in-7 top-6 odds per dart.
+3. **Middle** (rounds 5–9) — no measured penalty when the board offers
+   him; no measured edge either.
+
+Section 6 adds the rule that governs all three: **get there by
+following the board, not by deciding in advance.** Every pre-committed
+timing lost or tied the drafter who simply took the best player
+available.
 
 And yes, actually draft one: the live-off-the-wire punt is drying up —
 undrafted top-8 TEs went 3, 2, 3 in 2020–22, then 0, 1, 0 in 2023–25
@@ -183,7 +227,7 @@ story:
 **No arm beat the control.** Committing in advance to *any* TE
 timing — early door or wait door — lost to simply taking the board and
 letting the position come to you. That is
-[finding 03](03-adp-discipline-is-not-an-edge.md) again: discipline is
+[finding 03](03-discipline-is-the-edge.md) again: discipline is
 the edge.
 
 **The gradient is in the price, not the position.** Title loss tracks
@@ -216,39 +260,36 @@ Limits:
 Reproduce: `venv/bin/python analysis/te_timing_titles.py -n 600`
 (`--reuse` re-reports from the saved per-sim arrays).
 
-## 2026 read (where the market put the doors)
+## 2026 read (where the market put the tiers)
 
 Prices from the ADP snapshot the draft tool ships (Sleeper where
 available, FFC as fallback; fetched 2026-08-03), by scoring format:
 
-| TE | std | half | PPR | door |
+| TE | std | half | PPR | tier |
 |---|---|---|---|---|
-| Trey McBride | 23 | 18 | 16 | **elite** |
-| Brock Bowers | 30 | 19 | 21 | **elite** |
-| Colston Loveland | 51 | 44 | 41 | hallway |
-| Tyler Warren | 59 | 51 | 50 | hallway |
-| Harold Fannin | 66 | 68 | 61 | hallway |
-| Tucker Kraft | 76 | 69 | 66 | hallway |
-| Kyle Pitts | 78 | 75 | 71 | hallway |
-| Sam LaPorta | 85 | 79 | 76 | hallway |
-| Kincaid · Gadsden · Henry · Goedert · Andrews · Ferguson | 87–105 | | | hallway |
-| George Kittle | 109 | 100 | 97 | **wait** |
+| Trey McBride | 23 | 18 | 16 | elite |
+| Brock Bowers | 30 | 19 | 21 | elite |
+| Colston Loveland | 51 | 44 | 41 | middle |
+| Tyler Warren | 59 | 51 | 50 | middle |
+| Harold Fannin | 66 | 68 | 61 | middle |
+| Tucker Kraft | 76 | 69 | 66 | middle |
+| Kyle Pitts | 78 | 75 | 71 | middle |
+| Sam LaPorta | 85 | 79 | 76 | middle |
+| Kincaid · Gadsden · Henry · Goedert · Andrews · Ferguson | 87–105 | | | middle |
+| George Kittle | 109 | 100 | 97 | late |
 
-The elite door in 2026 is exactly two players, and it is genuinely
-early — McBride in round 2, Bowers in round 3, both inside the top 21
-picks once receptions count. Then thirteen tight ends are priced from
-pick 51 to pick 105: that entire block is the hallway this finding
-says not to buy. The wait door opens around Kittle at 109.
+The elite tier in 2026 was exactly two players, McBride in round 2
+and Bowers in round 3. Then thirteen tight ends were priced from pick
+51 to pick 105, and Kittle at 109.
 
-Read through section 6: **do not plan your draft around McBride or
-Bowers.** At ADP 23 and 30 in standard they are par-price buys, and
+Read through section 6: **do not plan a draft around McBride or
+Bowers.** At ADP 23 and 30 in standard they were par-price buys, and
 paying par measured ~1.7 points of title rate worse than just taking
-the board. The version that wins is passive. If one of them is still
-there when the board says he's the best player left (i.e. he has
-slipped past his ADP to you), take him without hesitation. Otherwise
-take the running back or receiver in front of you and let the position
-come to you later. If you leave the early rounds without one, skip the
-whole 51–105 block and take your dart in round 10+.
+the board. If one of them is still there when the board says he is the
+best player left, take him. A tight end in the 51–105 block is fine
+when the board says he is the value; the earlier version of this
+section said to skip the whole block, which the evidence above does
+not support.
 
 This is a snapshot of a market that moves through August. Re-check
 before the draft rather than trusting these exact numbers.

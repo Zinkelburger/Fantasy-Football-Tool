@@ -1,7 +1,17 @@
 # 02 — Zero RB (and WR-heavy) are PPR imports: the costliest plans in this format
 
-**Confidence: High.** 1,440 simulated seasons each. Environment v3 —
-see finding 13's version table.
+> **Relabelled 2026-11-30** (season review, agenda item 12). The 9.7% vs
+> 20.3% title rates are simulator v3, which the findings README calls
+> stale and not citable, so by its own scale they are **Low**. What
+> still stands, at **Medium**: WR-first shapes lose in this standard
+> format, on the v5 import test below (four PPR strategies, −0.016 to
+> −0.050 all-play vs robust_rb, n=432 paired) and on finding 23's
+> steeper RB decay. Zero RB itself has not been rerun in v5. To restore
+> High: include Zero RB and WR-heavy in the full v5 grid rerun.
+
+**Confidence: Low** for the v3 numbers (not citable); **Medium** for
+"WR-first shapes lose here" (v5 imports). Environment v3 — see
+finding 13's version table.
 
 Zero RB — skipping running backs early to load up on receivers — is
 the most popular "smart" strategy in fantasy content. In this format

@@ -425,7 +425,10 @@ def positional_needs(roster: list[dict], free_agents: list[dict], slots: dict[in
         worst_starter = healthy[want - 1] if len(healthy) >= want else None
         b = best[pos]
         margin = 1.5 if streamed else 1.0
-        if worst_starter and b and b["value"] > (worst_starter.get("value") or 0) + margin:
+        # Never a kicker "upgrade": findings 04/28 say kicker scoring does not
+        # persist, so a better-looking wire K is noise. Hold unless bye/Out
+        # (guards.drop_guard G2 blocks the K-for-K swap itself).
+        if pos != "K" and worst_starter and b and b["value"] > (worst_starter.get("value") or 0) + margin:
             needs.append(dict(pos=pos, kind="upgrade", urgency=1,
                               detail=f"{b['name']} ({b['value']}) on the wire beats your #{want} "
                                      f"{worst_starter['name']} ({worst_starter.get('value')})"))

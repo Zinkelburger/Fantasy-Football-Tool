@@ -1,0 +1,969 @@
+{
+ "about": "The owner's 2026 draft (ESPN, 12 teams, 16 rounds, standard, his slot 11): pick number, player as ESPN wrote it, position. No league, team or manager names.",
+ "teams": 12,
+ "rounds": 16,
+ "slot": 11,
+ "scoring": "STD",
+ "picks": [
+  {
+   "overall": 1,
+   "player": "Jahmyr Gibbs",
+   "pos": "RB"
+  },
+  {
+   "overall": 2,
+   "player": "Bijan Robinson",
+   "pos": "RB"
+  },
+  {
+   "overall": 3,
+   "player": "Ja'Marr Chase",
+   "pos": "WR"
+  },
+  {
+   "overall": 4,
+   "player": "Jonathan Taylor",
+   "pos": "RB"
+  },
+  {
+   "overall": 5,
+   "player": "Jaxon Smith-Njigba",
+   "pos": "WR"
+  },
+  {
+   "overall": 6,
+   "player": "Derrick Henry",
+   "pos": "RB"
+  },
+  {
+   "overall": 7,
+   "player": "Justin Jefferson",
+   "pos": "WR"
+  },
+  {
+   "overall": 8,
+   "player": "Puka Nacua",
+   "pos": "WR"
+  },
+  {
+   "overall": 9,
+   "player": "Amon-Ra St. Brown",
+   "pos": "WR"
+  },
+  {
+   "overall": 10,
+   "player": "James Cook III",
+   "pos": "RB"
+  },
+  {
+   "overall": 11,
+   "player": "Christian McCaffrey",
+   "pos": "RB"
+  },
+  {
+   "overall": 12,
+   "player": "Saquon Barkley",
+   "pos": "RB"
+  },
+  {
+   "overall": 13,
+   "player": "Kenneth Walker III",
+   "pos": "RB"
+  },
+  {
+   "overall": 14,
+   "player": "De'Von Achane",
+   "pos": "RB"
+  },
+  {
+   "overall": 15,
+   "player": "CeeDee Lamb",
+   "pos": "WR"
+  },
+  {
+   "overall": 16,
+   "player": "Jeremiyah Love",
+   "pos": "RB"
+  },
+  {
+   "overall": 17,
+   "player": "Omarion Hampton",
+   "pos": "RB"
+  },
+  {
+   "overall": 18,
+   "player": "A.J. Brown",
+   "pos": "WR"
+  },
+  {
+   "overall": 19,
+   "player": "Ashton Jeanty",
+   "pos": "RB"
+  },
+  {
+   "overall": 20,
+   "player": "Drake London",
+   "pos": "WR"
+  },
+  {
+   "overall": 21,
+   "player": "Javonte Williams",
+   "pos": "RB"
+  },
+  {
+   "overall": 22,
+   "player": "Chase Brown",
+   "pos": "RB"
+  },
+  {
+   "overall": 23,
+   "player": "Nico Collins",
+   "pos": "WR"
+  },
+  {
+   "overall": 24,
+   "player": "Brock Bowers",
+   "pos": "TE"
+  },
+  {
+   "overall": 25,
+   "player": "Breece Hall",
+   "pos": "RB"
+  },
+  {
+   "overall": 26,
+   "player": "George Pickens",
+   "pos": "WR"
+  },
+  {
+   "overall": 27,
+   "player": "Rashee Rice",
+   "pos": "WR"
+  },
+  {
+   "overall": 28,
+   "player": "Malik Nabers",
+   "pos": "WR"
+  },
+  {
+   "overall": 29,
+   "player": "Kyren Williams",
+   "pos": "RB"
+  },
+  {
+   "overall": 30,
+   "player": "Chris Olave",
+   "pos": "WR"
+  },
+  {
+   "overall": 31,
+   "player": "Josh Allen",
+   "pos": "QB"
+  },
+  {
+   "overall": 32,
+   "player": "Trey McBride",
+   "pos": "TE"
+  },
+  {
+   "overall": 33,
+   "player": "Davante Adams",
+   "pos": "WR"
+  },
+  {
+   "overall": 34,
+   "player": "Drake Maye",
+   "pos": "QB"
+  },
+  {
+   "overall": 35,
+   "player": "Zay Flowers",
+   "pos": "WR"
+  },
+  {
+   "overall": 36,
+   "player": "Tee Higgins",
+   "pos": "WR"
+  },
+  {
+   "overall": 37,
+   "player": "Lamar Jackson",
+   "pos": "QB"
+  },
+  {
+   "overall": 38,
+   "player": "Cam Skattebo",
+   "pos": "RB"
+  },
+  {
+   "overall": 39,
+   "player": "Travis Etienne Jr.",
+   "pos": "RB"
+  },
+  {
+   "overall": 40,
+   "player": "Quinshon Judkins",
+   "pos": "RB"
+  },
+  {
+   "overall": 41,
+   "player": "Tetairoa McMillan",
+   "pos": "WR"
+  },
+  {
+   "overall": 42,
+   "player": "D'Andre Swift",
+   "pos": "RB"
+  },
+  {
+   "overall": 43,
+   "player": "Garrett Wilson",
+   "pos": "WR"
+  },
+  {
+   "overall": 44,
+   "player": "Emeka Egbuka",
+   "pos": "WR"
+  },
+  {
+   "overall": 45,
+   "player": "Bhayshul Tuten",
+   "pos": "RB"
+  },
+  {
+   "overall": 46,
+   "player": "Bucky Irving",
+   "pos": "RB"
+  },
+  {
+   "overall": 47,
+   "player": "Jadarian Price",
+   "pos": "RB"
+  },
+  {
+   "overall": 48,
+   "player": "Ladd McConkey",
+   "pos": "WR"
+  },
+  {
+   "overall": 49,
+   "player": "DeVonta Smith",
+   "pos": "WR"
+  },
+  {
+   "overall": 50,
+   "player": "Jalen Hurts",
+   "pos": "QB"
+  },
+  {
+   "overall": 51,
+   "player": "David Montgomery",
+   "pos": "RB"
+  },
+  {
+   "overall": 52,
+   "player": "Rome Odunze",
+   "pos": "WR"
+  },
+  {
+   "overall": 53,
+   "player": "Colston Loveland",
+   "pos": "TE"
+  },
+  {
+   "overall": 54,
+   "player": "Jayden Daniels",
+   "pos": "QB"
+  },
+  {
+   "overall": 55,
+   "player": "Rhamondre Stevenson",
+   "pos": "RB"
+  },
+  {
+   "overall": 56,
+   "player": "TreVeyon Henderson",
+   "pos": "RB"
+  },
+  {
+   "overall": 57,
+   "player": "Terry McLaurin",
+   "pos": "WR"
+  },
+  {
+   "overall": 58,
+   "player": "Jaylen Waddle",
+   "pos": "WR"
+  },
+  {
+   "overall": 59,
+   "player": "Jameson Williams",
+   "pos": "WR"
+  },
+  {
+   "overall": 60,
+   "player": "Rico Dowdle",
+   "pos": "RB"
+  },
+  {
+   "overall": 61,
+   "player": "Christian Watson",
+   "pos": "WR"
+  },
+  {
+   "overall": 62,
+   "player": "Parker Washington",
+   "pos": "WR"
+  },
+  {
+   "overall": 63,
+   "player": "Tyler Warren",
+   "pos": "TE"
+  },
+  {
+   "overall": 64,
+   "player": "Kyle Pitts Sr.",
+   "pos": "TE"
+  },
+  {
+   "overall": 65,
+   "player": "DJ Moore",
+   "pos": "WR"
+  },
+  {
+   "overall": 66,
+   "player": "Luther Burden III",
+   "pos": "WR"
+  },
+  {
+   "overall": 67,
+   "player": "Sam LaPorta",
+   "pos": "TE"
+  },
+  {
+   "overall": 68,
+   "player": "Jaylen Warren",
+   "pos": "RB"
+  },
+  {
+   "overall": 69,
+   "player": "Harold Fannin Jr.",
+   "pos": "TE"
+  },
+  {
+   "overall": 70,
+   "player": "Marvin Harrison Jr.",
+   "pos": "WR"
+  },
+  {
+   "overall": 71,
+   "player": "Mike Evans",
+   "pos": "WR"
+  },
+  {
+   "overall": 72,
+   "player": "Joe Burrow",
+   "pos": "QB"
+  },
+  {
+   "overall": 73,
+   "player": "Courtland Sutton",
+   "pos": "WR"
+  },
+  {
+   "overall": 74,
+   "player": "Carnell Tate",
+   "pos": "WR"
+  },
+  {
+   "overall": 75,
+   "player": "Tony Pollard",
+   "pos": "RB"
+  },
+  {
+   "overall": 76,
+   "player": "Josh Jacobs",
+   "pos": "RB"
+  },
+  {
+   "overall": 77,
+   "player": "Jaxson Dart",
+   "pos": "QB"
+  },
+  {
+   "overall": 78,
+   "player": "DK Metcalf",
+   "pos": "WR"
+  },
+  {
+   "overall": 79,
+   "player": "J.K. Dobbins",
+   "pos": "RB"
+  },
+  {
+   "overall": 80,
+   "player": "Kenny Gainwell",
+   "pos": "RB"
+  },
+  {
+   "overall": 81,
+   "player": "Brian Thomas Jr.",
+   "pos": "WR"
+  },
+  {
+   "overall": 82,
+   "player": "Alec Pierce",
+   "pos": "WR"
+  },
+  {
+   "overall": 83,
+   "player": "Dak Prescott",
+   "pos": "QB"
+  },
+  {
+   "overall": 84,
+   "player": "Jordan Mason",
+   "pos": "RB"
+  },
+  {
+   "overall": 85,
+   "player": "Jacory Croskey-Merritt",
+   "pos": "RB"
+  },
+  {
+   "overall": 86,
+   "player": "Chris Godwin Jr.",
+   "pos": "WR"
+  },
+  {
+   "overall": 87,
+   "player": "Jonathon Brooks",
+   "pos": "RB"
+  },
+  {
+   "overall": 88,
+   "player": "Jordan Addison",
+   "pos": "WR"
+  },
+  {
+   "overall": 89,
+   "player": "Chuba Hubbard",
+   "pos": "RB"
+  },
+  {
+   "overall": 90,
+   "player": "Blake Corum",
+   "pos": "RB"
+  },
+  {
+   "overall": 91,
+   "player": "Kyle Monangai",
+   "pos": "RB"
+  },
+  {
+   "overall": 92,
+   "player": "De'Zhaun Stribling",
+   "pos": "WR"
+  },
+  {
+   "overall": 93,
+   "player": "MarShawn Lloyd",
+   "pos": "RB"
+  },
+  {
+   "overall": 94,
+   "player": "Tucker Kraft",
+   "pos": "TE"
+  },
+  {
+   "overall": 95,
+   "player": "Michael Pittman Jr.",
+   "pos": "WR"
+  },
+  {
+   "overall": 96,
+   "player": "Quentin Johnston",
+   "pos": "WR"
+  },
+  {
+   "overall": 97,
+   "player": "Woody Marks",
+   "pos": "RB"
+  },
+  {
+   "overall": 98,
+   "player": "George Kittle",
+   "pos": "TE"
+  },
+  {
+   "overall": 99,
+   "player": "Caleb Williams",
+   "pos": "QB"
+  },
+  {
+   "overall": 100,
+   "player": "Xavier Worthy",
+   "pos": "WR"
+  },
+  {
+   "overall": 101,
+   "player": "Matthew Golden",
+   "pos": "WR"
+  },
+  {
+   "overall": 102,
+   "player": "Travis Hunter",
+   "pos": "WR"
+  },
+  {
+   "overall": 103,
+   "player": "RJ Harvey",
+   "pos": "RB"
+  },
+  {
+   "overall": 104,
+   "player": "Michael Wilson",
+   "pos": "WR"
+  },
+  {
+   "overall": 105,
+   "player": "Trevor Lawrence",
+   "pos": "QB"
+  },
+  {
+   "overall": 106,
+   "player": "Brandon Aubrey",
+   "pos": "K"
+  },
+  {
+   "overall": 107,
+   "player": "Dallas Goedert",
+   "pos": "TE"
+  },
+  {
+   "overall": 108,
+   "player": "Jayden Reed",
+   "pos": "WR"
+  },
+  {
+   "overall": 109,
+   "player": "Aaron Jones Sr.",
+   "pos": "RB"
+  },
+  {
+   "overall": 110,
+   "player": "Stefon Diggs",
+   "pos": "WR"
+  },
+  {
+   "overall": 111,
+   "player": "Romeo Doubs",
+   "pos": "WR"
+  },
+  {
+   "overall": 112,
+   "player": "Bo Nix",
+   "pos": "QB"
+  },
+  {
+   "overall": 113,
+   "player": "Rams D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 114,
+   "player": "Mark Andrews",
+   "pos": "TE"
+  },
+  {
+   "overall": 115,
+   "player": "Jakobi Meyers",
+   "pos": "WR"
+  },
+  {
+   "overall": 116,
+   "player": "Brock Purdy",
+   "pos": "QB"
+  },
+  {
+   "overall": 117,
+   "player": "Makai Lemon",
+   "pos": "WR"
+  },
+  {
+   "overall": 118,
+   "player": "Chris Rodriguez Jr.",
+   "pos": "RB"
+  },
+  {
+   "overall": 119,
+   "player": "Tyler Allgeier",
+   "pos": "RB"
+  },
+  {
+   "overall": 120,
+   "player": "Khalil Shakir",
+   "pos": "WR"
+  },
+  {
+   "overall": 121,
+   "player": "Jonah Coleman",
+   "pos": "RB"
+  },
+  {
+   "overall": 122,
+   "player": "Deebo Samuel Sr.",
+   "pos": "WR"
+  },
+  {
+   "overall": 123,
+   "player": "KC Concepcion",
+   "pos": "WR"
+  },
+  {
+   "overall": 124,
+   "player": "Rachaad White",
+   "pos": "RB"
+  },
+  {
+   "overall": 125,
+   "player": "Isaiah Likely",
+   "pos": "TE"
+  },
+  {
+   "overall": 126,
+   "player": "Tyjae Spears",
+   "pos": "RB"
+  },
+  {
+   "overall": 127,
+   "player": "Kaelon Black",
+   "pos": "RB"
+  },
+  {
+   "overall": 128,
+   "player": "Zach Charbonnet",
+   "pos": "RB"
+  },
+  {
+   "overall": 129,
+   "player": "Jalen Coker",
+   "pos": "WR"
+  },
+  {
+   "overall": 130,
+   "player": "Mike Washington Jr.",
+   "pos": "RB"
+  },
+  {
+   "overall": 131,
+   "player": "Najee Harris",
+   "pos": "RB"
+  },
+  {
+   "overall": 132,
+   "player": "Josh Downs",
+   "pos": "WR"
+  },
+  {
+   "overall": 133,
+   "player": "Dalton Kincaid",
+   "pos": "TE"
+  },
+  {
+   "overall": 134,
+   "player": "Rashid Shaheed",
+   "pos": "WR"
+  },
+  {
+   "overall": 135,
+   "player": "Texans D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 136,
+   "player": "Brian Robinson Jr.",
+   "pos": "RB"
+  },
+  {
+   "overall": 137,
+   "player": "Patrick Mahomes",
+   "pos": "QB"
+  },
+  {
+   "overall": 138,
+   "player": "Justin Herbert",
+   "pos": "QB"
+  },
+  {
+   "overall": 139,
+   "player": "Wan'Dale Robinson",
+   "pos": "WR"
+  },
+  {
+   "overall": 140,
+   "player": "Terrance Ferguson",
+   "pos": "TE"
+  },
+  {
+   "overall": 141,
+   "player": "Matthew Stafford",
+   "pos": "QB"
+  },
+  {
+   "overall": 142,
+   "player": "Dylan Sampson",
+   "pos": "RB"
+  },
+  {
+   "overall": 143,
+   "player": "Jalen Nailor",
+   "pos": "WR"
+  },
+  {
+   "overall": 144,
+   "player": "Jalen McMillan",
+   "pos": "WR"
+  },
+  {
+   "overall": 145,
+   "player": "Keaton Mitchell",
+   "pos": "RB"
+  },
+  {
+   "overall": 146,
+   "player": "Alvin Kamara",
+   "pos": "RB"
+  },
+  {
+   "overall": 147,
+   "player": "Tyler Shough",
+   "pos": "QB"
+  },
+  {
+   "overall": 148,
+   "player": "Travis Kelce",
+   "pos": "TE"
+  },
+  {
+   "overall": 149,
+   "player": "Caleb Douglas",
+   "pos": "WR"
+  },
+  {
+   "overall": 150,
+   "player": "Calvin Ridley",
+   "pos": "WR"
+  },
+  {
+   "overall": 151,
+   "player": "Isiah Pacheco",
+   "pos": "RB"
+  },
+  {
+   "overall": 152,
+   "player": "Kimani Vidal",
+   "pos": "RB"
+  },
+  {
+   "overall": 153,
+   "player": "Jake Ferguson",
+   "pos": "TE"
+  },
+  {
+   "overall": 154,
+   "player": "Tank Bigsby",
+   "pos": "RB"
+  },
+  {
+   "overall": 155,
+   "player": "Tre Tucker",
+   "pos": "WR"
+  },
+  {
+   "overall": 156,
+   "player": "Jared Goff",
+   "pos": "QB"
+  },
+  {
+   "overall": 157,
+   "player": "Kayshon Boutte",
+   "pos": "WR"
+  },
+  {
+   "overall": 158,
+   "player": "Denzel Boston",
+   "pos": "WR"
+  },
+  {
+   "overall": 159,
+   "player": "Devaughn Vele",
+   "pos": "WR"
+  },
+  {
+   "overall": 160,
+   "player": "Broncos D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 161,
+   "player": "Ka'imi Fairbairn",
+   "pos": "K"
+  },
+  {
+   "overall": 162,
+   "player": "Malik Davis",
+   "pos": "RB"
+  },
+  {
+   "overall": 163,
+   "player": "Braelon Allen",
+   "pos": "RB"
+  },
+  {
+   "overall": 164,
+   "player": "Jordyn Tyson",
+   "pos": "WR"
+  },
+  {
+   "overall": 165,
+   "player": "Cameron Dicker",
+   "pos": "K"
+  },
+  {
+   "overall": 166,
+   "player": "Adonai Mitchell",
+   "pos": "WR"
+  },
+  {
+   "overall": 167,
+   "player": "Jason Myers",
+   "pos": "K"
+  },
+  {
+   "overall": 168,
+   "player": "Ray Davis",
+   "pos": "RB"
+  },
+  {
+   "overall": 169,
+   "player": "Steelers D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 170,
+   "player": "Seahawks D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 171,
+   "player": "Jaguars D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 172,
+   "player": "Ravens D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 173,
+   "player": "Eagles D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 174,
+   "player": "Lions D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 175,
+   "player": "Chargers D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 176,
+   "player": "Hunter Henry",
+   "pos": "TE"
+  },
+  {
+   "overall": 177,
+   "player": "Harrison Mevis",
+   "pos": "K"
+  },
+  {
+   "overall": 178,
+   "player": "Justice Hill",
+   "pos": "RB"
+  },
+  {
+   "overall": 179,
+   "player": "Raiders D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 180,
+   "player": "Jets D/ST",
+   "pos": "DST"
+  },
+  {
+   "overall": 181,
+   "player": "Tyler Bass",
+   "pos": "K"
+  },
+  {
+   "overall": 182,
+   "player": "Trey Smack",
+   "pos": "K"
+  },
+  {
+   "overall": 183,
+   "player": "Malachi Fields",
+   "pos": "WR"
+  },
+  {
+   "overall": 184,
+   "player": "Kenyon Sadiq",
+   "pos": "TE"
+  },
+  {
+   "overall": 185,
+   "player": "Samaje Perine",
+   "pos": "RB"
+  },
+  {
+   "overall": 186,
+   "player": "Cam Little",
+   "pos": "K"
+  },
+  {
+   "overall": 187,
+   "player": "Eddy Pineiro",
+   "pos": "K"
+  },
+  {
+   "overall": 188,
+   "player": "Cairo Santos",
+   "pos": "K"
+  },
+  {
+   "overall": 189,
+   "player": "Ja'Kobi Lane",
+   "pos": "WR"
+  },
+  {
+   "overall": 190,
+   "player": "Spencer Shrader",
+   "pos": "K"
+  },
+  {
+   "overall": 191,
+   "player": "Kyler Murray",
+   "pos": "QB"
+  },
+  {
+   "overall": 192,
+   "player": "Jake Bates",
+   "pos": "K"
+  }
+ ]
+}

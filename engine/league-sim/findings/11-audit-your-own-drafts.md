@@ -31,7 +31,7 @@ z-scored inside each season.
 |---|---|---|---|---|
 | TE taken in rounds 5–9 | [33](33-te-same-pick.md) | 47 (65%) | **+0.59** | [+0.11, +1.10] |
 | First QB after round 5 | [36](36-draft-order.md) | 32 (44%) | −0.24 | [−0.71, +0.22] |
-| Bought above market (mean pick−ADP < 0) | [03](03-adp-discipline-is-not-an-edge.md) | 29 (40%) | −0.18 | [−0.67, +0.29] |
+| Bought above market (mean pick−ADP < 0) | [03](03-discipline-is-the-edge.md) | 29 (40%) | −0.18 | [−0.67, +0.29] |
 | Fewer than 2 RB in rounds 1–4 | [36](36-draft-order.md) | 25 (35%) | +0.39 | [−0.06, +0.81] |
 | Drafted a 2nd TE | [36](36-draft-order.md) | 25 (35%) | −0.06 | [−0.54, +0.40] |
 | More WR than RB drafted | [07](07-what-a-starter-is-worth.md) | 40 (56%) | +0.22 | [−0.24, +0.67] |

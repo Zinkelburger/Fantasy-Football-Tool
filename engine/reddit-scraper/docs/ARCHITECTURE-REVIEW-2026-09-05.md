@@ -1,3 +1,9 @@
+> **Historical (retired 2026-11-30).** The claims → notes pipeline reviewed here was
+> replaced by the gems log after the 2026 season review
+> (`docs/SEASON-REVIEW-2026-11-29.md` §1.2–1.4). Tools named below such as
+> `distill_thread`, `submit_claims`, `player_claims`, `write_note` and `note_queue`
+> no longer exist; see `../README.md` for what does.
+
 **Architecture review — September 5, 2026**
 
 The thread → typed claims → player note architecture is worth keeping. Its main

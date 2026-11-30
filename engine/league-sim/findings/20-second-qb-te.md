@@ -1,8 +1,41 @@
 # 20 — The 2nd QB / 2nd TE is a free choice; only the *timing* can hurt
 
-**Confidence: High** for the null. Paired design, 1,440 seasons per
-arm, two independent base drafters agree. **Medium** for the "take
-QB2 by round 10, not 12–14" ordering.
+> **Simulator caveat, 2026-11-30.** The draft-card backtest found a
+> simulator defect: week-1 lineups were set before any free-agent
+> pickup, so a team missing a starter played week 1 with the slot empty
+> ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md)). In the default 15-round league the sanity layer always drafts
+> a kicker, so the backtest builder measured the effect there as small
+> (−3.7 to +2.5 all-play ×1000 per strategy). This finding is among the
+> most exposed mechanically: any strategy gap smaller than about 5
+> all-play ×1000 could move. Its conclusions are unchanged until a rerun
+> with `fill_holes_before_week1` on (BACKLOG B26).
+> Exposure here: the headline null, every forced/banned QB2 or TE2 arm
+> within ±0.35 points of all-play (≈ ±3.5 ×1000), sits entirely inside
+> that band, so it could move. The two real costs (QB2 at rounds 12–14,
+> −0.41 to −0.60 ≈ −4 to −6 ×1000, partly inside; punting TE1 to round
+> 10, −1.42 ≈ −14 ×1000, outside) are less or not exposed.
+
+> **Relabelled 2026-11-30** (season review, agenda item 12). This page is
+> simulator v3, which the findings README calls stale and not citable,
+> so by its own scale it is **Low**. In v5, [finding 36](36-draft-order.md)
+> reproduces the QB2 null (+0.4% titles ± 2.9) but finds a backup TE
+> slightly worse than nothing, which this page's "TE2 is free" does not
+> match. Cite finding 36 for both. To restore this page: rerun the
+> forced/banned QB2 and TE2 arms in v5 with the same paired design.
+
+> **Draft-card backtest, corrected 2026-11-30** ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md), preregistered;
+> all-play ×1000 against plain board order, family / sharp / league
+> rooms, 12 / 12 / 6 seasons). The first run had a simulator defect
+> (week-1 lineups were set before any free-agent pickup) and is
+> superseded.
+> No backup QB or TE first: −3.3 [−13.2, +6.7], +5.5 [−5.2, +16.1],
+> −16.0 [−41.8, +9.9], which cannot be told from zero.
+> Inside this simulator no draft rule can be told apart from taking the
+> next player on the board, at a resolution of roughly 0.15–0.3 wins a
+> season; no gate survives Holm adjustment across the 23 contrasts.
+
+**Confidence: Low** (simulator v3, not citable). The QB2 null is
+reproduced in v5 by finding 36; the TE2 null is not.
 
 ## The number
 

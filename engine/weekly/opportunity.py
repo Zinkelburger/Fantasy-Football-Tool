@@ -155,8 +155,18 @@ def write(season: int, refresh: bool = True) -> tuple[pl.DataFrame, pl.DataFrame
     return weekly, tbl
 
 
-if __name__ == "__main__":
-    season = int(sys.argv[1]) if len(sys.argv) > 1 else 2026
+def main(argv=None) -> int:
+    from common import current_season
+    argv = sys.argv[1:] if argv is None else argv
+    season = int(argv[0]) if argv else current_season()
     w, t = write(season)
     print(f"{season}: {w.height} player-weeks, {t.height} players")
+    note = ep_model.staleness_note(season)
+    if note:
+        print("NOTE: " + note)
     print(t.head(12).select(["name", "pos", "team", "games", "ewma_ep_half", "ep_half", "pts_half"]))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,16 @@
+# Installed by install.sh, which replaces @REPO@ with the repository path.
+# Read-only: the gate and inseason.py never write to ESPN; a lint fix becomes
+# a proposal token you approve yourself in a Claude session.
+[Unit]
+Description=Fantasy weekly engine: kickoff gate + lineup lint (read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+ExecStart=@REPO@/.venv-league-sim/bin/python @REPO@/engine/weekly/schedule/kickoff_gate.py lint
+# 1 WARN, 2 FAIL, 3 UNVERIFIED are lint verdicts (already notified), not unit
+# failures. 4 (ESPN/input or in-season schedule read failed) marks the unit failed.
+SuccessExitStatus=1 2 3
+TimeoutStartSec=15min

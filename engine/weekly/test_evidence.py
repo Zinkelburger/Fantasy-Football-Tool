@@ -187,11 +187,14 @@ class EvidenceTools(unittest.TestCase):
         league.rosters.return_value = {5: [player]}
         settings = {'teams': [{'id': 5, 'name': 'Opponent'}], 'slots': {2: 1}, 'scoring_format': 'std'}
         with patch.object(S, '_state', return_value=(2026, 3)), \
-                patch.object(S, 'projector', return_value=(league, settings, lambda p: p)), \
+                patch.object(S, 'evidence_attacher', return_value=(league, settings, lambda p: p)), \
+                patch.object(S, '_ranking_boards', return_value=({'ok': True}, {'RB': True, 'FLX': True})), \
                 patch.object(S, '_save_proposal') as save:
             report = S.team_roster(5, week=3)
-        self.assertIn('Current starters: 10.0', report)
+        self.assertIn('RB: Player One', report)                # the locked starter keeps his slot
         self.assertIn('locks retained', report)
+        self.assertNotIn('10.0', report)                       # the row's proj never reaches output
+        self.assertNotIn('proj', report)
         self.assertTrue(player['locked'])
         save.assert_not_called()
         league.rosters.assert_called_once_with(3)

@@ -348,7 +348,17 @@ async function renderBlogList() {
        <p class="hook">${p.hook}</p></a>`).join("");
 }
 
+/* Renamed write-ups: old address -> current one, so a link someone
+   saved or shared before the rename still lands on the post. */
+const MOVED_POSTS = {
+  "03-adp-discipline-is-not-an-edge": "03-discipline-is-the-edge",
+};
+
 async function renderPost(id) {
+  if (MOVED_POSTS[id]) {
+    history.replaceState(null, "", `#/blog/${MOVED_POSTS[id]}`);
+    id = MOVED_POSTS[id];
+  }
   const posts = await data("blog");
   const p = posts.find(x => x.id === id);
   const el = document.getElementById("post-body");

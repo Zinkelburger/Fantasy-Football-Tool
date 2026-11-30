@@ -1,0 +1,228 @@
+{
+  "schema": "ffda-draft-rules/2",
+  "version": "2026-11-30.4",
+  "about": "One rule set for the draft tool's decision card AND its round guide, so the two cannot disagree. The card is BOARD ORDER (FFC ADP for the format, then name) plus the gates below; there are no score terms and no Buy/Fade marks. Kinds: 'gate' decides who may be first (each gate is its own switch, with an 'evidence' line the app shows; the switches follow the preregistered verdict in research/draft_card_backtest/VERDICT.md: fill_starting_slots, roster_caps and unranked_not_first on, every strategy gate off); 'display' only adds a plain fact to a row. Warnings on a row are checkable facts with their source (price source, reach in picks against that price, team change, bye clash with a starter, injury designation), never a verdict. To change a gate: edit its 'enabled' flag or 'params', bump 'version', rebuild the bundle offline with `.venv-league-sim/bin/python webapp/build_data.py`, then refresh the golden snapshot (`UPDATE_SNAPSHOT=1 node --test webapp/test_replay_2026.cjs`) and review its diff. Rule ids from schema 1 (second_qb_te_not_top, starting_slots_forced, open_slot_deadline, unranked_not_top) are still read and mapped onto these (normalizeRules in webapp/app.js).",
+  "card": {
+    "slate": {
+      "RB": 3,
+      "WR": 3,
+      "QB": 2,
+      "TE": 2
+    },
+    "nextCount": 15,
+    "unpricedAt": 250,
+    "openSlotPositions": [
+      "QB",
+      "RB",
+      "WR",
+      "TE",
+      "FLEX"
+    ],
+    "kdstOrder": [
+      "DST",
+      "K"
+    ],
+    "bots": {
+      "rankSource": "espn",
+      "algo": "need",
+      "note": "Opponents are simulated in ESPN overall ADP rank order with the need-aware filter, fixed here so the card never depends on the Draft Board toolbar; players ESPN does not rank fall back to the board price. research/adp-source found the average of FFC and ESPN ADP predicts this league's picks better than either alone (blend minus ESPN -2.9 picks [-3.8, -2.0]); set rankSource to 'blend' for that model (FFC/ESPN average, ESPN alone where FFC has no price). It was scored on the 2026 draft (webapp/score_opponent_model.cjs, 180 on-the-clock turns, 1,995 card-row predictions): ESPN-only wrong on 21.9% (197 predicted to last but taken, 240 predicted gone but there), blend wrong on 28.3% (144 and 421); on the owner's 15 turns 15.3% against 24.3%. One draft, so weak evidence, but the blend was not better here, so ESPN stays."
+    },
+    "run": {
+      "window": 12,
+      "min": 3
+    }
+  },
+  "labels": {
+    "enabled": true,
+    "statement": "Role shape read off the bundle's own fields (position room, rookie flag, 2025 games), not a forecast and not a verdict.",
+    "stable": {
+      "roomRank": 1,
+      "behindGapMin": 36,
+      "gamesMin": 12
+    },
+    "upside": {
+      "rookie": true,
+      "contestedAheadGapMax": 24,
+      "backupRB": true
+    }
+  },
+  "rules": [
+    {
+      "id": "fill_starting_slots",
+      "kind": "gate",
+      "enabled": true,
+      "statement": "When your picks left equal your unfilled starting slots (QB, RB, WR, flex, TE, K, D/ST as the league configures them), the top recommendation fills one: the first available on your board at an open QB/RB/WR/flex/TE slot, K and D/ST last. Before that point K and D/ST never appear.",
+      "evidence": "Ships because a complete lineup needs it, not for a measured gain: alone all-play ×1000 against plain board order (noisy bots 2014-25, sharp bots 2014-25, this league's draft order 2020-25: 12, 12 and 6 seasons) −5.6 [−14.4, +3.1], −4.7 [−17.2, +7.9], +7.0 [−5.6, +19.5]; cannot be told from zero (research/draft_card_backtest/VERDICT.md).",
+      "params": {
+        "tail": [
+          "DST",
+          "K"
+        ]
+      },
+      "verdict": "research/draft_card_backtest/VERDICT.md"
+    },
+    {
+      "id": "no_backup_qb_first",
+      "kind": "gate",
+      "enabled": false,
+      "statement": "Once you have your starting QB, another QB is listed but never the top recommendation (set whileSlotOpen to true to allow him on top once every starting slot is filled).",
+      "evidence": "Off: cannot be told from zero. Both backup switches together −3.3 [−13.2, +6.7], +5.5 [−5.2, +16.1], −16.0 [−41.8, +9.9]; this switch alone −3.0, +5.9, −10.2 all-play ×1000 against plain board order (noisy bots 2014-25, sharp bots 2014-25, this league's draft order 2020-25: 12, 12 and 6 seasons) (research/draft_card_backtest/VERDICT.md).",
+      "params": {
+        "whileSlotOpen": false
+      },
+      "verdict": "research/draft_card_backtest/VERDICT.md"
+    },
+    {
+      "id": "no_backup_te_first",
+      "kind": "gate",
+      "enabled": false,
+      "statement": "Once you have your starting TE, another TE is listed but never the top recommendation (set whileSlotOpen to true to allow him on top once every starting slot is filled).",
+      "evidence": "Off: cannot be told from zero. Both backup switches together −3.3 [−13.2, +6.7], +5.5 [−5.2, +16.1], −16.0 [−41.8, +9.9]; this switch alone −0.2, +2.0 [−0.1, +4.1], −1.2 all-play ×1000 against plain board order (noisy bots 2014-25, sharp bots 2014-25, this league's draft order 2020-25: 12, 12 and 6 seasons) (research/draft_card_backtest/VERDICT.md).",
+      "params": {
+        "whileSlotOpen": false
+      },
+      "verdict": "research/draft_card_backtest/VERDICT.md"
+    },
+    {
+      "id": "no_qb_before_round",
+      "kind": "gate",
+      "enabled": false,
+      "statement": "Before the listed round a QB is listed but never the top recommendation.",
+      "evidence": "Off: cannot be told from zero: +0.4, −0.1, +6.0 all-play ×1000 against plain board order (noisy bots 2014-25, sharp bots 2014-25, this league's draft order 2020-25: 12, 12 and 6 seasons) (research/draft_card_backtest/VERDICT.md).",
+      "params": {
+        "round": 4
+      },
+      "verdict": "research/draft_card_backtest/VERDICT.md"
+    },
+    {
+      "id": "qb_by_round",
+      "kind": "gate",
+      "enabled": false,
+      "statement": "From the listed round, with no QB on your roster, the first QB available on your board goes first.",
+      "evidence": "Off: +1.0 [−4.5, +6.5], +11.3 [−5.8, +28.5], +7.7 [−7.0, +22.4] all-play ×1000 against plain board order (noisy bots 2014-25, sharp bots 2014-25, this league's draft order 2020-25: 12, 12 and 6 seasons); every interval crosses zero (research/draft_card_backtest/VERDICT.md).",
+      "params": {
+        "round": 6
+      },
+      "verdict": "research/draft_card_backtest/VERDICT.md"
+    },
+    {
+      "id": "te_by_round",
+      "kind": "gate",
+      "enabled": false,
+      "statement": "From the listed round, with no TE on your roster, the first TE available on your board goes first.",
+      "evidence": "Off: not shown to differ from plain board order (research/draft_card_backtest/VERDICT.md).",
+      "params": {
+        "round": 10
+      },
+      "verdict": "research/draft_card_backtest/VERDICT.md"
+    },
+    {
+      "id": "unranked_not_first",
+      "kind": "gate",
+      "enabled": true,
+      "statement": "A player with no FFC ADP (placed only by a Sleeper, ESPN or other-format price) is never the top recommendation, unless nobody left with an FFC ADP passes the other gates; the card then says so.",
+      "evidence": "A safety rule (a fallback price is not the board's price): ≈0, −0.2, 0 all-play ×1000 against plain board order (noisy bots 2014-25, sharp bots 2014-25, this league's draft order 2020-25: 12, 12 and 6 seasons); shipped under the preregistered safety clause (research/draft_card_backtest/VERDICT.md).",
+      "params": {},
+      "verdict": "research/draft_card_backtest/VERDICT.md"
+    },
+    {
+      "id": "roster_caps",
+      "kind": "gate",
+      "enabled": true,
+      "statement": "A position at the usual roster cap is never the top recommendation.",
+      "evidence": "A safety cap stricter than ESPN's own limits (QB 4 / RB 8 / WR 8 / TE 3): −0.6, −0.1, +5.5 all-play ×1000 against plain board order (noisy bots 2014-25, sharp bots 2014-25, this league's draft order 2020-25: 12, 12 and 6 seasons); cannot be told from zero; shipped under the preregistered safety clause (research/draft_card_backtest/VERDICT.md).",
+      "params": {
+        "caps": {
+          "QB": 2,
+          "RB": 6,
+          "WR": 6,
+          "TE": 2
+        }
+      },
+      "verdict": "research/draft_card_backtest/VERDICT.md"
+    },
+    {
+      "id": "te_rounds_held_before_price",
+      "kind": "gate",
+      "enabled": false,
+      "statement": "A tight end in the listed rounds whose price is later than this pick is listed but not first.",
+      "evidence": "Off: it never changed a pick under board order (research/draft_card_backtest/VERDICT.md).",
+      "params": {
+        "rounds": [
+          5,
+          9
+        ]
+      },
+      "verdict": "research/draft_card_backtest/VERDICT.md"
+    },
+    {
+      "id": "reach_warn",
+      "kind": "display",
+      "enabled": true,
+      "statement": "Taking a player more than this many picks before his price is shown as a reach, in picks and rounds, against the price and its source.",
+      "evidence": "Not a gate and not part of research/draft_card_backtest/VERDICT.md: a plain fact about this pick, his price minus the pick number. It never reorders the card.",
+      "params": {
+        "picks": 12
+      }
+    },
+    {
+      "id": "bye_clash_warn",
+      "kind": "display",
+      "enabled": true,
+      "statement": "A player whose bye week is the same as one of your starters' says so, naming them.",
+      "evidence": "Not a gate and not part of research/draft_card_backtest/VERDICT.md: a plain fact about this pick, the bye weeks on the board. It never reorders the card.",
+      "params": {}
+    }
+  ],
+  "guide": {
+    "intro": "What the decision card's gates do in each round, from the same rules file (data/draft_rules.json). Only switched-on gates appear. No advice beyond the gates.",
+    "bands": [
+      {
+        "from": 1,
+        "to": 3,
+        "lines": [
+          {
+            "rule": "no_qb_before_round",
+            "text": "The card holds QBs back before round {no_qb_before_round.round}."
+          }
+        ],
+        "links": []
+      },
+      {
+        "from": 4,
+        "to": 8,
+        "lines": [
+          {
+            "rule": "qb_by_round",
+            "text": "With no QB by round {qb_by_round.round}, the card puts the first QB on your board first."
+          }
+        ],
+        "links": []
+      },
+      {
+        "from": 9,
+        "to": 11,
+        "lines": [
+          {
+            "rule": "te_by_round",
+            "text": "Still no tight end from round {te_by_round.round}: the card puts the first TE on your board first."
+          }
+        ],
+        "links": []
+      },
+      {
+        "from": 12,
+        "to": 99,
+        "lines": [
+          {
+            "rule": "fill_starting_slots",
+            "text": "Once your picks left equal your empty starting slots, the card's first pick fills one: QB, RB, WR, flex or TE first, then K and D/ST last."
+          }
+        ],
+        "links": []
+      }
+    ],
+    "bench": null
+  },
+  "verdictSummary": "Inside the simulator, no draft rule could be told apart from taking the next player on your board (resolution about 0.15–0.3 wins a season; nothing survives adjustment for testing 23 comparisons)."
+}

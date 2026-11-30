@@ -1,0 +1,105 @@
+{
+ "_comment": "ESPN mSettings+mTeam subset for the 2026 league, read 2026-11-26 (read-only). League name, team names, members and owner ids removed. Used by engine/weekly/test_espn_draft_settings.py and engine/test_draft_preflight.py.",
+ "seasonId": 2026,
+ "settings": {
+  "draftSettings": {
+   "auctionBudget": 200,
+   "availableDate": 1788697800000,
+   "date": 1788701400000,
+   "isTradingEnabled": true,
+   "keeperCount": 0,
+   "keeperCountFuture": 0,
+   "keeperOrderType": "TRADITIONAL",
+   "leagueSubType": "NONE",
+   "orderType": "MANUAL",
+   "pickOrder": [
+    7,
+    3,
+    8,
+    10,
+    11,
+    4,
+    2,
+    12,
+    5,
+    9,
+    1,
+    6
+   ],
+   "timePerSelection": 120,
+   "type": "SNAKE"
+  },
+  "rosterSettings": {
+   "lineupSlotCounts": {
+    "0": 1,
+    "1": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 1,
+    "17": 1,
+    "18": 0,
+    "19": 0,
+    "2": 2,
+    "20": 7,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "3": 1,
+    "4": 2,
+    "5": 0,
+    "6": 1,
+    "7": 0,
+    "8": 0,
+    "9": 0
+   }
+  },
+  "scoringSettings": {
+   "scoringItems": [],
+   "scoringType": "H2H_POINTS"
+  },
+  "size": 12
+ },
+ "teams": [
+  {
+   "id": 1
+  },
+  {
+   "id": 2
+  },
+  {
+   "id": 3
+  },
+  {
+   "id": 4
+  },
+  {
+   "id": 5
+  },
+  {
+   "id": 6
+  },
+  {
+   "id": 7
+  },
+  {
+   "id": 8
+  },
+  {
+   "id": 9
+  },
+  {
+   "id": 10
+  },
+  {
+   "id": 11
+  },
+  {
+   "id": 12
+  }
+ ]
+}

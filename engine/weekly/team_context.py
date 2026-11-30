@@ -1,7 +1,7 @@
 """Team-week offensive context: how an offense actually played, in percentiles.
 
     python team_context.py fit          # rebuild the 2021-2025 baseline (once a season)
-    python team_context.py --season 2026
+    python team_context.py --season <season>
 
 Every number here is computed locally from the nflverse play-by-play we
 already cache. Nothing is fetched from a rankings site and nothing here
@@ -53,6 +53,9 @@ import polars as pl
 from common import CACHE, DATA, MODEL, now_iso
 
 BASELINE = MODEL / "team_context_baseline.json"
+# HAND-MAINTAINED season list (offseason checklist in engine/weekly/README.md):
+# add the finished season, then `python team_context.py fit`. Until then,
+# outputs for a season more than one past the newest carry baseline_note().
 BASELINE_SEASONS = [2021, 2022, 2023, 2024, 2025]
 # Metric -> is a higher value better for the offense? sack_rate is the one
 # that runs the other way; plays and proe are neither, they are style.
@@ -142,6 +145,17 @@ def load_baseline() -> dict:
     return json.loads(BASELINE.read_text())
 
 
+def baseline_note(season: int) -> str | None:
+    """'team-context percentile baseline fit through 2025, ...' when the saved
+    baseline is more than one season behind `season`; None when current."""
+    from common import fit_note
+    try:
+        seasons = load_baseline().get("fit_seasons")
+    except (OSError, ValueError):
+        seasons = None
+    return fit_note(seasons, season, "team-context percentile baseline")
+
+
 def percentile(breakpoints: list[float], value: float | None) -> int | None:
     """Where this game sits among 2021-2025 team-games, 0-100."""
     if value is None:
@@ -187,7 +201,8 @@ def write(season: int) -> tuple[pl.DataFrame, dict]:
         "source": "nflverse play-by-play (nflfastR), computed locally",
         "baseline": {"fit_seasons": baseline["fit_seasons"],
                      "team_games": baseline["team_games"],
-                     "fitted": baseline["fitted"]},
+                     "fitted": baseline["fitted"],
+                     "staleness": baseline_note(season)},
         "definitions": {
             "proe": "mean nflfastR pass_oe over pass/rush plays, in points of pass rate",
             "epa_pass": "EPA per dropback (scrambles and sacks included)",
@@ -230,6 +245,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     out, manifest = write(a.season)
     print(f"wrote data/weekly/team_context_{a.season}.csv: {out.height} team-weeks")
+    if manifest["baseline"]["staleness"]:
+        print("NOTE: " + manifest["baseline"]["staleness"])
     print(json.dumps(manifest["coverage_by_week"], indent=2))
     return 0
 

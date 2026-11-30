@@ -1,0 +1,273 @@
+game_id,season,game_type,week,gameday,weekday,gametime,away_team,home_team,location,roof,stadium_id,stadium
+2026_01_NE_SEA,2026,REG,1,2026-09-09,Wednesday,20:20,NE,SEA,Home,outdoors,SEA00,Lumen Field
+2026_01_SF_LA,2026,REG,1,2026-09-10,Thursday,20:35,SF,LA,Neutral,dome,MEL00,Melbourne Cricket Ground
+2026_01_ATL_PIT,2026,REG,1,2026-09-13,Sunday,13:00,ATL,PIT,Home,outdoors,PIT00,Acrisure Stadium
+2026_01_BAL_IND,2026,REG,1,2026-09-13,Sunday,13:00,BAL,IND,Home,closed,IND00,Lucas Oil Stadium
+2026_01_BUF_HOU,2026,REG,1,2026-09-13,Sunday,13:00,BUF,HOU,Home,closed,HOU00,Reliant Stadium
+2026_01_CHI_CAR,2026,REG,1,2026-09-13,Sunday,13:00,CHI,CAR,Home,outdoors,CAR00,Bank of America Stadium
+2026_01_CLE_JAX,2026,REG,1,2026-09-13,Sunday,13:00,CLE,JAX,Home,outdoors,JAX00,EverBank Stadium
+2026_01_NO_DET,2026,REG,1,2026-09-13,Sunday,13:00,NO,DET,Home,dome,DET00,Ford Field
+2026_01_NYJ_TEN,2026,REG,1,2026-09-13,Sunday,13:00,NYJ,TEN,Home,outdoors,NAS00,Nissan Stadium
+2026_01_TB_CIN,2026,REG,1,2026-09-13,Sunday,13:00,TB,CIN,Home,outdoors,CIN00,Paycor Stadium
+2026_01_ARI_LAC,2026,REG,1,2026-09-13,Sunday,16:25,ARI,LAC,Home,dome,LAX01,SoFi Stadium
+2026_01_GB_MIN,2026,REG,1,2026-09-13,Sunday,16:25,GB,MIN,Home,dome,MIN01,U.S. Bank Stadium
+2026_01_MIA_LV,2026,REG,1,2026-09-13,Sunday,16:25,MIA,LV,Home,dome,VEG00,Allegiant Stadium
+2026_01_WAS_PHI,2026,REG,1,2026-09-13,Sunday,16:25,WAS,PHI,Home,outdoors,PHI00,Lincoln Financial Field
+2026_01_DAL_NYG,2026,REG,1,2026-09-13,Sunday,20:20,DAL,NYG,Home,outdoors,NYC01,MetLife Stadium
+2026_01_DEN_KC,2026,REG,1,2026-09-14,Monday,20:15,DEN,KC,Home,outdoors,KAN00,GEHA Field at Arrowhead Stadium
+2026_02_DET_BUF,2026,REG,2,2026-09-17,Thursday,20:15,DET,BUF,Home,outdoors,BUF00,Highmark Stadium
+2026_02_CAR_ATL,2026,REG,2,2026-09-20,Sunday,13:00,CAR,ATL,Home,closed,ATL97,Mercedes-Benz Stadium
+2026_02_CIN_HOU,2026,REG,2,2026-09-20,Sunday,13:00,CIN,HOU,Home,closed,HOU00,Reliant Stadium
+2026_02_CLE_TB,2026,REG,2,2026-09-20,Sunday,13:00,CLE,TB,Home,outdoors,TAM00,Raymond James Stadium
+2026_02_GB_NYJ,2026,REG,2,2026-09-20,Sunday,13:00,GB,NYJ,Home,outdoors,NYC01,MetLife Stadium
+2026_02_MIN_CHI,2026,REG,2,2026-09-20,Sunday,13:00,MIN,CHI,Home,outdoors,CHI98,Soldier Field
+2026_02_NO_BAL,2026,REG,2,2026-09-20,Sunday,13:00,NO,BAL,Home,outdoors,BAL00,M&T Bank Stadium
+2026_02_PHI_TEN,2026,REG,2,2026-09-20,Sunday,13:00,PHI,TEN,Home,outdoors,NAS00,Nissan Stadium
+2026_02_PIT_NE,2026,REG,2,2026-09-20,Sunday,13:00,PIT,NE,Home,outdoors,BOS00,Gillette Stadium
+2026_02_JAX_DEN,2026,REG,2,2026-09-20,Sunday,16:05,JAX,DEN,Home,outdoors,DEN00,Empower Field at Mile High
+2026_02_LV_LAC,2026,REG,2,2026-09-20,Sunday,16:05,LV,LAC,Home,dome,LAX01,SoFi Stadium
+2026_02_MIA_SF,2026,REG,2,2026-09-20,Sunday,16:25,MIA,SF,Home,outdoors,SFO01,Levi's Stadium
+2026_02_SEA_ARI,2026,REG,2,2026-09-20,Sunday,16:25,SEA,ARI,Home,closed,PHO00,State Farm Stadium
+2026_02_WAS_DAL,2026,REG,2,2026-09-20,Sunday,16:25,WAS,DAL,Home,closed,DAL00,AT&T Stadium
+2026_02_IND_KC,2026,REG,2,2026-09-20,Sunday,20:20,IND,KC,Home,outdoors,KAN00,GEHA Field at Arrowhead Stadium
+2026_02_NYG_LA,2026,REG,2,2026-09-21,Monday,20:15,NYG,LA,Home,dome,LAX01,SoFi Stadium
+2026_03_ATL_GB,2026,REG,3,2026-09-24,Thursday,20:15,ATL,GB,Home,outdoors,GNB00,Lambeau Field
+2026_03_CAR_CLE,2026,REG,3,2026-09-27,Sunday,13:00,CAR,CLE,Home,outdoors,CLE00,Huntington Bank Field
+2026_03_CIN_PIT,2026,REG,3,2026-09-27,Sunday,13:00,CIN,PIT,Home,outdoors,PIT00,Acrisure Stadium
+2026_03_HOU_IND,2026,REG,3,2026-09-27,Sunday,13:00,HOU,IND,Home,open,IND00,Lucas Oil Stadium
+2026_03_KC_MIA,2026,REG,3,2026-09-27,Sunday,13:00,KC,MIA,Home,outdoors,MIA00,Hard Rock Stadium
+2026_03_LAC_BUF,2026,REG,3,2026-09-27,Sunday,13:00,LAC,BUF,Home,outdoors,BUF00,Highmark Stadium
+2026_03_NE_JAX,2026,REG,3,2026-09-27,Sunday,13:00,NE,JAX,Home,outdoors,JAX00,EverBank Stadium
+2026_03_NYJ_DET,2026,REG,3,2026-09-27,Sunday,13:00,NYJ,DET,Home,dome,DET00,Ford Field
+2026_03_SEA_WAS,2026,REG,3,2026-09-27,Sunday,13:00,SEA,WAS,Home,outdoors,WAS00,Northwest Stadium
+2026_03_TEN_NYG,2026,REG,3,2026-09-27,Sunday,13:00,TEN,NYG,Home,outdoors,NYC01,MetLife Stadium
+2026_03_ARI_SF,2026,REG,3,2026-09-27,Sunday,16:05,ARI,SF,Home,outdoors,SFO01,Levi's Stadium
+2026_03_MIN_TB,2026,REG,3,2026-09-27,Sunday,16:05,MIN,TB,Home,outdoors,TAM00,Raymond James Stadium
+2026_03_BAL_DAL,2026,REG,3,2026-09-27,Sunday,16:25,BAL,DAL,Neutral,open,RIO00,Maracana Stadium
+2026_03_LV_NO,2026,REG,3,2026-09-27,Sunday,16:25,LV,NO,Home,dome,NOR00,Caesars Superdome
+2026_03_LA_DEN,2026,REG,3,2026-09-27,Sunday,20:20,LA,DEN,Home,outdoors,DEN00,Empower Field at Mile High
+2026_03_PHI_CHI,2026,REG,3,2026-09-28,Monday,20:15,PHI,CHI,Home,outdoors,CHI98,Soldier Field
+2026_04_PIT_CLE,2026,REG,4,2026-10-01,Thursday,20:15,PIT,CLE,Home,outdoors,CLE00,Huntington Bank Field
+2026_04_IND_WAS,2026,REG,4,2026-10-04,Sunday,09:30,IND,WAS,Neutral,outdoors,LON02,Tottenham Hotspur Stadium
+2026_04_ARI_NYG,2026,REG,4,2026-10-04,Sunday,13:00,ARI,NYG,Home,outdoors,NYC01,MetLife Stadium
+2026_04_DAL_HOU,2026,REG,4,2026-10-04,Sunday,13:00,DAL,HOU,Home,closed,HOU00,Reliant Stadium
+2026_04_GB_TB,2026,REG,4,2026-10-04,Sunday,13:00,GB,TB,Home,outdoors,TAM00,Raymond James Stadium
+2026_04_JAX_CIN,2026,REG,4,2026-10-04,Sunday,13:00,JAX,CIN,Home,outdoors,CIN00,Paycor Stadium
+2026_04_LA_PHI,2026,REG,4,2026-10-04,Sunday,13:00,LA,PHI,Home,outdoors,PHI00,Lincoln Financial Field
+2026_04_NE_BUF,2026,REG,4,2026-10-04,Sunday,13:00,NE,BUF,Home,outdoors,BUF00,Highmark Stadium
+2026_04_NYJ_CHI,2026,REG,4,2026-10-04,Sunday,13:00,NYJ,CHI,Home,outdoors,CHI98,Soldier Field
+2026_04_TEN_BAL,2026,REG,4,2026-10-04,Sunday,13:00,TEN,BAL,Home,outdoors,BAL00,M&T Bank Stadium
+2026_04_MIA_MIN,2026,REG,4,2026-10-04,Sunday,16:05,MIA,MIN,Home,dome,MIN01,U.S. Bank Stadium
+2026_04_DEN_SF,2026,REG,4,2026-10-04,Sunday,16:25,DEN,SF,Home,outdoors,SFO01,Levi's Stadium
+2026_04_KC_LV,2026,REG,4,2026-10-04,Sunday,16:25,KC,LV,Home,dome,VEG00,Allegiant Stadium
+2026_04_LAC_SEA,2026,REG,4,2026-10-04,Sunday,16:25,LAC,SEA,Home,outdoors,SEA00,Lumen Field
+2026_04_DET_CAR,2026,REG,4,2026-10-04,Sunday,20:20,DET,CAR,Home,outdoors,CAR00,Bank of America Stadium
+2026_04_ATL_NO,2026,REG,4,2026-10-05,Monday,20:15,ATL,NO,Home,dome,NOR00,Caesars Superdome
+2026_05_TB_DAL,2026,REG,5,2026-10-08,Thursday,20:15,TB,DAL,Home,closed,DAL00,AT&T Stadium
+2026_05_PHI_JAX,2026,REG,5,2026-10-11,Sunday,09:30,PHI,JAX,Neutral,outdoors,JAX00,Tottenham Hotspur Stadium
+2026_05_CHI_GB,2026,REG,5,2026-10-11,Sunday,13:00,CHI,GB,Home,outdoors,GNB00,Lambeau Field
+2026_05_CIN_MIA,2026,REG,5,2026-10-11,Sunday,13:00,CIN,MIA,Home,outdoors,MIA00,Hard Rock Stadium
+2026_05_CLE_NYJ,2026,REG,5,2026-10-11,Sunday,13:00,CLE,NYJ,Home,outdoors,NYC01,MetLife Stadium
+2026_05_HOU_TEN,2026,REG,5,2026-10-11,Sunday,13:00,HOU,TEN,Home,outdoors,NAS00,Nissan Stadium
+2026_05_IND_PIT,2026,REG,5,2026-10-11,Sunday,13:00,IND,PIT,Home,outdoors,PIT00,Acrisure Stadium
+2026_05_LV_NE,2026,REG,5,2026-10-11,Sunday,13:00,LV,NE,Home,outdoors,BOS00,Gillette Stadium
+2026_05_MIN_NO,2026,REG,5,2026-10-11,Sunday,13:00,MIN,NO,Home,dome,NOR00,Caesars Superdome
+2026_05_NYG_WAS,2026,REG,5,2026-10-11,Sunday,13:00,NYG,WAS,Home,outdoors,WAS00,Northwest Stadium
+2026_05_DEN_LAC,2026,REG,5,2026-10-11,Sunday,16:05,DEN,LAC,Home,dome,LAX01,SoFi Stadium
+2026_05_DET_ARI,2026,REG,5,2026-10-11,Sunday,16:25,DET,ARI,Home,closed,PHO00,State Farm Stadium
+2026_05_SF_SEA,2026,REG,5,2026-10-11,Sunday,16:25,SF,SEA,Home,outdoors,SEA00,Lumen Field
+2026_05_BAL_ATL,2026,REG,5,2026-10-11,Sunday,20:20,BAL,ATL,Home,open,ATL97,Mercedes-Benz Stadium
+2026_05_BUF_LA,2026,REG,5,2026-10-12,Monday,20:15,BUF,LA,Home,dome,LAX01,SoFi Stadium
+2026_06_SEA_DEN,2026,REG,6,2026-10-15,Thursday,20:15,SEA,DEN,Home,outdoors,DEN00,Empower Field at Mile High
+2026_06_HOU_JAX,2026,REG,6,2026-10-18,Sunday,09:30,HOU,JAX,Neutral,outdoors,LON00,Wembley Stadium
+2026_06_BAL_CLE,2026,REG,6,2026-10-18,Sunday,13:00,BAL,CLE,Home,outdoors,CLE00,Huntington Bank Field
+2026_06_CAR_PHI,2026,REG,6,2026-10-18,Sunday,13:00,CAR,PHI,Home,outdoors,PHI00,Lincoln Financial Field
+2026_06_CHI_ATL,2026,REG,6,2026-10-18,Sunday,13:00,CHI,ATL,Home,closed,ATL97,Mercedes-Benz Stadium
+2026_06_NO_NYG,2026,REG,6,2026-10-18,Sunday,13:00,NO,NYG,Home,outdoors,NYC01,MetLife Stadium
+2026_06_NYJ_NE,2026,REG,6,2026-10-18,Sunday,13:00,NYJ,NE,Home,outdoors,BOS00,Gillette Stadium
+2026_06_PIT_TB,2026,REG,6,2026-10-18,Sunday,13:00,PIT,TB,Home,outdoors,TAM00,Raymond James Stadium
+2026_06_TEN_IND,2026,REG,6,2026-10-18,Sunday,13:00,TEN,IND,Home,open,IND00,Lucas Oil Stadium
+2026_06_ARI_LA,2026,REG,6,2026-10-18,Sunday,16:05,ARI,LA,Home,dome,LAX01,SoFi Stadium
+2026_06_BUF_LV,2026,REG,6,2026-10-18,Sunday,16:25,BUF,LV,Home,dome,VEG00,Allegiant Stadium
+2026_06_LAC_KC,2026,REG,6,2026-10-18,Sunday,16:25,LAC,KC,Home,outdoors,KAN00,GEHA Field at Arrowhead Stadium
+2026_06_DAL_GB,2026,REG,6,2026-10-18,Sunday,20:20,DAL,GB,Home,outdoors,GNB00,Lambeau Field
+2026_06_WAS_SF,2026,REG,6,2026-10-19,Monday,20:15,WAS,SF,Home,outdoors,SFO01,Levi's Stadium
+2026_07_NE_CHI,2026,REG,7,2026-10-22,Thursday,20:15,NE,CHI,Home,outdoors,CHI98,Soldier Field
+2026_07_PIT_NO,2026,REG,7,2026-10-25,Sunday,09:30,PIT,NO,Neutral,dome,PAR00,Stade de France
+2026_07_CIN_BAL,2026,REG,7,2026-10-25,Sunday,13:00,CIN,BAL,Home,outdoors,BAL00,M&T Bank Stadium
+2026_07_CLE_TEN,2026,REG,7,2026-10-25,Sunday,13:00,CLE,TEN,Home,outdoors,NAS00,Nissan Stadium
+2026_07_IND_MIN,2026,REG,7,2026-10-25,Sunday,13:00,IND,MIN,Home,dome,MIN01,U.S. Bank Stadium
+2026_07_MIA_NYJ,2026,REG,7,2026-10-25,Sunday,13:00,MIA,NYJ,Home,outdoors,NYC01,MetLife Stadium
+2026_07_NYG_HOU,2026,REG,7,2026-10-25,Sunday,13:00,NYG,HOU,Home,closed,HOU00,Reliant Stadium
+2026_07_SF_ATL,2026,REG,7,2026-10-25,Sunday,13:00,SF,ATL,Home,open,ATL97,Mercedes-Benz Stadium
+2026_07_TB_CAR,2026,REG,7,2026-10-25,Sunday,13:00,TB,CAR,Home,outdoors,CAR00,Bank of America Stadium
+2026_07_DEN_ARI,2026,REG,7,2026-10-25,Sunday,16:05,DEN,ARI,Home,closed,PHO00,State Farm Stadium
+2026_07_GB_DET,2026,REG,7,2026-10-25,Sunday,16:25,GB,DET,Home,dome,DET00,Ford Field
+2026_07_LA_LV,2026,REG,7,2026-10-25,Sunday,16:25,LA,LV,Home,dome,VEG00,Allegiant Stadium
+2026_07_KC_SEA,2026,REG,7,2026-10-25,Sunday,20:20,KC,SEA,Home,outdoors,SEA00,Lumen Field
+2026_07_DAL_PHI,2026,REG,7,2026-10-26,Monday,20:15,DAL,PHI,Home,outdoors,PHI00,Lincoln Financial Field
+2026_08_CAR_GB,2026,REG,8,2026-10-29,Thursday,20:15,CAR,GB,Home,outdoors,GNB00,Lambeau Field
+2026_08_ARI_DAL,2026,REG,8,2026-11-01,Sunday,13:00,ARI,DAL,Home,,DAL00,AT&T Stadium
+2026_08_ATL_TB,2026,REG,8,2026-11-01,Sunday,13:00,ATL,TB,Home,outdoors,TAM00,Raymond James Stadium
+2026_08_BAL_BUF,2026,REG,8,2026-11-01,Sunday,13:00,BAL,BUF,Home,outdoors,BUF00,Highmark Stadium
+2026_08_CLE_PIT,2026,REG,8,2026-11-01,Sunday,13:00,CLE,PIT,Home,outdoors,PIT00,Acrisure Stadium
+2026_08_IND_JAX,2026,REG,8,2026-11-01,Sunday,13:00,IND,JAX,Home,outdoors,JAX00,EverBank Stadium
+2026_08_LV_NYJ,2026,REG,8,2026-11-01,Sunday,13:00,LV,NYJ,Home,outdoors,NYC01,MetLife Stadium
+2026_08_MIN_DET,2026,REG,8,2026-11-01,Sunday,13:00,MIN,DET,Home,dome,DET00,Ford Field
+2026_08_TEN_CIN,2026,REG,8,2026-11-01,Sunday,13:00,TEN,CIN,Home,outdoors,CIN00,Paycor Stadium
+2026_08_LAC_LA,2026,REG,8,2026-11-01,Sunday,16:05,LAC,LA,Home,dome,LAX01,SoFi Stadium
+2026_08_KC_DEN,2026,REG,8,2026-11-01,Sunday,16:25,KC,DEN,Home,outdoors,DEN00,Empower Field at Mile High
+2026_08_NE_MIA,2026,REG,8,2026-11-01,Sunday,16:25,NE,MIA,Home,outdoors,MIA00,Hard Rock Stadium
+2026_08_PHI_WAS,2026,REG,8,2026-11-01,Sunday,20:20,PHI,WAS,Home,outdoors,WAS00,Northwest Stadium
+2026_08_CHI_SEA,2026,REG,8,2026-11-02,Monday,20:15,CHI,SEA,Home,outdoors,SEA00,Lumen Field
+2026_09_JAX_BAL,2026,REG,9,2026-11-05,Thursday,20:15,JAX,BAL,Home,outdoors,BAL00,M&T Bank Stadium
+2026_09_CIN_ATL,2026,REG,9,2026-11-08,Sunday,09:30,CIN,ATL,Neutral,,MAD01,Bernabeu
+2026_09_CLE_NO,2026,REG,9,2026-11-08,Sunday,13:00,CLE,NO,Home,dome,NOR00,Caesars Superdome
+2026_09_DAL_IND,2026,REG,9,2026-11-08,Sunday,13:00,DAL,IND,Home,,IND00,Lucas Oil Stadium
+2026_09_DEN_CAR,2026,REG,9,2026-11-08,Sunday,13:00,DEN,CAR,Home,outdoors,CAR00,Bank of America Stadium
+2026_09_DET_MIA,2026,REG,9,2026-11-08,Sunday,13:00,DET,MIA,Home,outdoors,MIA00,Hard Rock Stadium
+2026_09_LA_WAS,2026,REG,9,2026-11-08,Sunday,13:00,LA,WAS,Home,outdoors,WAS00,Northwest Stadium
+2026_09_NYG_PHI,2026,REG,9,2026-11-08,Sunday,13:00,NYG,PHI,Home,outdoors,PHI00,Lincoln Financial Field
+2026_09_NYJ_KC,2026,REG,9,2026-11-08,Sunday,13:00,NYJ,KC,Home,outdoors,KAN00,GEHA Field at Arrowhead Stadium
+2026_09_HOU_LAC,2026,REG,9,2026-11-08,Sunday,16:05,HOU,LAC,Home,dome,LAX01,SoFi Stadium
+2026_09_LV_SF,2026,REG,9,2026-11-08,Sunday,16:05,LV,SF,Home,outdoors,SFO01,Levi's Stadium
+2026_09_ARI_SEA,2026,REG,9,2026-11-08,Sunday,16:25,ARI,SEA,Home,outdoors,SEA00,Lumen Field
+2026_09_GB_NE,2026,REG,9,2026-11-08,Sunday,16:25,GB,NE,Home,outdoors,BOS00,Gillette Stadium
+2026_09_TB_CHI,2026,REG,9,2026-11-08,Sunday,20:20,TB,CHI,Home,outdoors,CHI98,Soldier Field
+2026_09_BUF_MIN,2026,REG,9,2026-11-09,Monday,20:15,BUF,MIN,Home,dome,MIN01,U.S. Bank Stadium
+2026_10_WAS_NYG,2026,REG,10,2026-11-12,Thursday,20:15,WAS,NYG,Home,outdoors,NYC01,MetLife Stadium
+2026_10_NE_DET,2026,REG,10,2026-11-15,Sunday,09:30,NE,DET,Neutral,dome,MUN01,FC Bayern Munich Stadium
+2026_10_BUF_NYJ,2026,REG,10,2026-11-15,Sunday,13:00,BUF,NYJ,Home,outdoors,NYC01,MetLife Stadium
+2026_10_CAR_NO,2026,REG,10,2026-11-15,Sunday,13:00,CAR,NO,Home,dome,NOR00,Caesars Superdome
+2026_10_HOU_CLE,2026,REG,10,2026-11-15,Sunday,13:00,HOU,CLE,Home,outdoors,CLE00,Huntington Bank Field
+2026_10_JAX_TEN,2026,REG,10,2026-11-15,Sunday,13:00,JAX,TEN,Home,outdoors,NAS00,Nissan Stadium
+2026_10_KC_ATL,2026,REG,10,2026-11-15,Sunday,13:00,KC,ATL,Home,,ATL97,Mercedes-Benz Stadium
+2026_10_MIA_IND,2026,REG,10,2026-11-15,Sunday,13:00,MIA,IND,Home,,IND00,Lucas Oil Stadium
+2026_10_MIN_GB,2026,REG,10,2026-11-15,Sunday,13:00,MIN,GB,Home,outdoors,GNB00,Lambeau Field
+2026_10_LA_ARI,2026,REG,10,2026-11-15,Sunday,16:05,LA,ARI,Home,,PHO00,State Farm Stadium
+2026_10_SEA_LV,2026,REG,10,2026-11-15,Sunday,16:05,SEA,LV,Home,dome,VEG00,Allegiant Stadium
+2026_10_SF_DAL,2026,REG,10,2026-11-15,Sunday,16:25,SF,DAL,Home,,DAL00,AT&T Stadium
+2026_10_PIT_CIN,2026,REG,10,2026-11-15,Sunday,20:20,PIT,CIN,Home,outdoors,CIN00,Paycor Stadium
+2026_10_LAC_BAL,2026,REG,10,2026-11-16,Monday,20:15,LAC,BAL,Home,outdoors,BAL00,M&T Bank Stadium
+2026_11_IND_HOU,2026,REG,11,2026-11-19,Thursday,20:15,IND,HOU,Home,,HOU00,Reliant Stadium
+2026_11_ARI_KC,2026,REG,11,2026-11-22,Sunday,13:00,ARI,KC,Home,outdoors,KAN00,GEHA Field at Arrowhead Stadium
+2026_11_BAL_CAR,2026,REG,11,2026-11-22,Sunday,13:00,BAL,CAR,Home,outdoors,CAR00,Bank of America Stadium
+2026_11_JAX_NYG,2026,REG,11,2026-11-22,Sunday,13:00,JAX,NYG,Home,outdoors,NYC01,MetLife Stadium
+2026_11_MIA_BUF,2026,REG,11,2026-11-22,Sunday,13:00,MIA,BUF,Home,outdoors,BUF00,Highmark Stadium
+2026_11_NO_CHI,2026,REG,11,2026-11-22,Sunday,13:00,NO,CHI,Home,outdoors,CHI98,Soldier Field
+2026_11_TB_DET,2026,REG,11,2026-11-22,Sunday,13:00,TB,DET,Home,dome,DET00,Ford Field
+2026_11_TEN_DAL,2026,REG,11,2026-11-22,Sunday,13:00,TEN,DAL,Home,,DAL00,AT&T Stadium
+2026_11_NYJ_LAC,2026,REG,11,2026-11-22,Sunday,16:05,NYJ,LAC,Home,dome,LAX01,SoFi Stadium
+2026_11_LV_DEN,2026,REG,11,2026-11-22,Sunday,16:25,LV,DEN,Home,outdoors,DEN00,Empower Field at Mile High
+2026_11_PIT_PHI,2026,REG,11,2026-11-22,Sunday,16:25,PIT,PHI,Home,outdoors,PHI00,Lincoln Financial Field
+2026_11_MIN_SF,2026,REG,11,2026-11-22,Sunday,20:20,MIN,SF,Neutral,outdoors,MEX00,Estadio Banorte
+2026_11_CIN_WAS,2026,REG,11,2026-11-23,Monday,20:15,CIN,WAS,Home,outdoors,WAS00,Northwest Stadium
+2026_12_GB_LA,2026,REG,12,2026-11-25,Wednesday,20:00,GB,LA,Home,dome,LAX01,SoFi Stadium
+2026_12_CHI_DET,2026,REG,12,2026-11-26,Thursday,13:00,CHI,DET,Home,dome,DET00,Ford Field
+2026_12_PHI_DAL,2026,REG,12,2026-11-26,Thursday,16:30,PHI,DAL,Home,,DAL00,AT&T Stadium
+2026_12_KC_BUF,2026,REG,12,2026-11-26,Thursday,20:20,KC,BUF,Home,outdoors,BUF00,Highmark Stadium
+2026_12_DEN_PIT,2026,REG,12,2026-11-27,Friday,15:00,DEN,PIT,Home,outdoors,PIT00,Acrisure Stadium
+2026_12_ATL_MIN,2026,REG,12,2026-11-29,Sunday,13:00,ATL,MIN,Home,dome,MIN01,U.S. Bank Stadium
+2026_12_BAL_HOU,2026,REG,12,2026-11-29,Sunday,13:00,BAL,HOU,Home,,HOU00,Reliant Stadium
+2026_12_LV_CLE,2026,REG,12,2026-11-29,Sunday,13:00,LV,CLE,Home,outdoors,CLE00,Huntington Bank Field
+2026_12_NO_CIN,2026,REG,12,2026-11-29,Sunday,13:00,NO,CIN,Home,outdoors,CIN00,Paycor Stadium
+2026_12_NYG_IND,2026,REG,12,2026-11-29,Sunday,13:00,NYG,IND,Home,,IND00,Lucas Oil Stadium
+2026_12_NYJ_MIA,2026,REG,12,2026-11-29,Sunday,13:00,NYJ,MIA,Home,outdoors,MIA00,Hard Rock Stadium
+2026_12_TEN_JAX,2026,REG,12,2026-11-29,Sunday,16:05,TEN,JAX,Home,outdoors,JAX00,EverBank Stadium
+2026_12_SEA_SF,2026,REG,12,2026-11-29,Sunday,16:25,SEA,SF,Home,outdoors,SFO01,Levi's Stadium
+2026_12_WAS_ARI,2026,REG,12,2026-11-29,Sunday,16:25,WAS,ARI,Home,,PHO00,State Farm Stadium
+2026_12_NE_LAC,2026,REG,12,2026-11-29,Sunday,20:20,NE,LAC,Home,dome,LAX01,SoFi Stadium
+2026_12_CAR_TB,2026,REG,12,2026-11-30,Monday,20:15,CAR,TB,Home,outdoors,TAM00,Raymond James Stadium
+2026_13_KC_LA,2026,REG,13,2026-12-03,Thursday,20:15,KC,LA,Home,dome,LAX01,SoFi Stadium
+2026_13_CIN_CLE,2026,REG,13,2026-12-06,Sunday,13:00,CIN,CLE,Home,outdoors,CLE00,Huntington Bank Field
+2026_13_DET_ATL,2026,REG,13,2026-12-06,Sunday,13:00,DET,ATL,Home,,ATL97,Mercedes-Benz Stadium
+2026_13_GB_NO,2026,REG,13,2026-12-06,Sunday,13:00,GB,NO,Home,dome,NOR00,Caesars Superdome
+2026_13_JAX_CHI,2026,REG,13,2026-12-06,Sunday,13:00,JAX,CHI,Home,outdoors,CHI98,Soldier Field
+2026_13_LAC_TB,2026,REG,13,2026-12-06,Sunday,13:00,LAC,TB,Home,outdoors,TAM00,Raymond James Stadium
+2026_13_SF_NYG,2026,REG,13,2026-12-06,Sunday,13:00,SF,NYG,Home,outdoors,NYC01,MetLife Stadium
+2026_13_WAS_TEN,2026,REG,13,2026-12-06,Sunday,13:00,WAS,TEN,Home,outdoors,NAS00,Nissan Stadium
+2026_13_MIA_DEN,2026,REG,13,2026-12-06,Sunday,16:05,MIA,DEN,Home,outdoors,DEN00,Empower Field at Mile High
+2026_13_PHI_ARI,2026,REG,13,2026-12-06,Sunday,16:05,PHI,ARI,Home,,PHO00,State Farm Stadium
+2026_13_BUF_NE,2026,REG,13,2026-12-06,Sunday,16:25,BUF,NE,Home,outdoors,BOS00,Gillette Stadium
+2026_13_CAR_MIN,2026,REG,13,2026-12-06,Sunday,16:25,CAR,MIN,Home,dome,MIN01,U.S. Bank Stadium
+2026_13_HOU_PIT,2026,REG,13,2026-12-06,Sunday,20:20,HOU,PIT,Home,outdoors,PIT00,Acrisure Stadium
+2026_13_DAL_SEA,2026,REG,13,2026-12-07,Monday,20:15,DAL,SEA,Home,outdoors,SEA00,Lumen Field
+2026_14_MIN_NE,2026,REG,14,2026-12-10,Thursday,20:15,MIN,NE,Home,outdoors,BOS00,Gillette Stadium
+2026_14_ATL_CLE,2026,REG,14,2026-12-13,Sunday,13:00,ATL,CLE,Home,outdoors,CLE00,Huntington Bank Field
+2026_14_CHI_MIA,2026,REG,14,2026-12-13,Sunday,13:00,CHI,MIA,Home,outdoors,MIA00,Hard Rock Stadium
+2026_14_DEN_NYJ,2026,REG,14,2026-12-13,Sunday,13:00,DEN,NYJ,Home,outdoors,NYC01,MetLife Stadium
+2026_14_HOU_WAS,2026,REG,14,2026-12-13,Sunday,13:00,HOU,WAS,Home,outdoors,WAS00,Northwest Stadium
+2026_14_IND_PHI,2026,REG,14,2026-12-13,Sunday,13:00,IND,PHI,Home,outdoors,PHI00,Lincoln Financial Field
+2026_14_NO_CAR,2026,REG,14,2026-12-13,Sunday,13:00,NO,CAR,Home,outdoors,CAR00,Bank of America Stadium
+2026_14_TB_BAL,2026,REG,14,2026-12-13,Sunday,13:00,TB,BAL,Home,outdoors,BAL00,M&T Bank Stadium
+2026_14_TEN_DET,2026,REG,14,2026-12-13,Sunday,13:00,TEN,DET,Home,dome,DET00,Ford Field
+2026_14_LAC_LV,2026,REG,14,2026-12-13,Sunday,16:05,LAC,LV,Home,dome,VEG00,Allegiant Stadium
+2026_14_KC_CIN,2026,REG,14,2026-12-13,Sunday,16:25,KC,CIN,Home,outdoors,CIN00,Paycor Stadium
+2026_14_LA_SF,2026,REG,14,2026-12-13,Sunday,16:25,LA,SF,Home,outdoors,SFO01,Levi's Stadium
+2026_14_NYG_SEA,2026,REG,14,2026-12-13,Sunday,16:25,NYG,SEA,Home,outdoors,SEA00,Lumen Field
+2026_14_BUF_GB,2026,REG,14,2026-12-13,Sunday,20:20,BUF,GB,Home,outdoors,GNB00,Lambeau Field
+2026_14_PIT_JAX,2026,REG,14,2026-12-14,Monday,20:15,PIT,JAX,Home,outdoors,JAX00,EverBank Stadium
+2026_15_SF_LAC,2026,REG,15,2026-12-17,Thursday,20:15,SF,LAC,Home,dome,LAX01,SoFi Stadium
+2026_15_SEA_PHI,2026,REG,15,2026-12-19,Saturday,17:00,SEA,PHI,Home,outdoors,PHI00,Lincoln Financial Field
+2026_15_CHI_BUF,2026,REG,15,2026-12-19,Saturday,20:20,CHI,BUF,Home,outdoors,BUF00,Highmark Stadium
+2026_15_ATL_WAS,2026,REG,15,2026-12-20,Sunday,13:00,ATL,WAS,Home,outdoors,WAS00,Northwest Stadium
+2026_15_BAL_PIT,2026,REG,15,2026-12-20,Sunday,13:00,BAL,PIT,Home,outdoors,PIT00,Acrisure Stadium
+2026_15_CIN_CAR,2026,REG,15,2026-12-20,Sunday,13:00,CIN,CAR,Home,outdoors,CAR00,Bank of America Stadium
+2026_15_CLE_NYG,2026,REG,15,2026-12-20,Sunday,13:00,CLE,NYG,Home,outdoors,NYC01,MetLife Stadium
+2026_15_IND_TEN,2026,REG,15,2026-12-20,Sunday,13:00,IND,TEN,Home,outdoors,NAS00,Nissan Stadium
+2026_15_JAX_HOU,2026,REG,15,2026-12-20,Sunday,13:00,JAX,HOU,Home,,HOU00,Reliant Stadium
+2026_15_MIA_GB,2026,REG,15,2026-12-20,Sunday,13:00,MIA,GB,Home,outdoors,GNB00,Lambeau Field
+2026_15_NO_TB,2026,REG,15,2026-12-20,Sunday,13:00,NO,TB,Home,outdoors,TAM00,Raymond James Stadium
+2026_15_NYJ_ARI,2026,REG,15,2026-12-20,Sunday,16:05,NYJ,ARI,Home,,PHO00,State Farm Stadium
+2026_15_DAL_LA,2026,REG,15,2026-12-20,Sunday,16:25,DAL,LA,Home,dome,LAX01,SoFi Stadium
+2026_15_DEN_LV,2026,REG,15,2026-12-20,Sunday,16:25,DEN,LV,Home,dome,VEG00,Allegiant Stadium
+2026_15_DET_MIN,2026,REG,15,2026-12-20,Sunday,20:20,DET,MIN,Home,dome,MIN01,U.S. Bank Stadium
+2026_15_NE_KC,2026,REG,15,2026-12-21,Monday,20:15,NE,KC,Home,outdoors,KAN00,GEHA Field at Arrowhead Stadium
+2026_16_HOU_PHI,2026,REG,16,2026-12-24,Thursday,20:15,HOU,PHI,Home,outdoors,PHI00,Lincoln Financial Field
+2026_16_GB_CHI,2026,REG,16,2026-12-25,Friday,13:00,GB,CHI,Home,outdoors,CHI98,Soldier Field
+2026_16_BUF_DEN,2026,REG,16,2026-12-25,Friday,16:30,BUF,DEN,Home,outdoors,DEN00,Empower Field at Mile High
+2026_16_LA_SEA,2026,REG,16,2026-12-25,Friday,20:15,LA,SEA,Home,outdoors,SEA00,Lumen Field
+2026_16_ARI_NO,2026,REG,16,2026-12-27,Sunday,13:00,ARI,NO,Home,dome,NOR00,Caesars Superdome
+2026_16_CAR_PIT,2026,REG,16,2026-12-27,Sunday,13:00,CAR,PIT,Home,outdoors,PIT00,Acrisure Stadium
+2026_16_CIN_IND,2026,REG,16,2026-12-27,Sunday,13:00,CIN,IND,Home,,IND00,Lucas Oil Stadium
+2026_16_CLE_BAL,2026,REG,16,2026-12-27,Sunday,13:00,CLE,BAL,Home,outdoors,BAL00,M&T Bank Stadium
+2026_16_LAC_MIA,2026,REG,16,2026-12-27,Sunday,13:00,LAC,MIA,Home,outdoors,MIA00,Hard Rock Stadium
+2026_16_NE_NYJ,2026,REG,16,2026-12-27,Sunday,13:00,NE,NYJ,Home,outdoors,NYC01,MetLife Stadium
+2026_16_TB_ATL,2026,REG,16,2026-12-27,Sunday,13:00,TB,ATL,Home,,ATL97,Mercedes-Benz Stadium
+2026_16_WAS_MIN,2026,REG,16,2026-12-27,Sunday,13:00,WAS,MIN,Home,dome,MIN01,U.S. Bank Stadium
+2026_16_TEN_LV,2026,REG,16,2026-12-27,Sunday,16:05,TEN,LV,Home,dome,VEG00,Allegiant Stadium
+2026_16_SF_KC,2026,REG,16,2026-12-27,Sunday,16:25,SF,KC,Home,outdoors,KAN00,GEHA Field at Arrowhead Stadium
+2026_16_JAX_DAL,2026,REG,16,2026-12-27,Sunday,20:20,JAX,DAL,Home,,DAL00,AT&T Stadium
+2026_16_NYG_DET,2026,REG,16,2026-12-28,Monday,20:15,NYG,DET,Home,dome,DET00,Ford Field
+2026_17_BAL_CIN,2026,REG,17,2026-12-31,Thursday,20:15,BAL,CIN,Home,outdoors,CIN00,Paycor Stadium
+2026_17_BUF_MIA,2026,REG,17,2027-01-03,Sunday,13:00,BUF,MIA,Home,outdoors,MIA00,Hard Rock Stadium
+2026_17_DEN_NE,2026,REG,17,2027-01-03,Sunday,13:00,DEN,NE,Home,outdoors,BOS00,Gillette Stadium
+2026_17_IND_CLE,2026,REG,17,2027-01-03,Sunday,13:00,IND,CLE,Home,outdoors,CLE00,Huntington Bank Field
+2026_17_KC_LAC,2026,REG,17,2027-01-03,Sunday,13:00,KC,LAC,Home,dome,LAX01,SoFi Stadium
+2026_17_LA_TB,2026,REG,17,2027-01-03,Sunday,13:00,LA,TB,Home,outdoors,TAM00,Raymond James Stadium
+2026_17_MIN_NYJ,2026,REG,17,2027-01-03,Sunday,13:00,MIN,NYJ,Home,outdoors,NYC01,MetLife Stadium
+2026_17_NO_ATL,2026,REG,17,2027-01-03,Sunday,13:00,NO,ATL,Home,,ATL97,Mercedes-Benz Stadium
+2026_17_NYG_DAL,2026,REG,17,2027-01-03,Sunday,13:00,NYG,DAL,Home,,DAL00,AT&T Stadium
+2026_17_PIT_TEN,2026,REG,17,2027-01-03,Sunday,13:00,PIT,TEN,Home,outdoors,NAS00,Nissan Stadium
+2026_17_SEA_CAR,2026,REG,17,2027-01-03,Sunday,13:00,SEA,CAR,Home,outdoors,CAR00,Bank of America Stadium
+2026_17_WAS_JAX,2026,REG,17,2027-01-03,Sunday,13:00,WAS,JAX,Home,outdoors,JAX00,EverBank Stadium
+2026_17_LV_ARI,2026,REG,17,2027-01-03,Sunday,16:05,LV,ARI,Home,,PHO00,State Farm Stadium
+2026_17_DET_CHI,2026,REG,17,2027-01-03,Sunday,16:25,DET,CHI,Home,outdoors,CHI98,Soldier Field
+2026_17_PHI_SF,2026,REG,17,2027-01-03,Sunday,20:20,PHI,SF,Home,outdoors,SFO01,Levi's Stadium
+2026_17_HOU_GB,2026,REG,17,2027-01-04,Monday,20:15,HOU,GB,Home,outdoors,GNB00,Lambeau Field
+2026_18_ATL_CAR,2026,REG,18,2027-01-10,Sunday,13:00,ATL,CAR,Home,outdoors,CAR00,Bank of America Stadium
+2026_18_CHI_MIN,2026,REG,18,2027-01-10,Sunday,13:00,CHI,MIN,Home,dome,MIN01,U.S. Bank Stadium
+2026_18_CLE_CIN,2026,REG,18,2027-01-10,Sunday,13:00,CLE,CIN,Home,outdoors,CIN00,Paycor Stadium
+2026_18_DAL_WAS,2026,REG,18,2027-01-10,Sunday,13:00,DAL,WAS,Home,outdoors,WAS00,Northwest Stadium
+2026_18_DET_GB,2026,REG,18,2027-01-10,Sunday,13:00,DET,GB,Home,outdoors,GNB00,Lambeau Field
+2026_18_JAX_IND,2026,REG,18,2027-01-10,Sunday,13:00,JAX,IND,Home,,IND00,Lucas Oil Stadium
+2026_18_LAC_DEN,2026,REG,18,2027-01-10,Sunday,13:00,LAC,DEN,Home,outdoors,DEN00,Empower Field at Mile High
+2026_18_LV_KC,2026,REG,18,2027-01-10,Sunday,13:00,LV,KC,Home,outdoors,KAN00,GEHA Field at Arrowhead Stadium
+2026_18_MIA_NE,2026,REG,18,2027-01-10,Sunday,13:00,MIA,NE,Home,outdoors,BOS00,Gillette Stadium
+2026_18_NYJ_BUF,2026,REG,18,2027-01-10,Sunday,13:00,NYJ,BUF,Home,outdoors,BUF00,Highmark Stadium
+2026_18_PHI_NYG,2026,REG,18,2027-01-10,Sunday,13:00,PHI,NYG,Home,outdoors,NYC01,MetLife Stadium
+2026_18_PIT_BAL,2026,REG,18,2027-01-10,Sunday,13:00,PIT,BAL,Home,outdoors,BAL00,M&T Bank Stadium
+2026_18_SEA_LA,2026,REG,18,2027-01-10,Sunday,13:00,SEA,LA,Home,dome,LAX01,SoFi Stadium
+2026_18_SF_ARI,2026,REG,18,2027-01-10,Sunday,13:00,SF,ARI,Home,,PHO00,State Farm Stadium
+2026_18_TB_NO,2026,REG,18,2027-01-10,Sunday,13:00,TB,NO,Home,dome,NOR00,Caesars Superdome
+2026_18_TEN_HOU,2026,REG,18,2027-01-10,Sunday,13:00,TEN,HOU,Home,,HOU00,Reliant Stadium

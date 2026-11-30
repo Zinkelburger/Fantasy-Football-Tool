@@ -1,7 +1,9 @@
 # 13 — Handcuffs are correctly-priced insurance: free to hold, but no edge
 
-**Confidence: Medium-High.** Simulated in two environments, n=1,440
-seasons each. The effect is a precise zero, not an imprecise maybe.
+**Confidence: Low.** Simulated in two environments (v2 and v3), n=1,440
+seasons each; the effect was a precise zero, but both environments are
+stale and not citable by the findings README's rule until rerun in v5
+(BACKLOG B18). Relabelled 2026-11-30; it was "Medium-High".
 
 Should you draft your starting RB's backup — his "handcuff" — as
 injury insurance? The insurance is real. It is also fairly priced, so

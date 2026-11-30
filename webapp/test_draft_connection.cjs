@@ -5,16 +5,19 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const { buildUserPrompt } = require('./app.js');
+const { buildCardPrompt } = require('./app.js');
 const extension = path.join(__dirname, '../chrome-extension');
 
 test('draft request carries season, league and evidence limitations', () => {
-  const prompt = buildUserPrompt(1, 'none', 'none', 'Be brief', 'notes', {
-    date: '2026-09-06', season: 2026, scoring: 'PPR', numTeams: 12,
-    slot: 4, nextPick: 4, lineup: '1 QB',
-  });
-  for (const text of ['pick 1', '2026 fantasy', 'PPR', 'League size: 12',
-    'next overall pick: 4', 'notes', 'not verified current facts']) {
+  // Ask AI now comments on the decision card (buildCardPrompt); the card
+  // carries the league shape, the prompt the season and the evidence caveats.
+  const card = { pick: 1, round: 1, onClock: true, follow: 24, top: 'A', topWhy: 'highest card score',
+    settings: { teams: 12, rounds: 16, slot: 1, scoring: 'PPR' }, runs: [],
+    rows: [{ n: 1, name: 'A', pos: 'RB', team: 'DET', boardRank: '1', vs: 'value 0 picks', lasts: { gone: true, at: 24 },
+      waitPts: 10, label: null, backup: null, teamChange: null, warnings: [], gates: [], reason: 'r' }] };
+  const prompt = buildCardPrompt(card, { season: 2026, custom: 'Be brief', notes: { A: 'notes' } });
+  for (const text of ['pick 1 ', '2026 fantasy', 'PPR', '12 teams', 'following pick is 24', 'notes',
+    'not verified facts', 'The user adds: Be brief']) {
     assert.ok(prompt.includes(text), text);
   }
   assert.ok(!prompt.includes('2025 fantasy'));
@@ -121,40 +124,9 @@ test('extension manifest connects ESPN and localhost without public hosting', ()
 
 const app = require('./app.js');
 
-test('draft request fixes the answer shape: own ranking, upside labels, several positions', () => {
-  const prompt = buildUserPrompt(30, '[a]', 'RB: RB1 X', 'Go young', 'notes', {
-    nextPick: 31, followingPick: 42, waitCosts: 'RB: about 100 points',
-    previous: '1. A (RB) 2. B (WR)', previousPick: 19, boardTail: '#40 C (WR1, DAL)',
-  });
-  for (const text of ['Upside play', 'Stable play', 'heading "Ranking"', 'at least three positions',
-    'never list four of one position in a row', 'context, not a filter',
-    'following pick after that: 42', '10 other teams pick in between',
-    'previous answer, at pick 19', '1. A (RB) 2. B (WR)', 'RB: about 100 points',
-    'Further down the board', '#40 C (WR1, DAL)', 'The user adds: Go young']) {
-    assert.ok(prompt.includes(text), text);
-  }
-  assert.ok(prompt.indexOf('How to answer') < prompt.indexOf('Player Notes'));
-});
-
-test('the Ask AI slate spreads across positions instead of running down the board', () => {
-  const mk = (pos, n) => Array.from({ length: n }, (_, i) => ({ name: `${pos}${i + 1}`, pos }));
-  // A board where the next fifteen names are all quarterbacks and tight ends.
-  const board = [...mk('QB', 8), ...mk('TE', 7), ...mk('RB', 10), ...mk('WR', 10), ...mk('K', 3)];
-  const slate = app.pickCandidates(board, {});
-  const count = pos => slate.filter(p => p.pos === pos).length;
-  assert.equal(slate.length, app.AI_SLATE_SIZE);
-  assert.deepEqual([count('QB'), count('TE'), count('RB'), count('WR'), count('K')], [3, 3, 6, 6, 0]);
-  assert.deepEqual(slate.map(p => p.name).slice(0, 4), ['QB1', 'QB2', 'QB3', 'TE1'], 'board order kept');
-  // Already starting a QB and a TE: one of each stays as a word of context,
-  // the room goes to the positions the user can still start.
-  const later = app.pickCandidates(board, { QB: 1, TE: 1 });
-  const c2 = pos => later.filter(p => p.pos === pos).length;
-  assert.deepEqual([c2('QB'), c2('TE'), c2('RB'), c2('WR')], [1, 1, 8, 8]);
-  // A thin late board simply returns what is there, kickers excluded.
-  assert.deepEqual(app.pickCandidates([...mk('RB', 2), ...mk('K', 2)], {}).map(p => p.name), ['RB1', 'RB2']);
-});
-
-test('the final Ranking list is carried from one answer to the next', () => {
+// The parsed Ranking feeds the cross-state carry-forward (advicePrevious /
+// adviceAfter, tested in test_decision_card.cjs).
+test('the final Ranking list is parsed from an answer', () => {
   const answer = '## Walkthrough\n1. **A** (RB) — Upside play\n2. **B** (WR)\n\n' +
     'Some prose.\n\n## Ranking\n1. **Bijan Robinson** (RB) — Stable, clean workload\n' +
     '2. Puka Nacua (WR) — Balanced\n\n3) `Josh Allen` (QB) — Stable\n';
@@ -173,4 +145,20 @@ test('prompts saved by the old page upgrade to the new defaults; edited ones sta
   assert.equal(stale.systemPrompt, d.systemPrompt);
   assert.equal(stale.userPrompt, 'my own words');
   assert.ok(!d.userPrompt.includes('I NEED THE LIST'), 'the list demand now lives in the fixed contract');
+});
+
+test('ESPN room snapshot helper strips scripts and does not run without a window', () => {
+  const context = vm.createContext({
+    document: { body: {}, querySelectorAll: () => [], querySelector: () => null },
+    console: { log() {}, warn() {} }, setTimeout, clearTimeout,
+    MutationObserver: class { observe() {} }, sendDataToServer: () => {},
+  });
+  vm.runInContext(fs.readFileSync(path.join(extension, 'espn-draft.js'), 'utf8'), context);
+  assert.equal(typeof context.ffdaSnapshotHtml, 'function');
+  assert.equal(context.window, undefined, 'no window in the test context: the console helper is not installed');
+  const removed = [];
+  const root = { cloneNode: () => ({ outerHTML: '<html><body>room</body></html>',
+    querySelectorAll: sel => (assert.match(sel, /script/), [{ remove: () => removed.push(1) }, { remove: () => removed.push(1) }]) }) };
+  assert.equal(context.ffdaSnapshotHtml(root), '<!doctype html>\n<html><body>room</body></html>');
+  assert.equal(removed.length, 2);
 });

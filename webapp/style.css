@@ -20,6 +20,16 @@
   --pos-te: #d9873c;
   --pos-k:  #9a7bd0;
   --pos-dst: #8a9a5b;
+  /* Research-mark chips: the fade/buy pair is the only colour they carry.
+     Opaque fills so the text holds 4.5:1 on any row tint, selected included. */
+  --fade-fg: #ff8a80;
+  --fade-bg: #3a2626;
+  --buy-fg: #56d364;
+  --buy-bg: #1f3324;
+  --ctx-fg: #b4b4c0;
+  --ctx-bg: #2e2e36;
+  --warn-fg: #e3b341;
+  --warn-bg: #2a2618;
   font-size: 15px;
   /* Native scrollbars in dark tone. A white scrollbar down the middle of the
      page is a brighter vertical line than the panel divider next to it, which
@@ -85,16 +95,33 @@ button {
   cursor: pointer;
 }
 button:hover { border-color: var(--accent); }
-button.danger { color: var(--red); }
+/* #f85149 on the button grey measured 3.7:1; this keeps the red, at 5:1. */
+button.danger { color: #ff7b72; }
+button:focus-visible, [tabindex]:focus-visible, select:focus-visible, input:focus-visible,
+textarea:focus-visible, a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+::placeholder { color: var(--fg-dim); opacity: 1; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
 button:disabled { opacity: 0.5; cursor: default; }
 
-#pick-counter { color: var(--fg-dim); font-size: 0.85rem; }
+/* Width reserved for the longest usual text, so the header doesn't reflow
+   when the first pick arrives (measured layout shift 0.166 before). */
+#pick-counter { color: var(--fg-dim); font-size: 0.85rem; min-width: 15.5em; text-align: right; }
+#pick-counter.count-warn { color: var(--warn-fg); font-weight: 600; }
 /* Your turn is the one moment in the draft you must not miss */
 #pick-counter.your-turn { color: var(--pink); font-weight: 700; }
 
-#ext-status { font-size: 0.8rem; padding: 0.15rem 0.5rem; border-radius: 10px; }
+#ext-status { font-size: 0.8rem; padding: 0.15rem 0.5rem; border-radius: 10px;
+  min-width: 19.5em; text-align: center; white-space: nowrap; }
 .ext-off { background: #3a2a2a; color: #d99; }
 .ext-on  { background: #24402a; color: #8fd99a; }
+/* Connected but silent during a live draft: not green any more. */
+.ext-warn { background: #3a3220; color: var(--warn-fg); }
 
 main {
   flex: 1;
@@ -108,6 +135,16 @@ main {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  /* The board table adapts to the panel's width (the divider moves it),
+     not the window's. */
+  container-type: inline-size;
+}
+/* Under ~540px of panel the note preview had shrunk to a few letters
+   ("Draft hi…") — less use than the room it took. It goes, so every other
+   column, Rating included, fits without sideways scrolling; the note is
+   one click away. */
+@container (max-width: 540px) {
+  #player-table .note-col, #player-table td.note-cell { display: none; }
 }
 
 /* Two unrelated things live either side of this line — the player list and
@@ -159,14 +196,18 @@ body.dragging { cursor: col-resize; user-select: none; }
 
 #pos-filters { display: flex; gap: 0.25rem; }
 #pos-filters button { padding: 0.2rem 0.55rem; font-size: 0.85rem; }
-#pos-filters button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+/* White on the accent blue measured 3.2:1; a deeper fill of the same blue
+   carries the white text at 4.8:1. */
+#pos-filters button.active { background: #2f6fd6; border-color: #2f6fd6; color: #fff; }
 #pos-filters button.backups { border-color: var(--green); color: var(--green); }
-#pos-filters button.backups.active { background: var(--green); color: #fff; }
+#pos-filters button.backups.active { background: #1f6f2e; border-color: #1f6f2e; color: #fff; }
 
 #search-box { flex: 1; min-width: 130px; }
 .chk { color: var(--fg-dim); font-size: 0.85rem; white-space: nowrap; }
 #player-count { color: var(--fg-dim); font-size: 0.85rem; white-space: nowrap; }
 
+#rank-data-stamp { padding: 4px 12px; font-size: 12px; color: var(--fg-dim); }
+#rank-data-stamp.stamp-warn { color: var(--warn-fg); }
 #table-wrap { flex: 1; overflow: auto; }
 
 #player-table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
@@ -174,7 +215,7 @@ body.dragging { cursor: col-resize; user-select: none; }
   position: sticky; top: 0;
   background: var(--bg-panel);
   text-align: left;
-  padding: 0.35rem 0.5rem;
+  padding: 0.35rem 0.4rem;
   border-bottom: 1px solid var(--border);
   white-space: nowrap;
   z-index: 1;
@@ -189,19 +230,20 @@ body.dragging { cursor: col-resize; user-select: none; }
   font-weight: 400;
   font-size: 0.78rem;
   color: var(--fg-dim);
-  opacity: 0.75;
   text-align: right;
 }
 
 /* Site-rank delta vs board rank — deliberately quiet, it's context not alarm */
 .rk-diff { font-size: 0.78em; color: var(--fg-dim); }
-#player-table td { padding: 0.28rem 0.5rem; white-space: nowrap; }
+#player-table td { padding: 0.28rem 0.4rem; white-space: nowrap; }
 #player-table tbody tr:nth-child(odd) { background: var(--bg-row-alt); }
 #player-table tbody tr:hover { background: var(--bg-hover); }
 
 #player-table tbody tr.selected,
 #player-table tbody tr.selected:hover { background: #2c3a58; }
 #player-table tbody tr.selected td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+#player-table tbody tr.selected td.note-cell,
+#player-table tbody tr.selected .rk-diff { color: #b8b8c4; }
 
 td.rank-override { color: var(--accent); font-weight: 600; }
 
@@ -219,7 +261,7 @@ tr.picked td.row-actions { text-decoration: none; }
 td.player-name { font-weight: 500; }
 /* Fixed-width flag slot so cycling ✅/❌ or joining the team never reflows
    the row (wide enough for both: ✅ ★) */
-.name-flags { display: inline-block; width: 3em; margin-left: 0.3em; text-decoration: none; }
+.name-flags { display: inline-block; width: 2.4em; margin-left: 0.3em; text-decoration: none; }
 .flag-star { color: var(--yellow); }
 /* Round guide: one muted line of findings advice for the current
    round; "all rounds" opens the full dialog. Model marks off hides it. */
@@ -239,20 +281,47 @@ td.player-name { font-weight: 500; }
 #guide-body a { color: var(--accent); text-decoration: none; }
 #guide-body a:hover { text-decoration: underline; }
 
-/* Findings box in the note pane: one row per rule, each named in plain
-   words ("Buy · TD regression") and linked to its write-up. No color
-   coding — buy/fade is written out, so green vs red would only be a
-   second, harder-to-read copy of the same word. The "Model marks"
-   toolbar checkbox hides all of it. */
-#note-findings { margin: 0.5em 0 0.7em; padding: 0.45em 0.7em;
-  background: var(--bg-row); border-left: 3px solid var(--border);
-  border-radius: 4px; }
-#note-findings .fm-row { margin: 0.3em 0; color: var(--fg-dim);
-  font-size: 0.92em; }
-#note-findings .fm-chip { color: var(--fg); white-space: nowrap;
-  font-weight: 600; text-decoration: none; }
-#note-findings .fm-chip:hover { text-decoration: underline; }
-td.note-cell { color: var(--fg-dim); max-width: 230px; overflow: hidden; text-overflow: ellipsis; }
+/* This season's Reddit gems for the player in the note pane: date, the
+   claim in words, a link to the source. Neutral: a gem is a single sourced
+   claim, not a verdict. */
+#note-findings { margin: 0.5em 0 0.7em; display: flex; flex-direction: column; gap: 0.25em; }
+#note-findings .gem-head { margin: 0; font-size: 0.85em; font-weight: 600; color: var(--fg); }
+#note-findings .gem-row { margin: 0; padding: 0.3em 0.6em; color: var(--fg-dim);
+  font-size: 0.92em; background: var(--bg-row); border-radius: 4px; }
+#note-findings .gem-date { color: var(--fg); font-weight: 600; white-space: nowrap; }
+/* The note preview takes whatever width is left and truncates — so the
+   table fits its panel and the Rating column is never scrolled off (it was
+   at 1440 and 1280 wide). max-width: 0 + width: 100% is what lets a nowrap
+   cell shrink below its content. */
+td.note-cell { color: var(--fg-dim); max-width: 0; width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@media (min-width: 1700px) { td.note-cell { max-width: 320px; } }
+/* Unranked: labelled, not a bare dash. */
+.no-adp { color: var(--ctx-fg); font-size: 0.82em; white-space: nowrap; }
+td.rank-cell.no-adp { font-size: 0.78rem; }
+/* Row reasons in words under the name (no ADP, team changed, backs up your
+   RB). They wrap so a row with several makes it taller, not the table wider. */
+.row-chips {
+  display: flex; flex-wrap: wrap; gap: 0.2rem 0.25rem;
+  margin-top: 0.12rem; white-space: normal; text-decoration: none;
+}
+.row-chips.inline { display: inline-flex; vertical-align: 0.05em; margin: 0 0 0 0.3rem; }
+.rtag {
+  display: inline-block;
+  padding: 0 0.35em;
+  border-radius: 3px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+/* Why the row is tinted — same hue as the tint, in text. */
+.rtag { font-weight: 500; background: var(--ctx-bg); }
+.rtag.tag-cuff { color: var(--buy-fg); background: var(--buy-bg); }
+.rtag.tag-gone { color: #e8a562; background: #3a2c1e; }
+/* Facts about the price and the team, not verdicts: neutral. */
+.rtag.tag-noadp, .rtag.tag-team, .rtag.tag-fills { color: var(--ctx-fg); }
+.rtag.tag-fills { color: var(--fg); }
+
 
 td.row-actions { text-align: right; }
 .row-actions button {
@@ -271,7 +340,6 @@ td.row-actions { text-align: right; }
   background: none;
   border-color: transparent;
   color: var(--fg-dim);
-  opacity: 0.7;
   font-size: 0.95rem;   /* the ring is a small glyph; it has to stay legible */
   line-height: 1;
 }
@@ -341,7 +409,10 @@ td.row-actions { text-align: right; }
 .mark-love, .mark-hate { font-size: 0.85em; }
 
 /* Row inserted where your next pick lands (snake math from the Draft Board) */
-tr.next-pick-marker td {
+/* #player-table in the selector: the table's own nowrap rule is an id rule,
+   and the banner must wrap rather than widen the table past its panel. */
+#player-table tr.next-pick-marker td {
+  white-space: normal;
   background: rgba(232, 93, 158, 0.14);
   color: var(--pink);
   font-size: 0.8rem;
@@ -354,7 +425,7 @@ tr.next-pick-marker td {
 }
 /* Waiting is a hint; your actual turn is an alert. Solid fill, dark text,
    bigger than the rows around it — impossible to scroll past. */
-tr.next-pick-marker.on-clock td {
+#player-table tr.next-pick-marker.on-clock td {
   background: var(--pink);
   color: #16161a;
   font-size: 0.98rem;
@@ -366,7 +437,16 @@ tr.next-pick-marker.on-clock td {
 #player-table tbody tr.pred-gone { background: rgba(217, 135, 60, 0.10); }
 #player-table tbody tr.pred-gone td:first-child { box-shadow: inset 3px 0 0 var(--orange); }
 #player-table tbody tr.pred-gone:hover { background: rgba(217, 135, 60, 0.18); }
-#player-table tbody tr.pred-gone.selected { background: #2c3a58; }
+/* Selected keeps the tint (it used to turn plain blue and hide why the row
+   mattered); selection shows as accent lines above and below instead. */
+#player-table tbody tr.pred-gone.selected { background: rgba(217, 135, 60, 0.22); }
+#player-table tbody tr.pred-gone.selected td,
+#player-table tbody tr.handcuff.selected td {
+  box-shadow: inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent);
+}
+#player-table tbody tr.pred-gone.selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--orange), inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent);
+}
 
 /* The handcuff to a running back you already own.
    This gets a row treatment when findings marks deliberately do not,
@@ -384,8 +464,11 @@ tr.next-pick-marker.on-clock td {
 }
 #player-table tbody tr.handcuff.pred-gone { background: rgba(217, 135, 60, 0.10); }
 #player-table tbody tr.handcuff.pred-gone:hover { background: rgba(217, 135, 60, 0.18); }
-#player-table tbody tr.handcuff.selected,
-#player-table tbody tr.handcuff.pred-gone.selected { background: #2c3a58; }
+#player-table tbody tr.handcuff.selected { background: rgba(63, 185, 80, 0.2); }
+#player-table tbody tr.handcuff.pred-gone.selected { background: rgba(217, 135, 60, 0.22); }
+#player-table tbody tr.handcuff.selected td:first-child {
+  box-shadow: inset 3px 0 0 var(--green), inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent);
+}
 
 #tabbed-panel {
   flex: 3;
@@ -402,32 +485,36 @@ tr.next-pick-marker.on-clock td {
   border-bottom: 1px solid var(--border);
 }
 #tab-strip { display: flex; flex: 1; min-width: 0; overflow-x: auto; }
+/* A tab and (for notes) its close button sit side by side in one wrap. */
+.tab-wrap { display: flex; align-items: center; border-right: 1px solid var(--border); flex: none; }
+.tab-wrap.active { background: var(--bg); }
 .tab {
   display: flex;
   align-items: center;
   gap: 0.4rem;
   border: none;
   border-radius: 0;
-  border-right: 1px solid var(--border);
   background: transparent;
   color: var(--fg-dim);
   padding: 0.35rem 0.6rem;
   font-size: 0.85rem;
   white-space: nowrap;
 }
-.tab.active { background: var(--bg); color: var(--fg); font-weight: 600; }
+.tab.active { color: var(--fg); font-weight: 600; }
 .tab .tab-label { max-width: 9em; overflow: hidden; text-overflow: ellipsis; }
 /* Generous hitbox — a mid-draft click target must not need aim. The
    negative margins keep the tab itself the same height. */
-.tab .tab-x {
+.tab-x {
   color: var(--fg-dim);
+  background: none;
+  border: none;
   padding: 0.25rem 0.45rem;
-  margin: -0.25rem -0.35rem -0.25rem -0.1rem;
+  margin: 0 0.15rem 0 -0.35rem;
   font-size: 1rem;
   line-height: 1;
   border-radius: 3px;
 }
-.tab .tab-x:hover { color: var(--red); background: var(--bg-hover); }
+.tab-x:hover { color: #ff7b72; background: var(--bg-hover); }
 #ai-status { padding: 0 0.6rem; font-size: 0.8rem; color: var(--fg-dim); white-space: nowrap; }
 
 #note-view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
@@ -442,6 +529,8 @@ tr.next-pick-marker.on-clock td {
 }
 #note-toolbar button { padding: 0.1rem 0.5rem; font-size: 0.85rem; }
 #note-body { flex: 1; overflow: auto; padding: 0.7rem 1rem; }
+#note-room { margin: 0.5rem 1rem 0; }
+#note-findings { padding: 0 1rem; }
 #team-panel {
   flex: 2;
   display: flex;
@@ -569,12 +658,103 @@ tr.next-pick-marker.on-clock td {
 footer {
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
   padding: 0.25rem 0.8rem;
   background: var(--bg-panel);
   border-top: 1px solid var(--border);
   color: var(--fg-dim);
   font-size: 0.8rem;
 }
+
+footer .footer-right { display: flex; align-items: center; gap: 0.5rem; flex: none; }
+footer .footer-right button { padding: 0 0.5rem; font-size: 0.76rem; }
+
+/* ---------- the decision card (top of the right panel) ----------
+   A data table like the board: neutral surface, colour only where the data
+   means something (position chips, fade/buy marks, reach, predicted gone).
+   On your turn it is open and gets the same pink "your turn" rule the pick
+   counter uses; otherwise it is a one-line preview you can open. */
+#decision-card {
+  position: relative;
+  flex: 0 1 auto;
+  max-height: 62%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+}
+#decision-card[hidden] { display: none; }
+#decision-card.dc-on-clock { box-shadow: inset 0 2px 0 var(--pink); }
+#decision-card:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+#decision-card.dc-collapsed .dc-scroll { display: none; }
+#dc-toggle { position: absolute; top: 0.3rem; right: 0.5rem; padding: 0.05rem 0.55rem; font-size: 0.76rem; }
+#dc-body { display: flex; flex-direction: column; min-height: 0; flex: 1 1 auto; }
+.dc-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.7rem;
+  padding: 0.4rem 5.5rem 0.35rem 0.7rem; font-size: 0.86rem; line-height: 1.35;
+}
+.dc-on-clock .dc-head #dc-title { color: var(--pink); }
+.dc-topline { color: var(--fg-dim); }
+.dc-topline b { color: var(--fg); }
+.dc-order { color: var(--fg-dim); font-size: 0.8rem; flex-basis: 100%; }
+.dc-open { color: var(--fg); font-size: 0.8rem; }
+.dc-open-forced { font-weight: 600; }
+.dc-runs { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+.dc-run { font-size: 0.74rem; padding: 0 0.4em; border: 1px solid var(--border); border-radius: 3px; color: var(--ctx-fg); }
+.dc-scroll { overflow: auto; min-height: 0; flex: 1 1 auto; border-top: 1px solid var(--border); }
+.dc-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.dc-table th {
+  position: sticky; top: 0; z-index: 1; background: var(--bg-panel);
+  color: var(--fg-dim); font-weight: 600; font-size: 0.74rem; text-align: right;
+  padding: 0.22rem 0.45rem; border-bottom: 1px solid var(--border); white-space: nowrap;
+}
+.dc-table th:nth-child(-n+2) { text-align: left; }
+.dc-table td { padding: 0.3rem 0.45rem; border-bottom: 1px solid var(--border); vertical-align: top; background: var(--bg); }
+.dc-table tbody tr { cursor: pointer; }
+.dc-table tbody tr:hover td { background: var(--bg-hover); }
+.dc-table tr.dc-top td { background: #232a38; }
+.dc-table tr.dc-top:hover td { background: #2a3244; }
+.dc-table tr.dc-sel td { box-shadow: inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent); }
+.dc-n { color: var(--fg-dim); width: 1.4em; font-variant-numeric: tabular-nums; }
+.dc-num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dc-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.35rem; }
+.dc-line .pos-chip { min-width: 2.4em; }
+.dc-name { font-weight: 600; }
+.dc-label {
+  font-size: 0.72rem; padding: 0 0.35em; border-radius: 3px;
+  border: 1px solid var(--border); color: var(--ctx-fg); text-transform: lowercase;
+}
+.dc-sub { font-size: 0.74rem; color: var(--fg-dim); }
+.dc-why { font-size: 0.76rem; line-height: 1.35; margin-top: 0.12rem; }
+.dc-gate { font-size: 0.74rem; margin-top: 0.1rem; }
+.dc-warn { font-size: 0.78rem; color: var(--warn-fg); margin-top: 0.12rem; font-weight: 600; }
+.dc-rules { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.78rem; }
+.dc-conf-inline { color: var(--warn-fg); }
+.dc-reach { color: var(--warn-fg); }
+.dc-gone { color: #e8a562; }
+.dc-forced td { background: #262434; }
+.dc-next, .dc-foot { padding: 0.3rem 0.7rem; font-size: 0.8rem; }
+.dc-next ol { margin: 0.25rem 0 0.2rem; padding-left: 1.6rem; }
+.dc-next li { margin: 0.1rem 0; }
+.dc-foot p { margin: 0.25rem 0; font-size: 0.76rem; line-height: 1.4; }
+.dc-empty { margin: 0; padding: 0.45rem 0.7rem; font-size: 0.85rem; }
+#dc-check-box:empty { display: none; }
+#dc-check-box { flex: none; max-height: 40%; overflow: auto; border-top: 1px solid var(--border); }
+.dc-check { position: relative; padding: 0.4rem 2rem 0.4rem 0.7rem; font-size: 0.8rem; line-height: 1.4; background: var(--bg); }
+.dc-check.dc-clean { box-shadow: inset 0 1px 0 var(--green); }
+.dc-check ul { margin: 0.2rem 0 0.15rem; padding-left: 1.1rem; }
+.dc-check li.ck-warn { color: var(--warn-fg); }
+.dc-check li.ck-ok { color: var(--buy-fg); }
+.dc-check-note { font-size: 0.74rem; }
+.dc-check-x { position: absolute; top: 0.3rem; right: 0.4rem; padding: 0 0.4rem; font-size: 0.9rem; line-height: 1.2; }
+#dc-mini { display: none !important; }
+.ai-stamp { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.6rem; padding-bottom: 0.4rem;
+  margin-bottom: 0.4rem; border-bottom: 1px solid var(--border); font-size: 0.8rem; color: var(--fg-dim); }
+.ai-stamp b { color: var(--fg); font-weight: 600; }
+.ai-stamp button { padding: 0 0.5rem; font-size: 0.76rem; }
+.ai-off { color: var(--warn-fg); }
 
 /* Markdown rendering */
 .md-body { line-height: 1.45; }
@@ -665,7 +845,11 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 .btn-row { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.3rem 0; }
 
 /* ---------- Draft Board tab ---------- */
-#board-view { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+/* The tab scrolls as a whole when the outlook is tall, and the grid keeps
+   at least a few rounds of its own scroll strip. Without this the grid
+   collapsed to 0-11px at 1280x720 and 1440x900 and the outlook legend was
+   drawn over Your Team. */
+#board-view { flex: 1; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; }
 #board-view[hidden] { display: none; }
 #board-toolbar {
   display: flex;
@@ -708,10 +892,15 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 #board-config-summary { flex: 1; }
 #btn-predict { border-color: var(--orange); }
 #board-outlook {
+  flex: none;
   padding: 0.35rem 0.7rem;
   border-bottom: 1px solid var(--border);
   font-size: 0.9rem;
 }
+#board-outlook .ol-table-wrap { overflow-x: auto; }
+#board-outlook .ol-warn { color: var(--warn-fg); font-weight: 600; }
+#board-outlook .ol-fix { margin-left: 0.5rem; padding: 0.1rem 0.6rem; font-size: 0.85rem; }
+.ol-alt { white-space: nowrap; }
 #board-outlook table { border-collapse: collapse; width: 100%; }
 /* Roomy rows: this block is read mid-draft with a clock running, so the four
    position lines need to separate at a glance rather than pack tight. */
@@ -740,7 +929,6 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 #board-outlook .ol-adp {
   font-size: 0.8em;
   color: var(--fg-dim);
-  opacity: 0.75;
   font-variant-numeric: tabular-nums;
 }
 #board-outlook .ol-cost { font-weight: 700; text-align: right; }
@@ -750,21 +938,21 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
   font-weight: 400;
   font-size: 0.8em;
   color: var(--fg-dim);
-  opacity: 0.8;
 }
 #board-outlook .ol-free { font-weight: 400; color: var(--fg-dim); }
 /* "Your starters at this position are done" — the reason a bigger number on
    this row still lost to the suggested pick */
-#board-outlook .ol-bench { color: var(--orange); opacity: 0.9; }
+#board-outlook .ol-bench { color: var(--orange); }
 #board-outlook .ol-status { padding-bottom: 0.5rem; }
 #board-outlook .ol-legend {
-  margin-top: 0.55rem;
-  padding-top: 0.5rem;
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
   border-top: 1px solid var(--border);
   font-size: 0.8rem;
   line-height: 1.5;
   white-space: normal;
 }
+#board-outlook .ol-legend summary { cursor: pointer; }
 /* Answer on top in full size, reasoning under it in a quieter line — the
    name is what you act on, the arithmetic is what you check afterwards. */
 .ol-suggest {
@@ -778,7 +966,7 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 .ol-suggest-why { margin-top: 0.2rem; font-size: 0.87em; color: var(--fg-dim); }
 .ol-suggest-why b { color: var(--fg); font-weight: 600; }
 .ol-suggest b { color: var(--accent); }
-#board-grid-wrap { flex: 1; overflow: auto; }
+#board-grid-wrap { flex: 1 0 16rem; overflow: auto; }
 /* 12 columns x 15 rounds, sized to the panel: columns stretch to fill the
    width, and each cell reads pick / name / position like a real draft board. */
 #board-grid { display: grid; gap: 2px; padding: 0.4rem; }
@@ -810,6 +998,8 @@ dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
 }
 .bd-head .bd-has > * { display: block; font-weight: 600; }
 .need-bad { color: var(--red); font-weight: 700; }
+.bd-head .bd-need { margin-top: 0.15rem; font-size: 0.8em; line-height: 1.2; }
+.bd-head .bd-need > * { display: block; color: #ff7b72; }
 button.bd-head { border: 1px solid transparent; cursor: pointer; }
 button.bd-head:hover { border-color: var(--accent); }
 .bd-head.your-col { outline: 1px solid var(--pink); }
@@ -839,12 +1029,12 @@ button.bd-head:hover { border-color: var(--accent); }
 }
 /* Empty slots are a dim pick number, centered — they should read as
    whitespace, not as content competing with the picks that exist. */
+/* Was opacity 0.5 (1.8:1); the dim colour alone keeps them quiet at 5.4:1. */
 .bd-cell.empty {
   align-items: center;
   color: var(--fg-dim);
-  opacity: 0.5;
 }
-.bd-cell .bd-pick { font-size: 0.82em; opacity: 0.7; }
+.bd-cell .bd-pick { font-size: 0.82em; }
 .bd-cell .bd-meta {
   font-size: 0.82em;
   opacity: 0.75;
@@ -863,7 +1053,8 @@ button.bd-head:hover { border-color: var(--accent); }
 }
 /* Real picks keep their position color — the board should look like a board.
    They're only slightly muted so predictions still read as the live edge. */
-.bd-cell.done { opacity: 0.82; }
+/* Full-strength fills: the old 0.82 cell opacity on top of a 0.75 label
+   put pick numbers at 2.8-3.6:1. Predictions say "sim" in words instead. */
 .bd-cell.done.pos-QB, .bd-cell.pred.pos-QB { background: var(--pos-qb); color: #16161a; }
 .bd-cell.done.pos-RB, .bd-cell.pred.pos-RB { background: var(--pos-rb); color: #16161a; }
 .bd-cell.done.pos-WR, .bd-cell.pred.pos-WR { background: var(--pos-wr); color: #16161a; }
@@ -871,15 +1062,16 @@ button.bd-head:hover { border-color: var(--accent); }
 .bd-cell.done.pos-K, .bd-cell.pred.pos-K { background: var(--pos-k); color: #16161a; }
 .bd-cell.done.pos-DST, .bd-cell.pred.pos-DST { background: var(--pos-dst); color: #16161a; }
 .bd-cell.done.pos-UNK, .bd-cell.pred.pos-UNK { background: var(--bg-hover); color: var(--fg); }
-.bd-cell.done .bd-pick, .bd-cell.pred .bd-pick { color: inherit; opacity: 0.75; }
+.bd-cell.done .bd-pick, .bd-cell.pred .bd-pick { color: inherit; }
 /* Simulated picks: full color but dashed orange border marks them as guesses */
-.bd-cell.pred { border: 1px dashed var(--orange); opacity: 0.9; }
+.bd-cell.pred { border: 1px dashed var(--orange); }
 .bd-cell.your-col { box-shadow: inset 0 0 0 1px rgba(232, 93, 158, 0.35); }
 .bd-cell.next-your {
   box-shadow: inset 0 0 0 2px var(--pink);
   background: rgba(232, 93, 158, 0.16);
 }
-.bd-cell.next-your .bd-pick { color: var(--pink); font-weight: 700; }
+/* A lighter pink than the outline: the label sits on the pink tint. */
+.bd-cell.next-your .bd-pick { color: #f28bbd; font-weight: 700; }
 /* Same alert, on the board itself. Beats the .empty rule's dimming — this is
    the one empty cell that must not recede. */
 .bd-cell.next-your.on-clock {
@@ -888,7 +1080,7 @@ button.bd-head:hover { border-color: var(--accent); }
   color: #16161a;
   opacity: 1;
 }
-.bd-cell.next-your.on-clock .bd-pick { color: #16161a; opacity: 0.8; }
+.bd-cell.next-your.on-clock .bd-pick { color: #16161a; }
 .bd-cell .bd-clock {
   font-weight: 800;
   font-size: 0.8em;
@@ -952,6 +1144,49 @@ kbd {
   margin-top: 0.15rem;
 }
 .hint { color: var(--fg-dim); font-size: 0.78rem; margin: 0.2rem 0 0.5rem; }
+.draft-setup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0 0.8rem; }
+#settings-form .draft-setup-grid select, #settings-form .draft-setup-grid input { display: block; width: 100%; margin-top: 0.15rem; }
+
+/* ---------- alerts and the setup card (above the board) ---------- */
+#draft-alerts { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.4rem 0.6rem 0; }
+#draft-alerts[hidden] { display: none; }
+.alert {
+  padding: 0.35rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.alert button { margin-left: 0.4rem; padding: 0.05rem 0.55rem; font-size: 0.82rem; }
+.alert-warn { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid #4a4020; }
+.alert-bad { background: #2e1f1f; color: var(--fade-fg); border: 1px solid #5a2e2e; }
+/* Information, not a warning: your pick differed from the card; the log is ready. */
+.alert-note { background: var(--bg-panel); color: var(--fg); border: 1px solid var(--border); }
+.setup-rows > div.setup-off dd { color: var(--warn-fg); }
+.setup-league { font-weight: 400; color: var(--warn-fg); }
+.setup-rows .muted { font-weight: 400; }
+.setup-src { margin: 0.1rem 0 0.25rem; font-size: 0.78rem; }
+.setup-card {
+  padding: 0.45rem 0.6rem 0.3rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-panel);
+  font-size: 0.85rem;
+}
+.setup-rows { display: flex; flex-wrap: wrap; gap: 0.15rem 1rem; margin: 0.3rem 0 0.15rem; }
+.setup-rows > div { display: flex; gap: 0.35rem; }
+.setup-rows dt { color: var(--fg-dim); }
+.setup-rows dd { margin: 0; font-weight: 600; }
+.setup-card .btn-row button { padding: 0.15rem 0.65rem; font-size: 0.85rem; }
+
+/* Status line action (Undo after P) */
+.status-action { margin-left: 0.4rem; padding: 0 0.5rem; font-size: 0.78rem; }
+
+/* Which-draft prompt */
+#guard-dialog { width: min(560px, 92vw); }
+#guard-dialog .dialog-head { line-height: 1.35; }
+.guard-body { padding: 0.6rem 0.9rem 0.8rem; font-size: 0.92rem; }
+.guard-body p { margin: 0.3rem 0 0.6rem; }
+.guard-actions { margin-top: 0.8rem; }
 .dialog-actions { display: flex; justify-content: space-between; gap: 0.6rem; }
 
 /* ==================== narrow screens ====================
@@ -1053,7 +1288,9 @@ kbd {
      and with no extension, manual mode is the only way to run a draft on a
      phone, so its Reset button stays. The scoring select's own options read
      STD / PPR, so the label beside it can go. */
-  #ext-status { display: none; }
+  /* Shown, compact: on a phone it is how you know picks stopped syncing. */
+  #ext-status { min-width: 0; font-size: 0.72rem; padding: 0.1rem 0.4rem; }
+  #pick-counter { min-width: 0; }
   .fmt-label { font-size: 0; }
   .fmt-label select { font-size: 0.85rem; }
   header button { padding: 0.35rem 0.6rem; }
@@ -1066,6 +1303,9 @@ kbd {
   #player-table { font-size: 0.88rem; }
   #player-table th, #player-table td { padding-left: 0.35rem; padding-right: 0.35rem; }
   #player-table td { padding-top: 0.42rem; padding-bottom: 0.42rem; }
+  /* Long names wrap here rather than pushing Rating off the screen. */
+  #player-table td.player-name { white-space: normal; }
+  #player-table td.rank-cell.no-adp { font-size: 0.7rem; white-space: normal; line-height: 1.1; }
   /* Desktop reserves a fixed 4em so cycling a marker never reflows the row.
      On a phone that's an eighth of the screen held empty for a glyph. */
   .name-flags { width: auto; min-width: 0.9em; }
@@ -1111,13 +1351,40 @@ kbd {
     background: var(--bg);
   }
   .bd-corner { z-index: 3; }
-  /* Five nowrap columns of projections; let it scroll rather than squash. */
-  #board-outlook { overflow-x: auto; }
+  /* Names wrap inside their cells so "Cost of waiting" stays on screen
+     (it was clipped off the right edge at 390px). */
+  #board-outlook td { white-space: normal; padding-right: 0.5rem; }
+  #board-outlook th { white-space: normal; padding-right: 0.5rem; }
+  #board-outlook .ol-cost { white-space: nowrap; }
+  .ol-alt { white-space: normal; }
   #board-toolbar { gap: 0.5rem; padding: 0.4rem 0.5rem; }
   /* Squeezed into a flex column beside two buttons this sentence wraps to
      four lines. Its own row costs less height than sharing one. */
   #board-config-summary { flex: 1 0 100%; }
   #bot-config { width: min(20rem, calc(100vw - 1.6rem)); }
+
+  /* ---- decision card ----
+     The full card heads the Note view; the player view carries its answer
+     in one line (#dc-mini) so it is on screen without a tap. */
+  #dc-mini:not([hidden]) {
+    display: block !important; padding: 0.4rem 0.55rem; font-size: 0.84rem; line-height: 1.4;
+    background: var(--bg-panel); border-bottom: 1px solid var(--border);
+  }
+  #dc-mini.dc-on-clock { box-shadow: inset 0 2px 0 var(--pink); }
+  #dc-mini button { padding: 0.1rem 0.5rem; font-size: 0.8rem; margin-left: 0.2rem; }
+  body[data-mview="board"] #decision-card, body[data-mview="team"] #decision-card { display: none; }
+  #decision-card { max-height: 70%; }
+  /* # · player · rank · vs pick: the reason line under each name already
+     says whether he lasts and what waiting costs. */
+  .dc-table th:nth-child(n+5), .dc-table td:nth-child(n+5) { display: none; }
+  .dc-table .rtag { white-space: normal; }
+  .dc-table { table-layout: fixed; }
+  .dc-table th:nth-child(1), .dc-table td:nth-child(1) { width: 1.6rem; }
+  .dc-table th:nth-child(3), .dc-table td:nth-child(3) { width: 3.6rem; }
+  .dc-table th:nth-child(4), .dc-table td:nth-child(4) { width: 5.2rem; white-space: normal; }
+  .dc-head { padding-right: 4.8rem; }
+  .dc-table { font-size: 0.8rem; }
+  footer .footer-right button#btn-save-log { display: none; }
 
   /* ---- notes / tabs ---- */
   .tab { padding: 0.5rem 0.6rem; }
@@ -1163,10 +1430,45 @@ kbd {
    tap on touch screens — so the affordances that only exist on hover become
    permanent instead. */
 @media (hover: none) {
-  .row-actions .act-mark { opacity: 1; }
   #board-outlook tbody tr:hover td { background: none; }
   /* No keyboard to teach, and a finger needs a bigger target than a cursor */
   .rating-opt kbd { display: none; }
   .rating-opt { padding: 0.6rem 0.5rem; font-size: 1rem; }
   #rating-menu { min-width: 14rem; }
 }
+
+/* Settings → My data: archived drafts, each restorable. */
+.archive-head { margin: 0.8rem 0 0.3rem; font-size: 0.9rem; }
+.archive-list { display: flex; flex-direction: column; gap: 0.25rem; max-height: 12rem; overflow: auto; }
+.archive-row { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+
+/* The card's gates as switches (setup card, Settings → Draft). */
+.gate-panel { margin: 0.5rem 0; font-size: 0.85rem; }
+.gate-panel ul { list-style: none; margin: 0.25rem 0 0; padding: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.gate-row { display: grid; grid-template-columns: auto 1fr; column-gap: 0.5rem; }
+.gate-row > button { grid-row: span 3; align-self: start; min-width: 3.2em; }
+.gate-row.gate-on > button { color: var(--buy-fg); }
+.gate-statement, .gate-evidence { grid-column: 2; font-size: 0.8rem; }
+.gate-changed { color: var(--warn-fg); font-size: 0.78rem; }
+/* The setup card carries the gate list now: it scrolls inside a bounded
+   alerts area so the board below always keeps its height. */
+#draft-alerts { max-height: 42vh; overflow-y: auto; flex-shrink: 0; }
+.setup-card .gate-panel { max-height: 13rem; overflow-y: auto; padding-right: 0.3rem; }
+@media (max-width: 620px) {
+  #draft-alerts { max-height: 30vh; }
+  .setup-card .gate-panel { max-height: 9rem; }
+}
+
+/* The card on a phone: the information columns (next pick, wait) give way
+   so the player, rank and value fit in 390 px without clipping. */
+@media (max-width: 620px) {
+  .dc-table th:nth-child(5), .dc-table td:nth-child(5),
+  .dc-table th:nth-child(6), .dc-table td:nth-child(6) { display: none; }
+  .dc-table { width: 100%; table-layout: auto; }
+  .dc-scroll { overflow-x: auto; max-width: 100%; }
+  #decision-card { max-width: 100vw; box-sizing: border-box; }
+}
+.dc-unknown { color: var(--fade-fg); font-weight: 600; }
+.dc-pickmath { font-size: 0.78rem; }
+.alias-row { display: inline-block; margin-right: 0.6rem; }
+.block-dialog ul { margin: 0.4rem 0 0.6rem 1.1rem; }

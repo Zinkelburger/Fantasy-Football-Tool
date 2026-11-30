@@ -38,11 +38,17 @@ class DraftStrategy:
     def pick(self, state: DraftState, team: Team, rng: random.Random) -> PlayerSeason:
         elig = state.eligible_positions(team)
         rnd = len(team.roster) + 1
-        cands = [p for p in state.available
-                 if p.pos in elig and not self.banned(p, rnd, team, state)]
+        # The first `window` legal, unbanned names off the board (which is
+        # in draft_rank order). Collected lazily: identical to filtering the
+        # whole board and truncating, without scoring 600 names a pick.
+        cands = []
+        for p in state.available:
+            if p.pos in elig and not self.banned(p, rnd, team, state):
+                cands.append(p)
+                if len(cands) >= self.window:
+                    break
         if not cands:  # bans would leave nothing legal -> ignore them
-            cands = [p for p in state.available if p.pos in elig]
-        cands = cands[:self.window]  # board is in draft_rank order
+            cands = [p for p in state.available if p.pos in elig][:self.window]
         scored = [(self.score(p, rnd, team, state, rng), p) for p in cands]
         return min(scored, key=lambda t: t[0])[1]
 
@@ -58,7 +64,7 @@ class DraftStrategy:
               state: DraftState, rng: random.Random) -> float:
         """Lower is better. Base: ADP-board order, nudged toward
         unfilled starting slots (same competence for every strategy)."""
-        need = set(state.unfilled_starters(team))
+        need = state.need_set(team)
         fills = p.pos in need or ("FLEX" in need and p.pos in state.league.flex_positions)
         return p.draft_rank * (0.93 if fills else 1.08)
 
@@ -105,7 +111,7 @@ class Family(DraftStrategy):
         perceived *= self.pos_bias.get(p.pos, 1.0)
         if p.rookie:
             perceived *= self.rookie_bias
-        need = set(state.unfilled_starters(team))
+        need = state.need_set(team)
         fills = p.pos in need or ("FLEX" in need and p.pos in state.league.flex_positions)
         perceived *= 0.93 if fills else 1.08
         return perceived

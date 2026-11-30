@@ -39,6 +39,31 @@ above 90°F. They are context for a person reading the output. No kicker,
 defense or projection ranking in this repo adjusts for weather, and whether
 it should would need its own study.
 
+**History footer.** When an open-air game is flagged (retractable roofs are
+left out, since they usually close), `game_weather` ends with what that flag
+has meant historically: `HISTORY` in `weather.py`, citing findings 26, 27 and
+28. Those numbers come from observed game-day weather and are context only.
+Change them only when the findings change.
+
+**Forecast archive.** `archive.py` saves forecasts for every open-air
+regular-season game into the committed `data/weather/forecasts_<season>.csv`:
+one row in each band before kickoff (48, 24 and 6 hours), decided from the
+schedule rather than the weekday, so Wednesday, Friday, Saturday and 09:30 ET
+London games are caught like Sunday games. Each row has the provider's issue
+time, the retrieval time and hours before kickoff.
+`.github/workflows/weather.yml` runs it every two hours, September to
+January; a late or skipped GitHub run is made up by the next one. Replaying
+the 2026 schedule (`--replay`): every one of the 223 open-air games gets all
+three rows on time, and at least one within 24 hours of kickoff with runs up
+to 3 hours late and every sixth run dropped. It exists so finding 26's
+weather-versus-closing-total question can be tested on pregame forecasts
+instead of hindsight. Before this, the workflow file was never committed and
+the archive held 11 rows, all week 8.
+
 ```
-.venv-league-sim/bin/python -m unittest engine/weather/test_weather.py
+.venv-league-sim/bin/python engine/weather/archive.py [--dry-run | --replay]
+```
+
+```
+.venv-league-sim/bin/python -m unittest discover -s engine/weather -p 'test_*.py'
 ```

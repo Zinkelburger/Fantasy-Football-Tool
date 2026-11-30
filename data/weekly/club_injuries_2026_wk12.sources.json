@@ -1,0 +1,560 @@
+{
+  "season": 2026,
+  "week": 12,
+  "generated_at": "2026-11-30T05:26:16Z",
+  "requested_hosts": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+  ],
+  "skill_only": false,
+  "missing_teams": [],
+  "pending_teams": [],
+  "unavailable_teams": [],
+  "coverage": {
+    "ARI": {
+      "status": "available",
+      "rows": 11,
+      "sources": [
+        "https://www.azcardinals.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "ATL": {
+      "status": "available",
+      "rows": 11,
+      "sources": [
+        "https://www.atlantafalcons.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "BAL": {
+      "status": "available",
+      "rows": 12,
+      "sources": [
+        "https://www.baltimoreravens.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "BUF": {
+      "status": "available",
+      "rows": 14,
+      "sources": [
+        "https://www.buffalobills.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "CAR": {
+      "status": "available",
+      "rows": 12,
+      "sources": [
+        "https://www.panthers.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "CHI": {
+      "status": "available",
+      "rows": 6,
+      "sources": [
+        "https://www.chicagobears.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "CIN": {
+      "status": "available",
+      "rows": 8,
+      "sources": [
+        "https://www.bengals.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "CLE": {
+      "status": "available",
+      "rows": 10,
+      "sources": [
+        "https://www.clevelandbrowns.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "DAL": {
+      "status": "available",
+      "rows": 13,
+      "sources": [
+        "https://www.dallascowboys.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "DEN": {
+      "status": "available",
+      "rows": 7,
+      "sources": [
+        "https://www.denverbroncos.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "DET": {
+      "status": "available",
+      "rows": 7,
+      "sources": [
+        "https://www.detroitlions.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "GB": {
+      "status": "available",
+      "rows": 11,
+      "sources": [
+        "https://www.packers.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "HOU": {
+      "status": "available",
+      "rows": 15,
+      "sources": [
+        "https://www.houstontexans.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "IND": {
+      "status": "available",
+      "rows": 11,
+      "sources": [
+        "https://www.colts.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "JAX": {
+      "status": "available",
+      "rows": 14,
+      "sources": [
+        "https://www.jaguars.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "KC": {
+      "status": "available",
+      "rows": 9,
+      "sources": [
+        "https://www.chiefs.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "LA": {
+      "status": "available",
+      "rows": 17,
+      "sources": [
+        "https://www.therams.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "LAC": {
+      "status": "available",
+      "rows": 12,
+      "sources": [
+        "https://www.chargers.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "LV": {
+      "status": "available",
+      "rows": 11,
+      "sources": [
+        "https://www.raiders.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "MIA": {
+      "status": "available",
+      "rows": 11,
+      "sources": [
+        "https://www.miamidolphins.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "MIN": {
+      "status": "available",
+      "rows": 9,
+      "sources": [
+        "https://www.vikings.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "NE": {
+      "status": "available",
+      "rows": 8,
+      "sources": [
+        "https://www.patriots.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "NO": {
+      "status": "available",
+      "rows": 7,
+      "sources": [
+        "https://www.neworleanssaints.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "NYG": {
+      "status": "available",
+      "rows": 8,
+      "sources": [
+        "https://www.giants.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "NYJ": {
+      "status": "available",
+      "rows": 7,
+      "sources": [
+        "https://www.newyorkjets.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "PHI": {
+      "status": "available",
+      "rows": 16,
+      "sources": [
+        "https://www.dallascowboys.com/team/injury-report/week/REG-12",
+        "https://www.philadelphiaeagles.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "PIT": {
+      "status": "available",
+      "rows": 8,
+      "sources": [
+        "https://www.steelers.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "SEA": {
+      "status": "available",
+      "rows": 15,
+      "sources": [
+        "https://www.seahawks.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "SF": {
+      "status": "available",
+      "rows": 15,
+      "sources": [
+        "https://www.49ers.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "TB": {
+      "status": "available",
+      "rows": 12,
+      "sources": [
+        "https://www.buccaneers.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "TEN": {
+      "status": "available",
+      "rows": 11,
+      "sources": [
+        "https://www.tennesseetitans.com/team/injury-report/week/REG-12"
+      ]
+    },
+    "WAS": {
+      "status": "available",
+      "rows": 10,
+      "sources": [
+        "https://www.commanders.com/team/injury-report/week/REG-12"
+      ]
+    }
+  },
+  "schedule_error": null,
+  "teams": {
+    "ARI": {
+      "status": "available",
+      "rows": 21,
+      "error": null,
+      "reported_teams": [
+        "ARI",
+        "WAS"
+      ]
+    },
+    "ATL": {
+      "status": "available",
+      "rows": 20,
+      "error": null,
+      "reported_teams": [
+        "ATL",
+        "MIN"
+      ]
+    },
+    "BAL": {
+      "status": "available",
+      "rows": 27,
+      "error": null,
+      "reported_teams": [
+        "BAL",
+        "HOU"
+      ]
+    },
+    "BUF": {
+      "status": "available",
+      "rows": 23,
+      "error": null,
+      "reported_teams": [
+        "BUF",
+        "KC"
+      ]
+    },
+    "CAR": {
+      "status": "available",
+      "rows": 24,
+      "error": null,
+      "reported_teams": [
+        "CAR",
+        "TB"
+      ]
+    },
+    "CHI": {
+      "status": "available",
+      "rows": 13,
+      "error": null,
+      "reported_teams": [
+        "CHI",
+        "DET"
+      ]
+    },
+    "CIN": {
+      "status": "available",
+      "rows": 15,
+      "error": null,
+      "reported_teams": [
+        "CIN",
+        "NO"
+      ]
+    },
+    "CLE": {
+      "status": "available",
+      "rows": 21,
+      "error": null,
+      "reported_teams": [
+        "CLE",
+        "LV"
+      ]
+    },
+    "DAL": {
+      "status": "available",
+      "rows": 27,
+      "error": null,
+      "reported_teams": [
+        "DAL",
+        "PHI"
+      ]
+    },
+    "DEN": {
+      "status": "available",
+      "rows": 7,
+      "error": null,
+      "reported_teams": [
+        "DEN"
+      ]
+    },
+    "DET": {
+      "status": "available",
+      "rows": 13,
+      "error": null,
+      "reported_teams": [
+        "CHI",
+        "DET"
+      ]
+    },
+    "GB": {
+      "status": "available",
+      "rows": 28,
+      "error": null,
+      "reported_teams": [
+        "GB",
+        "LA"
+      ]
+    },
+    "HOU": {
+      "status": "available",
+      "rows": 27,
+      "error": null,
+      "reported_teams": [
+        "BAL",
+        "HOU"
+      ]
+    },
+    "IND": {
+      "status": "available",
+      "rows": 19,
+      "error": null,
+      "reported_teams": [
+        "IND",
+        "NYG"
+      ]
+    },
+    "JAX": {
+      "status": "available",
+      "rows": 25,
+      "error": null,
+      "reported_teams": [
+        "JAX",
+        "TEN"
+      ]
+    },
+    "KC": {
+      "status": "available",
+      "rows": 23,
+      "error": null,
+      "reported_teams": [
+        "BUF",
+        "KC"
+      ]
+    },
+    "LA": {
+      "status": "available",
+      "rows": 28,
+      "error": null,
+      "reported_teams": [
+        "GB",
+        "LA"
+      ]
+    },
+    "LAC": {
+      "status": "available",
+      "rows": 20,
+      "error": null,
+      "reported_teams": [
+        "LAC",
+        "NE"
+      ]
+    },
+    "LV": {
+      "status": "available",
+      "rows": 21,
+      "error": null,
+      "reported_teams": [
+        "CLE",
+        "LV"
+      ]
+    },
+    "MIA": {
+      "status": "available",
+      "rows": 18,
+      "error": null,
+      "reported_teams": [
+        "MIA",
+        "NYJ"
+      ]
+    },
+    "MIN": {
+      "status": "available",
+      "rows": 20,
+      "error": null,
+      "reported_teams": [
+        "ATL",
+        "MIN"
+      ]
+    },
+    "NE": {
+      "status": "available",
+      "rows": 20,
+      "error": null,
+      "reported_teams": [
+        "LAC",
+        "NE"
+      ]
+    },
+    "NO": {
+      "status": "available",
+      "rows": 15,
+      "error": null,
+      "reported_teams": [
+        "CIN",
+        "NO"
+      ]
+    },
+    "NYG": {
+      "status": "available",
+      "rows": 19,
+      "error": null,
+      "reported_teams": [
+        "IND",
+        "NYG"
+      ]
+    },
+    "NYJ": {
+      "status": "available",
+      "rows": 18,
+      "error": null,
+      "reported_teams": [
+        "MIA",
+        "NYJ"
+      ]
+    },
+    "PHI": {
+      "status": "available",
+      "rows": 27,
+      "error": null,
+      "reported_teams": [
+        "DAL",
+        "PHI"
+      ]
+    },
+    "PIT": {
+      "status": "available",
+      "rows": 15,
+      "error": null,
+      "reported_teams": [
+        "DEN",
+        "PIT"
+      ]
+    },
+    "SEA": {
+      "status": "available",
+      "rows": 30,
+      "error": null,
+      "reported_teams": [
+        "SEA",
+        "SF"
+      ]
+    },
+    "SF": {
+      "status": "available",
+      "rows": 30,
+      "error": null,
+      "reported_teams": [
+        "SEA",
+        "SF"
+      ]
+    },
+    "TB": {
+      "status": "available",
+      "rows": 24,
+      "error": null,
+      "reported_teams": [
+        "CAR",
+        "TB"
+      ]
+    },
+    "TEN": {
+      "status": "available",
+      "rows": 25,
+      "error": null,
+      "reported_teams": [
+        "JAX",
+        "TEN"
+      ]
+    },
+    "WAS": {
+      "status": "available",
+      "rows": 21,
+      "error": null,
+      "reported_teams": [
+        "ARI",
+        "WAS"
+      ]
+    }
+  }
+}

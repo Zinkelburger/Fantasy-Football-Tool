@@ -1,52 +1,43 @@
-# 34 — Roster shape doesn't matter, as long as you work the waiver wire
+# 34 — Roster shape: we retracted this one
 
-**Confidence: Medium-High** (eight roster templates against an identical field, same schedules and same random luck, 360 seasons each — with a second sweep that turns the waiver wire off and reverses the answer)
+**Confidence: Low** (for every comparison between roster shapes, because the test was built wrong; the one result that survives, what the waiver wire is worth, is High)
+
+> **Updated 30 November 2026.** This post used to say roster shape
+> doesn't matter as long as you work the waiver wire, and that a
+> set-and-forget manager should stay balanced and take a backup
+> quarterback. The research behind it was retracted on 5 August 2026,
+> the day it was written, and this page was never updated. The test
+> forced the drafter to fill position quotas, which made it reach past
+> better players, and most of the quotas quietly banned a backup
+> quarterback or tight end. So its shape comparisons — including the
+> backup-quarterback advice — can't be read. The question was
+> re-asked properly in [finding 36](#/blog/36-draft-order).
 
 ## TL;DR
 
-Drafting to a plan — "one quarterback, three receivers, load up on backs", "balanced six and six", "always take a backup quarterback" — is worth nothing measurable compared to just taking the best available player as the board falls. Every template we tested landed within nine points of a season against a drafter with no rules at all. But that's only true because the waiver wire is quietly patching the holes a roster plan would have covered. Turn the wire off and shape suddenly matters a lot — and the most lopsided roster goes from best to worst.
+We tried to price roster shape by telling a drafter exactly how many of each position it had to end up with. That design was broken in two ways, and together they make every shape-versus-shape number meaningless. One number survives: switching the waiver wire off cost the same team about 31 points a season, which matches [our waiver research](#/blog/22-waiver-wire-reality) from a completely different direction. For the questions this post was trying to answer, read [finding 36](#/blog/36-draft-order).
 
-## The sweep
+## What went wrong
 
-We took the same value drafter, gave it a hard rule about how many of each position it was allowed to draft, and ran it against an identical league.
+**Quotas make the drafter reach.** Told it must take, say, nine running backs and three receivers, the drafter passes on better players to fill the count. Measured at the draft table, before a single game is simulated, every running back and receiver template gave up about 10 to 11 points of drafted talent compared with drafting freely. A test that starts each plan 10 points behind will report the plan as bad, whatever the plan is.
 
-| Roster plan | Points vs no plan at all |
-|---|---|
-| Max backs, three receivers | −0.2 |
-| Two quarterbacks | +0.1 |
-| Eight backs, four receivers | −4.8 |
-| Two tight ends | −4.6 |
-| Five backs, seven receivers | −5.7 |
-| Six and six, balanced | −8.6 |
+**The running back and receiver templates weren't testing running backs and receivers.** Every one of them also pinned the roster to exactly one quarterback and one tight end, while the free drafter naturally ended up with about two quarterbacks and between one and two tight ends. So those templates were mostly measuring "no backup quarterback or tight end", not the back/receiver split. That's why the one template that allowed a second quarterback was the only one that cost almost nothing.
 
-The margin of error on each of those is about six points, so the honest reading is that the whole table is one flat line. The back-heavy end is very mildly the better end, which is directionally what you'd expect from running back scarcity — but no shape separates from the pack, and a value drafter ends up back-tilted in this league anyway without being told to.
+## What survives
 
-## Why nothing matters — and what that says about the wire
+Turn the waiver wire off and the freely drafting team scores about 31 fewer points a season. That is the wire's value, and it lands right on the +30 to +33 our separate waiver study found. Two independent measurements, one answer.
 
-Here's the puzzle. An empty starting slot is genuinely expensive: [our waiver research](#/blog/22-waiver-wire-reality) put it at 14.3 points when it's your quarterback. A full roster runs into about seven of those a season. So why doesn't drafting a backup quarterback as insurance pay off? It's worth **+0.1 points**.
+The templates also hurt more with the wire switched off. That points at the right mechanism — drafted depth and waiver claims substitute for each other — but the per-shape numbers inherit the reaching problem, so the order of the shapes can't be used.
 
-Because the insurance is already free. The wire patches that hole for a waiver claim, and a claim costs you nothing but attention. A backup quarterback costs a draft pick that could have been a startable back or receiver. Both plug the same hole; only one of them charges you.
+## Where the question actually got answered
 
-That's the same answer [finding 20](#/blog/20-second-qb-te) reached from a different direction and [finding 19](#/blog/19-bench-composition) from a third. Three independent tests, one mechanism.
+[Finding 36](#/blog/36-draft-order) asked it properly, with tests that force *when* you may draft a position rather than how many you must end up with:
 
-## Take the wire away and it all reverses
+- Late running backs versus late receivers: no measurable difference.
+- A backup quarterback: no measurable difference in titles.
+- A backup tight end: slightly worse than taking nobody.
+- Quarterback timing: the one draft-order choice that moves results.
 
-Same templates, same luck, but the drafter is now forbidden from making any waiver claim:
+## The lesson
 
-| Roster plan | With the wire | Without it |
-|---|---|---|
-| Two quarterbacks | +0.1 | **−2.4** |
-| Two tight ends | −4.6 | −7.8 |
-| Six and six, balanced | −8.6 | −17.7 |
-| Five backs, seven receivers | −5.7 | −20.1 |
-| **Max backs, three receivers** | **−0.2** | **−21.5** |
-
-The most lopsided roster is the best plan with a wire and the worst plan without one. Meanwhile the boring insurance plan — two quarterbacks — goes from pointless to the most robust thing on the board.
-
-## What to actually do
-
-**Don't draft to a template.** Take the value in front of you.
-
-**But understand what a lopsided roster is: a promise to work the waiver wire.** If you're the manager who checks waivers twice a week, draft however you like — hoard backs, it costs you nothing. If you know you're a set-and-forget manager, stay balanced and take the backup quarterback. That pick is worthless to an active manager and the single most protective thing you can do if you aren't one.
-
-**In PPR, stop hoarding backs** — the receiver-heavy shape moves from the worst end of the range to the best across the formats, though the effect stays small.
+If an experiment forces a roster to look a certain way, check what it had to give up to get there before reading the result. A rule that costs 10 points of talent will show up as "this shape is bad".

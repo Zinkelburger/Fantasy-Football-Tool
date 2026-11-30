@@ -14,6 +14,14 @@ this can run as the Cloudflare Pages build command:
     build command:    python3 build_deploy.py
     output directory: public
 
+Strictness: run by hand, the site build is strict (site/build_site.py
+--strict): a post or page out of sync with its findings, or a site season
+that disagrees with the draft tool's bundle or fell back to last season's
+file, stops the deploy. Cloudflare Pages builds (CF_PAGES=1 in their
+environment) and `--no-strict` skip that and say so in one line, so the
+automatic deploys after data commits are never blocked; CI's npm test
+still fails on a stale post.
+
 Local preview:  cd public && python3 -m http.server 8080
 Direct upload:  npx wrangler pages deploy public --project-name foss-football
 """
@@ -166,10 +174,34 @@ def check_assets(html_path: Path):
             f"Add them to SITE_FILES (or WEBAPP_FILES) in build_deploy.py.")
 
 
+def site_build_strictness(argv, env):
+    """(extra args for site/build_site.py, reason strict was skipped or None).
+
+    A hand-run deploy is strict: a post out of sync with its findings, or a
+    site season that disagrees with the draft tool's bundle or fell back to
+    last season's file, stops it. A Cloudflare Pages build (CF_PAGES=1,
+    which Pages sets in its build environment) or an explicit --no-strict
+    is not: those must not be blocked by a stale-post flag or the spring
+    rollover (ranks move to the new season before implied_<season>.csv
+    exists). Stale posts are still caught on every push by CI
+    (site/test_build_site.py runs in npm test)."""
+    if env.get("CF_PAGES") == "1":
+        return [], "Cloudflare Pages build (CF_PAGES=1)"
+    if "--no-strict" in argv:
+        return [], "--no-strict was passed"
+    return ["--strict"], None
+
+
 def main():
     if "--no-rebuild" not in sys.argv:
         run(ROOT / "webapp" / "build_data.py")
-        run(ROOT / "site" / "build_site.py")
+        import os
+        extra, skipped = site_build_strictness(sys.argv, os.environ)
+        subprocess.run([sys.executable, str(ROOT / "site" / "build_site.py"), *extra],
+                       check=True, cwd=ROOT)
+        if skipped:
+            print(f"build_deploy: strict site checks SKIPPED ({skipped}); any warnings "
+                  "above were not enforced. Run `python3 build_deploy.py` by hand for a strict build.")
 
     if PUBLIC.exists():
         shutil.rmtree(PUBLIC)

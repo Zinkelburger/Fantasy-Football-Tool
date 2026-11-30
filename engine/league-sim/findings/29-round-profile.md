@@ -1,7 +1,7 @@
 # 29 — What hits, round by round (and the answer barely changes in PPR)
 
-**Confidence: Medium-High** for the hit-rate structure and the
-format-invariance — 1,489 drafted players, eight ADP boards, all three
+**Confidence: High** for the hit-rate structure and the
+format-invariance (finding 38 reproduces the curve independently) — 1,489 drafted players, eight ADP boards, all three
 scorings, per-season stability shown below. **Medium** for the trait
 profile of late hits: significant, but found by exploring this same
 sample, so treat it as pre-registered only from 2026 forward.

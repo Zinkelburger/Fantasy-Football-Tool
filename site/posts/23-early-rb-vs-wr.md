@@ -20,5 +20,5 @@ One myth worth killing: at the same price, RBs miss only about two-thirds of a g
 
 ## The fine print
 
-This is standard scoring only; leagues that award points per catch shrink or even flip the premium. And it doesn't automatically crown [RB-RB-RB](#/blog/01-robust-rb-wins): part of that plan's edge comes from our room [drafting backs a few picks late](#/blog/03-adp-discipline-is-not-an-edge). In a disciplined room the dogma fades while the take-the-back-first logic holds — even [perfect hindsight drafts](#/blog/24-hindsight-optimal-drafts) open with a running back only 58% of the time.
+This is standard scoring only; leagues that award points per catch shrink or even flip the premium. And it doesn't automatically crown [RB-RB-RB](#/blog/01-robust-rb-wins): part of that plan's edge comes from our room [drafting backs a few picks late](#/blog/03-discipline-is-the-edge). In a disciplined room the dogma fades while the take-the-back-first logic holds — even [perfect hindsight drafts](#/blog/24-hindsight-optimal-drafts) open with a running back only 58% of the time.
 

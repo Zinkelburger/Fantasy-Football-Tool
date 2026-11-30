@@ -1,8 +1,32 @@
 # 14 — QB timing sweep: rounds 4–6 is the sweet spot
 
-**Confidence: Medium-High** for the shape. The levels vs the family
-field are inflated by an unrelated discipline gap — do not quote them
-as QB effects.
+> **Relabelled 2026-11-30** (season review, agenda item 12). Every number on
+> this page is simulator v3, which the findings README calls stale and
+> not citable, so by its own scale this page is **Low**. The
+> "late QB costs" half is now carried by
+> [finding 36](36-draft-order.md) (v5, monotone: round 4 +10, round 10
+> −17). The "do not take a QB in rounds 2–3" half is not: finding 36
+> did not test rounds 1–3, this page measured only about 1 point of
+> all-play for reaching, and [finding 06](06-qb-timing.md) calls early
+> QB fairly priced. The draft card's no-QB-before-round-4 gate rests on
+> this page and is unsupported: the backtest below cannot tell it from
+> zero. To restore this page: rerun the round sweep N = 1…12 in v5.
+
+> **Draft-card backtest, corrected 2026-11-30** ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md), preregistered;
+> all-play ×1000 against plain board order, family / sharp / league
+> rooms, 12 / 12 / 6 seasons). The first run had a simulator defect
+> (week-1 lineups were set before any free-agent pickup) and is
+> superseded.
+> No QB before round 4: +0.4, −0.1, +6.0. QB by round 6: +1.0 [−4.5,
+> +6.5], +11.3 [−5.8, +28.5], +7.7 [−7.0, +22.4], positive point
+> estimates that cannot be told from zero. No earliest QB round from 1
+> to 6 differs from round 4.
+> Inside this simulator no draft rule can be told apart from taking the
+> next player on the board, at a resolution of roughly 0.15–0.3 wins a
+> season; no gate survives Holm adjustment across the 23 contrasts.
+
+**Confidence: Low** (simulator v3, not citable). The late-QB shape is
+confirmed by finding 36 in v5; the early-QB penalty is not.
 
 Eight identical draft strategies that differ in one thing: the
 earliest round they'd take a QB. Rounds 4–6 wins. Anywhere from 2 to

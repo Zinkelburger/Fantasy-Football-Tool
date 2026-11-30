@@ -1,0 +1,9 @@
+{
+ "season": 2026,
+ "source": "FantasyPros_2026_Overall_ADP_Rankings.csv",
+ "source_sha256": "0a04cb72317730e5113e3b5cdbff6a440630916bf763087174a7953f62edb25e",
+ "built_at": null,
+ "rows": null,
+ "built_by": "build_player_csv.py (deleted 2026-11-30)",
+ "note": "Recorded after the fact on 2026-11-30: the 337 base rows match a fresh parse of the 2026 export (names, ADP, positions, depth); teams were since corrected by refresh_pool.py and 312 depth-chart rows added by expand_pool.py. Original build date unknown (export committed 2026-08-04)."
+}

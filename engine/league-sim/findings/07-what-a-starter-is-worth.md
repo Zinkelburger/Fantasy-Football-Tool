@@ -32,8 +32,10 @@ teams, so the last starter is roughly QB12, RB30, WR30, TE12, K12.
   is why WR-heavy fails (02) and why the mid-round WR game is about
   hit *rate*, not slot (08).
 - **TE**: TE1 (11.2) is a genuine weapon. TE7 (6.9) is barely above
-  TE12 (5.9). Elite or punt — the league sells the middle at round-5
-  prices (05).
+  TE12 (5.9), so a middle-tier TE is worth little more than a late
+  one. That is a price observation, not a round ban: finding 33
+  (rewritten 2026-11-30) found no measured penalty for a middle-round
+  TE taken when the board says he is the value (05, 33).
 - **QB**: biggest absolute drop (23.5 → 16.3 by QB13), and the last
   starter still scores 16+, more than any RB2. The high floor is why
   waiting is survivable. The steep top is why streaming isn't (06).

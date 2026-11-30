@@ -9,12 +9,19 @@ Steps, all deterministic given the fetched inputs:
   2. opportunity-> data/weekly/opportunity_<season>*.csv (expected points)
   3. injuries   -> data/weekly/injuries_<season>.csv, depth_<season>.csv
      team ctx   -> data/weekly/team_context_<season>.csv   (EPA/PROE/CPOE percentiles)
-  4. ecr        -> data/weekly/ecr_<season>_wkNN.csv     (FantasyPros API with
-                   a key, else the keyless fftiers bucket, which also has tiers)
+  4. sources    -> weekly_sources.py: ECR data/weekly/ecr_<season>_wkNN.csv
+                   (FantasyPros API with a key, else the keyless fftiers
+                   bucket; REQUIRED), club injury reports (optional); with
+                   --local-sources also Subvertadown and a First Down import
   5. latest.json + week_<season>_wkNN.json               (what the site reads)
 
-The GitHub workflow runs this Tuesday and Saturday mornings and commits
-data/weekly/; Cloudflare Pages rebuilds foss.football from the commit.
+Exit codes: 0 every source saved; 3 the bundle was written but a REQUIRED
+source (ECR) was not saved, so the run must still go red; anything else is
+a crash. `--status-file F` writes one status row per source (and nfelo) for
+`weekly_sources.py check F`.
+
+The GitHub workflow runs this Tuesday and Saturday and commits data/weekly/;
+Cloudflare Pages rebuilds foss.football from the commit.
 """
 from __future__ import annotations
 
@@ -26,13 +33,13 @@ import polars as pl
 
 from common import DATA, FORMATS, MODEL, SKILL, TEAMS, nfl_state, now_iso, week_key
 import fantasypros
-import fftiers
 import injuries as inj_mod
 import lines as lines_mod
 import opportunity
 import advanced_usage
 import team_context
 import team_strength
+import weekly_sources
 
 TOP_PER_POS = {"QB": 40, "RB": 70, "WR": 90, "TE": 40}
 
@@ -100,7 +107,10 @@ def reddit_pool_maintenance() -> list[str]:
     return out
 
 
-def build(season: int, week: int, refresh: bool = True) -> dict:
+def build(season: int, week: int, refresh: bool = True, local_sources: bool = False,
+          status: list | None = None, reddit_pool: bool = True, season_type: str = "regular") -> dict:
+    """`status`, when given, collects one row per snapshot source (see weekly_sources)."""
+    status = [] if status is None else status
     print(f"» lines {season} wk{week}")
     ln = lines_mod.build(season, week, refresh)
     if refresh:
@@ -110,6 +120,12 @@ def build(season: int, week: int, refresh: bool = True) -> dict:
             print(f"  week {elo['week']}, {len(elo['ratings'])} teams")
         except Exception as e:  # noqa: BLE001 - future-week forecasts fall back to the lines fit
             print(f"  nfelo skipped: {e}", file=sys.stderr)
+        ns = team_strength.nfelo_status(season, week)
+        fresh = bool(ns["available"] and not ns["stale"])
+        status.append({"source": "nfelo", "ok": fresh, "required": False, "at": now_iso(),
+                       "rows": ns["ratings_week"], "retrieved_at": ns["retrieved_at"],
+                       "error": None if fresh else ns["text"]})
+        print(f"  {ns['text']}")
     print(f"» opportunity {season}")
     weekly, tbl = opportunity.write(season, refresh)
     print(f"» advanced usage {season}")
@@ -124,7 +140,7 @@ def build(season: int, week: int, refresh: bool = True) -> dict:
         print(f"  team context skipped: {e}", file=sys.stderr)
     print(f"» injuries/depth {season}")
     inj_all, depth = inj_mod.build(season, refresh)
-    if refresh:
+    if refresh and reddit_pool:
         print("» reddit resolver pool (depth-chart players, live teams)")
         try:
             for line in reddit_pool_maintenance():
@@ -133,24 +149,23 @@ def build(season: int, week: int, refresh: bool = True) -> dict:
             print(f"  reddit pool maintenance skipped: {e}", file=sys.stderr)
     inj_wk = inj_all.filter(pl.col("week") == week)
     lines_wk = ln.filter(pl.col("week") == week)
-    print("» expert consensus ranks")
+    print("» weekly sources (ECR required; club reports" + (", Subvertadown, First Down" if local_sources else "")
+          + " optional)")
     ecr = None
-    try:
-        if not refresh:
+    if not refresh:
+        ecr = fantasypros.load(season, week)
+    else:
+        # The paid API when a key is configured, otherwise Boris Chen's
+        # public bucket: the same FantasyPros consensus plus tiers, no key,
+        # checked against this week's schedule because its files carry no
+        # week number. Every source reports; none raises here.
+        schedule = {r["team"]: r["opp"] for r in lines_wk.iter_rows(named=True)}
+        status += weekly_sources.snapshot(season, week, local=local_sources, schedule=schedule or None,
+                                          season_type=season_type)
+        if any(s["source"] == "ecr" and s["ok"] for s in status):
             ecr = fantasypros.load(season, week)
-        else:
-            # The paid API when a key is configured, otherwise Boris Chen's
-            # public bucket: the same FantasyPros consensus plus tiers, no
-            # key, checked against this week's schedule because its files
-            # carry no week number.
-            ecr = fantasypros.fetch(season, week)
-            if ecr is None:
-                schedule = {r["team"]: r["opp"] for r in lines_wk.iter_rows(named=True)}
-                ecr = fftiers.fetch(season, week, schedule=schedule)
-        src = (ecr[0].get("source") if ecr else None) or "fantasypros API"
-        print(f"  {len(ecr or [])} rows ({src})")
-    except Exception as e:  # noqa: BLE001 - optional feed
-        print(f"  ECR skipped: {e}", file=sys.stderr)
+        for line in weekly_sources.summary_lines(status):
+            print(f"  {line}")
     ranks = lines_mod.rankings(ln, week)
     coef = json.loads((MODEL / "ep_coefficients.json").read_text())
     played_games = int(lines_wk.filter(pl.col("played")).height // 2)
@@ -185,6 +200,11 @@ def main(argv=None):
     ap.add_argument("--week", type=int)
     ap.add_argument("--season", type=int)
     ap.add_argument("--offline", action="store_true")
+    ap.add_argument("--local-sources", action="store_true",
+                    help="this machine only: also Subvertadown, First Down import and the ECR archive")
+    ap.add_argument("--status-file", help="write per-source snapshot status JSON here")
+    ap.add_argument("--no-reddit-pool", action="store_true",
+                    help="skip the ff-reddit resolver pool upkeep (it rewrites engine/reddit-scraper files)")
     ap.add_argument("--opportunity-only", action="store_true", help="Rebuild usage from cache, preserving saved market and injury inputs")
     a = ap.parse_args(argv)
     if a.opportunity_only:
@@ -210,8 +230,31 @@ def main(argv=None):
     st = nfl_state()
     season = a.season or st["season"]
     week = a.week or st["week"]
-    build(season, week, refresh=not a.offline)
+    season_type = st.get("season_type") or "regular"
+    status: list = []
+    if season_type != "regular" and not a.week:
+        # Preseason, playoffs, offseason: no current fantasy week, and every
+        # weekly source serves the regular season only. Nothing to build, nothing
+        # required; say so and stay green. An explicit --week still builds.
+        status = weekly_sources.snapshot(season, week, season_type=season_type)
+        print(f"{'offseason' if season_type != 'pre' else 'preseason'} (Sleeper season_type={season_type}, "
+              f"week {week}): no weekly build; ECR not expected. Run build_week.py --week N to build anyway.")
+        for line in weekly_sources.summary_lines(status):
+            print(f"  {line}")
+        if a.status_file:
+            weekly_sources.write_status(a.status_file, season, week, status)
+        return 0
+    build(season, week, refresh=not a.offline, local_sources=a.local_sources, status=status,
+          reddit_pool=not a.no_reddit_pool, season_type=season_type)
+    if a.status_file:
+        weekly_sources.write_status(a.status_file, season, week, status)
+    missing = weekly_sources.required_failures(status)
+    if missing:
+        print("REQUIRED source not saved: " + "; ".join(f"{s['source']}: {s.get('error')}" for s in missing)
+              + ". The bundle was written; exit 3 so the run is not green.", file=sys.stderr)
+        return 3
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

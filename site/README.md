@@ -18,10 +18,9 @@ python3 -m http.server 8080
 - **Weekly** (`#/weekly`) — D/ST and K streaming boards, generated
   from current lines (findings 27/28 logic). Skill-position tabs go
   live in September when the weekly model has current-season form.
-- **2026 Board** (`#/board`) — season projection board
-  (finding 25 model) with an ADP column showing where the draft market
-  disagrees with the model (green +n = market drafts him n spots later
-  than we rank him), + the market's implied 2026 team environment.
+- **Board** (`#/board`) — the draft season's kicker and D/ST boards
+  (findings 27/28 over the full schedule, `preseason.json`). The
+  projection board that used to live here was retired 2026-08-05.
 - **Research** (`#/blog`) — all numbered findings rendered as posts,
   newest first, with confidence pills.
 - **Draft Tool** (`#/draft`) — full-screen mode: hides the site
@@ -55,15 +54,44 @@ python3 engine/update_ranks.py  # (repo root) pull current ESPN/Sleeper/FFC
 python3 site/build_site.py      # rebuild this site's JSON from tracked files
 ```
 
-Reads (all tracked in-repo): `engine/league-sim/data/market/
-model_board_2026{,_half,_ppr}.csv` (one board per scoring format,
-all three written by `analysis/player_model.py`), `implied_2026.csv`
-(full-season implied points, both scored and allowed — feeds the
-draft-day K/D/ST boards), `games.csv` (week-1 lines, plus the full
-schedule's roofs for dome counts), and
-`engine/league-sim/findings/NN-*.md`. Re-run after a model refresh or a
-new finding. In-season, the weekly builder extends to skill positions
-(SITE_PLAN items 2–3).
+Reads (all tracked in-repo), for the draft season S = the board's
+season in `data/ranks/SOURCES.json` (never a year in the code; a
+missing season file falls back to the newest earlier one with a
+WARNING): `engine/league-sim/data/market/implied_<S>.csv` (full-season
+implied points, scored and allowed — feeds the draft-day K/D/ST
+boards), `games.csv` (season S's roofs for dome counts, and week-1
+lines if the weekly bundle is missing), `data/weekly/latest.json` (the
+weekly page, season and all), `site/posts/NN-*.md` plus
+`engine/league-sim/findings/NN-*.md` (each post's full write-up),
+`site/plan.md`, `site/cheatsheet.md` and `site/copy.md` (where
+`{{season}}`/`{{last_season}}` stand in for years). Re-run after a model
+refresh or a new finding. No Buy/Fade marks anywhere (finding 42). The
+build fails on a `#/blog/` link to a post that does not exist.
+Tests: `python3 -m unittest discover -s site -p 'test_*.py'`.
+
+**Keeping posts and pages in line with the findings.** Every post, and
+`plan.md`, `cheatsheet.md` and `copy.md`, is hashed together with every
+finding it cites into `site/post_sync.json`. After any change to a post,
+a page or a finding it cites, the build lists it as out of sync until
+someone reads it beside those findings, fixes it, and runs
+`python3 site/build_site.py --mark-synced <stem | page:plan.md>`. That
+command is a human assertion; the tool cannot check that the words
+agree, only that nothing changed since someone said they did.
+`python3 site/build_site.py --numbers` lists figures in citing sentences
+that don't appear in the cited finding (a reading list with false
+alarms, never a failure). `--strict` fails on anything out of sync and on a season that disagrees
+with the draft tool's bundle or fell back to an earlier year.
+`build_deploy.py` uses it when run by hand; Cloudflare Pages builds
+(`CF_PAGES=1`) and `build_deploy.py --no-strict` don't, and print one
+line saying so, and the weekly workflow builds without it, so neither a
+finding edit nor the spring season rollover can stop an automatic
+deploy. CI still fails on an out-of-sync post or page
+(`test_no_synced_post_is_behind_its_finding`, in `npm test`).
+
+A finding without a post prints a warning unless it is in
+`UNPUBLISHED` in `build_site.py`. A renamed finding needs its post
+renamed and every link updated; add the old slug to `MOVED_POSTS` in
+`app.js` so shared links still land.
 
 Note: nflverse `spread_line` is the HOME margin (positive = home
 favored) — opposite sign convention from The Odds API handicap. This

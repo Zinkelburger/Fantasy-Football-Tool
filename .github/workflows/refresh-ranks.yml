@@ -34,7 +34,11 @@ jobs:
         run: |
           git config user.name "rank-refresh-bot"
           git config user.email "actions@github.com"
-          git add data/ranks/*.csv data/ranks/SOURCES.json engine/league-sim/data/market/adp_2026.csv webapp/data/players-data.js
+          # update_ranks.py writes adp_<season>.csv for the season it records
+          # in SOURCES.json (the calendar year), so read it back rather than
+          # naming a year here.
+          season=$(python3 -c "import json; print(json.load(open('data/ranks/SOURCES.json'))['season'])")
+          git add data/ranks/*.csv data/ranks/SOURCES.json "engine/league-sim/data/market/adp_${season}.csv" webapp/data/players-data.js
           git diff --cached --quiet && echo "no ADP movement" && exit 0
           git commit -m "data: refresh ESPN/Sleeper/FFC ranks ($(date -u +%F))"
           git push

@@ -1,0 +1,105 @@
+{
+ "_comment": "Copy of espn_draft_settings_2026.json with the draft order re-randomised (team 1 moves from slot 11 to slot 2) and the draft pushed back 30 minutes, for draft_preflight.py --recheck tests. No real data beyond the original fixture.",
+ "seasonId": 2026,
+ "settings": {
+  "draftSettings": {
+   "auctionBudget": 200,
+   "availableDate": 1788697800000,
+   "date": 1788703200000,
+   "isTradingEnabled": true,
+   "keeperCount": 0,
+   "keeperCountFuture": 0,
+   "keeperOrderType": "TRADITIONAL",
+   "leagueSubType": "NONE",
+   "orderType": "MANUAL",
+   "pickOrder": [
+    7,
+    1,
+    8,
+    10,
+    11,
+    4,
+    2,
+    12,
+    5,
+    9,
+    3,
+    6
+   ],
+   "timePerSelection": 120,
+   "type": "SNAKE"
+  },
+  "rosterSettings": {
+   "lineupSlotCounts": {
+    "0": 1,
+    "1": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0,
+    "13": 0,
+    "14": 0,
+    "15": 0,
+    "16": 1,
+    "17": 1,
+    "18": 0,
+    "19": 0,
+    "2": 2,
+    "20": 7,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "3": 1,
+    "4": 2,
+    "5": 0,
+    "6": 1,
+    "7": 0,
+    "8": 0,
+    "9": 0
+   }
+  },
+  "scoringSettings": {
+   "scoringItems": [],
+   "scoringType": "H2H_POINTS"
+  },
+  "size": 12
+ },
+ "teams": [
+  {
+   "id": 1
+  },
+  {
+   "id": 2
+  },
+  {
+   "id": 3
+  },
+  {
+   "id": 4
+  },
+  {
+   "id": 5
+  },
+  {
+   "id": 6
+  },
+  {
+   "id": 7
+  },
+  {
+   "id": 8
+  },
+  {
+   "id": 9
+  },
+  {
+   "id": 10
+  },
+  {
+   "id": 11
+  },
+  {
+   "id": 12
+  }
+ ]
+}

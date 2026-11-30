@@ -33,16 +33,17 @@ backup to someone I already drafted — the handcuff worth a late pick
   that happens at receiver — your WR1 missing time does not hand his
   targets to one named man — so the WR behind yours is not a handcuff
   and is not flagged. This previously fired at every position.
-- The row treatment is deliberate here even though findings marks are
-  forbidden one: this is a fact about *your* roster, not a model
-  opinion, so it belongs with the ★ "on your team" flag rather than
-  with buy/fade. It is rare by construction — at most one row per
-  running back you roster.
+- The row treatment is deliberate: this is a fact about *your* roster
+  (the depth chart by price on the board), not a model opinion, so it
+  belongs with the ★ "on your team" flag. It is rare by construction —
+  at most one row per running back you roster.
 - Highlights **stack with** the predicted-gone row: an orange
   background (the deadline) keeps priority while the green bar keeps
   the first cell, and the tooltip carries both reasons on their own
   lines. "Your handcuff, and he may not last" is exactly the row you
-  act on. Selection still overrides both backgrounds.
+  act on. Selecting the row keeps the tint (selection shows as accent
+  lines), and the row says why in words: a "backs up your <surname>" tag
+  under the name.
 - Picked players are not highlighted; the row is already struck out.
 - No glyph. The ⛓ that used to sit in the Pos cell is gone — a symbol
   you have to learn said less than the highlight does.

@@ -1,6 +1,6 @@
 # 31 — Our rookie model is a draft-order list. That's the honest version.
 
-**Confidence: High** (this corrects an earlier mistake of ours; the main result is a tie, measured across nine draft classes)
+**Confidence: High** (this corrects an earlier mistake of ours; the main result is a tie, measured across nine draft classes; Low on anything about rookie ADP, which prices too few rookies to test)
 
 ## TL;DR
 

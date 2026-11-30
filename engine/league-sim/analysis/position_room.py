@@ -14,8 +14,18 @@ It lives in its own file because it outlived the projection model it was
 born in: that model is retired (see archive/season-projection-model/),
 but the room readout still ships in the draft tool's player note.
 
+Season: the board's season S (data/ranks/SOURCES.json `season`, else the
+year of its fetched_at; engine/draft_board.py board_season), the same
+season webapp/build_data.py stamps on the bundle and looks the room files
+up by. Never a year written in this file. Teams and prices for S come
+from engine/draft_board.py (the board's freshest-dated team and its price
+chain), so the rooms — and the depth lines built on them — follow the
+same team the draft tool shows, not the weeks-old roster snapshot.
+Earlier seasons (player_model.py's history) use that season's roster and
+the sim pool's ADP.
+
 Usage: position_room.py      (writes the three per-format CSVs)
-Output: data/market/position_room_2026{,_half,_ppr}.csv
+Output: data/market/position_room_<S>{,_half,_ppr}.csv
 """
 import csv
 import sys
@@ -29,9 +39,12 @@ sys.path.insert(0, str(ROOT))
 from simfl.pool import build_pool                       # noqa: E402
 from simfl.config import DEFAULT_SCORING                # noqa: E402
 from simfl.data import norm_name                        # noqa: E402
+sys.path.insert(0, str(ROOT.parent))                    # engine/
+import draft_board as dbd                               # noqa: E402
 
 DATA = ROOT / "data"
 MKT = DATA / "market"
+REPO = ROOT.parent.parent
 POSITIONS = ("QB", "RB", "WR", "TE")
 
 MISS_ADP = 250.0      # off the draft board entirely
@@ -40,17 +53,36 @@ GAP_CAP = 200.0       # cap on ADP gaps so one outlier can't dominate
 PFR2NFL = {"GNB": "GB", "KAN": "KC", "LAR": "LA", "LVR": "LV",
            "NOR": "NO", "NWE": "NE", "SFO": "SF", "TAM": "TB"}
 _FMT = {0.0: "std", 0.5: "half", 1.0: "ppr"}
+_BOARD_FMT = {0.0: "STD", 0.5: "0.5PPR", 1.0: "PPR"}
 ROOM_COLS = ("room_rank", "room_ahead", "room_ahead_gap", "room_behind",
              "room_behind_gap", "rook_pick", "rook_name")
 
-SCORINGS = (("standard", 0.0, "position_room_2026.csv"),
-            ("half PPR", 0.5, "position_room_2026_half.csv"),
-            ("full PPR", 1.0, "position_room_2026_ppr.csv"))
+SCORINGS = (("standard", 0.0), ("half PPR", 0.5), ("full PPR", 1.0))
+
+
+def board_season(root=None):
+    """The draft board's season (SOURCES.json), or None."""
+    ranks = Path(root or REPO) / "data" / "ranks"
+    return dbd.board_season(dbd.load_rank_sources(str(ranks)))
+
+
+def output_name(season, ppr):
+    """position_room_<season>{,_half,_ppr}.csv, the names build_data.py
+    looks up (ROOM_TEMPLATE) from the bundle's season."""
+    return f"position_room_{season}{dbd.FORMAT_SUFFIX[_BOARD_FMT[ppr]]}.csv"
 
 
 def roster(year):
-    """gsis_id -> team / position / name for one season's skill players."""
-    r = pd.read_parquet(MKT / f"roster_{year}.parquet")
+    """gsis_id -> team / position / name for one season's skill players.
+    A season whose roster has not been fetched yet (scripts/
+    fetch_market_data.py) falls back to the newest earlier one with a
+    WARNING, as webapp/build_data.py does; the board's teams still win
+    for every board player (board_members)."""
+    rel, used, warn = dbd.season_file(
+        str(REPO), str((MKT / "roster_{season}.parquet").relative_to(REPO)), year)
+    if warn:
+        print(f"WARNING: {warn}")
+    r = pd.read_parquet(REPO / rel)
     r = r[r.position.isin(POSITIONS)].dropna(subset=["gsis_id"])
     r = r.drop_duplicates("gsis_id", keep="last")
     return r.set_index("gsis_id")[["team", "position", "full_name"]]
@@ -65,6 +97,15 @@ def adp_by_pid(year, ppr=0.0):
     name + position."""
     snap = MKT / f"adp_{year}.csv"
     if not snap.exists():
+        # The pool needs that season's stat lines. Building it without a
+        # local copy would make simfl fetch them over the network (and
+        # for the upcoming season there are none), so stop and say why.
+        if year >= (board_season() or year + 1) or not (DATA / f"weekly_{year}.parquet").exists():
+            sys.exit(f"ERROR: no ADP for {year}: {snap.relative_to(ROOT)} is missing "
+                     f"(engine/update_ranks.py writes it for the board season)"
+                     + ("" if (DATA / f"weekly_{year}.parquet").exists() else
+                        f" and data/weekly_{year}.parquet is not cached")
+                     + ". Nothing written.")
         return {p.pid: p.adp for p in build_pool(year, DEFAULT_SCORING)
                 if p.adp is not None}
     idx = {}
@@ -91,25 +132,70 @@ def rookie_capital(year):
     """(team, position) -> (overall pick, name) for the earliest pick a
     team spent at that position in the `year` draft."""
     d = pd.read_parquet(MKT / "draft_picks.parquet")
+    d = d[d.season == year]
+    if d.empty:
+        sys.exit(f"ERROR: data/market/draft_picks.parquet has no {year} NFL "
+                 "draft rows, so rookie draft capital would silently be zero. "
+                 "Refresh it with scripts/fetch_market_data.py. Nothing written.")
     out = {}
-    for r in d[d.season == year].itertuples():
+    for r in d.itertuples():
         k = (PFR2NFL.get(r.team, r.team), r.position)
         if k not in out or r.pick < out[k][0]:
             out[k] = (float(r.pick), r.pfr_player_name)
     return out
 
 
-def room_standing(year, ppr=0.0):
-    """gsis_id -> his standing in his own team's position room."""
+def board_members(year, ppr, ros, adp, root=None):
+    """Room members for the upcoming draft: team and price for every
+    roster player, with the draft board winning where it knows him.
+
+    The roster parquet is a preseason snapshot (weeks older than the
+    board on draft day), so a board player's team comes from
+    engine/draft_board.py's freshest-dated-source resolver and his price
+    from the board's price chain — the same team and price the draft
+    tool shows. A board player missing from the roster (a late signing)
+    still joins his room, under a 'board:' id. Returns
+    (team, price, name) dicts keyed by id."""
+    fmt = _BOARD_FMT[ppr]
+    resolved = dbd.resolve_boards(str(root or REPO))["formats"].get(fmt, {})
+    out = {}
+    seen = set()
+    for pid, r in ros.iterrows():
+        key = (norm_name(r.full_name) if pd.notna(r.full_name) else "", r.position)
+        b = resolved.get(key)
+        team = dbd.norm_team(r.team)
+        price = adp.get(pid, MISS_ADP)
+        if b is not None and key not in seen:      # first roster id wins, as in adp_by_pid
+            seen.add(key)
+            team = b["team"] or team
+            if b["price"] is not None:
+                price = b["price"]
+        out[pid] = {"team": team, "price": price, "name": r.full_name,
+                    "pos": r.position}
+    for key, b in resolved.items():
+        if key not in seen and b["team"] and key[1] in POSITIONS:
+            out[f"board:{key[0]}:{key[1]}"] = {
+                "team": b["team"], "pos": key[1], "name": b["name"],
+                "price": b["price"] if b["price"] is not None else MISS_ADP}
+    return out
+
+
+def room_standing(year, ppr=0.0, root=None):
+    """id -> his standing in his own team's position room."""
     ros = roster(year)
     adp = adp_by_pid(year, ppr)
-    rook = rookie_capital(year)
-    name = {pid: r.full_name for pid, r in ros.iterrows()}
+    rook = {(dbd.norm_team(t), p): v for (t, p), v in rookie_capital(year).items()}
+    if year == board_season(root):      # the upcoming draft: the board's teams
+        members = board_members(year, ppr, ros, adp, root)
+    else:
+        members = {pid: {"team": dbd.norm_team(r.team), "pos": r.position, "name": r.full_name,
+                         "price": adp.get(pid, MISS_ADP)}
+                   for pid, r in ros.iterrows()}
+    name = {pid: m["name"] for pid, m in members.items()}
 
     rooms = {}
-    for pid, r in ros.iterrows():
-        rooms.setdefault((r.team, r.position), []).append(
-            (adp.get(pid, MISS_ADP), pid))
+    for pid, m in members.items():
+        rooms.setdefault((m["team"], m["pos"]), []).append((m["price"], pid))
 
     out = {}
     for (team, pos), mates in rooms.items():
@@ -138,20 +224,28 @@ def room_standing(year, ppr=0.0):
 
 
 def main():
-    ros = roster(2026)
-    for label, ppr, fname in SCORINGS:
-        rooms = room_standing(2026, ppr)
-        dst = MKT / fname
+    season = board_season()
+    if not season:
+        sys.exit("ERROR: no season: data/ranks/SOURCES.json has neither `season` "
+                 "nor fetched_at (run engine/update_ranks.py)")
+    ros = roster(season)
+    for label, ppr in SCORINGS:
+        members = board_members(season, ppr, ros, adp_by_pid(season, ppr))
+        rooms = room_standing(season, ppr)
+        dst = MKT / output_name(season, ppr)
         with open(dst, "w", newline="") as f:
             w = csv.writer(f)
-            w.writerow(["name", "pos", "team", *ROOM_COLS])
+            # board_sha256 ties the file to the board it was priced from
+            # (build_data.py and the preflight compare it to the board).
+            sha = dbd.sha256_file(REPO / "data" / "ranks" / dbd.FORMATS[_BOARD_FMT[ppr]])
+            w.writerow(["name", "pos", "team", *ROOM_COLS, "board_sha256"])
             n = 0
-            for pid, r in ros.iterrows():
+            for pid, m in members.items():
                 d = rooms.get(pid)
-                if d is None or pd.isna(r.full_name):
+                if d is None or pd.isna(m["name"]):
                     continue
-                w.writerow([r.full_name, r.position, r.team,
-                            *(d[c] for c in ROOM_COLS)])
+                w.writerow([m["name"], m["pos"], m["team"],
+                            *(d[c] for c in ROOM_COLS), sha])
                 n += 1
         print(f"{label:9s} {n:4d} players -> {dst.relative_to(ROOT)}")
 

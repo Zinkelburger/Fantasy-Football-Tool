@@ -107,6 +107,8 @@ def game_weather(week: Annotated[int, Field(ge=0, le=18)] = 0, team: str = "",
     just that team's game. Fixed-roof venues are marked indoors and not
     fetched. Flags (wind >= 15 mph, gusts >= 25, rain likely, <= 32F,
     >= 90F) are for reading only; no ranking in this repo adjusts for them.
+    A footer gives what each open-air flag has meant historically, citing
+    the findings. Saved pregame snapshots: data/weather/forecasts_<season>.csv.
     Forecasts persist on disk for 20 minutes; refresh=True rechecks early.
     Retrieval timestamps are per venue. Past weather is labeled model analysis
     or reanalysis, never presented as a saved pregame forecast.
@@ -126,6 +128,7 @@ def game_weather(week: Annotated[int, Field(ge=0, le=18)] = 0, team: str = "",
             return f"no {t} game in {season} week {week} (bye?)"
     out = [f"{season} Week {week} game weather, requested at "
            f"{datetime.now(UTC):%Y-%m-%d %H:%M}Z. Kickoffs ET; window local."]
+    flagged = []
     for g in games:
         v = g["venue"]
         k = g["kickoff"]
@@ -151,12 +154,17 @@ def game_weather(week: Annotated[int, Field(ge=0, le=18)] = 0, team: str = "",
             out.append(line + "  | no hourly data")
             continue
         s = W.summarise(rows)
+        if v["roof"] != "retractable":
+            flagged += s["flags"]
         roof = " [retractable roof: likely closed if bad]" if v["roof"] == "retractable" else ""
         sky = sorted({r["sky"] for r in rows if r["sky"]}, key=[r["sky"] for r in rows].index)
         out.append(line + f" ({k.astimezone(vtz):%H:%M} local){roof}\n"
                    f"      {W.fmt_summary(s)}; {' / '.join(sky[:3])}"
                    f"  [{src}" + (f"; issued {issued}" if issued else "") + "]"
                    + (f"\n      FLAGS: {', '.join(s['flags'])}" if s["flags"] else ""))
+    if hist := W.history(flagged):
+        out.append("History for the open-air flags above (context, never a ranking adjustment):")
+        out += [f"  {h}" for h in hist]
     return "\n".join(out)
 
 

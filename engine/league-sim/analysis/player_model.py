@@ -127,12 +127,32 @@ def league_pts(df, ppr=0.0):
 _WEEKLY = {}
 
 
-def weekly_raw(year):
-    """Raw weekly rows for a season, cached (each format re-reads them)."""
-    if year not in _WEEKLY:
-        w = pd.read_parquet(DATA / f"weekly_{year}.parquet")
-        _WEEKLY[year] = w[w.position.isin(POSITIONS)]
-    return _WEEKLY[year]
+def weekly_raw(year, allow_partial=False):
+    """Raw weekly rows for a season, cached (each format re-reads them).
+
+    Reads data/weekly_<year>.parquet. A season still in progress is cached
+    by simfl as weekly_<year>.partial.parquet and is read only with
+    allow_partial=True (the in-season exports); a missing season raises
+    FileNotFoundError naming the file, never a download."""
+    key = (year, allow_partial)
+    if key not in _WEEKLY:
+        full = DATA / f"weekly_{year}.parquet"
+        part = DATA / f"weekly_{year}.partial.parquet"
+        if full.exists():
+            src = full
+        elif allow_partial and part.exists():
+            src = part
+        elif part.exists():
+            raise FileNotFoundError(
+                f"only a partial {year} season is cached ({part.name}); pass "
+                "allow_partial=True to read it knowingly")
+        else:
+            raise FileNotFoundError(
+                f"{full} is not cached (simfl never downloads implicitly: "
+                f"python -m simfl fetch, or export_opportunity.py --fetch)")
+        w = pd.read_parquet(src)
+        _WEEKLY[key] = w[w.position.isin(POSITIONS)]
+    return _WEEKLY[key]
 
 
 def season_stats(year, ppr=0.0):

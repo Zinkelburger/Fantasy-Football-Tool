@@ -1,6 +1,6 @@
 # 35 — We built a live win probability, then measured how wrong it is
 
-**Confidence: High** on how points arrive during a game (five seasons, 259,009 scoring plays); **Medium** on the win probability itself, which was tested on made-up matchups built out of real weeks
+**Confidence: High / Medium** (High on how points arrive during a game: five seasons, 259,009 player-plays; Medium on the win probability itself, which was tested on made-up matchups built out of real weeks)
 
 ## TL;DR
 

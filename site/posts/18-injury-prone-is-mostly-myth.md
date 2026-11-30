@@ -2,6 +2,17 @@
 
 **Confidence: Medium** (the QB and WR result is solid; the tight end exception rests on only 24 repeat cases)
 
+> **Updated 30 November 2026.** This post used to call the
+> "injury-prone" label at quarterback and receiver a buying
+> opportunity, and the draft tool marked those players as buys. Graded
+> against players who cost the same pick, the buy went the way we
+> called it 51% of the time, with a points range running from a
+> sizeable loss to a sizeable gain: the test can't tell us anything
+> either way ([finding 42](#/blog/42-marks-vs-price)). The finding
+> itself stands: missed time doesn't carry over at those positions, so
+> don't mark a player down for it. The label just isn't shown to make
+> him a bargain. The owner removed the marks from the draft tool.
+
 ## TL;DR
 
 Being hurt this year barely predicts being hurt next year. Across more than 1,200 player-seasons, injury history explained about half a percent of who misses time next season — and at quarterback and wide receiver the carryover is exactly zero. The exceptions are tight ends and, more weakly, running backs.
@@ -16,7 +27,7 @@ We also checked whether injury history predicts *production*. It doesn't. Among 
 
 ## What to do with it on draft day
 
-Never discount a QB or WR for injury history. When someone at the table calls a receiver "made of glass," that's a buying opportunity — the discount in his price is real and the extra risk isn't. A modest discount on tight ends coming off multi-week injuries is defensible; a small one at running back, maybe.
+Never discount a QB or WR for injury history. When someone at the table calls a receiver "made of glass," ignore it — the extra risk isn't real. Just don't treat the label as a bargain sign either: graded against players who cost the same pick, the buy mark told us nothing either way ([finding 42](#/blog/42-marks-vs-price)), so take him at his price like anyone else. A modest discount on tight ends coming off multi-week injuries is defensible; a small one at running back, maybe.
 
 ## The honest limits
 

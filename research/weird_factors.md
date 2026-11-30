@@ -8,6 +8,21 @@
     Large spread (-10 favorite), favored team's RB is a good play
 - RBs better in the snow, hard to pivot to stop them
     Downgrade WRs
+- Weather (wind / rain) — checked 2026-10-30, context only, not a ranking adjustment
+    Written up as finding 26 update 2026-10-30; game_weather prints it under flagged games
+    Source: r/fantasyfootballcoding 1xjl6d4 "Gridcast" Chrome extension post (2026-10-30, self-promo, 0 comments)
+        Claims from 2016-2025: wind 15+ QB -10%, K -8%, D/ST +22%; rain QB/WR -12%; RBs dip slightly; TEs only care at 20+
+        Extension = NWS forecast badge per rostered player. ff-weather already does this (game_weather(week), NWS)
+    Our check: research/weather/position_effects.py, 2021-2025 REG, std scoring, player vs own leave-one-out season avg
+        Conditions are nflverse game-time reports (observed), NOT pregame forecasts
+        Wind 15+ (96 games): QB -15%, RB -11%, WR -12%, TE -17%, K -9%, D/ST +9% (no yardage tiers)
+        Rain (55 games): QB -11%, RB -12%, WR -15%, TE -25%, K -2%
+        Agrees on direction for QB/WR/K/D-ST. Disagrees: RBs drop about as much as WRs; TEs drop in 15-19 mph and rain
+        20+ mph is only 20 games; CIs span ~30 pts. Snow 11 games: RB +27%, WR -24% (supports note above, tiny n)
+    Does the market already price it? research/weather/totals_vs_line.py, actual total minus nflverse closing total
+        Wind 15+: -2.8 pts (90% CI -4.7 to -0.8), 60% unders. Rain: -3.5 (-6.6 to -0.3), 69% unders. Indoors +1.5
+        Hindsight bias: we picked games by weather that actually happened, which may be worse than the forecast the line priced
+        Real test needs saved pregame forecasts; the ff-weather cache keeps them only 30 days, so start archiving to test this
 - Divisonal games
     Better prepared opponents, often very close games or upsets
     Lower scoring, grind
@@ -46,6 +61,13 @@
     If there's historical data for the CB matchups, could indicate they shut down the WR1
     Terry McLaurin lines up on the left side, was shut down by the CB that always lines up there too
     Hunter Henry was shut down by the Chargers CB
+    DJ Turner (CIN) — idea, not a rule (2026-10-10)
+        Parker Washington 1-10 on 3 tgts @CIN wk4 2026; Reddit film post says Turner had him most routes
+        r/fantasyfootball "Is your WR1 going against the Bengals?" (1wzkjtw): only one 100-yd WR vs CIN since 2025
+        Quick check, 2025 stats: 19 games by WRs averaging 6+ tgt/g, vs CIN 9.4 PPR vs 12.2 their own avg elsewhere
+            12 of 19 below; can't tell which WR Turner actually covered (no charting data)
+        Finding 26: WR/CB directional proxy is noise; a charted shadow CB is untested, one memorable game is availability bias
+        To test properly: every defense's WR points-vs-own-average, see if CIN's gap holds year to year or is just a tail
 
 - Consider Vegas odds estimated yards/touchdown, whatever your scoring system is. If its wrong
 - Players don't have odds

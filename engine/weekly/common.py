@@ -121,8 +121,96 @@ def nfl_state() -> dict:
         return out
     except Exception as e:  # noqa: BLE001 - offline fallback
         if path.exists():
-            return json.loads(path.read_text())
+            cached = json.loads(path.read_text())
+            now = datetime.now(timezone.utc)
+            cal = calendar_season(now)
+            if int(cached.get("season", 0)) < cal:
+                # A saved state from last season must never pass for this one.
+                raise RuntimeError(f"cannot determine NFL week: Sleeper unreachable ({type(e).__name__}) and the "
+                                   f"saved state is season {cached.get('season')}, but the calendar is in season "
+                                   f"{cal}; pass --season/--week explicitly or retry online") from e
+            try:
+                age = (now - datetime.fromisoformat(str(cached.get("fetched")).replace("Z", "+00:00"))
+                       ).total_seconds() / 3600
+            except (TypeError, ValueError):
+                age = None
+            if in_season(now) and (age is None or age > NFL_STATE_MAX_AGE_H):
+                # The week rolls over every Tuesday: an old saved week can be the wrong one.
+                raise RuntimeError(f"cannot determine NFL week: Sleeper unreachable ({type(e).__name__}) and the "
+                                   f"saved state is {'of unknown age' if age is None else f'{age:.0f} h old'} "
+                                   f"(limit {NFL_STATE_MAX_AGE_H} h in season); pass --week explicitly") from e
+            return {**cached, "source": "cache", "cache_age_hours": None if age is None else round(age, 1),
+                    "note": f"NFL state from the saved cache ({'unknown age' if age is None else f'{age:.0f} h old'}): "
+                            "Sleeper was unreachable"}
         raise RuntimeError(f"cannot determine NFL week: {e}") from e
+
+
+NFL_STATE_MAX_AGE_H = 48     # in season, a saved week older than this is refused
+
+
+def in_season(now: datetime | None = None) -> bool:
+    """September through mid-February: the week number changes every Tuesday."""
+    now = now or datetime.now(timezone.utc)
+    return now.month >= 9 or now.month == 1 or (now.month == 2 and now.day <= 15)
+
+
+def calendar_season(now: datetime | None = None) -> int:
+    """The NFL season the calendar is in at least: September-December of year Y
+    is season Y; January-August still counts as season Y-1 (playoffs, offseason)."""
+    now = now or datetime.now(timezone.utc)
+    return now.year if now.month >= 9 else now.year - 1
+
+
+def current_season() -> int:
+    """The season every default in engine/weekly uses: the same Sleeper state
+    week_status reports (nfl_state). Never a literal year."""
+    return int(nfl_state()["season"])
+
+
+def season_shape_path(season: int) -> Path:
+    return CACHE / f"league_season_{season}.json"
+
+
+def save_season_shape(season: int, settings: dict) -> None:
+    """Cache the league's schedule shape whenever league settings are read from
+    ESPN (espn_league.League.settings): regular-season length, playoff teams and
+    every matchup period's scoring weeks. No names, ids or cookies."""
+    periods = {str(k): [int(w) for w in v] for k, v in (settings.get("matchup_periods") or {}).items()}
+    out = {"season": season, "saved_at": now_iso(),
+           "regular_season_weeks": settings.get("regular_season_weeks"),
+           "playoff_teams": settings.get("playoff_teams"),
+           "matchup_periods": periods}
+    try:
+        season_shape_path(season).write_text(json.dumps(out, indent=1))
+    except OSError:
+        pass
+
+
+def last_scoring_week(season: int) -> int | None:
+    """The league's last scoring week (playoffs included) from the cached settings
+    (league_season_<season>.json), or None when no settings were cached for that
+    season. One function for every caller (lint, Tuesday digest, the kickoff gate)."""
+    try:
+        d = json.loads(season_shape_path(season).read_text())
+    except (OSError, ValueError):
+        return None
+    if int(d.get("season") or 0) != int(season):
+        return None
+    weeks = [int(w) for ws in (d.get("matchup_periods") or {}).values() for w in ws]
+    return max(weeks) if weeks else None
+
+
+def fit_note(fit_seasons, season: int, what: str) -> str | None:
+    """'<what> fit through 2025 ...' when the newest fit season is more than one
+    behind the season being scored (a 2026 fit scoring 2026 or 2027 is fine;
+    a 2025 fit scoring 2027 is not). None when current."""
+    if not fit_seasons:
+        return f"{what}: fit seasons unknown; refit (engine/weekly/README.md, offseason checklist)"
+    newest = max(int(s) for s in fit_seasons)
+    if newest < int(season) - 1:
+        return (f"{what} fit through {newest}, {int(season) - 1 - newest} season(s) behind the {season} data it "
+                "scores; refit before trusting it (engine/weekly/README.md, offseason checklist)")
+    return None
 
 
 def now_iso() -> str:

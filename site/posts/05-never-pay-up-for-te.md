@@ -3,6 +3,23 @@
 **Confidence: High** (for "don't pay up" — the data, the sim, and our
 own drafts all agree; the newer "wire is drying up" wrinkle is Medium)
 
+> **Draft-card backtest, corrected 30 November 2026.** We replayed
+> simulated drafts (twelve seasons in two rooms, six in a third) to test
+> the draft tool's rules against simply taking the next player on the
+> board ([the verdict](https://github.com/Zinkelburger/Fantasy-Football-Tool/blob/main/research/draft_card_backtest/VERDICT.md)). A first run had a simulator defect
+> (week-1 lineups were set before any free-agent pickup) and is
+> withdrawn; an earlier version of this note quoted it.
+> The draft tool's tight-end gate (hold back a tight end priced after
+> the current pick in rounds 5 to 9) never changed a single pick, so it
+> says nothing for or against a tight-end round rule. Filling every
+> starting slot, kicker and defense last, is kept because a complete
+> lineup needs it, not for a measured gain: alone it was −5.6, −4.7 and
+> +7.0 all-play per thousand games in [the verdict](https://github.com/Zinkelburger/Fantasy-Football-Tool/blob/main/research/draft_card_backtest/VERDICT.md), none
+> distinguishable from zero.
+> Inside this simulator no draft rule could be told apart from taking
+> the next player on the board, at a resolution of about 0.15 to 0.3
+> wins a season.
+
 ## TL;DR
 
 Every season, half or more of the year's top-8 tight ends cost a
@@ -19,9 +36,13 @@ than this page does — not "was the late tight end as good?" but "did
 the early tight end beat the receiver or back you'd have taken at that
 exact pick?" — and the answer changed the advice at the top of the
 draft. Tight ends taken in the first four rounds beat their same-pick
-alternatives about seven times in ten. Both studies agree the middle
-rounds are the trap, so the rule is now **elite in rounds 1–4, or wait
-for round 10 — never rounds 5 through 9.**
+alternatives about seven times in ten. That study used to add "never
+rounds 5 through 9"; it withdrew that on 30 November 2026, because at
+the same picks a middle-round tight end came out about even with the
+receivers and backs, and forcing one in round 5 or 6 cost nothing in
+championships. So the rule is now **take an elite tight end only when
+he falls to you, and otherwise take a tight end when the board says he
+is the value, in any round. Never reach for one.**
 [Finding 33](#/blog/33-te-same-pick) has the numbers.
 
 ## The pattern, six years running

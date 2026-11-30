@@ -2,6 +2,16 @@
 
 **Confidence: High** (plain averages over six full seasons)
 
+> **Updated 30 November 2026.** The table hasn't changed; two of the
+> conclusions this post drew from it have. The tight end line used to
+> read "pay elite or pay nothing": a middle-tier tight end is worth
+> little more than a late one, but that is a statement about price, not
+> a ban on rounds 5 to 9, which [finding 33](#/blog/33-te-same-pick)
+> withdrew. And the running back cliff is the reason to open with backs
+> ([finding 36](#/blog/36-draft-order)); the exact "three straight
+> backs" title rate from [finding 01](#/blog/01-robust-rb-wins) came
+> from an older simulator and is now Low confidence.
+
 ## TL;DR
 
 We averaged six seasons of points per game at every rank of every
@@ -32,7 +42,7 @@ TE12, and K12.
 Running back is the cliff: the #1 back outscores the #10 by almost 7
 points a game, and the position's entire premium lives in the first
 dozen names. That's the engine behind
-[opening RB-RB-RB](#/blog/01-robust-rb-wins).
+[opening with running backs](#/blog/01-robust-rb-wins).
 
 Receivers are the opposite — the #7 wideout outscores the #28 by only
 3.5 points a game. Mid receivers are nearly interchangeable, which is
@@ -41,7 +51,11 @@ mid-round WR game is about [picking the right ones](#/blog/08-bad-team-wr1-edge)
 not picking them earlier.
 
 Tight end drops from a genuine weapon at #1 to barely-above-the-worst
-by #7, so [pay elite or pay nothing](#/blog/05-never-pay-up-for-te).
+by #7, so a middle-tier tight end is worth little more than a late one.
+That's a reason not to pay a premium for one, not a ban on any round:
+take a tight end when the board says he's the value
+([finding 33](#/blog/33-te-same-pick),
+[finding 05](#/blog/05-never-pay-up-for-te)).
 Quarterback has the biggest total drop, but the twelfth starter still
 scores more than any RB2 — a high floor that makes
 [waiting survivable](#/blog/06-qb-timing). And three points separate

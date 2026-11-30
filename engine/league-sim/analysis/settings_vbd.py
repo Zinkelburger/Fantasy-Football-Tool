@@ -25,7 +25,7 @@ here as the market's theoretical price, not as advice, and prefer
 finding 36 wherever the two disagree.
 
 Written to answer "does a Subvertadown VBD study transfer to our
-league?" (finding 37). The unresolved piece is B17 in BACKLOG.md: this
+league?" (finding 43, numbered 37 until 2026-11-30). The unresolved piece is B17 in BACKLOG.md: this
 reproduces three of that study's four results on our curves but not its
 claim that QBs should be drafted later as a 1QB league grows.
 

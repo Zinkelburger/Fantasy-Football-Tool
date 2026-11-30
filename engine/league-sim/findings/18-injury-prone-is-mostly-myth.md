@@ -1,5 +1,12 @@
 # 18 — "Injury-prone" is mostly myth (except TE, and maybe RB)
 
+> **Marks graded 2026-11-30.** The QB/WR "buy" mark this page implied
+> went the marked way 51% of the time against same-price players
+> (n=81, reference 50%; [finding 42](42-marks-vs-price.md)), −1.7 points a
+> season [−19.3, +14.7]. That interval is too wide to say anything
+> either way. The null on injury persistence stands; the buy direction
+> is unproven against price, and the draft tool no longer shows it.
+
 **Confidence: Medium.** The QB/WR null is well-powered and solid. TE
 persistence rests on 24 repeat cases, and the RB effect wouldn't
 survive a multiple-comparisons correction.

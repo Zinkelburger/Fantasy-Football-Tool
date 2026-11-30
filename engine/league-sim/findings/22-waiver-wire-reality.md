@@ -1,5 +1,21 @@
 # 22 — The wire is worth 30 points a season, and it's all hole-patching
 
+> **Simulator caveat, 2026-11-30.** The draft-card backtest found a
+> simulator defect: week-1 lineups were set before any free-agent
+> pickup, so a team missing a starter played week 1 with the slot empty
+> ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md)). In the default 15-round league the sanity layer always drafts
+> a kicker, so the backtest builder measured the effect there as small
+> (−3.7 to +2.5 all-play ×1000 per strategy). This finding is among the
+> most exposed mechanically: any strategy gap smaller than about 5
+> all-play ×1000 could move. Its conclusions are unchanged until a rerun
+> with `fill_holes_before_week1` on (BACKLOG B26).
+> Exposure here: the headline wire value (+30 to +33 points, +0.030 to
+> +0.033 all-play ≈ +30 ×1000) is well above the band. The policy ranking
+> is not: holes-only +35.4 vs bench-shopping +35.9 vs weekly churn +30.3
+> differ by 0.5 to 5.6 points (≈ 1 point per all-play ×1000 here), so the
+> "holes-only is the whole edge, churn costs five points" ordering could
+> move. A week-1 hole is exactly what the defect left unfilled.
+
 **Confidence: High.** 2,160 paired seasons, three drafters, same seeds.
 
 > **Corrected 2026-08-05.** This used to say +5 to +12. That was wrong.

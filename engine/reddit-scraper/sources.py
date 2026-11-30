@@ -82,14 +82,11 @@ TEAM_NAMES = {
     "TEN": "Tennessee Titans", "WAS": "Washington Commanders",
 }
 
-# Other spellings of a team code that show up in nflverse, ESPN, Sleeper and
-# in people's heads. Nicknames too, so "dolphins" and "Patriots" both work.
-TEAM_ALIASES = {
-    "JAX": "JAC", "LA": "LAR", "WSH": "WAS", "OAK": "LV", "SD": "LAC",
-    "STL": "LAR", "GNB": "GB", "KAN": "KC", "NWE": "NE", "NOR": "NO",
-    "SFO": "SF", "TAM": "TB", "ARZ": "ARI", "BLT": "BAL", "CLV": "CLE",
-    "HST": "HOU",
-}
+# Team names and nicknames, so "dolphins" and "Patriots" both work. Other
+# spellings of a team CODE (JAX, LA, WSH, LVR...) are not kept here: the one
+# alias table for codes is resolve_names.normalize_team, which team_code()
+# consults first.
+TEAM_ALIASES = {}
 for _code, _full in TEAM_NAMES.items():
     _nick = _full.split()[-1].lower()          # cardinals, 49ers, ...
     TEAM_ALIASES[_nick.upper()] = _code
@@ -134,6 +131,10 @@ def team_code(text):
     u = t.upper()
     if u in TEAM_SUBS:
         return u
+    from resolve_names import normalize_team       # the one code-alias table
+    code = normalize_team(u)
+    if code in TEAM_SUBS:
+        return code
     return TEAM_ALIASES.get(u)
 
 
@@ -211,6 +212,7 @@ def _selftest():
     assert expand("somethingelse") == ["somethingelse"]
     assert expand("all") and len(expand("all")) == len(FANTASY_SUBS) + 32
     assert team_code("r/Commanders") == "WAS" and team_code("WSH") == "WAS"
+    assert team_code("LVR") == "LV" and team_code("JAX") == "JAC" and team_code("LA") == "LAR"
     assert team_code("Achane") is None
     print("sources selftest ok")
 

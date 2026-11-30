@@ -1,15 +1,21 @@
 # 13 — Handcuff running backs: real insurance, zero edge
 
-**Confidence: Medium-High** (1,440 simulated seasons put the effect at almost exactly zero — a precise tie, not a shrug)
+**Confidence: Low** (for the "no edge" result, which is the headline: it ran on older versions of our simulator and hasn't been rerun in the current one; the insurance payout itself is six seasons of real games, which ran on older versions of our simulator and hasn't been rerun in the current one)
+
+> **Updated 30 November 2026.** This post used to call the tie a
+> precisely measured zero. The simulation behind it ran on versions 2
+> and 3 of our simulator, which our own rules now say are too old to
+> quote, so that half is Low confidence until it is rerun. The real-game
+> half — what a handcuff scores when the starter sits — is unchanged.
 
 ## TL;DR
 
 Drafting your starting running back's backup — his "handcuff" —
 really does pay out: about 9.5 points a game in exactly the weeks
-your starter sits. But a drafter who pays extra to own his handcuffs
-finishes in a dead tie with one who doesn't, because the insurance is
-worth exactly what the picks it costs are worth. Take a handcuff on a
-coin flip; never reach for one.
+your starter sits. But in an older version of our simulator, a drafter
+who paid extra to own his handcuffs finished in a dead tie with one
+who didn't, because the insurance was worth about what the picks it
+cost were worth. Take a handcuff on a coin flip; never reach for one.
 
 ## The insurance is real
 
@@ -30,8 +36,9 @@ same behavior in every way, except one pays a premium from the middle
 rounds onward to grab the backups of its own running backs. Across
 1,440 simulated seasons they finished in a statistical dead heat:
 .599 versus .598 all-play (all-play = your record if you had played
-every team every week). That's not "we couldn't detect a difference."
-The difference is measured tightly, and it's zero.
+every team every week). That run used version 3 of our simulator,
+which is now too old to quote with confidence; read it as "no sign of
+an edge", pending a rerun in the current one.
 
 ## Why it cancels out
 

@@ -1,13 +1,25 @@
 # 01 — Open your draft with three straight running backs
 
-**Confidence: High** (1,440 simulated seasons, and the result survived every attack we threw at it)
+**Confidence: Low / Medium** (Low for the 20% title figure, which comes from an older version of our simulator that we no longer cite; Medium that opening with running backs is good in our league, rechecked in the current one)
+
+> **Relabelled 30 November 2026.** This post used to say High. The
+> 1,440-season table below ran on version 3 of our simulator, which our
+> own rules now say is too old to quote, so its numbers are Low. What
+> still stands, at Medium: in the current simulator an RB-first opening
+> won 21% of titles in our league (.610 all-play, 432 leagues), and two
+> newer findings ([23](#/blog/23-early-rb-vs-wr) and
+> [36](#/blog/36-draft-order)) also say to open with two or three
+> running backs. How much it beats other disciplined plans depends on
+> the room: against sharper drafters the margin all but disappears.
 
 ## TL;DR
 
 In our league, starting RB-RB-RB won the championship about 20% of the
-time in simulation. A team's fair share in a 12-team league is 8.3%, so
-that's close to two and a half times the expected rate — and no other
-plan we tested came close.
+time in an older version of our simulator, and 21% when we rechecked
+it in the current one. A team's fair share in a 12-team league is
+8.3%. The older run also had it well ahead of every other plan; the
+recheck says the margin over other disciplined plans is smaller and
+depends on how the rest of the room drafts.
 
 ## What we tested
 
@@ -47,5 +59,5 @@ not a promise. And the edge exists *because* our room waits on RBs; in
 a league full of RB-hungry drafters the advantage mostly disappears,
 because the backs are gone before you can corner them. That second
 point is measured, not a guess — see [how we test drafting skill
-itself](#/blog/03-adp-discipline-is-not-an-edge).
+itself](#/blog/03-discipline-is-the-edge).
 

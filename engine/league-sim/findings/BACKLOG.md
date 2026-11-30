@@ -3,6 +3,114 @@
 Testable theories queued or proposed, with test designs and a data
 feasibility check. Findings graduate from here into numbered files.
 
+## Top draft-research leads (post hoc, not results) and a rerun
+
+**B24. "Lean toward an empty starting slot" as a mild score term.** In
+the preregistered draft-card backtest, corrected run
+([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md),
+"Not preregistered, worth a test"), the simulator's old board-order
+baseline (`old_bpa`: backup holds to rounds 10–11 plus a 0.93/1.08 price
+nudge toward empty starting slots) beat plain board order by **+10.7
+[+2.9, +18.5]** in the family room and **+23.5 [+8.1, +38.9]** in the
+sharp room (all-play ×1000), both robust to leaving out any one season
+(12/12), and +9.4 [−30.3, +49.1] in the league room. It was in the study
+for continuity only, so this is still a **post hoc lead, not a result**.
+It needs its own preregistration, ideally scored on seasons the study has
+not seen (2026 onward), with the nudge size fixed before running.
+
+**B25. Kicker at board ADP, and K/D-ST to the wire (neither recommended).**
+- A kicker priced at his FFC ADP and taken when he tops the board beat
+  "K dead last" inside the full gate set by +12.4 [+5.5, +19.3] family
+  and +22.5 [+4.4, +40.7] sharp. Robust to leaving out any season, but it
+  does not survive multiplicity over the ~60 parameter contrasts, and it
+  is bounded by the bots, which always take K and D/ST with their last
+  two picks (the real league took 18% of its kickers in rounds 8–10). The
+  arm had no kicker cap (1.8 kickers per roster) and the app's board has
+  no kickers.
+- Leaving K and D/ST to the wire (`tail: []`) was +9.6 [+0.2, +19.0] in
+  the family room, but it fails leave-one-season-out (4 of 12 drops keep
+  it above zero), league-room titles are wholly negative, and it relies on
+  the simulator's instant, uncontested pickup before week 1, which ESPN's
+  post-draft waivers may not allow.
+- A fair test calibrates the bots' K timing to the league and caps K at 1.
+
+**B26. Rerun the findings exposed to the week-1 lineup defect.** The
+backtest found week-1 lineups were set before any free-agent pickup.
+Rerun findings 20 (second QB/TE), 22 (waiver wire), 19 (bench
+composition) and any simulated part of 04 (kickers) with
+`fill_holes_before_week1` on, paired on seed with the current runs.
+Exposed: 20's headline null (±3.5 ×1000), 19's +5 ×1000 bench tilt, and
+22's policy ordering (gaps of 0.5–5.6 points). 22's +30-point wire value
+and 04's descriptive headline are not.
+
+## Triage 2026-11-30 (after the season review)
+
+`docs/SEASON-REVIEW-2026-11-29.md` section 5 says to stop building new
+per-player features meant to beat price (six nulls: findings 25, 31,
+38, 42, the opportunity-feature study, the injury predictor). Items that
+are that kind of feature are marked *deprioritized*; they stay here so
+the design is not lost.
+
+| Item | Status | Note |
+|---|---|---|
+| B1 → 14 | done, **now Low** | finding 14 is simulator v3; relabelled. Late-QB cost carried by 36 (v5); early-QB half needs a v5 rerun (B18) |
+| B2 → 19 | done, sim half stale | finding 19's "adds nothing" is v3 (B18) |
+| B3 → 13 | done, sim half stale | finding 13's sim null is v2/v3 (B18) |
+| B10 → 20 | done, **now Low** | v3; 36 reproduces the QB2 null in v5, not the TE2 null |
+| B4 waiver EV | open | finding 39 built the usage scores; the waiver-bot test was never run. Compare with review item 11 (B20) first |
+| B5 RYOE | deprioritized | per-player feature vs price |
+| B6 O-line health | open, context only | not a ranking input |
+| B7 rookie RB paths | open | descriptive; cheap |
+| B8 seat advantage | open | computable from existing v5 grid JSONs |
+| B9 rookie reach EV | partly answered | finding 43 measures what the room pays; the hit/bust half is open |
+| B11 WR archetypes OOS | **in progress** | 08/09 were retracted before the season; provisional grade in `research/season-review-2026/` (weeks 1–11); final after week 17 |
+| B12 pass protection | deprioritized | per-player feature, proxies only |
+| B13 trades | out of scope | no data |
+| B14 knowable oracle | open, low priority | measures a ceiling, not a feature |
+| B15 QB-Elo streaming | open | weekly, not draft |
+| B16 props | open | needs paid history or a live paper trade from week 1 |
+| B17 settings VBD | open | QB tail bug first |
+| B18–B23 | new | review agenda items not done today, below |
+| B24–B26 | new | post hoc leads from the card backtest, and the week-1 defect rerun, above |
+
+## Added 2026-11-30 from the season review
+
+**B18. Rerun the simulator-v3 findings in v5** (review item 12). 01,
+02, 13, 14, 19, 20 rest wholly or partly on v3 and are relabelled
+Low/stale. Full grid at 1,440 seasons per arm with cleared `results*/`,
+plus a sharp-room arm; for 14, sweep QB rounds 1–12 so the draft card's
+no-QB-before-round-4 gate has evidence. Days of compute.
+
+**B19. Start/sit: ECR vs usage expected points vs a blend** (review
+item 9). Baseline ECR. Needs a weekly ECR snapshot saved alongside each
+decision (review item 2); 2026 has snapshots for weeks 2, 3, 4, 6, 8
+only. ECR beat usage EP on within-position rank correlation in 13 of 16
+position-weeks in 2026.
+
+**B20. Guard thresholds and the holes-only policy on real moves**
+(review item 11). Check the in-season guard thresholds on all 12 teams'
+2026 moves, and compare the owner's 27 transactions with finding 22's
+holes-only policy.
+
+**B21. Findings 10 and 17 re-test with the rules frozen.** Finding 10:
+WR, age ≥ 29 on Sept 1. Finding 17: the WR target-excess quintiles as
+`findings_marks.f17_targets` computes them. Grade against ±12
+same-position ADP neighbours on full-season standard points
+(`analysis/marks_vs_price.py`), 2026 full season, then 2027. Finding 10
+is the one in-sample effect in finding 42; finding 17 is its near-miss
+(+6 points [−1, +14]). Each mark direction can only detect about 17–26
+points a season per eight drafts, so pool years before concluding.
+
+**B22. Weather: the fair test** (finding 26 update). Grade
+forecast-flagged games against the closing total once a full season of
+pregame forecasts is archived; the 2026 archive held 11 rows, all week
+8, at the review. Until then the per-answer weather requirement in
+AGENTS.md has no evidence behind it (review section 5).
+
+**B23. The DJ Turner flag against finding 26.** Finding 26 found WR/CB
+matchups have zero predictive value; the memory flag says to mention
+WRs facing CIN. Either test the CB-specific claim or drop the flag.
+
 ## Running / queued
 
 **B1. QB draft-round sweep** — *graduated to
@@ -74,7 +182,7 @@ about draft-order lotteries.
 (calibration data). Cohort: rookies vs veterans at equal ADP, hit and
 bust rates by position. Is the family's rookie thing a leak or a lean?
 
-**B11. WR archetypes out-of-sample.** Findings 08-10 predictions
+**B11. WR archetypes out-of-sample.** *(In progress 2026-11-30. No 2026 list was ever written down, so `research/season-review-2026/grade_wr_archetypes.py` rebuilds the cohorts from the frozen draft-day board. Provisional, weeks 1–11, ADP 36–120: bad-team WR1s hit 1 of 5, fallen studs bust 3 of 5. Too few to grade; final after week 17.)* Findings 08-10 predictions
 frozen before the 2026 season: bad-team-WR1s should hit ≥40%,
 fallen studs should bust ≥50%. Score them next January.
 

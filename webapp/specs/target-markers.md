@@ -66,6 +66,9 @@ opinion instead of re-reading it.
 - Ratings are cleared by "Reset draft state" (which also pushes the
   cleared copy to the extension, so it doesn't come back).
 
+- After a feed pick hides the selected player, the selection moves to the
+  row now in his place, so **1**–**5** never rate a hidden player.
+
 ## Verify against
 - `webapp/app.js` — `MARK_SCALE`, `markStep()`, `setMark()`,
   `openRatingMenu()`/`closeRatingMenu()`/`positionRatingMenu()`,

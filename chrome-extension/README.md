@@ -6,7 +6,7 @@ if running). Works on Chrome, Edge, Brave, Opera, and Firefox.
 
 | Site | Status |
 |---|---|
-| ESPN | verified in live drafts |
+| ESPN | ticker names + your board cells verified in live drafts; pick numbers, positions, ids and the draft clock (v1.6.0) unverified |
 | Sleeper | verified in live drafts |
 | Yahoo | selectors unverified — run a mock first |
 | NFL.com | selectors unverified — run a mock first |
@@ -15,6 +15,48 @@ if running). Works on Chrome, Edge, Brave, Opera, and Firefox.
 If a scraper finds nothing during a mock, run `window.ffdaDiag()` in the
 draft-room console and use its output to fix the candidate selectors in
 `<site>-draft.js` (see `draft-common.js`).
+
+ESPN: the scraper reads only the pick ticker (`.pick__message-information`)
+and your own board cells (`.draft-board-grid-pick-cell.myTeam`). It cannot
+see the player you have open or queued, so the draft tool cannot warn before
+a pick you never checked there. To change that for 2027, run
+`ffdaSnapshot()` in a **mock** draft's console (console context: this
+extension) with a player open and one queued; it downloads the room's markup
+without scripts, from which the selectors and a test fixture can be built.
+The file can contain league and team names: strip them before committing.
+The ticker's length was never measured either; the snapshot shows it.
+
+### ESPN room reading (v1.6.0) — UNVERIFIED, confirm in an August mock draft with `ffdaSnapshot()`
+
+Counting ticker names leaves the app a pick behind after any missed pick
+(a burst longer than the ticker, a sleeping tab, opening the tool late), so
+`espn-draft.js` now also tries to read the room's own state. None of these
+selectors or patterns has been checked against ESPN's real room; each reader
+logs once (`[ffda:espn] …`) which one matched, and sends nothing for an item
+it cannot read (a missing field is null, never a guess).
+
+| Payload | Field | Read from (candidates, in order) |
+|---|---|---|
+| `picked_players.picks[]` | `pick`, `round`, `roundPick` | text of up to 4 ancestors of each ticker name (stopping at one holding a 2nd name or >200 chars): "R2, P5", "Round 2 Pick 5", "Rd 2 Pk 5", "2.05", "Pick 35 of 192", "17th overall", "Pick 17", "#17". `pick` needs the league size; without it only `round`/`roundPick`. |
+| | `playerId` | `data-player-id`, `data-playerid`, headshot `img` src `…/players/full/<id>.png`, link `?playerId=<id>` |
+| | `team`, `pos` | `.playerinfo__playerteam` / `.playerinfo__playerpos`, `[class*="playerteam"]`, `[class*="proteam"]`, `[class*="playerpos"]`, `[class*="position"]`, then "RB - Atl" text |
+| `roster_players.positions` / `.ids` | per name | `.playerPos`, `.position`, `.playerPosition`, `[class*="pos"]` in each `.myTeam` cell, then a lone QB/RB/WR/TE/K/D/ST/DST/DEF token in the cell text, then a "… D/ST" name. D/ST, DST and DEF become `DST`. |
+| `draft_clock` (`ffda_draft_clock`) | `pick`, `round`, `roundPick`, `teams`, `mine`, `team`, `via` | `[class*="onTheClock"]`, `[class*="on-the-clock"]`, `.pick-clock`, `.draft-clock`, `[class*="pickClock"]`, `.draft-status`, `.draft-header`, `[class*="clock"]` (a candidate containing the ticker is skipped); then body text, only a single "Pick N of T" or a single short line saying "on the clock"/"your pick". |
+| league size | `teams` | "12 Teams" in `[class*="league-info"]`, `[class*="draft-settings"]`, `.draft-header` or the clock; "Pick 35 of 192" + "Round 3 of 16"; or an explicit overall beside a round/pick. Never from counting board cells. |
+
+`mine` is true for "You're on the clock" / "Your pick" / "It's your turn", or
+when the clock's team equals your board header (`.draft-board-grid-header-cell.myTeam`);
+false only when both team names were read and differ; otherwise null. Every
+clock read is sent, including a lower pick after a commissioner undo
+(`content.js` skips only a payload identical to the previous one).
+Sleeper's roster panel also tries `.position`/`.pos`/`[class*="position"]`
+for `positions` (unverified).
+
+What the mock draft must confirm: the ticker entry markup around each name
+(pick label, team, position, id); the on-the-clock header's class and wording;
+whether ESPN ever says "you" when you are up; where the league size is
+written; the `.myTeam` cell's position element; and the header cell's team
+name. Snapshot the room on someone else's pick and on yours.
 
 ## One source, two builds
 

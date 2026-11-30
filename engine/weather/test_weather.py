@@ -178,6 +178,49 @@ class ForecastCache(unittest.TestCase):
         self.assertIn('issued ISSUED', output)
         self.assertTrue(get.call_args.kwargs['refresh'])
 
+    def _game(self, team, kickoff):
+        sid, venue = W.find_stadium(team)
+        return {'game_id': f'2026_03_X_{team}', 'venue_id': sid, 'venue': venue, 'kickoff': kickoff,
+                'home': team, 'away': 'DET', 'raw_stadium': venue['name']}
+
+    def test_history_footer_only_for_open_air_flags(self):
+        k = datetime(2026, 9, 27, 17, tzinfo=UTC)
+        windy = Summary().rows(wind_mph=20)
+        for team, expect in (('GB', True), ('DAL', False)):     # outdoor, retractable
+            with mock.patch.object(W, 'current_week', return_value=(2026, 3)), \
+                    mock.patch.object(W, 'week_games', return_value=[self._game(team, k)]), \
+                    mock.patch.object(W, 'hours', return_value=('NWS', None, windy)):
+                output = S.game_weather(week=3)
+            self.assertEqual('finding 26' in output, expect, team)
+        self.assertEqual(len(W.history(['wind 20 mph', 'gusts 30 mph'])), 1)
+        self.assertEqual(len(W.history(['wind 20 mph', 'gusts 30 mph', 'precipitation likely'])), 2)
+        self.assertEqual(W.history(['heat (95F)']), [])
+
+    def test_archive_skips_domes_and_kicked_off_games(self):
+        import archive
+        now = datetime(2026, 9, 27, 12, tzinfo=UTC)
+        def game(team, kickoff):
+            d = self._game(team, kickoff)
+            return archive.Game(2026, 3, d['game_id'], d['away'], d['home'], kickoff, d['venue_id'], d['venue'])
+        games = [game('GB', now + timedelta(hours=5)), game('DET', now + timedelta(hours=5)),
+                 game('CHI', now - timedelta(hours=1))]
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(archive, 'OUT', Path(tmp)), \
+                mock.patch.object(W, 'hours', return_value=('NWS hourly forecast; retrieved X', 'ISSUED',
+                                                            Summary().rows(wind_mph=16))) as get:
+            rows, _, errors = archive.snapshot(2026, now, games=games)
+        self.assertEqual(errors, [])
+        self.assertEqual([r['home'] for r in rows], ['GB'])
+        self.assertTrue(get.call_args.kwargs['refresh'])
+        r = rows[0]
+        self.assertEqual((r['source'], r['hours_before_kickoff'], r['wind_max'], r['flags']),
+                         ('NWS hourly forecast', 5.0, 16, 'wind 16 mph'))
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(archive, 'OUT', Path(tmp)):
+            archive.append(rows, 2026)
+            path = archive.append(rows, 2026)
+            lines = path.read_text().splitlines()
+        self.assertEqual(len(lines), 3)
+        self.assertTrue(lines[0].startswith('season,week,game_id'))
+
 
 if __name__ == "__main__":
     unittest.main()

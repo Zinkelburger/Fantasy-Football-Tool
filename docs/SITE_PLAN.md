@@ -30,9 +30,16 @@ projection input, because we measured that it isn't one.
 1. **Draft assist tool** — season board (engine/league-sim
    `analysis/player_model.py`, beats ADP at QB/WR/TE, +stack at RB) +
    wait-cost pick logic (`PickValue`, finding 23 slope logic) + rules
-   from findings (QB by r6, TE discipline, K last). Prior art: legacy
+   from findings (QB by r6, TE discipline, K last; as of 2026-11-30 the
+   card is board order plus the lineup gates in `data/draft_rules.json`,
+   and the QB/TE timing rules are off, see
+   `research/draft_card_backtest/VERDICT.md`). Prior art: legacy
    Go draft tool (archive/go-tool) + webapp/ static port +
-   chrome-extension pick sync. SURFACED 2026-08-04: per-player
+   chrome-extension pick sync. **Per-player marks retired 2026-11-30** (owner decision;
+   [finding 42](../engine/league-sim/findings/42-marks-vs-price.md): no
+   mark was shown to beat the draft price): the draft tool and the site
+   no longer show Buy/Fade marks, and `findings_marks.py` is research
+   only. Kept below as history of what shipped. SURFACED 2026-08-04: per-player
    findings marks (`analysis/findings_marks.py` — findings 10/13/14/
    16/17/18/33 as buy/fade/watch rows in the note pane and the name
    hover, each named in plain words ("Touchdown luck"), no row glyph;

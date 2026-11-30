@@ -1,7 +1,19 @@
 # 01 — RB-RB-RB is the best title-rate plan: it converts the RB cliff into championships
 
-**Confidence: High.** 1,440 simulated seasons, null-validated.
-Environment v3 — see finding 13's version table.
+> **Relabelled 2026-11-30** (season review, agenda item 12). The table
+> below is simulator v3, which the findings README calls stale and not
+> citable. By the README's own scale that makes the 20.3% / 2.4×
+> headline **Low**. What still stands, at **Medium**: an RB-first
+> opening is good in this family room, on the v5 spot-check below
+> (n=432 per strategy, .610 all-play / 21% titles) and on findings 23
+> and 36 (v5: open 2–3 RB in rounds 1–4). The margin over other
+> disciplined plans is room-specific (sharp room +0.005 ± 0.010). To
+> restore High: rerun the full v5 grid (1,440 seasons per arm, cleared
+> `results*/`) with a sharp-room arm, and quote only those numbers.
+
+**Confidence: Low** for the v3 numbers (not citable); **Medium** for
+the RB-first opening (v5 spot-check). Environment v3 — see finding
+13's version table.
 
 Open your draft with three straight running backs. Across 1,440
 simulated seasons of this league that plan won the title **20.3% of

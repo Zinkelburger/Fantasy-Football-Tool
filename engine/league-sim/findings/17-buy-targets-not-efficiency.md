@@ -1,5 +1,18 @@
 # 17 — Buy targets, not efficiency (YAC and catch rate add nothing)
 
+> **Graded against price, 2026-11-30.** The target signal here is real
+> at equal *PPG*. At equal *price* it is unproven:
+> [finding 42](42-marks-vs-price.md) graded this page's buy/fade lists
+> against same-price WRs, 2018–2025. Buys and fades pooled went the
+> marked way by +6.0 points a season [−1.3, +13.8] (±12 picks) and
+> +6.6 [−0.3, +14.0] (±24), in 7 of 8 seasons in each direction: a
+> near-miss that this sample cannot separate from zero (the smallest
+> effect it could reliably detect is about 15 points). In 2026 the fades
+> went the marked way only 3 of 11 times. Finding 38's bust-AUC test
+> shows no change, but that test is too blunt to rule an effect out.
+> **The "2026 lists" below are not buy/fade advice**, and the draft tool
+> no longer shows them as marks. Worth re-testing with the rule frozen.
+
 > **Re-checked 2026-09-24** in `research/regression-to-expected/`. The WR target signal and the WR efficiency nulls hold. Corrections: TE targets *do* predict beyond PPG, TE YAC/reception is a real signal, and RB carries are borderline.
 
 **Confidence: High** for the WR target signal (p = 0.0004, positive

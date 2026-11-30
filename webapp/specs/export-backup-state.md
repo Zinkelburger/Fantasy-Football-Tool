@@ -19,8 +19,15 @@ different machine.
   destination browser's key as-is.
 - Import validates the file (JSON + an app marker) and asks for confirmation
   before replacing — a bad file never silently corrupts state.
-- Live extension draft data is not part of the backup (it belongs to a
-  specific draft, not to prep).
+- The live draft travels too — the extension's last payloads, the ticker
+  log and its order, the Sleeper log and positions set by hand — so a draft
+  can move machines mid-draft; an old backup without them replaces the
+  destination's cached draft rather than mixing two drafts.
+
+- The backup carries your gate switches, name confirmations and the draft's
+  own season and dates (`meta`, `season`). Importing archives the current
+  draft and prep first, and keeps the backup's season: a 2026 backup
+  imported in 2027 is a 2026 draft, and the which-draft prompt says so.
 
 ## Verify against
 - `webapp/app.js` — `exportBackup()`, `importBackupFile()`

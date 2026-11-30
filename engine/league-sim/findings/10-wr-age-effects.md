@@ -1,7 +1,23 @@
 # 10 — WR age effects: what survives scrutiny and what was overfit
 
-**Confidence: Medium-High** for "29 and older underperform their
-price", after the board-wide re-test below. **Low** for the 29–30
+> **Graded against price 2026-11-30** ([finding 42](42-marks-vs-price.md)).
+> WRs 29+ scored about 15 standard points a season below same-price WRs:
+> 63% fell short of their ±12-pick same-position neighbours (n=109,
+> reference 50%), mean shortfall 15.2 points a season [+6.7, +24.3]
+> (finding 42's seeded player-level bootstrap; an earlier unseeded run
+> printed [+6.6, +24.5] for the same quantity). That held in 7 of 8
+> seasons and under all five of finding 42's price baselines, and 7 of
+> 11 fell short in 2026 weeks 1–11. It is a different quantity from this
+> page's −8 points [−15, −1] below, which is a gap in top-24 *hit rate*
+> (percentage points), not season points. It does not move bust odds
+> (ΔAUC +0.002, interval crosses zero), and the 29+ cut was chosen on the
+> same seasons, so only 2026 is out of sample. The draft tool no longer
+> shows marks; this and finding 17 are the rules worth re-testing on the
+> 2026 full season and 2027 with the cut frozen (BACKLOG B21).
+
+**Confidence: Medium** for "29 and older underperform their
+price", after the board-wide re-test below; the cut was chosen on the
+same seasons it is graded on, and only 2026 is out of sample. **Low** for the 29–30
 "death zone" specifically — that framing was the overfit part.
 
 > **Extended 2026-08-06.** This page tested ages inside ADP 36–120
@@ -24,9 +40,9 @@ price", after the board-wide re-test below. **Low** for the 29–30
 > season drives it.
 >
 > This is the only one of findings 08/09/10 that came through the
-> board-wide re-test, so it is the only one the draft tool still
-> states as a verdict — and it now fires at any price, not just the
-> middle rounds.
+> board-wide re-test, and it holds at any price, not just the middle
+> rounds. (The draft tool used to show it as a fade mark; it stopped
+> showing all marks on 2026-11-30, see finding 42.)
 >
 > **What kind of penalty it is (2026-08-06).** Splitting the outcome by
 > how good a season we ask for, price-standardized, the damage is
@@ -43,8 +59,9 @@ price", after the board-wide re-test below. **Low** for the 29–30
 > same-priced peers. So the old receiver is not especially likely to be
 > *bad* — he is about half as likely to give you the season that wins a
 > league. That is a ceiling penalty, and it should weigh most when you
-> are shopping for upside and least when you need a floor. The draft
-> tool's mark says "lower ceiling at this price" for this reason.
+> are shopping for upside and least when you need a floor. (The draft
+> tool's old mark said "lower ceiling at this price" for this reason;
+> marks are no longer shown.)
 
 The first pass found a tidy story: mid-round WRs aged 29–30 are a
 death zone (17% hit, 61% bust) while 31+ veterans bounce back. Only
@@ -106,22 +123,25 @@ Allen, Hopkins in the last three seasons.
 For the Jackels: Amari Cooper '24 (age 30) sat in the worst cell of
 every specification that shows an effect, so he was flag-worthy.
 Tyreek '25 (age 31) sat in the bucket we now decline to characterize —
-"he was just unlucky" reads as well as anything else. The robust
-filters are finding 08 (buy team-narrative discounts) and finding 09
-(don't buy production collapses).
+"he was just unlucky" reads as well as anything else. (This paragraph
+used to call findings 08 and 09 the robust filters. Both failed the
+board-wide re-test: 08 is a null and 09 is retracted. The 29+ age cut is
+the one of the three that held.)
 
 ## Methodology
 
 Same cohort machinery as 08–09 (`scripts/wr_archetypes.py`, including
 the `robustness of the 29-30 cell` section). Ages from nflverse
 birthdates, computed at Sept 1 of each season. Buckets were chosen
-after one exploratory pass, which is why the robustness section exists
-and why confidence caps at Low-Medium until 2026+ seasons provide
-out-of-sample evidence.
+after one exploratory pass, which is why the robustness section exists.
+The 29–30 band stays Low; the broad 29+ cut is Medium (header) until
+2026+ seasons provide out-of-sample evidence.
 
 ## Caveats
 
 - The robustness section above is the caveat.
 - If one heuristic must survive: prefer mid-round WRs under 27 or over
   30, and only as a tiebreak between otherwise-equal targets.
-- Let findings 08 and 09 drive the actual decision.
+- Findings 08 and 09 no longer drive anything (08 null, 09 retracted).
+  The 29+ cut is a ceiling caveat at the same price, not a fade, and
+  finding 42 found it in-sample only.

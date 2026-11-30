@@ -1,0 +1,17 @@
+english_words.txt.gz — the English word list the name resolver uses
+(resolve_names.load_dict_words; gems.py reads it through the same loader).
+
+Source:   Fedora package "words" 3.0, file /usr/share/dict/linux.words
+          (sha256 ce374089bf2b4d475aaceae5c59561e2ce22c7375f1be891d02e1d7e2ada9418),
+          copied 2026-11-30.
+Origin:   the Moby Project word lists (https://en.wikipedia.org/wiki/Moby_Project).
+Licence:  public domain (Fedora licence tag LicenseRef-Fedora-Public-Domain;
+          Grady Ward placed the Moby lists in the public domain).
+
+Transform: every entry lowercased; entries containing an apostrophe or shorter
+than 2 characters dropped; de-duplicated; sorted; one word per line; gzip
+level 9 with mtime 0. 462,390 words.
+
+Why vendored: the resolver's behaviour depended on whether the host had a
+system dictionary. Without one, fuzzy matching, the sentence-start rule and
+the title rule all changed silently. The resolver now reads only this file.

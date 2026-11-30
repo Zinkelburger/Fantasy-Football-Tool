@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-10-27T15:48:18Z",
+  "generated_at": "2026-11-30T05:25:52Z",
   "source": "nflverse play-by-play (nflfastR), computed locally",
   "baseline": {
     "fit_seasons": [
@@ -68,6 +68,36 @@
       "week": 7,
       "teams": 28,
       "plays": 1764,
+      "teams_above_play_floor": 28
+    },
+    {
+      "week": 8,
+      "teams": 28,
+      "plays": 1787,
+      "teams_above_play_floor": 28
+    },
+    {
+      "week": 9,
+      "teams": 30,
+      "plays": 1914,
+      "teams_above_play_floor": 30
+    },
+    {
+      "week": 10,
+      "teams": 28,
+      "plays": 1772,
+      "teams_above_play_floor": 28
+    },
+    {
+      "week": 11,
+      "teams": 26,
+      "plays": 1652,
+      "teams_above_play_floor": 26
+    },
+    {
+      "week": 12,
+      "teams": 28,
+      "plays": 1769,
       "teams_above_play_floor": 28
     }
   ]

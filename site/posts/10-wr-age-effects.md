@@ -1,8 +1,17 @@
 # 10 — The WR age cliff is real, but smaller than it looked
 
-**Confidence: Medium-High** for "29 and older underperform their
-price" — this one got *stronger* when we widened the test. Update
-below.
+**Confidence: Medium** (for "29 and older underperform their price" as a description of past drafts: it got stronger when we widened the test, but the age cut was chosen on the same seasons it is graded on and only 2026 is out of sample; the 29–30 "death zone" is Low)
+
+> **Updated 30 November 2026.** We graded our draft-day marks against
+> players who cost the same pick ([finding 42](#/blog/42-marks-vs-price)).
+> This was the one that held up: receivers 29 and older scored about
+> 15 standard points a season below receivers at the same price, in 7
+> of 8 seasons, under every definition of "same price" we tried, and 7
+> of 11 fell short in 2026. Two reasons it is still not a mark: the
+> age-29 cut was picked on these same seasons, so only 2026 is a true
+> out-of-sample test, and it doesn't change a player's bust odds — it
+> would shade a pick, never flip one. The draft tool no longer shows
+> marks; this is the rule we will re-test on 2027 with the cut frozen.
 
 > **Updated 6 August 2026.** This post tested age only in the middle
 > rounds, and hedged to "use age as a tiebreaker, not a rule". We
@@ -25,8 +34,9 @@ below.
 > Of our three receiver-archetype findings, this is the only one that
 > came through the board-wide re-test — findings
 > [08](#/blog/08-bad-team-wr1-edge) and
-> [09](#/blog/09-decline-discount-trap) did not. It is also the only
-> one the draft tool still states as a verdict.
+> [09](#/blog/09-decline-discount-trap) did not. It was also the only
+> draft-day mark that held up when we graded the marks against price
+> in November (above).
 
 ## TL;DR
 
@@ -34,7 +44,9 @@ Our first pass found a tidy rule: mid-round receivers aged 29–30 are
 a death zone, and 31-plus veterans bounce back. We stress-tested it
 and only half survived. Older receivers really do underperform, with
 29–30 the worst ages in most versions of the test — but the 31-plus
-rebound was noise. Use age as a tiebreaker, not a rule.
+rebound was noise. It is a fact about past drafts on an age cutoff we
+picked from those same drafts, not a draft rule; the draft tool shows no
+buy or fade marks.
 
 ## The version that was too good
 
@@ -65,14 +77,15 @@ Diggs, Keenan Allen, Hopkins) having good recent seasons.
 
 ## What we actually believe now
 
-Receivers 29 and older underperforming as a group: probably real,
-size uncertain. The 31-plus bounce-back: no claim should rest on it.
-The practical version: between two otherwise-equal mid-round
-receivers, lean younger — and let the sturdier filters make the real
-decision. Buy discounts that come from a bad situation
-([finding 08](#/blog/08-bad-team-wr1-edge)); don't buy discounts that
-come from the player's own collapse
-([finding 09](#/blog/09-decline-discount-trap)).
+Receivers 29 and older underperforming same-price receivers as a
+group: about 15 points a season in past drafts, but on a cutoff chosen
+from those drafts, with only 11 players since as a fair test. The
+31-plus bounce-back: no claim should rest on it. We'll re-test the age
+cut, frozen, on the 2026 full season and 2027 before it becomes advice.
+The other two receiver archetypes we tested — the top receiver on a bad
+team ([finding 08](#/blog/08-bad-team-wr1-edge)) and the star coming off
+a collapse ([finding 09](#/blog/09-decline-discount-trap)) — came out
+priced about right.
 
 We're publishing the broken half on purpose. A site that only showed
 findings that survived would quietly teach you that every tidy

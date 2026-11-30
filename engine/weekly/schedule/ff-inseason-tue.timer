@@ -1,0 +1,11 @@
+[Unit]
+Description=Fantasy engine: Tuesday reconcile + waiver prep (09:00 ET, regular season only)
+
+[Timer]
+OnCalendar=Tue *-*-* 09:00:00 America/New_York
+Persistent=true
+RandomizedDelaySec=60
+Unit=ff-inseason-tue.service
+
+[Install]
+WantedBy=timers.target

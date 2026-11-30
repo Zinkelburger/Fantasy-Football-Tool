@@ -1,5 +1,21 @@
 # 16 — TD luck regresses hard (the one repricing edge in this study)
 
+> **Reconciled with finding 38, 2026-11-30.** This page compares
+> players at equal *PPG*: TD luck does not persist, so last year's
+> lucky scorers fall back. A draft decision compares players at equal
+> *price*, and [finding 38](38-bust-chance.md) found TD luck adds
+> nothing to price in predicting busts. [Finding 42](42-marks-vs-price.md)
+> tested this page's marks directly against same-price players,
+> 2018–2025 with 2026 held out: buys and fades pooled went the marked
+> way by +1.8 points a season [−4.2, +8.5] (±24 picks; +0.5 [−5.4, +6.4]
+> on a price curve), a fairly tight null. Fades went the marked way 46%
+> of the time (n=173, unmarked reference 52%); buys 58% at ±12 picks
+> but 49% at ±6. Both are true: TD luck regresses at equal PPG, and at
+> equal price the market has priced it. **The
+> "2026 draft lists" below are not buy/fade advice**, and the draft tool
+> no longer shows them as marks. The section headings "Fade at cost" and
+> "Buy" are kept as a record of what shipped.
+
 > **Superseded 2026-09-24** by `research/regression-to-expected/`. A from-scratch redo holds for WRs (8/8 seasons) and TEs, but **not for RBs or QBs**: RB touchdowns above expectation partly persist. Pooling positions overstated the effect. Do not cite the −1.6 PPG figure.
 
 **Confidence: High.** p = 0.0002, negative in 8/8 season pairs,

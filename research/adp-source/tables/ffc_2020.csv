@@ -1,0 +1,227 @@
+name,pos,team,adp,stdev,source,captured,url
+Christian McCaffrey,RB,CAR,1.3,0.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Saquon Barkley,RB,NYG,2.4,0.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Ezekiel Elliott,RB,DAL,3.3,1.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Alvin Kamara,RB,NO,4.8,1.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Derrick Henry,RB,TEN,5.0,1.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Dalvin Cook,RB,MIN,6.0,1.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Michael Thomas,WR,NO,7.9,1.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Clyde Edwards-Helaire,RB,KC,8.2,3.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Josh Jacobs,RB,LV,8.4,1.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Nick Chubb,RB,CLE,9.8,2.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Patrick Mahomes,QB,KC,10.3,4.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Joe Mixon,RB,CIN,11.1,1.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Miles Sanders,RB,PHI,13.2,2.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Davante Adams,WR,GB,13.6,2.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Kenyan Drake,RB,ARI,14.7,2.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tyreek Hill,WR,KC,14.8,2.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Aaron Jones Sr.,RB,GB,16.2,3.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Lamar Jackson,QB,BAL,18.1,4.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Julio Jones,WR,ATL,18.2,2.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Austin Ekeler,RB,LAC,18.2,2.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+DeAndre Hopkins,WR,ARI,20.0,3.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Travis Kelce,TE,KC,21.0,3.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+James Conner,RB,PIT,22.5,3.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Chris Godwin Jr.,WR,TB,23.8,3.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Chris Carson,RB,SEA,25.0,3.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Kenny Golladay,WR,DET,25.6,3.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+George Kittle,TE,SF,26.5,3.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Mike Evans,WR,TB,27.6,3.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+David Johnson,RB,HOU,30.0,4.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+LeVeon Bell,RB,KC,30.1,3.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Adam Thielen,WR,MIN,30.6,3.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Melvin Gordon III,RB,DEN,31.5,3.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Leonard Fournette,RB,TB,32.0,4.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Todd Gurley,RB,ATL,33.3,4.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Amari Cooper,WR,DAL,33.4,3.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Cooper Kupp,WR,LAR,35.0,4.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jonathan Taylor,RB,IND,36.3,6.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Mark Ingram II,RB,BAL,36.8,4.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Calvin Ridley,WR,ATL,37.4,4.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+A.J. Brown,WR,TEN,38.2,4.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+JuJu Smith-Schuster,WR,PIT,38.4,4.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Allen Robinson II,WR,CHI,41.0,4.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+David Montgomery,RB,CHI,41.5,4.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+DK Metcalf,WR,SEA,42.4,4.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Mark Andrews,TE,BAL,42.5,5.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Odell Beckham Jr.,WR,CLE,43.6,5.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Devin Singletary,RB,BUF,44.5,5.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Raheem Mostert,RB,SF,47.2,5.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Robert Woods,WR,LAR,48.0,4.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+DJ Moore,WR,CAR,48.9,6.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Russell Wilson,QB,SEA,49.8,7.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tyler Lockett,WR,SEA,50.8,4.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Stefon Diggs,WR,BUF,52.5,4.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Dak Prescott,QB,DAL,52.6,7.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Zach Ertz,TE,PHI,53.8,6.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+DJ Chark,WR,JAX,54.1,4.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Kyler Murray,QB,ARI,54.7,9.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Kareem Hunt,RB,CLE,54.8,6.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+T.Y. Hilton,WR,IND,54.9,4.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Terry McLaurin,WR,WAS,57.4,6.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+D'Andre Swift,RB,DET,57.8,6.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Keenan Allen,WR,LAC,58.9,5.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Ronald Jones,RB,TB,60.6,7.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Hollywood Brown,WR,BAL,62.0,5.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Deshaun Watson,QB,HOU,62.6,7.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Cam Akers,RB,LAR,62.8,7.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Darren Waller,TE,LV,65.3,7.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Marlon Mack,RB,IND,65.4,7.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Courtland Sutton,WR,DEN,66.4,7.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+A.J. Green,WR,CIN,66.4,5.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Rob Gronkowski,TE,TB,68.3,9.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+J.K. Dobbins,RB,BAL,69.7,6.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+DeVante Parker,WR,MIA,72.2,6.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Brandin Cooks,WR,HOU,74.5,6.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Michael Gallup,WR,DAL,75.5,6.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Aaron Rodgers,QB,GB,75.8,8.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Drew Brees,QB,NO,76.4,9.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jordan Howard,RB,PHI,77.1,6.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Evan Engram,TE,NYG,77.1,6.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Will Fuller,WR,HOU,77.3,6.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Deebo Samuel Sr.,WR,SF,78.7,6.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Sony Michel,RB,NE,79.5,7.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Matt Ryan,QB,ATL,83.7,8.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Kerryon Johnson,RB,DET,83.8,8.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jarvis Landry,WR,CLE,85.1,6.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Phillip Lindsay,RB,DEN,85.3,8.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Hunter Henry,TE,LAC,85.5,10.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tevin Coleman,RB,SF,86.6,7.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Josh Allen,QB,BUF,87.0,8.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tyler Boyd,WR,CIN,87.1,7.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Julian Edelman,WR,NE,87.3,7.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tom Brady,QB,TB,90.7,10.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Matt Breida,RB,MIA,90.8,8.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Marvin Jones Jr.,WR,DET,92.2,7.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Mecole Hardman Jr.,WR,KC,92.4,7.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Alexander Mattison,RB,MIN,93.0,6.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jared Cook,TE,NO,93.6,13.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Zack Moss,RB,BUF,93.7,10.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Latavius Murray,RB,NO,95.2,8.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+CeeDee Lamb,WR,DAL,95.4,8.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Carson Wentz,QB,PHI,95.6,9.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+San Francisco Defense,DST,SF,98.5,7.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Emmanuel Sanders,WR,NO,98.7,7.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Diontae Johnson,WR,PIT,100.4,7.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+James White,RB,NE,100.5,8.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Darrell Henderson Jr.,RB,LAR,103.7,8.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Darius Slayton,WR,NYG,104.8,7.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Matthew Stafford,QB,DET,104.9,9.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Antonio Gibson,RB,WAS,105.3,10.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Daniel Jones,QB,NYG,108.3,8.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Baltimore Defense,DST,BAL,108.4,7.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Christian Kirk,WR,ARI,109.8,7.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jerry Jeudy,WR,DEN,110.3,8.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Austin Hooper,TE,CLE,111.2,16.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Henry Ruggs III,WR,LV,111.4,9.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Chase Edmonds,RB,ARI,112.4,9.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Buffalo Defense,DST,BUF,113.5,7.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Ke'Shawn Vaughn,RB,TB,114.4,12.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Damien Williams,RB,KC,115.0,16.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Pittsburgh Defense,DST,PIT,115.1,8.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Damien Harris,RB,NE,115.3,11.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tony Pollard,RB,DAL,115.7,7.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tyler Higbee,TE,LAR,116.2,16.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Noah Fant,TE,DEN,117.2,15.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Adrian Peterson,RB,DET,117.7,11.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+John Brown,WR,BUF,121.0,8.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Hayden Hurst,TE,ATL,121.1,16.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Baker Mayfield,QB,CLE,122.3,11.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Ben Roethlisberger,QB,PIT,123.1,9.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Mike Williams,WR,LAC,123.6,9.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+DeSean Jackson,WR,PHI,124.9,10.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Sterling Shepard,WR,NYG,125.5,9.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Justin Jefferson,WR,MIN,125.5,11.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tarik Cohen,RB,CHI,125.6,12.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+New England Defense,DST,NE,126.3,7.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Sammy Watkins,WR,KC,128.3,10.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Chicago Defense,DST,CHI,129.4,7.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+AJ Dillon,RB,GB,131.0,13.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Justin Jackson,RB,LAC,131.7,10.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Cam Newton,QB,NE,131.7,12.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jared Goff,QB,LAR,132.7,10.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jalen Reagor,WR,PHI,136.6,12.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Alshon Jeffery,WR,PHI,136.9,12.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+LA Chargers Defense,DST,LAC,137.4,8.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Ryan Tannehill,QB,TEN,139.2,12.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Anthony Miller,WR,CHI,139.3,11.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Robbie Chosen,WR,CAR,142.6,12.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Justin Tucker,K,BAL,143.4,12.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Kansas City Defense,DST,KC,143.5,10.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jamison Crowder,WR,NYJ,144.3,14.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+N'Keal Harry,WR,NE,145.4,13.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Harrison Butker,K,KC,145.5,11.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Bryce Love,RB,WAS,146.4,18.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Preston Williams,WR,MIA,147.1,14.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Ryquell Armstead,RB,JAX,147.2,27.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Carlos Hyde,RB,SEA,148.4,14.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Boston Scott,RB,PHI,149.6,17.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Eric Ebron,TE,PIT,151.4,25.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Greg Zuerlein,K,DAL,151.5,8.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+T.J. Hockenson,TE,DET,151.5,18.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Mike Gesicki,TE,MIA,151.8,18.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Nyheim Hines,RB,IND,152.9,18.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Chris Thompson,RB,JAX,153.3,24.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Joe Burrow,QB,CIN,153.6,15.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Bryan Edwards,WR,LV,153.6,27.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+O.J. Howard,TE,TB,154.0,20.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Wil Lutz,K,NO,154.3,11.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Denver Defense,DST,DEN,155.0,11.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Benny Snell Jr.,RB,PIT,155.2,17.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jerick McKinnon,RB,SF,155.3,17.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Kirk Cousins,QB,MIN,155.7,15.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Blake Jarwin,TE,DAL,156.3,19.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Drew Lock,QB,DEN,156.6,15.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jonnu Smith,TE,TEN,156.6,18.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Chris Herndon,TE,NYJ,156.7,16.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Darrel Williams,RB,KC,156.8,25.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Golden Tate,WR,NYG,157.1,11.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Dallas Goedert,TE,PHI,157.7,17.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jack Doyle,TE,IND,157.7,16.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Minnesota Defense,DST,MIN,157.8,12.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Gardner Minshew II,QB,JAX,158.3,24.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Ito Smith,RB,ATL,158.4,22.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+LeSean McCoy,RB,TB,158.5,20.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Duke Johnson,RB,HOU,158.5,16.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Brandon Aiyuk,WR,SF,159.0,13.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Lamar Miller,RB,WAS,159.0,17.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Allen Lazard,WR,GB,159.4,13.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Philip Rivers,QB,IND,159.8,15.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+DeAndre Washington,RB,MIA,160.4,13.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Joshua Kelley,RB,LAC,160.5,13.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Parris Campbell,WR,IND,160.8,14.9,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Michael Pittman Jr.,WR,IND,161.2,15.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Rashaad Penny,RB,SEA,161.3,16.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Laviska Shenault Jr.,WR,JAX,161.5,19.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Robbie Gould,K,SF,161.5,3.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Anthony McFarland Jr.,RB,PIT,161.9,14.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Teddy Bridgewater,QB,CAR,162.0,16.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jimmy Garoppolo,QB,SF,162.5,15.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Curtis Samuel,WR,CAR,162.5,15.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Derek Carr,QB,LV,162.9,7.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Breshad Perriman,WR,NYJ,164.4,11.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Younghoe Koo,K,ATL,164.9,5.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Matt Prater,K,DET,164.9,7.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jamaal Williams,RB,GB,165.0,14.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tua Tagovailoa,QB,MIA,165.0,9.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tampa Bay Defense,DST,TB,165.4,10.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+New Orleans Defense,DST,NO,165.6,10.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Seattle Defense,DST,SEA,165.7,18.5,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Darrynton Evans,RB,TEN,165.8,10.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Indianapolis Defense,DST,IND,165.8,12.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Dallas Defense,DST,DAL,167.2,10.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Steven Hauschka,K,JAX,167.8,16.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Hunter Renfrow,WR,LV,167.9,13.0,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Larry Fitzgerald,WR,ARI,168.1,13.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Zane Gonzalez,K,ARI,168.7,5.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+LA Rams Defense,DST,LAR,169.1,13.4,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jake Elliott,K,PHI,170.0,11.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Ka'imi Fairbairn,K,HOU,170.5,7.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Tyrell Williams,WR,LV,171.6,9.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Brandon McManus,K,DEN,171.7,15.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Philadelphia Defense,DST,PHI,171.9,8.3,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Matt Gay,K,LAR,172.5,5.8,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Dan Bailey,K,MIN,173.1,4.6,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Mason Crosby,K,GB,173.9,6.1,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Jason Myers,K,SEA,174.2,4.2,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020
+Chris Boswell,K,PIT,175.0,4.7,FFC,mock window 2020-08-25 to 2020-09-01,https://fantasyfootballcalculator.com/api/v1/adp/standard?teams=12&year=2020

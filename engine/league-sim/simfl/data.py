@@ -8,7 +8,12 @@ Sources:
   Stdev is imputed from a linear fit of stdev-vs-ADP on the FFC years.
 - Weekly stats & player metadata: nflreadpy (nflverse).
 
-Everything is cached under league-sim/data/ so repeat runs are offline.
+Everything is cached under league-sim/data/. Loaders read the cache only
+and never download (MissingData names the file and the fetch command);
+`python -m simfl fetch --season Y`, fetch_all() and fetch=True are the
+only paths to the network, every fetched file gets a `.meta.json` sidecar with
+its retrieval time, and an unfinished season is cached as
+weekly_<year>.partial.parquet, never read as a season.
 """
 
 import json
@@ -131,7 +136,54 @@ def _impute_stdev(players: list[dict], ffc_years: list[list[dict]]) -> None:
             p["stdev"] = round(max(0.5, a + b * p["adp"]), 2)
 
 
-def load_adp(year: int, fmt: str | None = None) -> list[dict]:
+# ------------------------------------------------------- cache policy
+#
+# Loaders never download. A missing cache stops with MissingData naming
+# the file and the one command that fetches it; only fetch=True (or
+# `python -m simfl fetch`) touches the network. Every fetched file gets a
+# sidecar `<file>.meta.json` with the retrieval time, source and, for a
+# season of weekly stats, whether the season was complete. A season the
+# schedule says is not finished is written as `weekly_<year>.partial.parquet`
+# and is never read as a season (load_weekly refuses it unless the caller
+# passes allow_partial=True). Files cached before this policy have no
+# sidecar; `audit_cache()` checks them against data/market/games.csv.
+
+FETCH_CMD = ".venv-league-sim/bin/python -m simfl fetch --season {year}"
+
+
+class MissingData(FileNotFoundError):
+    """A cached input is absent and loaders do not fetch."""
+
+
+class IncompleteSeason(RuntimeError):
+    """The season's regular season is not over; its stats are partial."""
+
+
+def _meta_path(cache: Path) -> Path:
+    return cache.with_name(cache.name + ".meta.json")
+
+
+def _write_meta(cache: Path, **info) -> None:
+    import datetime as dt
+    info = {"file": cache.name,
+            "retrieved_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+            **info}
+    _meta_path(cache).write_text(json.dumps(info, indent=1, sort_keys=True))
+
+
+def read_meta(cache: Path) -> dict | None:
+    m = _meta_path(cache)
+    return json.loads(m.read_text()) if m.exists() else None
+
+
+def _missing(cache: Path, year, what: str) -> MissingData:
+    cmd = FETCH_CMD.format(year=year if year is not None else "<year>")
+    return MissingData(
+        f"{what}: {cache} is not cached, and simfl loaders never download. "
+        f"Fetch it explicitly with:\n    (cd engine/league-sim && {cmd})")
+
+
+def load_adp(year: int, fmt: str | None = None, fetch: bool = False) -> list[dict]:
     """The preseason draft board for one season.
 
     `fmt` is None for the historical default: FantasyFootballCalculator
@@ -144,25 +196,24 @@ def load_adp(year: int, fmt: str | None = None) -> list[dict]:
     board straight from FFC. The format sweep uses those for all three
     arms, because comparing formats needs one board source across them —
     a deeper board in one arm changes what the late rounds even see.
+
+    Reads the cache only; fetch=True downloads it (and replaces it).
     """
-    if fmt is None:
-        cache = DATA_DIR / f"adp_{year}.json"
+    cache = DATA_DIR / (f"adp_{year}.json" if fmt is None else f"adp_{fmt}_{year}.json")
+    if not fetch:
         if cache.exists():
             return json.loads(cache.read_text())
-        if year == 2025:
-            players = _fetch_fp_2025()
-            ffc = [load_adp(y) for y in range(2020, 2025)]
-            _impute_stdev(players, ffc)
-        else:
-            players = _fetch_ffc(year)
-        cache.write_text(json.dumps(players, indent=1))
-        return players
-
-    cache = DATA_DIR / f"adp_{fmt}_{year}.json"
-    if cache.exists():
-        return json.loads(cache.read_text())
-    players = _fetch_ffc(year, fmt)
+        raise _missing(cache, year, f"ADP board {fmt or 'default'} {year}")
+    if fmt is None and year == 2025:
+        players = _fetch_fp_2025()
+        ffc = [load_adp(y) for y in range(2020, 2025)]
+        _impute_stdev(players, ffc)
+        source = FP_2025_WAYBACK
+    else:
+        players = _fetch_ffc(year, fmt or "standard")
+        source = FFC_URL.format(year=year, fmt=fmt or "standard")
     cache.write_text(json.dumps(players, indent=1))
+    _write_meta(cache, source=source, players=len(players))
     return players
 
 
@@ -172,31 +223,89 @@ KEEP_COLS = ["player_id", "player_display_name", "position", "team",
              "season", "week"] + STAT_COLS
 
 
-def load_weekly(year: int, sc: ScoringConfig) -> pl.DataFrame:
-    """Regular-season weekly rows with an 'fpts' column, cached raw."""
-    cache = DATA_DIR / f"weekly_{year}.parquet"
-    if cache.exists():
-        df = pl.read_parquet(cache)
-    else:
-        import nflreadpy as nfl
-        df = nfl.load_player_stats([year])
-        df = df.filter(pl.col("season_type") == "REG")
-        # Keep offense positions, plus anyone with offensive touches —
-        # two-way players (e.g. Travis Hunter, listed as CB) draft as WRs.
-        df = df.filter(
-            pl.col("position").is_in(list(POSITIONS))
-            | (pl.col("carries").fill_null(0) + pl.col("targets").fill_null(0)
-               + pl.col("attempts").fill_null(0) + pl.col("receptions").fill_null(0) > 0))
-        df = df.select([c for c in KEEP_COLS if c in df.columns])
-        df.write_parquet(cache)
-    return add_fantasy_points(df, sc)
+def weekly_cache(year: int, partial: bool = False) -> Path:
+    return DATA_DIR / (f"weekly_{year}.partial.parquet" if partial else f"weekly_{year}.parquet")
 
 
-def load_schedule_byes(year: int) -> dict[str, int]:
-    """team -> bye week (regular season)."""
+def season_status(year: int, sched: pl.DataFrame) -> dict:
+    """From an nflverse schedule: regular-season weeks, and whether every
+    regular-season game has a final score."""
+    reg = sched.filter(pl.col("game_type") == "REG")
+    weeks = sorted(reg["week"].unique().to_list())
+    scored = reg.filter(pl.col("result").is_not_null()) if "result" in reg.columns else reg.filter(
+        pl.col("home_score").is_not_null())
+    done = sorted(scored["week"].unique().to_list())
+    complete = reg.height > 0 and scored.height == reg.height
+    return {"expected_weeks": weeks[-1] if weeks else 0, "games": reg.height,
+            "games_final": scored.height, "complete": complete,
+            "last_week_played": done[-1] if done else 0}
+
+
+def load_weekly(year: int, sc: ScoringConfig, fetch: bool = False,
+                allow_partial: bool = False) -> pl.DataFrame:
+    """Regular-season weekly rows with an 'fpts' column, from the cache.
+
+    A missing season raises MissingData (loaders never download). A season
+    cached before it finished lives in weekly_<year>.partial.parquet and is
+    read only with allow_partial=True. fetch=True downloads the season and
+    writes it under the full name only if the schedule says every
+    regular-season game is final; otherwise it writes the .partial file and
+    raises IncompleteSeason unless allow_partial."""
+    full, part = weekly_cache(year), weekly_cache(year, partial=True)
+    if fetch:
+        df = _fetch_weekly(year, allow_partial=allow_partial)
+        return add_fantasy_points(df, sc)
+    if full.exists():
+        meta = read_meta(full)
+        if meta is not None and meta.get("complete") is False:
+            raise IncompleteSeason(f"{full} is marked incomplete in {_meta_path(full).name}; "
+                                   "refusing to read it as a season")
+        return add_fantasy_points(pl.read_parquet(full), sc)
+    if part.exists():
+        if allow_partial:
+            return add_fantasy_points(pl.read_parquet(part), sc)
+        meta = read_meta(part) or {}
+        raise IncompleteSeason(
+            f"only a partial {year} season is cached ({part}, through week "
+            f"{meta.get('last_week_played', '?')} of {meta.get('expected_weeks', '?')}, retrieved "
+            f"{meta.get('retrieved_utc', '?')}); it is never read as a season. Pass "
+            f"allow_partial=True to use it knowingly, or refetch after the season ends.")
+    raise _missing(full, year, f"weekly stats {year}")
+
+
+def _fetch_weekly(year: int, allow_partial: bool = False) -> pl.DataFrame:
+    import nflreadpy as nfl
+    sched = nfl.load_schedules([year])
+    status = season_status(year, sched)
+    df = nfl.load_player_stats([year])
+    df = df.filter(pl.col("season_type") == "REG")
+    # Keep offense positions, plus anyone with offensive touches —
+    # two-way players (e.g. Travis Hunter, listed as CB) draft as WRs.
+    df = df.filter(
+        pl.col("position").is_in(list(POSITIONS))
+        | (pl.col("carries").fill_null(0) + pl.col("targets").fill_null(0)
+           + pl.col("attempts").fill_null(0) + pl.col("receptions").fill_null(0) > 0))
+    df = df.select([c for c in KEEP_COLS if c in df.columns])
+    stat_weeks = df["week"].max() if df.height else 0
+    complete = status["complete"] and stat_weeks == status["expected_weeks"]
+    cache = weekly_cache(year, partial=not complete)
+    df.write_parquet(cache)
+    _write_meta(cache, source="nflreadpy.load_player_stats (nflverse)", complete=complete,
+                stat_weeks=int(stat_weeks or 0), **{k: v for k, v in status.items() if k != "complete"})
+    if not complete:                 # an earlier full-season file is left untouched
+        if not allow_partial:
+            raise IncompleteSeason(f"{year} is not over (stats through week {stat_weeks} of "
+                                   f"{status['expected_weeks']}); wrote {cache} only")
+    return df
+
+
+def load_schedule_byes(year: int, fetch: bool = False) -> dict[str, int]:
+    """team -> bye week (regular season). Cache only; fetch=True downloads."""
     cache = DATA_DIR / f"byes_{year}.json"
-    if cache.exists():
-        return json.loads(cache.read_text())
+    if not fetch:
+        if cache.exists():
+            return json.loads(cache.read_text())
+        raise _missing(cache, year, f"bye weeks {year}")
     import nflreadpy as nfl
     sched = nfl.load_schedules([year]).filter(pl.col("game_type") == "REG")
     weeks = sched.select("week").unique().to_series().to_list()
@@ -209,6 +318,7 @@ def load_schedule_byes(year: int) -> dict[str, int]:
         off = [w for w in sorted(weeks) if t not in playing[w]]
         byes[t] = off[0] if off else 0
     cache.write_text(json.dumps(byes))
+    _write_meta(cache, source="nflreadpy.load_schedules (nflverse)", teams=len(byes))
     return byes
 
 
@@ -258,11 +368,13 @@ def load_expected_points(year: int, ppr: float = 0.0) -> dict[str, dict[int, flo
     return out
 
 
-def load_rookie_years() -> dict[str, int]:
-    """gsis player_id -> entry year."""
+def load_rookie_years(fetch: bool = False) -> dict[str, int]:
+    """gsis player_id -> entry year. Cache only; fetch=True downloads."""
     cache = DATA_DIR / "rookie_years.json"
-    if cache.exists():
-        return json.loads(cache.read_text())
+    if not fetch:
+        if cache.exists():
+            return json.loads(cache.read_text())
+        raise _missing(cache, None, "rookie years")
     import nflreadpy as nfl
     players = nfl.load_players()
     col = next(c for c in ("entry_year", "rookie_year", "draft_year")
@@ -270,14 +382,61 @@ def load_rookie_years() -> dict[str, int]:
     out = {r["gsis_id"]: r[col]
            for r in players.select(["gsis_id", col]).drop_nulls().iter_rows(named=True)}
     cache.write_text(json.dumps(out))
+    _write_meta(cache, source="nflreadpy.load_players (nflverse)", players=len(out))
     return out
 
 
-def fetch_all(years: list[int], sc: ScoringConfig) -> None:
-    """Warm every cache (network needed only the first time)."""
+def fetch_all(years: list[int], sc: ScoringConfig, refresh: bool = False,
+              allow_partial: bool = False) -> None:
+    """The ONLY bulk download: fetch what is missing (or everything with
+    refresh=True) for these seasons. A season still in progress is written
+    as weekly_<year>.partial.parquet and raises unless allow_partial."""
+    def need(path):
+        return refresh or not path.exists()
     for y in years:
-        load_adp(y)
-        load_weekly(y, sc)
-        load_weekly(y - 1, sc)  # previous season, for fallback draft ranks
-        load_schedule_byes(y)
-    load_rookie_years()
+        if need(DATA_DIR / f"adp_{y}.json"):
+            load_adp(y, fetch=True)
+        for yy in (y - 1, y):           # previous season: fallback draft ranks
+            if need(weekly_cache(yy)):
+                _fetch_weekly(yy, allow_partial=allow_partial)
+        if need(DATA_DIR / f"byes_{y}.json"):
+            load_schedule_byes(y, fetch=True)
+    if need(DATA_DIR / "rookie_years.json"):
+        load_rookie_years(fetch=True)
+
+
+def audit_cache(games_csv: Path | None = None) -> list[dict]:
+    """Every cached weekly season: is it complete by the schedule in
+    data/market/games.csv (regular-season weeks, teams playing each week),
+    and when was it retrieved (sidecar, else file mtime, marked as such)?"""
+    import csv
+    import datetime as dt
+    games_csv = games_csv or DATA_DIR / "market" / "games.csv"
+    sched: dict[int, dict[int, set]] = {}
+    if games_csv.exists():
+        with open(games_csv, newline="") as f:
+            for r in csv.DictReader(f):
+                if r["game_type"] == "REG":
+                    sched.setdefault(int(r["season"]), {}).setdefault(int(r["week"]), set()).update(
+                        [r["home_team"], r["away_team"]])
+    out = []
+    for path in sorted(DATA_DIR.glob("weekly_*.parquet")):
+        partial = path.name.endswith(".partial.parquet")
+        year = int(path.name.split("_")[1].split(".")[0])
+        df = pl.read_parquet(path, columns=["week", "team"])
+        weeks = sorted(df["week"].unique().to_list())
+        exp = sched.get(year)
+        short = []
+        if exp:
+            have = {w: set(df.filter(pl.col("week") == w)["team"].unique().to_list()) for w in weeks}
+            short = [w for w, teams in exp.items() if len(have.get(w, ())) < len(teams) - 1]
+        meta = read_meta(path)
+        retrieved = (meta or {}).get("retrieved_utc") or (
+            dt.datetime.fromtimestamp(path.stat().st_mtime, dt.timezone.utc).isoformat(timespec="seconds")
+            + " (file mtime; no sidecar)")
+        out.append({"file": path.name, "year": year, "named_partial": partial,
+                    "weeks": f"{weeks[0]}-{weeks[-1]}" if weeks else "none",
+                    "expected_last_week": max(exp) if exp else None,
+                    "short_weeks": sorted(short), "complete": bool(exp) and not short and not partial,
+                    "schedule_known": bool(exp), "retrieved": retrieved})
+    return out

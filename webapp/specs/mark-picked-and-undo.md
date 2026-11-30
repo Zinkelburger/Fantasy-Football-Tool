@@ -22,6 +22,10 @@ correct any mistake.
   is remembered so a later scrape of the same name does not re-pick them.
 - Manual picks persist across reloads (localStorage).
 - The header pick counter reflects the total number of picks.
+- Every toggle — the **P** key, Picked or Undo — says what happened in
+  the status line ("Marked Josh Allen as picked" / "Josh Allen is back
+  on the board") with an **Undo** button beside it. **P** used to change
+  the board without a word.
 
 ## Verify against
 - `webapp/app.js` — `togglePicked()`, `pickedSet()`, `unpicked` set,

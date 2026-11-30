@@ -160,6 +160,29 @@ def report_row(report: dict | None, name: str) -> dict | None:
             "published_at": hit.get("published_at")}
 
 
+def designations_published(report: dict | None, kickoff_utc: datetime | None = None) -> bool | None:
+    """Has the club's FINAL report (the one with game statuses) for this game posted?
+
+    True when any row of the team's report carries a game status, or when the
+    final report day's practice column (timeline: Fri for Sunday games, Wed for
+    Thursday games, Sat for Monday games) is filled for any row. False when
+    rows exist but neither holds: a midweek practice report, where blank or
+    unlisted is NOT clearance. None when there is no report to judge."""
+    rows = ((report or {}).get("report") or {}).get("rows") or []
+    team = (report or {}).get("team")
+    rows = [r for r in rows if team is None or r.get("team") == team]
+    if not rows:
+        return None
+    if any(str(r.get("game_status") or "").strip() for r in rows):
+        return True
+    if kickoff_utc is not None:
+        final_day = WEEKDAY[(datetime.fromisoformat(timeline(kickoff_utc)["final_report_with_designation"]
+                                                    .split()[-1]).weekday())]
+        if any(str(r.get(final_day) or "").strip() for r in rows):
+            return True
+    return False
+
+
 def report_state(report: dict | None) -> str:
     """available / pending / unavailable / not fetched, from the report coverage."""
     if not report:

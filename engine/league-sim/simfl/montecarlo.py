@@ -15,13 +15,14 @@ _POOL_CACHE: dict[tuple, tuple] = {}
 
 
 def get_pool(year: int, sc: ScoringConfig = DEFAULT_SCORING,
-             adp_fmt: str | None = None):
+             adp_fmt: str | None = None, with_dst: bool = False):
     """Cached (pool, projection table). The scoring config is part of the
     key: it used to be year-only, which silently handed a second format
-    the first one's standard-scored player weeks."""
-    key = (year, sc, adp_fmt)
+    the first one's standard-scored player weeks. `with_dst` adds team
+    D/STs (only for a league that starts one, config.OWNER_LEAGUE)."""
+    key = (year, sc, adp_fmt) if not with_dst else (year, sc, adp_fmt, "dst")
     if key not in _POOL_CACHE:
-        pool = build_pool(year, sc, adp_fmt)
+        pool = build_pool(year, sc, adp_fmt, with_dst=with_dst)
         _POOL_CACHE[key] = (pool, ProjectionTable(pool))
     return _POOL_CACHE[key]
 

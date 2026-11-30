@@ -95,7 +95,7 @@ anti-conservative and the per-season signs are the honest read.)
 
 ADP is set by drafters who can all read the same Vegas lines, so team
 quality is in the price
-([finding 03](03-adp-discipline-is-not-an-edge.md)). What the price
+([finding 03](03-discipline-is-the-edge.md)). What the price
 misses runs the *other* way: bad teams concentrate their volume on
 fewer mouths ([finding 08](08-bad-team-wr1-edge.md)), and 46% < 50%
 hints the market may even overpay a touch for good-offense

@@ -1,7 +1,8 @@
-# 08 — In the mid rounds, draft the top receiver on a bad team
+# 08 — The top receiver on a bad team looked like a mid-round edge; it was his price
 
-**Confidence: Low** — we went looking for this edge at every price and
-could not find it. Correction below.
+**Confidence: Medium** (inside the mid-round window this post first
+tested; the edge does not carry over to the whole board — we went
+looking for it at every price and could not find it. Correction below.)
 
 > **Corrected 6 August 2026.** We re-ran this over ten drafts instead
 > of six, at every price instead of just the middle rounds. Across the
@@ -19,17 +20,18 @@ could not find it. Correction below.
 > and the edge shrinks to **+7 points, give or take about 13** — no
 > different from zero. It also flips sign between halves of the
 > sample. The table below still describes the middle rounds honestly;
-> it just isn't a rule you can carry anywhere else. The draft tool has
-> stopped marking these players altogether — a note that reports a
-> number and then tells you to ignore it is worse than no note.
+> it just isn't a rule you can carry anywhere else. The draft tool
+> doesn't mark these players — since November 2026 it shows no
+> buy/fade marks at all ([finding 42](#/blog/42-marks-vs-price)).
 
 ## TL;DR
 
-In the middle rounds, target a team's clear #1 receiver on a team
-coming off a losing season. From 2020 to 2025, those receivers
-finished in the top 24 at their position 43% of the time, versus 25%
-for mid-round receivers with neither trait — nearly double the hit
-rate. Bad teams still throw to somebody.
+A team's clear number one receiver, on a team coming off a losing season, looked
+like a mid-round bargain: from 2020 to 2025 those receivers finished in
+the top 24 at their position 43% of the time, versus 25% for mid-round
+receivers with neither trait. Compared only with receivers who cost the
+same pick, the edge is no different from zero (update above), so it is
+not a rule to draft by.
 
 ## Who hits and who busts
 
@@ -80,9 +82,9 @@ One shred survived: receivers who are **third or lower** in their own
 receiver room bust noticeably more than others at the same price. But
 the entire effect sits in the last five years of the ten we have, and
 in the first five it isn't there at all. That's the same test that
-sank the headline above, and the one archetype we do mark on the draft
-board — [receiver age](#/blog/10-wr-age-effects) — passed it in both
-halves. So this stays a note. If it holds up over the next two
+sank the headline above, and the one archetype that passed it in both
+halves — [receiver age](#/blog/10-wr-age-effects) — is still only a
+candidate for re-testing, not a mark. So this stays a note. If it holds up over the next two
 seasons, it becomes a rule.
 
 ## Treat it as a lean, not a law

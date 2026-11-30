@@ -1,0 +1,67 @@
+# Saves pregame forecasts for every open-air regular-season game, so finding
+# 26's weather question can later be tested on forecasts instead of observed
+# game-day weather. Appends to data/weather/forecasts_<season>.csv.
+#
+# Every two hours, September to January. archive.py decides from the
+# schedule which games are due (one forecast each at <=48 h, <=24 h and
+# <=6 h before kickoff), so Wednesday/Friday/Saturday games and the 09:30 ET
+# London games are caught, and a run GitHub starts late or skips is made up
+# by the next one. Most runs save nothing and commit nothing.
+# "[skip ci]": data only, so no site tests or Pages redeploy.
+name: weather
+
+on:
+  schedule:
+    - cron: "23 */2 * 9-12,1 *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write   # the failure step below opens/updates one issue
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the weekly engine
+        run: pip install -q nflreadpy polars numpy pyarrow requests
+      - name: Save the forecasts that are due
+        run: python engine/weather/archive.py
+      - name: Commit if anything was saved
+        run: |
+          git config user.name "weather-bot"
+          git config user.email "actions@github.com"
+          git add data/weather
+          git diff --cached --quiet && echo "nothing saved" && exit 0
+          git commit -m "data: weather forecasts $(date -u +%F) [skip ci]"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          exit 1
+      # Fixed wording only (public repo). Needs Issues enabled on the repository.
+      - name: Open or update the weather-archive failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="weather archive failing"
+          body="The forecast archive run failed on $(date -u +%F): $RUN_URL. Forecasts due in this window may be lost. Check the log. cc @$GITHUB_REPOSITORY_OWNER"
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
+      - name: Close the weather-archive issue after a good run
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search '"weather archive failing" in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --repo "$GITHUB_REPOSITORY" --comment "Weather archive passed on $(date -u +%F)."
+          fi

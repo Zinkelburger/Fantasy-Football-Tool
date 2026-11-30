@@ -138,7 +138,28 @@ class League:
                 "playoff_seeding": s.get("scheduleSettings", {}).get("playoffSeedingRule"),
                 "fetched": now_iso(),
             }
+            try:  # cache the season's shape (last scoring week) for the lint, digest and gate
+                from common import save_season_shape
+                save_season_shape(self.season, self._settings)
+            except Exception:  # noqa: BLE001 - a cache write never breaks a settings read
+                pass
         return self._settings
+
+    # ------------------------------------------------------ draft settings
+    def draft_settings(self) -> dict:
+        """Read-only: the league shape the draft tool needs (team count,
+        rounds, lineup and flex eligibility, scoring, draft type, pick
+        order, your slot, draft date). See draft_settings_from_payload.
+        No cookies or owner ids are returned."""
+        return draft_settings_from_payload(self.get(["mSettings", "mTeam"]),
+                                           self.team_id, self.swid)
+
+    def draft_picks(self) -> list[dict]:
+        """Read-only: this league's draft, [{overall, player_id, team_id}] in pick
+        order. Empty before the draft. Used by the drop guard's preseason mode."""
+        d = self.get(["mDraftDetail"])
+        return [{"overall": p.get("overallPickNumber"), "player_id": p.get("playerId"), "team_id": p.get("teamId")}
+                for p in (d.get("draftDetail") or {}).get("picks", []) if p.get("playerId") is not None]
 
     # -------------------------------------------------------------- roster
     @staticmethod
@@ -328,3 +349,63 @@ class League:
 
 def starting_slots(settings: dict) -> dict[int, int]:
     return {k: v for k, v in settings["slots"].items() if k not in NON_STARTING_SLOTS}
+
+
+# ESPN lineup slot -> positions that may fill it (flex slots only; a
+# single-position slot is its own label).
+FLEX_ELIGIBILITY = {3: ["RB", "WR"], 5: ["WR", "TE"], 7: ["QB", "RB", "WR", "TE"],
+                    23: ["RB", "WR", "TE"]}
+DRAFT_SLOT_NAMES = {0: "QB", 2: "RB", 3: "RB/WR", 4: "WR", 5: "WR/TE", 6: "TE",
+                    7: "OP", 16: "DST", 17: "K", 20: "BE", 21: "IR", 23: "FLEX"}
+
+
+def draft_settings_from_payload(d: dict, team_id: int | None = None,
+                                swid: str = "") -> dict:
+    """Pure: draft-relevant settings from an mSettings+mTeam payload.
+
+    rounds = every lineup slot except IR (ESPN drafts one player per
+    roster spot; IR is filled in-season). my_slot is your 1-based place
+    in pickOrder. scoring_format follows settings(): receptions (stat
+    53) worth >= 1 is ppr, >= 0.5 half, else std."""
+    from datetime import datetime, timezone
+    s = d["settings"]
+    counts = {int(k): int(v) for k, v in s["rosterSettings"]["lineupSlotCounts"].items()
+              if v}
+    lineup = {DRAFT_SLOT_NAMES.get(k, str(k)): v for k, v in sorted(counts.items())
+              if k != 21}
+    starters = {DRAFT_SLOT_NAMES.get(k, str(k)): v for k, v in sorted(counts.items())
+                if k not in NON_STARTING_SLOTS}
+    flex = [{"slot": DRAFT_SLOT_NAMES[k], "count": v, "eligible": FLEX_ELIGIBILITY[k]}
+            for k, v in sorted(counts.items()) if k in FLEX_ELIGIBILITY]
+    items = {i["statId"]: i["points"]
+             for i in s.get("scoringSettings", {}).get("scoringItems", [])}
+    rec = items.get(53, 0.0)
+    ds = s.get("draftSettings") or {}
+    order = list(ds.get("pickOrder") or [])
+    my = team_id
+    if my is None and swid:
+        for t in d.get("teams", []):
+            if swid in (t.get("owners") or []):
+                my = t["id"]
+    when = ds.get("date")
+    return {
+        "season": d.get("seasonId"),
+        "teams": len(d.get("teams") or []) or s.get("size"),
+        "rounds": sum(v for k, v in counts.items() if k != 21),
+        "lineup": lineup,
+        "starters": starters,
+        "bench": counts.get(20, 0),
+        "ir_slots": counts.get(21, 0),
+        "flex": flex,
+        "scoring_format": "ppr" if rec >= 1 else "half" if rec >= 0.5 else "std",
+        "scoring_type": s.get("scoringSettings", {}).get("scoringType"),
+        "draft_type": ds.get("type"),
+        "order_type": ds.get("orderType"),
+        "pick_order": order,
+        "seconds_per_pick": ds.get("timePerSelection"),
+        "keepers": ds.get("keeperCount"),
+        "draft_date": (datetime.fromtimestamp(when / 1000, timezone.utc)
+                       .strftime("%Y-%m-%dT%H:%M:%SZ") if when else None),
+        "my_team_id": my,
+        "my_slot": order.index(my) + 1 if my in order else None,
+    }

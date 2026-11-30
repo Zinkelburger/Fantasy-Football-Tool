@@ -8,15 +8,22 @@ Commands:
       markets; this does not guarantee a full-season set of lines.
 
   market_implied.py season [snapshot.json]
-      The full 2026 schedule already has spreads/totals/h2h from ~9
-      books (fetched Aug 2026). Consensus (median) lines -> implied
-      team totals per game -> the market's 2026 team scoring
-      environment, TODAY — the live version of the preseason
-      win-total prior that finding 26 found beats every stat-based
-      signal (0.458 vs 0.421 for lag PF), and that the historical
-      dataset only covered through 2022. Writes
-      data/market/implied_2026.csv. Without a snapshot file, fetches
-      fresh (costs 3 credits of the 500/month).
+      Each August the full schedule has spreads/totals/h2h from ~9
+      books. Consensus (median) lines -> implied team totals per game
+      -> the market's team scoring environment for season S, TODAY —
+      the live version of the preseason win-total prior that finding
+      26 found beats every stat-based signal (0.458 vs 0.421 for lag
+      PF), and that the historical dataset only covered through 2022.
+      Writes data/market/implied_<S>.csv, where S is the NFL season of
+      the games themselves (year of the earliest kickoff; a Jan/Feb
+      kickoff belongs to the previous season). It warns when S differs
+      from the draft board's season (data/ranks/SOURCES.json), the
+      season site/build_site.py looks the file up by. Without a
+      snapshot file, fetches fresh (costs 3 credits of the 500/month).
+      Preseason only: AGENTS.md forbids using implied_<S> once the
+      season has posted weekly lines. Refuses (exit 1, nothing written)
+      when the lines cover fewer than 200 games or fewer games than the
+      existing implied_<S>.csv; --force overrides.
 
   market_implied.py props
       In-season weekly tool (props post during game week; empty in
@@ -103,9 +110,50 @@ def american_prob(o):
     return 100 / (o + 100) if o > 0 else -o / (-o + 100)
 
 
-def season(snapshot=None):
+def nfl_season(kickoffs):
+    """NFL season of a set of ISO kickoff times: the year of the
+    earliest one, minus one if it falls in January-February (playoffs
+    belong to the season that started the previous September)."""
+    first = min(kickoffs)
+    year, month = int(first[:4]), int(first[5:7])
+    return year - 1 if month <= 2 else year
+
+
+def board_season():
+    sys.path.insert(0, str(ROOT.parent))                # engine/
+    import draft_board as dbd
+    return dbd.board_season(dbd.load_rank_sources(
+        str(ROOT.parent.parent / "data" / "ranks")))
+
+
+MIN_SEASON_GAMES = 200   # a full regular season is 272; partial books post ~250+
+
+
+def coverage_guard(dst, n_games, force=False, minimum=MIN_SEASON_GAMES):
+    """Refuse to write a season file from too few games: fewer than
+    `minimum`, or fewer than the file already on disk covers (its games
+    column summed over teams, halved). Returns None to proceed, else the
+    reason. A single-week odds snapshot is about 16 games."""
+    if force:
+        return None
+    if n_games < minimum:
+        return (f"only {n_games} games with consensus lines (< {minimum}); "
+                f"{dst.name} is a full-season preseason prior")
+    if dst.exists():
+        try:
+            have = pd.read_csv(dst)["games"].sum() / 2
+        except Exception:                 # noqa: BLE001 - unreadable = no guard
+            have = 0
+        if n_games < have:
+            return (f"{n_games} games would replace {dst.name}, which covers "
+                    f"{have:g}")
+    return None
+
+
+def season(snapshot=None, force=False):
     if snapshot:
-        events = json.load(open(snapshot))
+        with open(snapshot) as f:
+            events = json.load(f)
         if isinstance(events, dict):
             events = events["data"]
     else:
@@ -137,6 +185,8 @@ def season(snapshot=None):
     g = pd.DataFrame(rows, columns=["date", "home", "away",
                                     "imp_home", "imp_away", "wp_home"])
     print(f"{len(g)} games with consensus lines")
+    if g.empty:
+        raise SystemExit("no games with both spreads and totals: nothing written")
     team = {}
     for r in g.itertuples():
         for t, pts, opp, w in ((r.home, r.imp_home, r.imp_away, r.wp_home),
@@ -148,8 +198,18 @@ def season(snapshot=None):
              imp_ppg=np.mean(d["pts"]), imp_opp_ppg=np.mean(d["opp"]),
              imp_wins=np.sum(d["w"]))
         for t, d in team.items()]).sort_values("imp_ppg", ascending=False)
-    out.to_csv(MKT / "implied_2026.csv", index=False)
-    print("\nmarket-implied 2026 environment (top 8 / bottom 5):")
+    yr = nfl_season(list(g.date))
+    board = board_season()
+    if board and board != yr:
+        print(f"WARNING: these lines are for the {yr} season but the draft "
+              f"board is {board}; site/build_site.py reads implied_{board}.csv")
+    dst = MKT / f"implied_{yr}.csv"
+    why = coverage_guard(dst, len(g), force)
+    if why:
+        raise SystemExit(f"refusing to write: {why}. Nothing written "
+                         "(pass --force to override).")
+    out.to_csv(dst, index=False)
+    print(f"\nmarket-implied {yr} environment (top 8 / bottom 5):")
     for r in out.head(8).itertuples():
         print(f"  {r.team:24s} {r.imp_ppg:5.1f} implied ppg   "
               f"{r.imp_wins:4.1f} wins")
@@ -157,7 +217,7 @@ def season(snapshot=None):
     for r in out.tail(5).itertuples():
         print(f"  {r.team:24s} {r.imp_ppg:5.1f} implied ppg   "
               f"{r.imp_wins:4.1f} wins")
-    print(f"\n-> {MKT/'implied_2026.csv'}")
+    print(f"\n-> {dst}")
 
 
 def props():
@@ -206,9 +266,10 @@ def props():
 
 
 if __name__ == "__main__":
-    mode = sys.argv[1] if len(sys.argv) > 1 else "season"
+    argv = [a for a in sys.argv[1:] if a != "--force"]
+    mode = argv[0] if argv else "season"
     if mode == "season":
-        season(sys.argv[2] if len(sys.argv) > 2 else None)
+        season(argv[1] if len(argv) > 1 else None, force="--force" in sys.argv)
     elif mode == "props":
         props()
     elif mode == "snapshot":
@@ -218,4 +279,4 @@ if __name__ == "__main__":
         print(f"{len(events)} events; " +
               (f"{dates[0]} through {dates[-1]}" if dates else "no posted lines"))
     else:
-        raise SystemExit("Usage: market_implied.py season [snapshot.json] | props | snapshot")
+        raise SystemExit("Usage: market_implied.py season [snapshot.json] [--force] | props | snapshot")

@@ -1,0 +1,11 @@
+results/
+results_board/
+results_partial/
+# raw runs behind VERDICT_superseded_noprefill.md: about 100 MB, kept locally only
+results_noprefill/
+results_board_noprefill/
+results_partial_noprefill/
+__pycache__/
+out/xcheck_cases.json
+out/*.log
+legacy_2026_11_28/results/

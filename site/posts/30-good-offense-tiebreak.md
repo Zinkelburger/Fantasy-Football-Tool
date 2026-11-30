@@ -29,9 +29,9 @@ was priced like a top-3 team and finished 21st in scoring; the Rams
 were priced mid-pack and led the league), but the group call was
 clearly right.
 
-So the number on our [2026 board](#/board) — each offense's expected
-points per game, built from the betting lines for all 272 games — is
-real information about teams.
+So the number behind our [kicker and defense lists](#/board) — each
+offense's expected points per game, built from the betting lines for
+all 272 games — is real information about teams.
 
 ## But it can't pick between two players
 
@@ -58,9 +58,10 @@ ADP is set by thousands of drafters who can all see the same Vegas
 lines. "He's on a great offense" is priced in before you ever pick. If
 anything the market pays slightly too much for it — good offenses
 spread the ball around, while a bad team funnels everything to
-[its one real receiver](#/blog/08-bad-team-wr1-edge). We're not
+its one real receiver (though that player turned out to be priced
+correctly too: [finding 08](#/blog/08-bad-team-wr1-edge)). We're not
 telling you to fade good offenses; we're telling you the tiebreak is
-worth nothing, which is [the usual fate of easy edges](#/blog/03-adp-discipline-is-not-an-edge).
+worth nothing, which is [the usual fate of easy edges](#/blog/03-discipline-is-the-edge).
 
 Where the team number still earns its keep: positions the draft market
 *doesn't* price carefully — it's the main input to our

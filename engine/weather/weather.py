@@ -50,6 +50,26 @@ WIND_MPH, GUST_MPH = 15, 25
 RAIN_PCT, RAIN_IN = 50, 0.10
 COLD_F, HOT_F = 32, 90
 
+# What a flag has meant historically, printed under game_weather as context.
+# Numbers come from the findings named; re-read them before changing these.
+# Observed game-day weather, not forecasts: none of this is a ranking input.
+HISTORY = {
+    "wind": ("wind 15+ mph: QB -1.8, WR -0.6, TE -0.4, RB +0.1 pts vs own trend "
+             "(finding 26, 2002-25); K -0.5 (28); D/ST +0.4 (27). The closing total "
+             "prices most of it: wind added to a line-based model barely moved accuracy"),
+    "rain": ("rain: 2021-25 check, 55 observed rain games, low confidence: QB -11%, "
+             "RB -12%, WR -15%, TE -25%, K ~0 vs own season average; those games went "
+             "3.5 pts under the closing total, partly hindsight (finding 26, 2026-10-30 update)"),
+    "cold": "freezing: QB -1.3 pts vs own trend, RB/WR/TE ~0 (finding 26)",
+}
+FLAG_HISTORY = {"wind": "wind", "gusts": "wind", "precipitation": "rain", "freezing": "cold"}
+
+
+def history(flags: list[str]) -> list[str]:
+    """HISTORY lines for these flags, each once, in HISTORY order."""
+    keys = {FLAG_HISTORY[f.split()[0]] for f in flags if f.split()[0] in FLAG_HISTORY}
+    return [v for k, v in HISTORY.items() if k in keys]
+
 US_STATES = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
     "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
@@ -446,7 +466,7 @@ def week_games(season: int, week: int) -> list[dict]:
     for g in df.iter_rows(named=True):
         kick = datetime.fromisoformat(f"{g['gameday']}T{g['gametime'] or '13:00'}").replace(tzinfo=ET)
         v = venue_for_game(g.get("stadium_id"), g.get("stadium"), g["home_team"])
-        games.append({"away": g["away_team"], "home": g["home_team"], "kickoff": kick,
+        games.append({"game_id": g.get("game_id"), "away": g["away_team"], "home": g["home_team"], "kickoff": kick,
                       "neutral": g.get("location") == "Neutral",
                       "venue_id": v[0] if v else None, "venue": v[1] if v else None,
                       "raw_stadium": g.get("stadium")})

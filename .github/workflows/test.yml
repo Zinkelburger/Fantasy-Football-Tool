@@ -12,7 +12,7 @@ permissions:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -22,8 +22,17 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install weekly engine test dependencies
-        run: python -m pip install -r engine/weekly/requirements.txt
+      # npm test runs every Python suite (tests/run_python_suites.py): the
+      # weekly engine, kickoff gate, weather, site, league-sim and Reddit suites.
+      - name: Install Python test dependencies
+        run: |
+          python -m pip install -r engine/weekly/requirements.txt
+          python -m pip install -r engine/reddit-scraper/requirements.txt
+      # First, so a committed module importing an uncommitted one is named
+      # before anything else runs (the same check gates the weekly build).
+      - name: Every imported module is committed
+        working-directory: engine/weekly
+        run: python -m unittest -v test_imports
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm test

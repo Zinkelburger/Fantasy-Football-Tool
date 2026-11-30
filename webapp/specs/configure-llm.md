@@ -24,10 +24,14 @@ and tune the prompts. Only the chosen provider receives the draft question.
 - Settings persist in this browser's localStorage. OpenAI/Ollama requests go
   directly to their endpoint; Claude Code requests go through the loopback server
   to the installed CLI. No Claude credential is stored in the browser.
-- The Claude section shows login readiness. A fresh local setup selects it
+- The Claude section shows login readiness and the pinned model id
+  (`claude-sonnet-5-5`, set in `local_server.py CLAUDE_MODEL` — not the
+  floating "sonnet" alias). A fresh local setup selects it
   automatically if neither OpenAI nor Ollama is configured. An explicit saved
   opt-out is preserved. Claude Code takes precedence when checked.
-- The custom model is tried first, then the fallback chain.
+- The custom model is tried first, then the fallback chain; whichever model
+  answers is shown on the answer, labelled a fallback when it is not the
+  first one tried.
 - Custom prompts are actually used in the next Ask AI query.
 
 ## Verify against

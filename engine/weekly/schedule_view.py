@@ -2,15 +2,19 @@
 
 Implied totals come from, in order: the weekly lines file (posted game
 lines), then the nflverse schedule's spread/total when it has one, then
-the preseason season-average implied points per team saved in August
-(engine/league-sim/data/market/implied_2026.csv). Each value is labelled
-with its source; a preseason average is a team-strength prior, not a
-game line, and never substitutes for one in a published ranking.
+the in-season forecast (team_strength: this season's posted lines plus
+nfelo's current ratings). The August season-average prior
+(engine/league-sim/data/market/implied_2026.csv) is used only before any
+line of the season has been posted; once the season starts it is out of
+date and never used. Each value is labelled with its source; a forecast
+or prior is not a game line and never substitutes for one in a
+published ranking.
 """
 from __future__ import annotations
 
 import csv
 
+import team_strength
 from common import CACHE, DATA, ROOT, TEAMS, norm_team
 
 PRESEASON = ROOT / "engine" / "league-sim" / "data" / "market"
@@ -50,7 +54,7 @@ def _lines(season: int) -> dict[tuple[int, str], dict]:
 
 
 def implied(season: int, week: int, team: str, opp: str, home: bool, game: dict | None,
-            lines=None, pre=None) -> tuple[float | None, float | None, str]:
+            lines=None, pre=None, elo=None) -> tuple[float | None, float | None, str]:
     """(own implied, opponent implied, source label)."""
     lines = _lines(season) if lines is None else lines
     ln = lines.get((week, team))
@@ -61,6 +65,10 @@ def implied(season: int, week: int, team: str, opp: str, home: bool, game: dict 
         margin = game["spread_line"] if home else -game["spread_line"]
         own = (game["total_line"] + margin) / 2
         return round(own, 1), round(game["total_line"] - own, 1), "nflverse line"
+    fc = team_strength.forecast(season, week, team, opp, home, elo)
+    if fc is not None:
+        return fc
+    # Only before the season's first posted line: the August prior.
     pre = preseason_implied(season) if pre is None else pre
     if team in pre and opp in pre:
         # Average of own offence and opponent defence, both season-long priors.
@@ -74,7 +82,7 @@ def team_weeks(season: int, team: str, first: int = 1, last: int = 18) -> list[d
     """One row per week for a team, byes included."""
     team = norm_team(team)
     sched = games(season)
-    lines, pre = _lines(season), preseason_implied(season)
+    lines, pre, elo = _lines(season), preseason_implied(season), team_strength.load_nfelo(season)
     out = []
     for w in range(first, last + 1):
         g = next((g for g in sched if g["week"] == w and team in (g["home_team"], g["away_team"])), None)
@@ -84,7 +92,7 @@ def team_weeks(season: int, team: str, first: int = 1, last: int = 18) -> list[d
             continue
         home = g["home_team"] == team
         opp = g["away_team"] if home else g["home_team"]
-        own, against, src = implied(season, w, team, opp, home, g, lines, pre)
+        own, against, src = implied(season, w, team, opp, home, g, lines, pre, elo)
         scored = g["home_score"] if home else g["away_score"]
         allowed = g["away_score"] if home else g["home_score"]
         out.append({"week": w, "bye": False, "opp": opp, "home": home,
@@ -93,6 +101,16 @@ def team_weeks(season: int, team: str, first: int = 1, last: int = 18) -> list[d
                     "score": None if scored is None else (scored, allowed),
                     "imp_own": own, "imp_opp": against, "imp_source": src})
     return out
+
+
+def forecast_note(season: int) -> str:
+    """One line saying what a forecast is built from and how fresh it is."""
+    f = team_strength.fit(season, 19)
+    lines = f"lines posted through week {f['through_week']}" if f else "no posted lines"
+    # nfelo_status names the ratings week/date and says STALE when the ratings
+    # are older than the decision week, so every place showing a forecast shows it.
+    nf = team_strength.nfelo_status(season)["text"]
+    return f"forecast = this season's {lines} + {nf}; not a game line"
 
 
 def team_text(season: int, team: str, first: int, last: int) -> str:
@@ -113,8 +131,10 @@ def team_text(season: int, team: str, first: int, last: int) -> str:
                if r["imp_own"] is not None else "")
         out.append(f"  wk{r['week']:>2}  {'vs' if r['home'] else '@ '} {r['opp']:3}  "
                    f"{r['weekday'][:3]} {r['gameday']} {r['gametime']}  {r['roof'] or ''}{res}{imp}")
+    if any(r.get("imp_source", "").startswith("forecast") for r in rows):
+        out.append("  " + forecast_note(season))
     if any(r.get("imp_source") == "preseason prior" for r in rows):
-        out.append("  preseason prior = August season-average implied points (team strength), not a game line")
+        out.append("  preseason prior = August season-average implied points, used only before the season's first line; not a game line")
     return "\n".join(out)
 
 
@@ -150,24 +170,50 @@ def completed_weeks(season: int) -> list[int]:
     return sorted(w for w, done in weeks.items() if done and all(done))
 
 
-def usage_gap(season: int) -> str | None:
-    """A note when a finished game is missing from the usage file."""
+FINISHED_AFTER_HOURS = 4
+
+
+def _kickoff_utc(g: dict):
+    """Schedule kickoff (naive Eastern gameday + gametime) in UTC, or None."""
+    from datetime import datetime, timezone
+    from zoneinfo import ZoneInfo
+    try:
+        dt = datetime.fromisoformat(f"{g['gameday']}T{g.get('gametime') or '13:00'}")
+    except (KeyError, TypeError, ValueError):
+        return None
+    return dt.replace(tzinfo=ZoneInfo("America/New_York")).astimezone(timezone.utc)
+
+
+def usage_gap(season: int, now=None) -> str | None:
+    """A note when a finished game is missing from the usage file.
+
+    A game counts as finished once its kickoff is more than 4 h past, whether
+    or not the cached schedule has a score: the schedule cache goes stale with
+    the rest of the build, so its scores cannot vouch for their own freshness."""
+    from datetime import datetime, timedelta, timezone
+    now = now or datetime.now(timezone.utc)
     usage = _read(DATA / f"advanced_usage_{season}_weekly.csv")
     have = {(int(r["week"]), r["team"]) for r in usage}
     have_weeks = {w for w, _ in have}
     missing = []
+    unscored = 0
     for g in games(season):
-        if g["home_score"] is None:
+        ko = _kickoff_utc(g)
+        by_clock = ko is not None and now - ko > timedelta(hours=FINISHED_AFTER_HOURS)
+        if g["home_score"] is None and not by_clock:
             continue
         if not any((g["week"], t) in have for t in (g["home_team"], g["away_team"])):
             missing.append(g)
+            unscored += g["home_score"] is None
     if not missing:
         return None
     weeks = sorted({g["week"] for g in missing})
     teams = ", ".join(f"{g['away_team']}@{g['home_team']}" for g in missing[:6])
     return (f"STALE: {len(missing)} finished game(s) not in the usage file "
             f"(week {', '.join(map(str, weeks))}: {teams}{'...' if len(missing) > 6 else ''}); "
-            f"usage weeks on file {sorted(have_weeks)}. refresh_week(week=N) adds them.")
+            f"usage weeks on file {sorted(have_weeks)}. refresh_week(week=N) adds them."
+            + (f" {unscored} of them have no score in the cached schedule either (kicked off over "
+               f"{FINISHED_AFTER_HOURS} h ago): the schedule cache is stale too." if unscored else ""))
 
 
 def decision_week_hint(season: int, state_week: int) -> str:

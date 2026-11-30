@@ -5,16 +5,18 @@ status: implemented
 ---
 
 **As a user, I want** a Sleeper-style draft board — every team's picks laid
-out on the snake — plus a "Who should I take?" simulation, so I can answer "will
+out on the snake — plus a "Simulate to my pick" simulation, so I can answer "will
 this player make it back to me?" and "should I take a QB now?" with
 evidence instead of vibes.
 
 ## Steps
 1. Open the **Draft Board** tab (or press **B**).
-2. Click my column header — or let the slot auto-detect from my first pick.
-   (Teams / Slot / Rounds controls only appear in Debug mode; normally the
-   toolbar shows a read-only "12 teams · 15 rounds · your slot: N" summary.)
-3. Click **Who should I take?** — predict mode stays on, re-simulating after
+2. Set my slot in Settings → Draft (or the setup card), or let it
+   auto-detect from my first pick. The toolbar shows a read-only
+   "12 teams · 16 rounds · your slot: N · change in Settings → Draft"
+   summary (the Teams / Slot / Rounds selects also appear there in Debug
+   mode).
+3. Click **Simulate to my pick** — predict mode stays on, re-simulating after
    every real pick; **Return to live** removes the simulation.
 
 ## Expected
@@ -26,12 +28,12 @@ evidence instead of vibes.
   with 12+ columns horizontal space is the premium, and wrapping would
   reserve a second name line in every cell of the board.
 - **The whole grid fits the panel** — columns shrink to the available width
-  (no minimum), so a 12-team × 15-round board never needs horizontal
+  (no minimum), so a 12-team × 16-round board never needs horizontal
   scrolling; empty future cells show just the tiny pick label.
-- Real picks keep their position color, only slightly muted — the board
-  stays readable as a record of the draft; the attention contrast comes
-  from simulated cells' dashed orange borders and the pink next-pick
-  highlight. Off-board picks (K/DST) still occupy their slot.
+- Real picks keep their full position color (pick labels at least
+  4.5:1); simulated cells have a dashed orange border **and** say "sim"
+  after the pick number, so prediction vs real is not colour-only.
+  Off-board picks (K/DST) still occupy their slot.
 - My column is outlined; my next pick's cell is highlighted pink, and the
   main player table shows a matching pink "Your next pick — #N (x picks
   away)" line at the same depth.
@@ -41,15 +43,23 @@ evidence instead of vibes.
   needs RB" when the team is deep in the draft with none of them (no RB/WR
   by round 4, no QB by round 10, no TE by round 12). The Your Team panel
   bolds badly-needed positions in its "Still need" line using the same
-  thresholds. Clicking a header sets/unsets my slot.
-- **Who should I take?** deterministically simulates only the picks between now
+  thresholds. A badly short team also says so **in the header**, as
+  text ("needs QB" in red under its counts) — it used to be hover-only.
+- Clicking a header asks first ("Set your draft slot to 3?") and only
+  then sets/unsets my slot; it used to change the slot silently on any
+  stray click.
+- **Simulate to my pick** deterministically simulates only the picks between now
   and my next turn — the decision-relevant window. By default opponents
   draft by their own site's rankings (ESPN or Sleeper, whichever the draft
   is on; falls back to board rank), adjusted for each team's needs (no
   early second QB/TE, positional caps, forced starter-filling late). No AI
   involved. It requires a known slot; on the clock it simulates nothing
-  (there are no picks before mine) but still shows the outlook and
-  suggested pick.
+  (there are no picks before mine) but still shows the outlook.
+- When there is no next pick the outlook says why, in words: rounds set
+  too low ("Pick 182 is beyond 12 x 15 = 180 — rounds is probably wrong",
+  with a **Set 16 rounds** button), slot unknown ("set it in Settings →
+  Draft"), or my last pick made. It never says "click your column
+  header" when the cause is something else.
 - A toolbar button next to **Return to live** always states which ranking
   the bots are using ("Bots: ESPN ADP") and opens a popover holding the two
   controls: **Bots follow** picks the ranking they draft by — site ADP
@@ -67,7 +77,8 @@ evidence instead of vibes.
 - An outlook answers the meta-game question per position: best available
   **now** vs **Yours at <pick>**, how many are **taken before you**, who
   I get **if I pass** until my *following* pick, and the **cost of
-  waiting** — what passing costs in projected season points, with the board
+  waiting** — what passing costs in season points a pick at that slot has
+  historically returned (not a player projection), with the board
   spots lost shown underneath as the familiar sanity check. Under a point
   the cell reads "nothing" rather than a bare 0; a position that empties
   out entirely reads "runs out".
@@ -83,28 +94,27 @@ evidence instead of vibes.
 - Every name in the outlook carries **two** numbers: my board rank (what
   the cost is priced off) and the ranking the bots sort on (what decides
   who actually disappears), with a legend naming both, plus what the points
-  are and where the curve comes from. Showing only the first makes any
+  are and where the curve comes from — the legend's first line stays
+  visible and the explanation folds into a "what the points mean"
+  disclosure that stays open across re-renders once opened. Showing only the first makes any
   player my board rates well above the site's look like a broken
   simulation — the ESPN-36 / board-18 gap is the explanation.
-- The headline answers first and justifies second, in two lines: "Your pick
-  now — **Jahmyr Gibbs** RB · your #1" over "Waiting until pick 24 costs
-  about 107 points at RB: pass and the best one left is Chase Brown 17 —
-  16 spots further down your board". Off the clock the first line reads
-  "At your pick 21" instead. It names the single best pick for MY roster:
-  among positions I'd reasonably draft (same wouldDraft rules), the most
-  expensive wait, with a position whose starting slots (including one
-  RB/WR flex) I have already filled discounted to `BENCH_WEIGHT` — bench
-  points aren't lineup points, and undiscounted wait-cost drafts a fifth
-  RB. Naming the fallback is required — the cost is stated as a concrete
-  choice between two players, never a bare number, because a number with
-  no name attached is unreadable mid-draft. The extended simulation past my
-  pick is internal only; the grid still shows nothing beyond my next pick.
+- The outlook's headline points at the answer instead of computing its own:
+  "Your pick now — the card's top: **X**" (off the clock "At your pick 21 —
+  …") with the card's reason. The pick itself is the decision card's job
+  (see decision-card), which is the same on every tab and does not need
+  predict mode; this table is the detail behind its wait costs.
 - **Predict and live coexist**: predict mode persists, and every new real
   pick (or slot / league-shape change) re-simulates the window instead of
   leaving a stale overlay — the outlook is marked "live". While the mode is
   on, the toolbar swaps the button for **Return to live**, which drops
   the simulated picks (real picks always render as they arrive either way).
-- Teams / slot / rounds persist (defaults 12 / auto / 15), as do the bot
+- **Layout:** the Draft Board tab scrolls as a whole when the outlook is
+  tall, and the grid keeps at least a 16rem strip of its own; at 1280x720
+  and 1440x900 nothing overlaps Your Team (the grid used to collapse to
+  0-11px with the legend drawn over "Still need"). A toolbar **New
+  draft** button opens the start-new-draft prompt.
+- Teams / slot / rounds persist (defaults 12 / auto / 16), as do the bot
   ranking/style selects (defaults site ADP / need-aware); predict mode
   persists too and is cleared by Reset draft state.
 
@@ -114,4 +124,5 @@ evidence instead of vibes.
   `nextPickForTeam()`, `pickLogEntries()`, `effectiveSlot()`, `yourNextPick()`,
   `renderAll()` (auto re-simulation), `expectedPoints()`, `waitCost()`,
   `PICK_VALUE_FITS`, `BENCH_WEIGHT`, `FLEX_POSITIONS`, `BADLY_NEEDED_BY_ROUND`
+- `webapp/app.js` — `nextPickProblem()`, `roundsProblem()`
 - `webapp/index.html` — `#board-view`

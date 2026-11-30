@@ -2,7 +2,7 @@
 
 **Confidence: High** (the week-of-season result and the position
 finding rest on 1,488 player-seasons; the age results are Medium, and
-one tight end number is unresolved)
+the one tight-end production number is Low)
 
 ## TL;DR
 

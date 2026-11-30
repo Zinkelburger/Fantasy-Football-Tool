@@ -3,9 +3,9 @@
 ROUTES = {
     "startsit": (
         "START: start_sit(players='Full Name, Full Name', week=..., season=...) or start_sit(position='TE', week=...) for your own roster.",
-        "READ: quote `answer`. It already holds live identity, official reports for the players and their top usage teammates, the live line with retrieval time, usage, team results/offence and the projection term by term.",
+        "READ: quote `answer`. It already holds live identity, official reports for the players and their top usage teammates, the live line with retrieval time, the expert rank/tier and the ranking file's date, usage and past opportunity scores, team results/offence. It shows no projection; cite none (no ESPN or model projection).",
         "NEXT: run the exact `next_calls` (Reddit brief, weather) and add only what they report. Do not name a player, team, line or number that is not in tool output from this session.",
-        "STOP: give the default pick and the listed facts outside the projection; a toss-up stays a toss-up. Recommendations do not change the lineup.",
+        "STOP: give the expert-order pick and the listed facts the order does not settle (`to_check`); a toss-up stays a toss-up, and NO ANSWER (missing/stale ranking) stays no answer. Recommendations do not change the lineup.",
     ),
     "injury": (
         "START: injury_check(names=..., week=..., season=...). For a roster use roster='mine' or 'opponent'.",
@@ -22,19 +22,19 @@ ROUTES = {
     "lineup": (
         "START: week_status(week=..., season=...), then league_settings() and my_roster(week=...). Reuse recent results.",
         "NEXT: injury_check(roster='mine', week=..., season=...), then lineup_recommendation(week=...).",
-        "READ: optimizer output is a draft based on saved inputs and ESPN tags. Resolve material injury/role conflicts before final advice. Point gaps are not win odds.",
+        "READ: lineup_recommendation is a draft by this week's FantasyPros expert order (no projection): toss-ups and UNDECIDED flex slots stay open, NO ANSWER (missing/stale/undated ranking) keeps the whole lineup and proposes no moves; lineup_lint has the bye/Out fixes. Resolve material injury/role conflicts, then lineup_lint(week=...) clears it.",
         "STOP: state starters and any timing-only slot moves. Keep later kickoffs in flexible slots, including after manual changes. Apply only after explicit approval of the exact proposal.",
     ),
     "waivers": (
         "START: week_status(week=..., season=...), league_settings(), my_roster(week=...), waiver_recommendations(week=...).",
         "NEXT: free_agents(names=..., week=...) checks exact named availability without requiring projections. For injury beneficiaries use the receiving workflow.",
-        "READ: waiver proposals are model shortlists, not finished recommendations. Verify injury status, actual role, drop cost and whether the need is immediate or a stash.",
+        "READ: waiver_recommendations lists holes, then per position your players beside the best free agents by expert rank, past opportunity and roster %: facts side by side, no score and no projection. Verify injury status, actual role, drop cost and whether the need is immediate or a stash.",
         "STOP: give an add/hold/pass judgment with the decisive evidence. Advice does not authorize a move. Only if the user requests a move: propose_transaction, show its exact preview, then seek approval.",
     ),
     "matchup": (
         "START: league_settings(), my_roster(week=...), team_roster(team_id=..., week=...). my_roster names the opponent.",
         "NEXT: injury_check(roster='mine', week=..., season=...) and roster='opponent' for material availability questions; power_rankings(week=...) for broader strength.",
-        "STOP: distinguish current starters from optimized/hypothetical lineups. A projected-point lead is not a win probability. standings() answers playoff-position questions.",
+        "STOP: distinguish current starters from the expert-order lineup. Expert ranks and records are not a win probability; cite no projection. standings() answers playoff-position questions.",
     ),
     "history": (
         "START: player_lookup(name=..., weekly=True, week=..., season=...). The argument is name, not names.",
@@ -44,14 +44,14 @@ ROUTES = {
     ),
     "defense": (
         "START: dst_rankings(week=..., season=...). horizon=3 supports planning several weeks.",
-        "NEXT: free_agents(position='DST', week=...) verifies the league pool. Use the DST ordering from dst_rankings, not the generic free-agent model ordering.",
+        "NEXT: free_agents(position='DST', week=...) verifies the league pool. Use the DST ordering from dst_rankings (opponent implied total), not the free-agent shortlist order.",
         "STOP: choose the available defense with the lowest opponent implied total; never rank or break ties with ESPN fantasy projections. Weather is context only.",
     ),
     "reddit": (
         "START: ff-reddit.research_brief(players=[full_names], focus='injury'|'usage'|'waivers'|'weekly', days=3), only for an unresolved question or requested Reddit discussion.",
-        "NEXT: verify material claims at the linked original source. If comments can answer a specific question, read_research_thread(thread_id=..., max_comments=5), at most two threads per pass.",
+        "NEXT: quote any gem from gems/gem_candidates/logged_gems (claim, quote, check, status) after reading it whole; otherwise say 'no gem found'. Never rank by upvotes. Verify material claims at the linked original source. If comments can answer a specific question, read_research_thread(thread_id=..., max_comments=10), at most two threads per pass.",
         "READ: filtered_titles (posts naming the player that a filter dropped, with reasons) before calling coverage empty. ambiguous_titles are posts where the player merely shares a bare name (Brown, JJ): settle with read_research_thread(id, max_comments=0) + resolve_text, or report as unresolved; never attribute.",
-        "AFTER THE PASS: run ff-reddit.nickname_candidates(min_count=5) once; also when a player you expected news on is in players_without_selected_evidence. Confirm any nickname with the user before add_nickname; a token with no same-sentence player is a report_non_player candidate.",
+        "GEMS: log_gem only a real gem (one player's role as a mechanism, against the price or the room, checkable in usage data); player_gems(name) lists logged gems with status. Most passes find no gem.",
         "STOP: at resolution, retrieval failure or the pass limit. One targeted search follow-up is allowed (surname or nickname, sort=relevance). Empty samples are not no news. Do not replace this workflow with corpus sweeps or external Reddit requests.",
     ),
 }

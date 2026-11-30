@@ -93,7 +93,9 @@ class BridgeTests(unittest.TestCase):
             self.assertNotIn("ANTHROPIC_API_KEY", env)
             self.assertNotIn("ANTHROPIC_BASE_URL", env)
         cmd = L.claude_command("test")
-        self.assertEqual(cmd[cmd.index("--model") + 1], "sonnet")
+        # Pinned id, never the floating alias.
+        self.assertEqual(cmd[cmd.index("--model") + 1], L.CLAUDE_MODEL)
+        self.assertNotEqual(L.CLAUDE_MODEL, "sonnet")
         self.assertEqual(cmd[cmd.index("--tools") + 1], "")
         self.assertIn("--safe-mode", cmd)
         self.assertNotIn("--bare", cmd)  # bare mode would disable subscription auth
@@ -112,6 +114,69 @@ class BridgeTests(unittest.TestCase):
             with patch.object(L, "claude_command", return_value=[sys.executable, str(script)]):
                 result = list(L.stream_claude([{"role": "user", "content": "fixture"}]))
         self.assertEqual(result, [{"model": "sonnet"}, {"text": "Answer"}, {"done": True}])
+
+    def fake_cli(self, d, events, sleep=0):
+        script = Path(d) / "fake_cli.py"
+        script.write_text("import sys, time, json\nsys.stdin.read()\n"
+                          + f"time.sleep({sleep})\n"
+                          + "\n".join(f"print({json.dumps(e)!r}, flush=True)" for e in events))
+        return [sys.executable, str(script)]
+
+    def test_ask_claude_uses_the_chat_path_and_reports_the_model(self):
+        """Preflight A1 calls this; no real CLI in tests."""
+        events = [{"type": "system", "subtype": "init", "model": "claude-sonnet-5-5"},
+                  {"type": "stream_event", "event": {"delta": {"type": "text_delta", "text": "OK"}}},
+                  {"type": "result", "result": "OK", "is_error": False}]
+        seen = {}
+        with tempfile.TemporaryDirectory() as d:
+            cmd = self.fake_cli(d, events)
+
+            def command(system):
+                seen["system"] = system
+                return cmd
+            with patch.object(L, "login_status", return_value={"ready": True}), \
+                    patch.object(L, "claude_command", side_effect=command):
+                out = L.ask_claude(timeout=10)
+        self.assertEqual(out, {"ok": True, "text": "OK", "model": "claude-sonnet-5-5", "error": ""})
+        self.assertIn("one word", seen["system"])
+
+    def test_ask_claude_returns_the_cli_error_and_times_out(self):
+        err = [{"type": "result", "is_error": True, "result": "model not available"}]
+        with tempfile.TemporaryDirectory() as d, \
+                patch.object(L, "login_status", return_value={"ready": True}):
+            with patch.object(L, "claude_command", return_value=self.fake_cli(d, err)):
+                out = L.ask_claude(timeout=10)
+            self.assertEqual((out["ok"], out["error"]), (False, "model not available"))
+            with patch.object(L, "claude_command", return_value=self.fake_cli(d, err, sleep=5)):
+                out = L.ask_claude(timeout=1)
+            self.assertFalse(out["ok"])
+            self.assertIn("too long", out["error"])
+        with patch.object(L, "login_status", return_value={"ready": False, "error": "Run claude auth login"}):
+            self.assertEqual(L.ask_claude()["error"], "Run claude auth login")
+
+    def test_draft_log_endpoint_is_off_by_default(self):
+        headers = {"Content-Type": "application/x-ndjson", "X-FFDA-Token": self.server.token}
+        req = Request(self.url + "/api/draft-log", data=b'{"type":"pick"}\n', headers=headers)
+        try:
+            urlopen(req, timeout=5)
+            status = 200
+        except HTTPError as e:
+            status = e.code
+        self.assertEqual(status, 403)
+        status, body = self.request("/api/claude/status")
+        self.assertFalse(json.loads(body)["draftLogSave"])
+
+    def test_draft_log_writes_jsonl_under_season_and_refuses_keys(self):
+        from datetime import datetime
+        with tempfile.TemporaryDirectory() as root:
+            text = '{"type":"draft_start","season":2026,"settings":{"apiKey":"(set, not logged)"}}\n{"type":"pick","overall":1}\n'
+            rel = L.save_draft_log(text, root, datetime(2026, 9, 6, 21, 5, 0))
+            self.assertEqual(rel, os.path.join("data", "draft_logs", "2026", "2026-09-06T210500.jsonl"))
+            self.assertEqual(Path(root, rel).read_text().splitlines()[1], '{"type":"pick","overall":1}')
+            with self.assertRaises(ValueError):
+                L.save_draft_log('{"type":"draft_start","settings":{"apiKey":"sk-real"}}\n', root)
+            with self.assertRaises(ValueError):
+                L.save_draft_log("not json\n", root)
 
 
 if __name__ == "__main__":

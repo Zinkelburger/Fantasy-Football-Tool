@@ -2,7 +2,7 @@
 """Correct the pool's Team and Bye columns against Sleeper's live roster.
 
 The pool comes from a FantasyPros overall-ADP export, which is a manual
-download and therefore a snapshot. Ours was taken 2026-08-10, before final
+download and therefore a snapshot. 2026's was taken 2026-08-10, before final
 roster cuts, and by early September it was wrong in ways that matter:
 
   - Keenan Allen was still listed LAC after signing with Indianapolis. The
@@ -21,6 +21,10 @@ person rather than a script.
 
     python refresh_pool.py --dry-run     # report only
     python refresh_pool.py               # write combined_with_depth.csv
+
+Before writing, the pool is checked against the resolver's invariants
+(resolve_names.pool_invariant_violations); any violation prints the problems
+and exits 2 without writing.
 """
 
 import argparse
@@ -28,25 +32,21 @@ import csv
 import json
 import pathlib
 import re
+import sys
 import urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
 POOL = HERE / "combined_with_depth.csv"
 SLEEPER = "https://api.sleeper.app/v1/players/nfl"
 SUFFIX = re.compile(r"\s+(?:Jr\.?|Sr\.?|II|III|IV|V)$", re.I)
 
-# Sleeper and FantasyPros abbreviate the same franchises differently. Without
-# this the script "corrects" all eight Jaguars to JAX, which is the same team
-# and would break every consumer that keys on the pool's spelling — TEAM_WORDS
-# in the resolver, and the board CSVs.
-SAME_TEAM = [{"JAC", "JAX"}, {"LA", "LAR"}, {"WAS", "WSH"}, {"SF", "SFO"},
-             {"TB", "TAM"}, {"NO", "NOR"}, {"KC", "KAN"}, {"GB", "GNB"},
-             {"NE", "NWE"}, {"ARI", "ARZ"}, {"BAL", "BLT"}, {"CLE", "CLV"},
-             {"HOU", "HST"}]
-
-
+# Sleeper, ESPN and FantasyPros abbreviate the same franchises differently.
+# Every code goes through resolve_names.normalize_team, the one table the
+# resolver's TEAM_WORDS, the registry and the pool share.
 def same_team(a, b):
-    return a == b or any({a, b} <= g for g in SAME_TEAM)
+    import resolve_names as R
+    return R.normalize_team(a) == R.normalize_team(b)
 
 
 def key(name):
@@ -58,10 +58,34 @@ def fetch():
         return json.loads(r.read())
 
 
-def main():
+def refuse_if_unsafe(rows):
+    """Exit non-zero, writing nothing, if the pool breaks a resolver invariant
+    (resolve_names.pool_invariant_violations). A team change cannot break a
+    name rule, so a failure here means the file was already unsafe — a hand
+    edit, a duplicate row — and a person has to look."""
+    import resolve_names
+    problems = resolve_names.check_pool_rows(rows)
+    if problems:
+        print(f"REFUSING to write {POOL.name}: {len(problems)} resolver invariant "
+              f"violation(s):", file=sys.stderr)
+        for p in problems[:40]:
+            print(f"  - {p}", file=sys.stderr)
+        if len(problems) > 40:
+            print(f"  ... and {len(problems) - 40} more", file=sys.stderr)
+        raise SystemExit(2)
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
-    args = ap.parse_args()
+    ap.add_argument("--season", type=int, help="default: data/ranks/SOURCES.json season")
+    args = ap.parse_args(argv)
+    # Same season source and same refusal as expand_pool.py: correcting teams
+    # on last season's pool would make a stale pool look current.
+    import expand_pool
+    season = args.season or expand_pool.pool_season()
+    _, meta = expand_pool.season_inputs(season, need_depth=False)
+    print(f"season {season}: pool built for {meta['season']} from {meta.get('source')}")
 
     rows = list(csv.DictReader(POOL.open(encoding="utf-8")))
     live = {}
@@ -76,8 +100,9 @@ def main():
 
     # Bye weeks are a property of the team, and the export already knows them
     # for every team that has a rostered player in the pool.
-    byes = {r["Team"]: r["Bye"] for r in rows
-            if str(r.get("Team", "")).strip() not in ("", "nan")
+    import resolve_names as R
+    byes = {R.normalize_team(r["Team"]): r["Bye"] for r in rows
+            if R.normalize_team(r.get("Team"))
             and str(r.get("Bye", "")).strip() not in ("", "nan")}
 
     changed, filled, gone, unmatched = [], [], [], []
@@ -91,7 +116,7 @@ def main():
             unmatched.append(name)
             continue
         old = str(r.get("Team", "")).strip()
-        new = (v.get("team") or "").strip()
+        new = R.normalize_team(v.get("team"))
         if not new:
             gone.append((name, old, v.get("status") or "no team"))
             continue
@@ -129,6 +154,7 @@ def main():
     if not (changed or filled):
         print("\nnothing to write.")
         return
+    refuse_if_unsafe(rows)
     with POOL.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]))
         w.writeheader()
@@ -139,4 +165,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

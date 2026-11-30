@@ -8,6 +8,14 @@ from unittest.mock import Mock, patch
 import agent_guide
 import mcp_server as S
 
+# The ff-reddit tool names, read from its server source (importing it here
+# would clash with this directory's mcp_server module).
+_REDDIT_SERVER = __import__("pathlib").Path(__file__).resolve().parents[1] / "reddit-scraper" / "mcp_server.py"
+REDDIT_TOOLS = {
+    node.name for node in ast.parse(_REDDIT_SERVER.read_text(encoding="utf-8")).body
+    if isinstance(node, ast.FunctionDef)
+    and any("tool" in ast.unparse(d) for d in node.decorator_list)}
+
 
 class GuidedCalls(unittest.TestCase):
     def test_default_guides_and_each_task_fit_a_small_context(self):
@@ -21,19 +29,19 @@ class GuidedCalls(unittest.TestCase):
     def test_documented_call_arguments_exist_on_actual_functions(self):
         for task in ["quick", *agent_guide.ROUTES]:
             for name, args in re.findall(r"\b([a-z_]+)\(([^()]*)\)", S.weekly_checklist(task)):
-                if not hasattr(S, name):  # Explicitly named ff-reddit tools.
-                    self.assertIn(name, {"research_brief", "read_research_thread", "resolve_text",
-                                         "nickname_candidates", "add_nickname", "report_non_player"})
+                if not hasattr(S, name):  # Must then be a real ff-reddit tool.
+                    self.assertIn(name, REDDIT_TOOLS, (task, name))
                     continue
                 call = ast.parse(f"{name}({args})", mode="eval").body
                 parameters = inspect.signature(getattr(S, name)).parameters
                 self.assertTrue({k.arg for k in call.keywords} <= set(parameters), (task, name, args))
 
-    def test_reddit_route_carries_the_uncertainty_and_nickname_rules(self):
+    def test_reddit_route_carries_the_uncertainty_and_gem_rules(self):
         guide = S.weekly_checklist("reddit")
         for phrase in ("filtered_titles", "ambiguous_titles", "never attribute",
-                       "nickname_candidates", "add_nickname", "report_non_player"):
+                       "no gem found", "player_gems"):
             self.assertIn(phrase, guide)
+        self.assertNotIn("upvote", guide.lower().replace("never rank by upvotes", ""))
 
     def test_bad_team_is_repairable_input_not_an_invitation_to_refresh(self):
         with patch.object(S, "_state", return_value=(2026, 4)):
@@ -55,7 +63,7 @@ class Availability(unittest.TestCase):
 
     def test_exact_availability_needs_no_model_files_or_my_roster(self):
         with patch.object(S, "_state", return_value=(2026, 4)), patch.object(S, "_league", return_value=self.league), \
-                patch.object(S, "_projected_roster", side_effect=AssertionError("must not load projection model")):
+                patch.object(S, "_evidence_roster", side_effect=AssertionError("must not load projection model")):
             out = S.free_agents(names="Darren Waller", week=4)
         self.assertIn("ON WAIVERS", out)
         self.assertIn("id=1", out)
@@ -83,7 +91,9 @@ class ProposalPreview(unittest.TestCase):
         add = {"id": 1, "name": "New TE", "pos": "TE", "team": "CAR", "proj": 5, "value": 6, "waiver": True}
         drop = {"id": 2, "name": "Old TE", "pos": "TE", "team": "SEA", "value": 3}
         with patch.object(S, "_state", return_value=(2026, 4)), \
-                patch.object(S, "_projected_roster", return_value=(league, settings, [drop], [add])), \
+                patch.object(S, "_evidence_roster", return_value=(league, settings, [drop], [add])), \
+                patch.object(S, "_drop_guard", return_value={"verdict": "allow", "rules": [], "info": [],
+                                                             "override": None}), \
                 patch.object(S, "_save_proposal", return_value="test-token"):
             text = S.propose_transaction(add_id=1, drop_id=2, bid=7, week=4)
         self.assertIn("approval_required: true", text)

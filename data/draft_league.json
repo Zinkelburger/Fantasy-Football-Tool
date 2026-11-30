@@ -1,0 +1,55 @@
+{
+ "bench": 7,
+ "draft_date": "2026-09-06T13:30:00Z",
+ "draft_type": "SNAKE",
+ "flex": [
+  {
+   "count": 1,
+   "eligible": [
+    "RB",
+    "WR"
+   ],
+   "slot": "RB/WR"
+  }
+ ],
+ "lineup": {
+  "BE": 7,
+  "DST": 1,
+  "K": 1,
+  "QB": 1,
+  "RB": 2,
+  "RB/WR": 1,
+  "TE": 1,
+  "WR": 2
+ },
+ "my_slot": 11,
+ "my_team_id": 1,
+ "pick_order": [
+  7,
+  3,
+  8,
+  10,
+  11,
+  4,
+  2,
+  12,
+  5,
+  9,
+  1,
+  6
+ ],
+ "rounds": 16,
+ "scoring_format": "std",
+ "season": 2026,
+ "seconds_per_pick": 120,
+ "starters": {
+  "DST": 1,
+  "K": 1,
+  "QB": 1,
+  "RB": 2,
+  "RB/WR": 1,
+  "TE": 1,
+  "WR": 2
+ },
+ "teams": 12
+}

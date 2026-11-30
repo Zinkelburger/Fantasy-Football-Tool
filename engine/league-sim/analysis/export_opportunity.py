@@ -29,9 +29,25 @@ exact. Note ff_opportunity also carries playoff weeks 19-22 and ~10% of
 played weeks lack an EP row; both are excluded here.
 
 Run from league-sim root:  venv/bin/python analysis/export_opportunity.py
-In-season 2026: rerun with --year 2026 after each week's data fetch.
+Default --year is the season before the draft board's (data/ranks/
+SOURCES.json via engine/draft_board.py board_season, else the calendar
+year): the file webapp/build_data.py reads as opportunity_<S-1>.csv. For
+an in-season export pass --year explicitly.
+
+Inputs per season Y (all under data/): weekly_<Y>.parquet (nflverse
+player stats), and expected points and usage from either a per-season
+file (ff_opportunity_<Y>.parquet, adv_weekly_<Y>.parquet) or a range
+file that covers Y (ff_opportunity_2017_2025.parquet, ...). If any is
+missing the script stops, names every missing file, and writes nothing.
+`--fetch` downloads the missing per-season files from nflverse
+(nflreadpy) first; for the season in progress it re-downloads them,
+because an in-season file is partial. The season in progress (year >=
+the calendar year) reads simfl's weekly_<Y>.partial.parquet
+(allow_partial); a completed season never does. simfl's loaders never
+download on their own, so --fetch is the only path to new data here.
 """
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -42,9 +58,76 @@ DATA = ROOT / "data"
 MKT = DATA / "market"
 sys.path.insert(0, str(ROOT / "analysis"))
 from player_model import POSITIONS, league_pts, weekly_raw   # noqa: E402
+sys.path.insert(0, str(ROOT.parent))                         # engine/
+import draft_board as dbd                                    # noqa: E402
 
 ALPHA = 0.35          # same EWMA as weekly_model / ep_projections
 FORMATS = {"std": 0.0, "half": 0.5, "ppr": 1.0}
+
+
+ADV_KEEP = ["player_id", "player_display_name", "position", "season",
+            "season_type", "week", "team", "targets", "receptions",
+            "receiving_yards", "receiving_yards_after_catch",
+            "receiving_tds", "rushing_tds", "rushing_yards", "carries",
+            "target_share", "receiving_air_yards"]   # next_season_signal's columns
+
+
+def source(stem, year, data=None):
+    """The parquet holding `year` for one nflverse table: <stem>_<year>
+    if present, else a <stem>_<first>_<last> range file covering it, else
+    None."""
+    data = Path(data or DATA)
+    one = data / f"{stem}_{year}.parquet"
+    if one.exists():
+        return one
+    rx = re.compile(rf"^{stem}_(\d{{4}})_(\d{{4}})\.parquet$")
+    for f in sorted(data.glob(f"{stem}_*_*.parquet")):
+        m = rx.match(f.name)
+        if m and int(m.group(1)) <= year <= int(m.group(2)):
+            return f
+    return None
+
+
+ALLOW_PARTIAL = False     # set by main(): True for the season in progress
+
+
+def missing_inputs(year, data=None, allow_partial=None):
+    data = Path(data or DATA)
+    allow_partial = ALLOW_PARTIAL if allow_partial is None else allow_partial
+    miss = []
+    if not ((data / f"weekly_{year}.parquet").exists()
+            or (allow_partial and (data / f"weekly_{year}.partial.parquet").exists())):
+        miss.append(f"weekly_{year}.parquet"
+                    + (" (or weekly_{0}.partial.parquet)".format(year) if allow_partial else ""))
+    for stem in ("ff_opportunity", "adv_weekly"):
+        if source(stem, year, data) is None:
+            miss.append(f"{stem}_{year}.parquet (or a {stem}_<a>_<b> range file covering {year})")
+    return miss
+
+
+def fetch(year, refresh=False, allow_partial=False):
+    """Download the per-season inputs for `year` from nflverse.
+
+    simfl's load_weekly(fetch=True) writes weekly_<year>.parquet when the
+    season is over and weekly_<year>.partial.parquet while it is not; the
+    season in progress needs allow_partial=True or it raises. refresh
+    deletes both weekly files first so nothing stale survives."""
+    import nflreadpy as nfl
+    sys.path.insert(0, str(ROOT))
+    from simfl.config import DEFAULT_SCORING
+    from simfl.data import load_weekly
+    if refresh:
+        for wk in (DATA / f"weekly_{year}.parquet",
+                   DATA / f"weekly_{year}.partial.parquet"):
+            wk.unlink(missing_ok=True)
+    load_weekly(year, DEFAULT_SCORING, fetch=True, allow_partial=allow_partial)
+    opp = DATA / f"ff_opportunity_{year}.parquet"
+    if refresh or source("ff_opportunity", year) is None:
+        nfl.load_ff_opportunity([year]).write_parquet(opp)
+    adv = DATA / f"adv_weekly_{year}.parquet"
+    if refresh or source("adv_weekly", year) is None:
+        st = nfl.load_player_stats([year])
+        st.select([c for c in ADV_KEEP if c in st.columns]).write_parquet(adv)
 
 
 def weekly_ep(year):
@@ -52,7 +135,7 @@ def weekly_ep(year):
     per format, regular season only. Same rescoring as
     player_model.expected_stats (no 2pt terms — they round to zero at
     the weekly level and the season model omits them too)."""
-    o = pd.read_parquet(DATA / "ff_opportunity_2017_2025.parquet")
+    o = pd.read_parquet(source("ff_opportunity", year))
     o = o[(o.season.astype(int) == year) & o.position.isin(POSITIONS)]
     last_reg = 18 if year >= 2021 else 17
     o = o[o.week <= last_reg].fillna({c: 0.0 for c in (
@@ -75,7 +158,7 @@ def weekly_ep(year):
 
 def matched_weeks(year):
     """Inner join of actual weekly stats and weekly EP."""
-    w = weekly_raw(year).copy()
+    w = weekly_raw(year, allow_partial=ALLOW_PARTIAL).copy()
     for fmt, ppr in FORMATS.items():
         w[f"pts_{fmt}"] = league_pts(w, ppr)
     w["tds"] = w.passing_tds + w.rushing_tds + w.receiving_tds
@@ -85,7 +168,7 @@ def matched_weeks(year):
 
 
 def usage_pg(year):
-    a = pd.read_parquet(DATA / "adv_weekly_2017_2025.parquet")
+    a = pd.read_parquet(source("adv_weekly", year))
     a = a[(a.season.astype(int) == year) & (a.season_type == "REG")]
     g = a.groupby("player_id").agg(
         tgt=("targets", "sum"), car=("carries", "sum"),
@@ -145,14 +228,41 @@ def build_weekly(year):
     return pd.DataFrame(rows)
 
 
+def default_year():
+    """The last completed season before the board's: board season - 1."""
+    s = dbd.board_season(dbd.load_rank_sources(str(ROOT.parent.parent / "data" / "ranks")))
+    return (s or dbd.current_season()) - 1
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--year", type=int, default=2025)
+    ap.add_argument("--year", type=int, default=None,
+                    help="season to export (default: board season - 1)")
+    ap.add_argument("--fetch", action="store_true",
+                    help="download missing per-season nflverse inputs first")
     args = ap.parse_args()
+    if args.year is None:
+        args.year = default_year()
+    global ALLOW_PARTIAL
+    in_season = args.year >= dbd.current_season()
+    ALLOW_PARTIAL = in_season            # the season in progress is partial by nature
+    if args.fetch:
+        fetch(args.year, refresh=in_season, allow_partial=in_season)
+    miss = missing_inputs(args.year)
+    if miss:
+        raise SystemExit(
+            f"ERROR: cannot export opportunity_{args.year}: missing in "
+            f"{DATA.relative_to(ROOT)}/: " + "; ".join(miss)
+            + f". Rerun with --fetch to download them. Nothing written.")
+    have = pd.read_parquet(source("ff_opportunity", args.year), columns=["season"])
+    if not (have.season.astype(int) == args.year).any():
+        raise SystemExit(f"ERROR: {source('ff_opportunity', args.year).name} "
+                         f"has no {args.year} rows. Nothing written.")
     season = build_season(args.year)
     p = MKT / f"opportunity_{args.year}.csv"
     season.to_csv(p, index=False)
-    print(f"{p} written: {len(season)} players")
+    print(f"{p} written: {len(season)} players"
+          + (" (season in progress: partial data)" if in_season else ""))
     weekly = build_weekly(args.year)
     pw = MKT / f"opportunity_weekly_{args.year}.csv"
     weekly.to_csv(pw, index=False)

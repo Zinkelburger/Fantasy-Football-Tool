@@ -2,6 +2,13 @@
 
 > **Re-checked 2026-09-24** in `research/regression-to-expected/`. Usage beats points for next-week MAE at every position, confirmed with both our model (leave-one-season-out) and nflverse. But a 20–30% blend of actual points beats usage alone, and the gap between actual and expected points partly persists (about a third of last season's gap carries forward). It is not pure luck.
 
+**Confidence: High** for the usage model's descriptive fit (26,301
+player-games, 2021–2025). **Medium** for next-week prediction: the
+2026-09-15 correction below found the original "held-out 2025" test
+reused coefficients fitted on the season being scored, and a 20–30%
+blend of actual points beats usage alone. The "Confidence: High" line
+further down belongs to the historical original.
+
 ## September 15, 2026 correction and scoring extension
 
 The current audit is [REVIEW-2026-09-15.md](../../../research/opportunity-score/REVIEW-2026-09-15.md)
@@ -41,7 +48,7 @@ the revised page are generated from this audit rather than the older tables.
 
 ## Original finding (historical)
 
-**Confidence: High.** 26,301 player-games, 2021–2025 regular season, held-out 2025.
+*Original confidence (historical, superseded above): High.* 26,301 player-games, 2021–2025 regular season, held-out 2025.
 
 Opportunity score = expected fantasy points given usage. One linear
 model per position and scoring format, ordinary least squares on

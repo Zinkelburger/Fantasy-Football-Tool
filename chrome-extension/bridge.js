@@ -20,7 +20,10 @@
   // Only act on pages that identify themselves as the draft tool.
   if (!document.querySelector('meta[name="ff-draft-assistant"]')) return;
 
-  const DRAFT_KEYS = ['ffda_picked_players', 'ffda_roster_players', 'ffda_available_players'];
+  // ffda_draft_clock: the ESPN room's own pick number and whose turn it is
+  // (v1.6.0), so a missed ticker pick cannot leave the app one pick behind.
+  const DRAFT_KEYS = ['ffda_picked_players', 'ffda_roster_players', 'ffda_available_players',
+    'ffda_draft_clock'];
   // The league the user picked, shared both ways so the site and the draft
   // tool point at the same one. The site writes it (save-league below), we
   // push it back on change.
@@ -48,6 +51,7 @@
           picked_players: items.ffda_picked_players || null,
           roster_players: items.ffda_roster_players || null,
           available_players: items.ffda_available_players || null,
+          draft_clock: items.ffda_draft_clock || null,
           league: items.ffda_league || null,
           prep: items.ffda_prep || null,
         });

@@ -27,15 +27,18 @@ def _ppg_curve(prev: pl.DataFrame) -> dict[str, list[float]]:
     curve = {}
     for pos in POSITIONS:
         sub = (totals.filter(pl.col("position") == pos)
-               .sort("tot", descending=True))
+               .sort(["tot", "player_id"], descending=[True, False]))
         curve[pos] = [(r["tot"] / max(r["gp"], 1)) for r in sub.iter_rows(named=True)]
     return curve
 
 
 def build_pool(year: int, sc: ScoringConfig,
-               adp_fmt: str | None = None) -> list[PlayerSeason]:
+               adp_fmt: str | None = None,
+               with_dst: bool = False) -> list[PlayerSeason]:
     """`adp_fmt` picks the draft board (see data.load_adp). None keeps
-    the historical standard board every published finding rests on."""
+    the historical standard board every published finding rests on.
+    `with_dst` appends one D/ST per team (simfl.dst) after everyone else,
+    for leagues that start a D/ST (config.OWNER_LEAGUE)."""
     weekly = load_weekly(year, sc)
     prev = load_weekly(year - 1, sc)
     adp = load_adp(year, adp_fmt)
@@ -117,4 +120,10 @@ def build_pool(year: int, sc: ScoringConfig,
         p.pos_rank = k + 1
         c = curve[p.pos]
         p.prior_ppg = c[min(k, len(c) - 1)] if c else 0.0
+    if with_dst:
+        from .dst import dst_players
+        for k, d in enumerate(dst_players(year, byes)):
+            d.draft_rank = len(players) + 1
+            d.pos_rank = k + 1
+            players.append(d)
     return players

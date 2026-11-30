@@ -31,7 +31,20 @@ without popups covering the board.
 - Player names are not styled as links (no underline on hover) — the whole
   row is the click target.
 - The note renders as formatted markdown with a meta line (team, position,
-  rank); players without a note get an explicit message pointing at Edit.
+  rank, or the fallback price and its source when he has no FFC ADP);
+  players without a note get an explicit message pointing at Edit.
+- Above the note, **this season's Reddit gems** for him (bundled from
+  `data/gems/gems_<season>.jsonl` by build_data.py): date, the claim, its
+  status and a "source ↗" link (new tab), headed "Reddit gems, <season>
+  (single sourced claims, not verified)". A previous season's gems file is
+  never read, so nothing from last year shows as current.
+- **The 2026 prose notes are retired** (owner decision, no verdict language:
+  every one ended in a "Draft take" line): the bundle carries none
+  (`FF_DATA.notes` is empty, `notesRetired: true`; the files stay in
+  data/notes/). The note pane, the Note column and Ask AI show only notes you
+  write yourself. No gems: nothing is shown. Quotes are never bundled or shown:
+  the committed log has `quote: null` (quotes stay in the Reddit tools'
+  gitignored local file), so a fresh clone builds the same bundle.
 - Long names are truncated in the tab with an ellipsis.
 - The Note column in the table shows a truncated preview of the same note.
 - Notes are editable in place — see edit-player-notes.

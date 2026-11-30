@@ -1,0 +1,3 @@
+# Real league data (the owner's lineups, moves, timestamps, draft order).
+# This repo is public: never commit it. Tests that need it skip loudly when absent.
+private/

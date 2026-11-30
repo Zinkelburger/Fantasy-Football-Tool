@@ -1,16 +1,23 @@
 # 02 — Zero RB is advice for a league we don't play in
 
-**Confidence: High** (1,440 simulated seasons per strategy, and the
-result got stronger when we imported the internet's best versions)
+**Confidence: Low / Medium** (Low for the 9.7% and 20.3% title rates, which come from an older version of our simulator that we no longer cite; Medium that receiver-first plans lose in our league, from the current one)
+
+> **Relabelled 30 November 2026.** This post used to say High. The
+> title rates below ran on version 3 of our simulator, which our own
+> rules now say is too old to quote. What still stands, at Medium: in
+> the current simulator, all four receiver-heavy plans we imported from
+> a popular PPR study lost to an RB-first opening in our format. Zero RB
+> itself has not been rerun in the current simulator yet.
 
 ## TL;DR
 
 Zero RB — deliberately skipping running backs early to load up on
 receivers — is the most popular "smart" strategy in fantasy content,
-and in our league it was the worst plan we tested: a 9.7% championship
-rate versus 20.3% for opening with three straight running backs.
-That's half your title odds, gone. The strategy was built for leagues
-where catches score points. Ours isn't one.
+and in our league it was the worst plan we tested in an older version
+of our simulator: a 9.7% championship rate versus 20.3% for opening
+with three straight running backs. The current simulator agrees on the
+direction: every receiver-first plan we tried lost here. The strategy
+was built for leagues where catches score points. Ours isn't one.
 
 ## What we found
 

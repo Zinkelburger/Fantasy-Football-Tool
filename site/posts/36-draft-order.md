@@ -1,6 +1,31 @@
 # 36 — When you take a quarterback is the only draft-order decision that matters
 
-**Confidence: High** (the quarterback timing and the two backup results are forced A/B tests over 1,200-plus paired seasons; the early-running-back count is observational and the weakest claim here)
+**Confidence: High** (the quarterback timing and the two backup results are forced A/B tests over 1,200-plus paired seasons; the early-running-back count is observational, Medium, and the weakest claim here)
+
+> **Draft-card backtest, corrected 30 November 2026.** We replayed
+> simulated drafts (twelve seasons in two rooms, six in a third) to test
+> the draft tool's rules against simply taking the next player on the
+> board ([the verdict](https://github.com/Zinkelburger/Fantasy-Football-Tool/blob/main/research/draft_card_backtest/VERDICT.md)). A first run had a simulator defect
+> (week-1 lineups were set before any free-agent pickup) and is
+> withdrawn; an earlier version of this note quoted it.
+> In the corrected run, no earliest quarterback round from 1 to 6 could
+> be told apart from round 4, and a "quarterback by round 6" deadline
+> had positive estimates in all three rooms (+1.0, +11.3 and +7.7
+> all-play per thousand games in [the verdict](https://github.com/Zinkelburger/Fantasy-Football-Tool/blob/main/research/draft_card_backtest/VERDICT.md)) with every
+> interval crossing zero. So neither "not before round 4" nor "by round
+> 6" is a rule with evidence behind it.
+> Inside this simulator no draft rule could be told apart from taking
+> the next player on the board, at a resolution of about 0.15 to 0.3
+> wins a season.
+>
+> How that fits this post: here we *forced* a quarterback window on a
+> disciplined drafter and found waiting costs more every round; the
+> backtest added floors and deadlines to plain board order, which
+> already takes a quarterback in the early-middle rounds, so it saw
+> little to fix. Its later deadlines (rounds 7 to 12) were no better
+> than round 6 in any room, and neither study shows that a "not before
+> round 4" floor helps. A "no backups first" rule and the tight-end gate
+> also came out indistinguishable from board order.
 
 ## TL;DR
 
@@ -73,7 +98,7 @@ With the quarterback pinned at round 5 and only the tight end rule moving:
 
 Read those two columns against each other, because together they say something useful. Waiting really does cost you 18 points **in the tight end slot** — 91 down to 73. It costs your *team* nothing, because the pick you saved bought a better player somewhere else. That is exactly what a position you can live without looks like.
 
-Every one of those rows sits inside its own margin of error, so take your tight end whenever. But see [finding 33](#/blog/33-te-same-pick), which asks a sharper question — what you gave up at that exact pick — and does find an answer: rounds 1 to 4, or round 10 and later, never the middle.
+Every one of those rows sits inside its own margin of error, so take your tight end whenever. [Finding 33](#/blog/33-te-same-pick) asks a sharper question — what you gave up at that exact pick — and agrees: an elite tight end is worth his pick, a middle-round one costs nothing measurable, and the only thing that costs you is reaching. (Finding 33 used to say "never rounds 5 to 9"; it withdrew that on 30 November 2026.)
 
 **Don't count on the wire here.** Tight ends who went undrafted and finished in the year's top 8 went 3, 2, 3 in 2020 through 2022, then 0, 1, 0 in 2023 through 2025 ([finding 05](#/blog/05-never-pay-up-for-te)). A hole at tight end patched off the waiver wire is worth 4.8 points.
 
@@ -123,7 +148,7 @@ Treat this as the softest claim on the page, for the same reason as the bench re
 
 1. **Rounds 1–4:** running backs. Take two or three. Don't force a fourth.
 2. **Rounds 5–6:** the best quarterback available. Don't let it slide past 6.
-3. **Tight end:** an elite one in rounds 1–4, or wait until round 10. Not the middle.
+3. **Tight end:** when the board says he's the best player left, in any round. Never reach for one.
 4. **Everything else:** receivers, wherever they fall.
 5. **Rounds 9–15:** genuinely doesn't matter. No second tight end.
 6. **During the season:** fill empty starting slots off the wire. Ignore the rest of it.
@@ -131,7 +156,7 @@ Treat this as the softest claim on the page, for the same reason as the bench re
 ## Where this could be wrong
 
 - **We used to get this wrong ourselves.** An earlier version of this work capped how many of each position a drafter could take, which forced it to reach past better players — worth about 10 points. Worse, those templates quietly pinned the roster to one quarterback and one tight end, so they were secretly testing "no backup" rather than what they claimed to test. Everything above constrains *when* you draft a position, never *how many*.
-- One league room, built to imitate our family's drafters. A sharper room would change the quarterback result most, and in the direction of taking one even earlier ([finding 03](#/blog/03-adp-discipline-is-not-an-edge)).
+- One league room, built to imitate our family's drafters. A sharper room would change the quarterback result most, and in the direction of taking one even earlier ([finding 03](#/blog/03-discipline-is-the-edge)).
 - Injuries are the real historical record rather than reshuffled, so a player who missed eight games misses eight in every run. That means none of this sees the disaster year where your top three backs all go down at once.
 - The early-running-back table is what happened in real drafts. Everything else here is a forced A/B test.
 - Standard scoring, one quarterback and one tight end in the lineup. A superflex or tight-end-premium league would break both the quarterback and tight end results.

@@ -1,0 +1,13 @@
+# Installed by install.sh, which replaces @REPO@ with the repository path.
+# kickoff_gate.py tue runs inseason.py tue only when a regular-season game
+# was played in the last 8 days (no off-season digests). Read-only.
+[Unit]
+Description=Fantasy weekly engine: Tuesday digest (read-only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=@REPO@
+ExecStart=@REPO@/.venv-league-sim/bin/python @REPO@/engine/weekly/schedule/kickoff_gate.py tue
+TimeoutStartSec=15min

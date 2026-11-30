@@ -1,0 +1,7 @@
+# Hand-classified samples quote Reddit comments and titles verbatim. Reddit's
+# API terms do not allow republishing them and this repo is public, so they
+# stay local (docs/DATA-SOURCES.md section 4). RESULTS.md carries the counts.
+sample_classified.txt
+titles_classified.txt
+*.jsonl
+__pycache__/

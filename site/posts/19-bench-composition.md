@@ -1,6 +1,23 @@
 # 19 — Bench RBs are lottery tickets that barely pay
 
-**Confidence: Medium-High** (a clean test with a clear answer; the ticket math itself is solid)
+**Confidence: Low / Medium** (Medium for the ticket math, which is plain data; Low for "it doesn't pay", which ran on an older version of our simulator that we no longer cite)
+
+> **Updated 30 November 2026.** This post used to carry one confidence
+> label for both halves. A November audit of our findings split them.
+> The first half — late running backs become multi-week starters more
+> often than late receivers — comes straight from six seasons of real
+> data and stands. The second half — tilting your bench toward running
+> backs buys almost nothing — came from version 3 of our simulator,
+> which our own rules now say is too old to quote, so it is Low until
+> we rerun it in the current one. The advice below hasn't changed; how
+> sure we are of the null has.
+>
+> A second caveat, found the same day: the simulator set week-1
+> lineups before any free-agent pickup, so a team missing a starter
+> played week 1 with the slot empty. The bench-tilt result (about half
+> a point of all-play) sits right at the size that defect could move.
+> The lottery-ticket split (21% against 13%) is real data and can't be
+> affected.
 
 ## TL;DR
 
@@ -12,7 +29,7 @@ We looked at every player drafted in roughly rounds 8 through 15 from 2020 throu
 
 ## Why it doesn't show up in the standings
 
-We then ran our simulated league with one team tilting its bench picks toward RBs, another toward WRs, and one not tilting at all. The RB-tilted team gained about half a point of all-play (your record if you had played every team every week) and about one percent of titles — differences small enough to be chance.
+We then ran our simulated league (the older version) with one team tilting its bench picks toward RBs, another toward WRs, and one not tilting at all. The RB-tilted team gained about half a point of all-play (your record if you had played every team every week) and about one percent of titles — differences small enough to be chance.
 
 Three reasons the lottery doesn't pay. The waiver wire sells the same tickets: when a starter goes down, his backup is usually claimable that Tuesday, so stashing mostly pre-pays for what waivers offer — the same conclusion as [our handcuff finding](#/blog/13-handcuffs-are-free-insurance). Bench spots also have a day job, bye-week coverage, where a WR body works exactly as well. And the tilt only moves picks in rounds 9–15, where every option is worth [just a few points either way](#/blog/07-what-a-starter-is-worth).
 

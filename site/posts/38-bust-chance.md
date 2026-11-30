@@ -4,6 +4,19 @@
 different definitions of "bust", and fourteen out of fourteen tests
 came back empty)
 
+> **Added 30 November 2026.** Last summer the draft tool still showed
+> buy and fade marks built on two of the inputs this page found add
+> nothing to the price in predicting busts — touchdown luck and last
+> year's targets. That was a contradiction. [Finding 42](#/blog/42-marks-vs-price)
+> then graded the marks themselves against players who cost the same
+> pick. None was shown to beat the price, which is not the same as
+> worthless: the touchdown-luck mark is a fairly tight null, the
+> targets mark a near-miss that is unproven either way, the
+> injury-prone mark uninformative, and the receiver-age mark an effect
+> on a cutoff chosen in-sample. None of them improved this page's bust
+> prediction, but that test is blunt: it misses the receiver-age
+> effect too. The owner removed the marks from the draft tool.
+
 ## TL;DR
 
 A bust probability is a real, buildable number — where a player is

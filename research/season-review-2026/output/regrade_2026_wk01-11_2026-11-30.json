@@ -1,0 +1,6932 @@
+{
+ "season": 2026,
+ "through_week": 11,
+ "generated": "2026-11-30",
+ "commit": "589bd43",
+ "sections": {
+  "marks": {
+   "status": "ok",
+   "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "missing_weeks": [],
+   "windows": {
+    "6": {
+     "groups": {
+      "16|buy": {
+       "n": 9,
+       "hits": 5,
+       "share": 0.5556,
+       "wilson": [
+        0.2667,
+        0.8112
+       ],
+       "mean": 23.3519,
+       "mean_ci": [
+        -3.2407,
+        50.1389
+       ],
+       "median": 9.75,
+       "median_ci": [
+        -8.0,
+        79.0
+       ],
+       "unscored": 18
+      },
+      "ALL|buy": {
+       "n": 21,
+       "hits": 9,
+       "share": 0.4286,
+       "wilson": [
+        0.2447,
+        0.6345
+       ],
+       "mean": 8.7143,
+       "mean_ci": [
+        -7.4524,
+        25.9286
+       ],
+       "median": -6.0,
+       "median_ci": [
+        -8.0,
+        19.6667
+       ],
+       "unscored": 44
+      },
+      "16|fade": {
+       "n": 7,
+       "hits": 2,
+       "share": 0.2857,
+       "wilson": [
+        0.0822,
+        0.6411
+       ],
+       "mean": 8.6667,
+       "mean_ci": [
+        -27.5714,
+        38.2381
+       ],
+       "median": 19.6667,
+       "median_ci": [
+        -33.6667,
+        43.0
+       ],
+       "unscored": 22
+      },
+      "ALL|fade": {
+       "n": 14,
+       "hits": 4,
+       "share": 0.2857,
+       "wilson": [
+        0.1172,
+        0.5465
+       ],
+       "mean": 15.0774,
+       "mean_ci": [
+        -6.5,
+        34.006
+       ],
+       "median": 19.6667,
+       "median_ci": [
+        -6.0,
+        43.0
+       ],
+       "unscored": 45
+      },
+      "17|buy": {
+       "n": 5,
+       "hits": 2,
+       "share": 0.4,
+       "wilson": [
+        0.1176,
+        0.7693
+       ],
+       "mean": -11.45,
+       "mean_ci": [
+        -32.0667,
+        9.1667
+       ],
+       "median": -13.0,
+       "median_ci": [
+        -43.3333,
+        19.6667
+       ],
+       "unscored": 6
+      },
+      "17|fade": {
+       "n": 4,
+       "hits": 0,
+       "share": 0.0,
+       "wilson": [
+        0.0,
+        0.4899
+       ],
+       "mean": 44.0833,
+       "mean_ci": [
+        27.1667,
+        60.9167
+       ],
+       "median": 44.1667,
+       "median_ci": [
+        19.6667,
+        68.3333
+       ],
+       "unscored": 7
+      },
+      "18|buy": {
+       "n": 7,
+       "hits": 2,
+       "share": 0.2857,
+       "wilson": [
+        0.0822,
+        0.6411
+       ],
+       "mean": 4.2976,
+       "mean_ci": [
+        -21.5595,
+        32.381
+       ],
+       "median": -6.0,
+       "median_ci": [
+        -29.6667,
+        49.6667
+       ],
+       "unscored": 10
+      },
+      "10|fade": {
+       "n": 3,
+       "hits": 2,
+       "share": 0.6667,
+       "wilson": [
+        0.2077,
+        0.9385
+       ],
+       "mean": -8.6389,
+       "mean_ci": [
+        -29.6667,
+        9.75
+       ],
+       "median": -6.0,
+       "median_ci": [
+        -29.6667,
+        9.75
+       ],
+       "unscored": 8
+      },
+      "13|watch": {
+       "n": 5,
+       "mean": -25.2867,
+       "mean_ci": [
+        -45.14,
+        -3.8667
+       ],
+       "median": -36.5,
+       "median_ci": [
+        -56.6,
+        12.6667
+       ],
+       "unscored": 6
+      },
+      "ALL|watch": {
+       "n": 6,
+       "mean": -27.4056,
+       "mean_ci": [
+        -44.2,
+        -7.6667
+       ],
+       "median": -37.25,
+       "median_ci": [
+        -47.3,
+        2.3333
+       ],
+       "unscored": 24
+      },
+      "18|watch": {
+       "n": 1,
+       "mean": -38.0,
+       "mean_ci": null,
+       "median": -38.0,
+       "median_ci": null,
+       "unscored": 7
+      },
+      "14|watch": {
+       "n": 0,
+       "unscored": 11
+      },
+      "14|buy": {
+       "n": 0,
+       "unscored": 6
+      },
+      "33|buy": {
+       "n": 0,
+       "unscored": 4
+      },
+      "33|fade": {
+       "n": 0,
+       "unscored": 8
+      }
+     },
+     "coin_flip": {
+      "n": 21,
+      "above": 12,
+      "share": 0.5714,
+      "wilson": [
+       0.3655,
+       0.7553
+      ],
+      "median": 6.5
+     },
+     "unscored": [
+      {
+       "name": "Jahmyr Gibbs",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Jonathan Taylor",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Puka Nacua",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Ja'Marr Chase",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jaxon Smith-Njigba",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Amon-Ra St. Brown",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "CeeDee Lamb",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "CeeDee Lamb",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "CeeDee Lamb",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Drake London",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Justin Jefferson",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Justin Jefferson",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "George Pickens",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "George Pickens",
+       "finding": 17,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "A.J. Brown",
+       "finding": 10,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Omarion Hampton",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 1
+      },
+      {
+       "name": "Zay Flowers",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Josh Allen",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Josh Allen",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "D'Andre Swift",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Drake Maye",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Brock Bowers",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Brock Bowers",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Bucky Irving",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 1
+      },
+      {
+       "name": "DJ Moore",
+       "finding": 10,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "DJ Moore",
+       "finding": 17,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Bhayshul Tuten",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "David Montgomery",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Trey McBride",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Joe Burrow",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Josh Jacobs",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Lamar Jackson",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Lamar Jackson",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Lamar Jackson",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Mike Evans",
+       "finding": 10,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Alec Pierce",
+       "finding": 17,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Alec Pierce",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "TreVeyon Henderson",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Luther Burden",
+       "finding": 17,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Luther Burden",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Rhamondre Stevenson",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Courtland Sutton",
+       "finding": 10,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Dak Prescott",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Marvin Harrison",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Marvin Harrison",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Colston Loveland",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jayden Daniels",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Matthew Stafford",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jalen Hurts",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jalen Hurts",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Quentin Johnston",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Quentin Johnston",
+       "finding": 17,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Tyler Warren",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Tyler Warren",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Chuba Hubbard",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 1
+      },
+      {
+       "name": "Chris Godwin",
+       "finding": 10,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Jordan Addison",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Brock Purdy",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Tucker Kraft",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Tucker Kraft",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Harold Fannin",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Harold Fannin",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Kyle Monangai",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "George Kittle",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "George Kittle",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Blake Corum",
+       "finding": 13,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Jared Goff",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Jared Goff",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Patrick Mahomes",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Wan'Dale Robinson",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Dallas Goedert",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Dallas Goedert",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Dallas Goedert",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Justin Herbert",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Bo Nix",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Kenny Gainwell",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "RJ Harvey",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Sam LaPorta",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Kyle Pitts",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Jaxson Dart",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jaxson Dart",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Zach Charbonnet",
+       "finding": 13,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Rachaad White",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Calvin Ridley",
+       "finding": 10,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Baker Mayfield",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Woody Marks",
+       "finding": 13,
+       "dir": "watch",
+       "neighbours": 2
+      },
+      {
+       "name": "Woody Marks",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Kyler Murray",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Travis Kelce",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Dalton Kincaid",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Dalton Kincaid",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 1
+      },
+      {
+       "name": "Jauan Jennings",
+       "finding": 10,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Jauan Jennings",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Jordan Love",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Keenan Allen",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Keenan Allen",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Isiah Pacheco",
+       "finding": 13,
+       "dir": "watch",
+       "neighbours": 2
+      },
+      {
+       "name": "Tyler Shough",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Jalen Nailor",
+       "finding": 17,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Kayshon Boutte",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Kayshon Boutte",
+       "finding": 17,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Kayshon Boutte",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Jake Ferguson",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Jake Ferguson",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Cooper Kupp",
+       "finding": 10,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Cooper Kupp",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "C.J. Stroud",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "C.J. Stroud",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Sam Darnold",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Malik Willis",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Brian Robinson",
+       "finding": 13,
+       "dir": "watch",
+       "neighbours": 1
+      },
+      {
+       "name": "Alvin Kamara",
+       "finding": 13,
+       "dir": "watch",
+       "neighbours": 1
+      },
+      {
+       "name": "Daniel Jones",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      }
+     ],
+     "detail": [
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Christian McCaffrey",
+       "pos": "RB",
+       "team": "SF",
+       "adp_ffc": 6.8,
+       "pts": 176.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 122.0,
+       "neighbours": 3,
+       "resid": 54.0,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "James Cook",
+       "pos": "RB",
+       "team": "BUF",
+       "adp_ffc": 7.9,
+       "pts": 165.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 122.0,
+       "neighbours": 3,
+       "resid": 43.0,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "De'Von Achane",
+       "pos": "RB",
+       "team": "MIA",
+       "adp_ffc": 11.4,
+       "pts": 15.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 95.67,
+       "neighbours": 3,
+       "resid": -80.67,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Kenneth Walker",
+       "pos": "RB",
+       "team": "KC",
+       "adp_ffc": 17.8,
+       "pts": 164.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 85.0,
+       "neighbours": 3,
+       "resid": 79.0,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Chris Olave",
+       "pos": "WR",
+       "team": "NO",
+       "adp_ffc": 25.5,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": 19.67,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Chris Olave",
+       "pos": "WR",
+       "team": "NO",
+       "adp_ffc": 25.5,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": 19.67,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Ashton Jeanty",
+       "pos": "RB",
+       "team": "LV",
+       "adp_ffc": 25.7,
+       "pts": 116.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 73.0,
+       "neighbours": 3,
+       "resid": 43.0,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Javonte Williams",
+       "pos": "RB",
+       "team": "DAL",
+       "adp_ffc": 25.7,
+       "pts": 156.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 73.0,
+       "neighbours": 3,
+       "resid": 83.0,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Tee Higgins",
+       "pos": "WR",
+       "team": "CIN",
+       "adp_ffc": 30.6,
+       "pts": 124.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": 49.67,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Tee Higgins",
+       "pos": "WR",
+       "team": "CIN",
+       "adp_ffc": 30.6,
+       "pts": 124.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": 49.67,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Tee Higgins",
+       "pos": "WR",
+       "team": "CIN",
+       "adp_ffc": 30.6,
+       "pts": 124.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": 49.67,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Jameson Williams",
+       "pos": "WR",
+       "team": "DET",
+       "adp_ffc": 31.6,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": 19.67,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Jameson Williams",
+       "pos": "WR",
+       "team": "DET",
+       "adp_ffc": 31.6,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": 19.67,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Emeka Egbuka",
+       "pos": "WR",
+       "team": "TB",
+       "adp_ffc": 35.4,
+       "pts": 44.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": -30.33,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Travis Etienne",
+       "pos": "RB",
+       "team": "NO",
+       "adp_ffc": 35.6,
+       "pts": 27.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 60.67,
+       "neighbours": 3,
+       "resid": -33.67,
+       "hit": true
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Davante Adams",
+       "pos": "WR",
+       "team": "LAR",
+       "adp_ffc": 35.8,
+       "pts": 69.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 75.0,
+       "neighbours": 4,
+       "resid": -6.0,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Davante Adams",
+       "pos": "WR",
+       "team": "LAR",
+       "adp_ffc": 35.8,
+       "pts": 69.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 75.0,
+       "neighbours": 4,
+       "resid": -6.0,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Davante Adams",
+       "pos": "WR",
+       "team": "LAR",
+       "adp_ffc": 35.8,
+       "pts": 69.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 75.0,
+       "neighbours": 4,
+       "resid": -6.0,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Terry McLaurin",
+       "pos": "WR",
+       "team": "WAS",
+       "adp_ffc": 43.2,
+       "pts": 29.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 58.67,
+       "neighbours": 3,
+       "resid": -29.67,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Terry McLaurin",
+       "pos": "WR",
+       "team": "WAS",
+       "adp_ffc": 43.2,
+       "pts": 29.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 58.67,
+       "neighbours": 3,
+       "resid": -29.67,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Rome Odunze",
+       "pos": "WR",
+       "team": "CHI",
+       "adp_ffc": 44.9,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 58.67,
+       "neighbours": 3,
+       "resid": -1.67,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Christian Watson",
+       "pos": "WR",
+       "team": "GB",
+       "adp_ffc": 47.7,
+       "pts": 127.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 58.67,
+       "neighbours": 3,
+       "resid": 68.33,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Christian Watson",
+       "pos": "WR",
+       "team": "GB",
+       "adp_ffc": 47.7,
+       "pts": 127.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 58.67,
+       "neighbours": 3,
+       "resid": 68.33,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jaylen Warren",
+       "pos": "RB",
+       "team": "PIT",
+       "adp_ffc": 65.4,
+       "pts": 114.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 65.0,
+       "neighbours": 3,
+       "resid": 49.0,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Brian Thomas",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "pts": 31.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": -43.33,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Brian Thomas",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "pts": 31.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": -43.33,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Brian Thomas",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "pts": 31.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": -43.33,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Jakobi Meyers",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 90.7,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 47.25,
+       "neighbours": 4,
+       "resid": 9.75,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jakobi Meyers",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 90.7,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 47.25,
+       "neighbours": 4,
+       "resid": 9.75,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Jakobi Meyers",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 90.7,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 47.25,
+       "neighbours": 4,
+       "resid": 9.75,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Xavier Worthy",
+       "pos": "WR",
+       "team": "KC",
+       "adp_ffc": 90.7,
+       "pts": 40.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 47.25,
+       "neighbours": 4,
+       "resid": -7.25,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Xavier Worthy",
+       "pos": "WR",
+       "team": "KC",
+       "adp_ffc": 90.7,
+       "pts": 40.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 47.25,
+       "neighbours": 4,
+       "resid": -7.25,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Jerry Jeudy",
+       "pos": "WR",
+       "team": "CLE",
+       "adp_ffc": 124.8,
+       "pts": 24.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 37.0,
+       "neighbours": 3,
+       "resid": -13.0,
+       "hit": false
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tyjae Spears",
+       "pos": "RB",
+       "team": "TEN",
+       "adp_ffc": 149.5,
+       "pts": 10.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.6,
+       "neighbours": 5,
+       "resid": -56.6,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tyrone Tracy",
+       "pos": "RB",
+       "team": "NYG",
+       "adp_ffc": 149.9,
+       "pts": 23.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 61.0,
+       "neighbours": 4,
+       "resid": -38.0,
+       "hit": null
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Tyrone Tracy",
+       "pos": "RB",
+       "team": "NYG",
+       "adp_ffc": 149.9,
+       "pts": 23.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 61.0,
+       "neighbours": 4,
+       "resid": -38.0,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Chris Rodriguez",
+       "pos": "RB",
+       "team": "JAX",
+       "adp_ffc": 150.9,
+       "pts": 48.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 56.0,
+       "neighbours": 3,
+       "resid": -8.0,
+       "hit": null
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Chris Rodriguez",
+       "pos": "RB",
+       "team": "JAX",
+       "adp_ffc": 150.9,
+       "pts": 48.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 56.0,
+       "neighbours": 3,
+       "resid": -8.0,
+       "hit": false
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tank Bigsby",
+       "pos": "RB",
+       "team": "PHI",
+       "adp_ffc": 157.0,
+       "pts": 12.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 48.5,
+       "neighbours": 4,
+       "resid": -36.5,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tyler Allgeier",
+       "pos": "RB",
+       "team": "ARI",
+       "adp_ffc": 159.7,
+       "pts": 63.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 50.33,
+       "neighbours": 3,
+       "resid": 12.67,
+       "hit": null
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Ryan Flournoy",
+       "pos": "WR",
+       "team": "DAL",
+       "adp_ffc": 168.4,
+       "pts": 63.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 24.33,
+       "neighbours": 6,
+       "resid": 38.67,
+       "hit": false
+      }
+     ]
+    },
+    "12": {
+     "groups": {
+      "16|fade": {
+       "n": 15,
+       "hits": 5,
+       "share": 0.3333,
+       "wilson": [
+        0.1518,
+        0.5829
+       ],
+       "mean": 12.3611,
+       "mean_ci": [
+        -13.6489,
+        37.5911
+       ],
+       "median": 20.25,
+       "median_ci": [
+        -11.0,
+        51.3333
+       ],
+       "unscored": 14
+      },
+      "ALL|fade": {
+       "n": 36,
+       "hits": 15,
+       "share": 0.4167,
+       "wilson": [
+        0.2714,
+        0.578
+       ],
+       "mean": 4.678,
+       "mean_ci": [
+        -8.2841,
+        17.6747
+       ],
+       "median": 9.381,
+       "median_ci": [
+        -11.0,
+        16.75
+       ],
+       "unscored": 23
+      },
+      "16|buy": {
+       "n": 15,
+       "hits": 7,
+       "share": 0.4667,
+       "wilson": [
+        0.2481,
+        0.6988
+       ],
+       "mean": 11.0984,
+       "mean_ci": [
+        -7.7003,
+        30.81
+       ],
+       "median": -0.4,
+       "median_ci": [
+        -11.8333,
+        57.25
+       ],
+       "unscored": 12
+      },
+      "ALL|buy": {
+       "n": 33,
+       "hits": 14,
+       "share": 0.4242,
+       "wilson": [
+        0.2724,
+        0.5919
+       ],
+       "mean": 1.2847,
+       "mean_ci": [
+        -10.4412,
+        13.8254
+       ],
+       "median": -8.0,
+       "median_ci": [
+        -11.6667,
+        5.8571
+       ],
+       "unscored": 32
+      },
+      "18|watch": {
+       "n": 4,
+       "mean": 27.1708,
+       "mean_ci": [
+        -25.9583,
+        101.8375
+       ],
+       "median": 5.6333,
+       "median_ci": [
+        -36.8333,
+        134.25
+       ],
+       "unscored": 4
+      },
+      "ALL|watch": {
+       "n": 12,
+       "mean": -6.2347,
+       "mean_ci": [
+        -30.9278,
+        25.1597
+       ],
+       "median": -8.5833,
+       "median_ci": [
+        -36.8333,
+        9.1667
+       ],
+       "unscored": 18
+      },
+      "17|buy": {
+       "n": 7,
+       "hits": 2,
+       "share": 0.2857,
+       "wilson": [
+        0.0822,
+        0.6411
+       ],
+       "mean": -10.9696,
+       "mean_ci": [
+        -24.0571,
+        3.0878
+       ],
+       "median": -11.5,
+       "median_ci": [
+        -25.4,
+        5.8571
+       ],
+       "unscored": 4
+      },
+      "17|fade": {
+       "n": 10,
+       "hits": 3,
+       "share": 0.3,
+       "wilson": [
+        0.1078,
+        0.6032
+       ],
+       "mean": 10.2689,
+       "mean_ci": [
+        -13.5477,
+        32.7129
+       ],
+       "median": 12.2917,
+       "median_ci": [
+        -13.9583,
+        37.2727
+       ],
+       "unscored": 1
+      },
+      "18|buy": {
+       "n": 11,
+       "hits": 5,
+       "share": 0.4545,
+       "wilson": [
+        0.2127,
+        0.7199
+       ],
+       "mean": -4.2994,
+       "mean_ci": [
+        -26.4797,
+        19.7288
+       ],
+       "median": -0.4,
+       "median_ci": [
+        -38.5,
+        13.25
+       ],
+       "unscored": 6
+      },
+      "10|fade": {
+       "n": 10,
+       "hits": 6,
+       "share": 0.6,
+       "wilson": [
+        0.3127,
+        0.8318
+       ],
+       "mean": -10.8031,
+       "mean_ci": [
+        -22.9721,
+        1.0798
+       ],
+       "median": -3.2,
+       "median_ci": [
+        -35.25,
+        9.3333
+       ],
+       "unscored": 1
+      },
+      "13|watch": {
+       "n": 8,
+       "mean": -22.9375,
+       "mean_ci": [
+        -42.2292,
+        -3.625
+       ],
+       "median": -24.1667,
+       "median_ci": [
+        -49.8333,
+        11.6667
+       ],
+       "unscored": 3
+      },
+      "33|fade": {
+       "n": 1,
+       "hits": 1,
+       "share": 1.0,
+       "wilson": [
+        0.2065,
+        1.0
+       ],
+       "mean": -11.6667,
+       "mean_ci": null,
+       "median": -11.6667,
+       "median_ci": null,
+       "unscored": 7
+      },
+      "14|watch": {
+       "n": 0,
+       "unscored": 11
+      },
+      "14|buy": {
+       "n": 0,
+       "unscored": 6
+      },
+      "33|buy": {
+       "n": 0,
+       "unscored": 4
+      }
+     },
+     "coin_flip": {
+      "n": 57,
+      "above": 28,
+      "share": 0.4912,
+      "wilson": [
+       0.3662,
+       0.6174
+      ],
+      "median": -1.375
+     },
+     "unscored": [
+      {
+       "name": "Puka Nacua",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Ja'Marr Chase",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jaxon Smith-Njigba",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Amon-Ra St. Brown",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "CeeDee Lamb",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "CeeDee Lamb",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "CeeDee Lamb",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Drake London",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Justin Jefferson",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Justin Jefferson",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "George Pickens",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "George Pickens",
+       "finding": 17,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "A.J. Brown",
+       "finding": 10,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Josh Allen",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Josh Allen",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Drake Maye",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Brock Bowers",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Brock Bowers",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Bucky Irving",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 2
+      },
+      {
+       "name": "Bhayshul Tuten",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "David Montgomery",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Trey McBride",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Joe Burrow",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Josh Jacobs",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Lamar Jackson",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Lamar Jackson",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Lamar Jackson",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Dak Prescott",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Colston Loveland",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jayden Daniels",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Matthew Stafford",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jalen Hurts",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Jalen Hurts",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Tyler Warren",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Tyler Warren",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Brock Purdy",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Tucker Kraft",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Tucker Kraft",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Harold Fannin",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Harold Fannin",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "George Kittle",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "George Kittle",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Blake Corum",
+       "finding": 13,
+       "dir": "watch",
+       "neighbours": 2
+      },
+      {
+       "name": "Jared Goff",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Jared Goff",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Patrick Mahomes",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Dallas Goedert",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Dallas Goedert",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Dallas Goedert",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Justin Herbert",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Bo Nix",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Kenny Gainwell",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "RJ Harvey",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Sam LaPorta",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Kyle Pitts",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Jaxson Dart",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jaxson Dart",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Zach Charbonnet",
+       "finding": 13,
+       "dir": "watch",
+       "neighbours": 2
+      },
+      {
+       "name": "Rachaad White",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Baker Mayfield",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Woody Marks",
+       "finding": 13,
+       "dir": "watch",
+       "neighbours": 2
+      },
+      {
+       "name": "Woody Marks",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Kyler Murray",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Travis Kelce",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Dalton Kincaid",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Dalton Kincaid",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 2
+      },
+      {
+       "name": "Jordan Love",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Tyler Shough",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "C.J. Stroud",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "C.J. Stroud",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Sam Darnold",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Malik Willis",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Daniel Jones",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      }
+     ],
+     "detail": [
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Jahmyr Gibbs",
+       "pos": "RB",
+       "team": "DET",
+       "adp_ffc": 1.5,
+       "pts": 228.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 122.0,
+       "neighbours": 3,
+       "resid": 106.0,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Jonathan Taylor",
+       "pos": "RB",
+       "team": "IND",
+       "adp_ffc": 3.6,
+       "pts": 131.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 110.75,
+       "neighbours": 4,
+       "resid": 20.25,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Christian McCaffrey",
+       "pos": "RB",
+       "team": "SF",
+       "adp_ffc": 6.8,
+       "pts": 176.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 110.75,
+       "neighbours": 4,
+       "resid": 65.25,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "James Cook",
+       "pos": "RB",
+       "team": "BUF",
+       "adp_ffc": 7.9,
+       "pts": 165.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 110.75,
+       "neighbours": 4,
+       "resid": 54.25,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "De'Von Achane",
+       "pos": "RB",
+       "team": "MIA",
+       "adp_ffc": 11.4,
+       "pts": 15.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 112.0,
+       "neighbours": 5,
+       "resid": -97.0,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Kenneth Walker",
+       "pos": "RB",
+       "team": "KC",
+       "adp_ffc": 17.8,
+       "pts": 164.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 101.0,
+       "neighbours": 4,
+       "resid": 63.0,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Omarion Hampton",
+       "pos": "RB",
+       "team": "LAC",
+       "adp_ffc": 22.9,
+       "pts": 76.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 71.4,
+       "neighbours": 5,
+       "resid": 4.6,
+       "hit": null
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Zay Flowers",
+       "pos": "WR",
+       "team": "BAL",
+       "adp_ffc": 23.9,
+       "pts": 94.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 78.5,
+       "neighbours": 4,
+       "resid": 15.5,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Chris Olave",
+       "pos": "WR",
+       "team": "NO",
+       "adp_ffc": 25.5,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 71.8,
+       "neighbours": 5,
+       "resid": 22.2,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Chris Olave",
+       "pos": "WR",
+       "team": "NO",
+       "adp_ffc": 25.5,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 71.8,
+       "neighbours": 5,
+       "resid": 22.2,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Ashton Jeanty",
+       "pos": "RB",
+       "team": "LV",
+       "adp_ffc": 25.7,
+       "pts": 116.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 75.2,
+       "neighbours": 5,
+       "resid": 40.8,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Javonte Williams",
+       "pos": "RB",
+       "team": "DAL",
+       "adp_ffc": 25.7,
+       "pts": 156.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 75.2,
+       "neighbours": 5,
+       "resid": 80.8,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Tee Higgins",
+       "pos": "WR",
+       "team": "CIN",
+       "adp_ffc": 30.6,
+       "pts": 124.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 72.67,
+       "neighbours": 6,
+       "resid": 51.33,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Tee Higgins",
+       "pos": "WR",
+       "team": "CIN",
+       "adp_ffc": 30.6,
+       "pts": 124.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 72.67,
+       "neighbours": 6,
+       "resid": 51.33,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Tee Higgins",
+       "pos": "WR",
+       "team": "CIN",
+       "adp_ffc": 30.6,
+       "pts": 124.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 72.67,
+       "neighbours": 6,
+       "resid": 51.33,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Jameson Williams",
+       "pos": "WR",
+       "team": "DET",
+       "adp_ffc": 31.6,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 72.67,
+       "neighbours": 6,
+       "resid": 21.33,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Jameson Williams",
+       "pos": "WR",
+       "team": "DET",
+       "adp_ffc": 31.6,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 72.67,
+       "neighbours": 6,
+       "resid": 21.33,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Emeka Egbuka",
+       "pos": "WR",
+       "team": "TB",
+       "adp_ffc": 35.4,
+       "pts": 44.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.4,
+       "neighbours": 5,
+       "resid": -25.4,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Travis Etienne",
+       "pos": "RB",
+       "team": "NO",
+       "adp_ffc": 35.6,
+       "pts": 27.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 60.67,
+       "neighbours": 3,
+       "resid": -33.67,
+       "hit": true
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Davante Adams",
+       "pos": "WR",
+       "team": "LAR",
+       "adp_ffc": 35.8,
+       "pts": 69.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.4,
+       "neighbours": 5,
+       "resid": -0.4,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Davante Adams",
+       "pos": "WR",
+       "team": "LAR",
+       "adp_ffc": 35.8,
+       "pts": 69.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.4,
+       "neighbours": 5,
+       "resid": -0.4,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Davante Adams",
+       "pos": "WR",
+       "team": "LAR",
+       "adp_ffc": 35.8,
+       "pts": 69.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.4,
+       "neighbours": 5,
+       "resid": -0.4,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "D'Andre Swift",
+       "pos": "RB",
+       "team": "CHI",
+       "adp_ffc": 39.2,
+       "pts": 132.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 64.25,
+       "neighbours": 4,
+       "resid": 67.75,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Terry McLaurin",
+       "pos": "WR",
+       "team": "WAS",
+       "adp_ffc": 43.2,
+       "pts": 29.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.5,
+       "neighbours": 6,
+       "resid": -37.5,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Terry McLaurin",
+       "pos": "WR",
+       "team": "WAS",
+       "adp_ffc": 43.2,
+       "pts": 29.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.5,
+       "neighbours": 6,
+       "resid": -37.5,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Rome Odunze",
+       "pos": "WR",
+       "team": "CHI",
+       "adp_ffc": 44.9,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 55.25,
+       "neighbours": 4,
+       "resid": 1.75,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Christian Watson",
+       "pos": "WR",
+       "team": "GB",
+       "adp_ffc": 47.7,
+       "pts": 127.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 55.25,
+       "neighbours": 4,
+       "resid": 71.75,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Christian Watson",
+       "pos": "WR",
+       "team": "GB",
+       "adp_ffc": 47.7,
+       "pts": 127.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 55.25,
+       "neighbours": 4,
+       "resid": 71.75,
+       "hit": true
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "DJ Moore",
+       "pos": "WR",
+       "team": "BUF",
+       "adp_ffc": 49.2,
+       "pts": 68.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 58.67,
+       "neighbours": 3,
+       "resid": 9.33,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "DJ Moore",
+       "pos": "WR",
+       "team": "BUF",
+       "adp_ffc": 49.2,
+       "pts": 68.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 58.67,
+       "neighbours": 3,
+       "resid": 9.33,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Mike Evans",
+       "pos": "WR",
+       "team": "SF",
+       "adp_ffc": 55.2,
+       "pts": 75.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 65.5,
+       "neighbours": 4,
+       "resid": 9.5,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Alec Pierce",
+       "pos": "WR",
+       "team": "IND",
+       "adp_ffc": 56.6,
+       "pts": 7.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 71.67,
+       "neighbours": 3,
+       "resid": -64.67,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Alec Pierce",
+       "pos": "WR",
+       "team": "IND",
+       "adp_ffc": 56.6,
+       "pts": 7.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 71.67,
+       "neighbours": 3,
+       "resid": -64.67,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "TreVeyon Henderson",
+       "pos": "RB",
+       "team": "NE",
+       "adp_ffc": 58.0,
+       "pts": 24.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": -50.33,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Luther Burden",
+       "pos": "WR",
+       "team": "CHI",
+       "adp_ffc": 58.2,
+       "pts": 83.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 71.67,
+       "neighbours": 3,
+       "resid": 11.33,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Luther Burden",
+       "pos": "WR",
+       "team": "CHI",
+       "adp_ffc": 58.2,
+       "pts": 83.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 71.67,
+       "neighbours": 3,
+       "resid": 11.33,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Rhamondre Stevenson",
+       "pos": "RB",
+       "team": "NE",
+       "adp_ffc": 58.6,
+       "pts": 81.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.33,
+       "neighbours": 3,
+       "resid": 6.67,
+       "hit": null
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Courtland Sutton",
+       "pos": "WR",
+       "team": "DEN",
+       "adp_ffc": 62.4,
+       "pts": 34.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 71.0,
+       "neighbours": 3,
+       "resid": -37.0,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jaylen Warren",
+       "pos": "RB",
+       "team": "PIT",
+       "adp_ffc": 65.4,
+       "pts": 114.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 56.75,
+       "neighbours": 4,
+       "resid": 57.25,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Marvin Harrison",
+       "pos": "WR",
+       "team": "ARI",
+       "adp_ffc": 66.5,
+       "pts": 25.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.5,
+       "neighbours": 4,
+       "resid": -44.5,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Marvin Harrison",
+       "pos": "WR",
+       "team": "ARI",
+       "adp_ffc": 66.5,
+       "pts": 25.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.5,
+       "neighbours": 4,
+       "resid": -44.5,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Brian Thomas",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "pts": 31.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.5,
+       "neighbours": 4,
+       "resid": -38.5,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Brian Thomas",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "pts": 31.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.5,
+       "neighbours": 4,
+       "resid": -38.5,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Brian Thomas",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "pts": 31.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.5,
+       "neighbours": 4,
+       "resid": -38.5,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Quentin Johnston",
+       "pos": "WR",
+       "team": "LAC",
+       "adp_ffc": 77.8,
+       "pts": 28.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 39.0,
+       "neighbours": 3,
+       "resid": -11.0,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Quentin Johnston",
+       "pos": "WR",
+       "team": "LAC",
+       "adp_ffc": 77.8,
+       "pts": 28.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 39.0,
+       "neighbours": 3,
+       "resid": -11.0,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Chuba Hubbard",
+       "pos": "RB",
+       "team": "CAR",
+       "adp_ffc": 80.5,
+       "pts": 168.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 33.75,
+       "neighbours": 4,
+       "resid": 134.25,
+       "hit": null
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Chris Godwin",
+       "pos": "WR",
+       "team": "TB",
+       "adp_ffc": 81.3,
+       "pts": 25.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 31.0,
+       "neighbours": 4,
+       "resid": -6.0,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jordan Addison",
+       "pos": "WR",
+       "team": "MIN",
+       "adp_ffc": 82.4,
+       "pts": 34.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 47.4,
+       "neighbours": 5,
+       "resid": -13.4,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Jakobi Meyers",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 90.7,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 51.14,
+       "neighbours": 7,
+       "resid": 5.86,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jakobi Meyers",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 90.7,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 51.14,
+       "neighbours": 7,
+       "resid": 5.86,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Jakobi Meyers",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 90.7,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 51.14,
+       "neighbours": 7,
+       "resid": 5.86,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Xavier Worthy",
+       "pos": "WR",
+       "team": "KC",
+       "adp_ffc": 90.7,
+       "pts": 40.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 51.14,
+       "neighbours": 7,
+       "resid": -11.14,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Xavier Worthy",
+       "pos": "WR",
+       "team": "KC",
+       "adp_ffc": 90.7,
+       "pts": 40.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 51.14,
+       "neighbours": 7,
+       "resid": -11.14,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Kyle Monangai",
+       "pos": "RB",
+       "team": "CHI",
+       "adp_ffc": 96.1,
+       "pts": 53.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 28.67,
+       "neighbours": 3,
+       "resid": 24.33,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Wan'Dale Robinson",
+       "pos": "WR",
+       "team": "TEN",
+       "adp_ffc": 105.7,
+       "pts": 38.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.44,
+       "neighbours": 9,
+       "resid": -21.44,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Jerry Jeudy",
+       "pos": "WR",
+       "team": "CLE",
+       "adp_ffc": 124.8,
+       "pts": 24.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 35.5,
+       "neighbours": 6,
+       "resid": -11.5,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Calvin Ridley",
+       "pos": "WR",
+       "team": "TEN",
+       "adp_ffc": 136.9,
+       "pts": 20.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 46.0,
+       "neighbours": 6,
+       "resid": -26.0,
+       "hit": true
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Jauan Jennings",
+       "pos": "WR",
+       "team": "MIN",
+       "adp_ffc": 140.1,
+       "pts": 6.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 41.25,
+       "neighbours": 4,
+       "resid": -35.25,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Jauan Jennings",
+       "pos": "WR",
+       "team": "MIN",
+       "adp_ffc": 140.1,
+       "pts": 6.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 41.25,
+       "neighbours": 4,
+       "resid": -35.25,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Keenan Allen",
+       "pos": "WR",
+       "team": "IND",
+       "adp_ffc": 141.9,
+       "pts": 47.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 55.0,
+       "neighbours": 3,
+       "resid": -8.0,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Keenan Allen",
+       "pos": "WR",
+       "team": "IND",
+       "adp_ffc": 141.9,
+       "pts": 47.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 55.0,
+       "neighbours": 3,
+       "resid": -8.0,
+       "hit": false
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Isiah Pacheco",
+       "pos": "RB",
+       "team": "DET",
+       "adp_ffc": 142.0,
+       "pts": 0.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.33,
+       "neighbours": 3,
+       "resid": -69.33,
+       "hit": null
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Jalen Nailor",
+       "pos": "WR",
+       "team": "LV",
+       "adp_ffc": 143.6,
+       "pts": 14.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 51.25,
+       "neighbours": 4,
+       "resid": -37.25,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Kayshon Boutte",
+       "pos": "WR",
+       "team": "HOU",
+       "adp_ffc": 148.7,
+       "pts": 50.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 36.75,
+       "neighbours": 8,
+       "resid": 13.25,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Kayshon Boutte",
+       "pos": "WR",
+       "team": "HOU",
+       "adp_ffc": 148.7,
+       "pts": 50.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 36.75,
+       "neighbours": 8,
+       "resid": 13.25,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Kayshon Boutte",
+       "pos": "WR",
+       "team": "HOU",
+       "adp_ffc": 148.7,
+       "pts": 50.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 36.75,
+       "neighbours": 8,
+       "resid": 13.25,
+       "hit": true
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tyjae Spears",
+       "pos": "RB",
+       "team": "TEN",
+       "adp_ffc": 149.5,
+       "pts": 10.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -49.83,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tyrone Tracy",
+       "pos": "RB",
+       "team": "NYG",
+       "adp_ffc": 149.9,
+       "pts": 23.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -36.83,
+       "hit": null
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Tyrone Tracy",
+       "pos": "RB",
+       "team": "NYG",
+       "adp_ffc": 149.9,
+       "pts": 23.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -36.83,
+       "hit": null
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jake Ferguson",
+       "pos": "TE",
+       "team": "DAL",
+       "adp_ffc": 150.2,
+       "pts": 33.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 44.67,
+       "neighbours": 3,
+       "resid": -11.67,
+       "hit": false
+      },
+      {
+       "finding": 33,
+       "dir": "fade",
+       "name": "Jake Ferguson",
+       "pos": "TE",
+       "team": "DAL",
+       "adp_ffc": 150.2,
+       "pts": 33.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 44.67,
+       "neighbours": 3,
+       "resid": -11.67,
+       "hit": true
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Cooper Kupp",
+       "pos": "WR",
+       "team": "SEA",
+       "adp_ffc": 150.4,
+       "pts": 42.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 32.57,
+       "neighbours": 7,
+       "resid": 9.43,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Cooper Kupp",
+       "pos": "WR",
+       "team": "SEA",
+       "adp_ffc": 150.4,
+       "pts": 42.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 32.57,
+       "neighbours": 7,
+       "resid": 9.43,
+       "hit": true
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Chris Rodriguez",
+       "pos": "RB",
+       "team": "JAX",
+       "adp_ffc": 150.9,
+       "pts": 48.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -11.83,
+       "hit": null
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Chris Rodriguez",
+       "pos": "RB",
+       "team": "JAX",
+       "adp_ffc": 150.9,
+       "pts": 48.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -11.83,
+       "hit": false
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tank Bigsby",
+       "pos": "RB",
+       "team": "PHI",
+       "adp_ffc": 157.0,
+       "pts": 12.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 48.5,
+       "neighbours": 4,
+       "resid": -36.5,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tyler Allgeier",
+       "pos": "RB",
+       "team": "ARI",
+       "adp_ffc": 159.7,
+       "pts": 63.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 48.5,
+       "neighbours": 4,
+       "resid": 14.5,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Brian Robinson",
+       "pos": "RB",
+       "team": "ATL",
+       "adp_ffc": 163.7,
+       "pts": 45.0,
+       "weeks_with_score": 9,
+       "found_in_espn": true,
+       "baseline": 50.33,
+       "neighbours": 3,
+       "resid": -5.33,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Alvin Kamara",
+       "pos": "RB",
+       "team": "NO",
+       "adp_ffc": 166.0,
+       "pts": 62.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 50.33,
+       "neighbours": 3,
+       "resid": 11.67,
+       "hit": null
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Ryan Flournoy",
+       "pos": "WR",
+       "team": "DAL",
+       "adp_ffc": 168.4,
+       "pts": 63.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 25.73,
+       "neighbours": 11,
+       "resid": 37.27,
+       "hit": false
+      }
+     ]
+    },
+    "24": {
+     "groups": {
+      "16|fade": {
+       "n": 19,
+       "hits": 7,
+       "share": 0.3684,
+       "wilson": [
+        0.1915,
+        0.5896
+       ],
+       "mean": 11.4492,
+       "mean_ci": [
+        -9.8001,
+        33.4251
+       ],
+       "median": 19.0,
+       "median_ci": [
+        -29.8182,
+        27.125
+       ],
+       "unscored": 10
+      },
+      "ALL|fade": {
+       "n": 45,
+       "hits": 18,
+       "share": 0.4,
+       "wilson": [
+        0.2702,
+        0.5455
+       ],
+       "mean": 4.0746,
+       "mean_ci": [
+        -7.3891,
+        15.7444
+       ],
+       "median": 3.0,
+       "median_ci": [
+        -16.2143,
+        20.625
+       ],
+       "unscored": 14
+      },
+      "16|buy": {
+       "n": 22,
+       "hits": 12,
+       "share": 0.5455,
+       "wilson": [
+        0.3466,
+        0.7308
+       ],
+       "mean": 13.2592,
+       "mean_ci": [
+        -0.8912,
+        29.1684
+       ],
+       "median": 2.6625,
+       "median_ci": [
+        -14.0604,
+        17.8824
+       ],
+       "unscored": 5
+      },
+      "ALL|buy": {
+       "n": 45,
+       "hits": 25,
+       "share": 0.5556,
+       "wilson": [
+        0.4118,
+        0.6906
+       ],
+       "mean": 11.1765,
+       "mean_ci": [
+        0.9917,
+        22.3017
+       ],
+       "median": 3.2,
+       "median_ci": [
+        -10.6923,
+        13.8333
+       ],
+       "unscored": 20
+      },
+      "17|buy": {
+       "n": 10,
+       "hits": 6,
+       "share": 0.6,
+       "wilson": [
+        0.3127,
+        0.8318
+       ],
+       "mean": 12.1328,
+       "mean_ci": [
+        -6.4507,
+        33.7639
+       ],
+       "median": 4.7538,
+       "median_ci": [
+        -17.4286,
+        30.6912
+       ],
+       "unscored": 1
+      },
+      "18|buy": {
+       "n": 13,
+       "hits": 7,
+       "share": 0.5385,
+       "wilson": [
+        0.2914,
+        0.7679
+       ],
+       "mean": 6.9161,
+       "mean_ci": [
+        -13.9082,
+        29.6417
+       ],
+       "median": 2.125,
+       "median_ci": [
+        -17.4286,
+        20.625
+       ],
+       "unscored": 4
+      },
+      "17|fade": {
+       "n": 11,
+       "hits": 3,
+       "share": 0.2727,
+       "wilson": [
+        0.0975,
+        0.5656
+       ],
+       "mean": 13.1455,
+       "mean_ci": [
+        -8.0047,
+        32.337
+       ],
+       "median": 20.625,
+       "median_ci": [
+        -16.9375,
+        37.3333
+       ]
+      },
+      "10|fade": {
+       "n": 11,
+       "hits": 6,
+       "share": 0.5455,
+       "wilson": [
+        0.2801,
+        0.7873
+       ],
+       "mean": -16.0827,
+       "mean_ci": [
+        -29.9291,
+        -3.2252
+       ],
+       "median": -16.2143,
+       "median_ci": [
+        -32.8182,
+        6.3077
+       ]
+      },
+      "18|watch": {
+       "n": 6,
+       "mean": 27.9226,
+       "mean_ci": [
+        -13.5694,
+        74.6567
+       ],
+       "median": 10.1667,
+       "median_ci": [
+        -26.7917,
+        100.3929
+       ],
+       "unscored": 2
+      },
+      "ALL|watch": {
+       "n": 17,
+       "mean": -2.2377,
+       "mean_ci": [
+        -23.2227,
+        21.4779
+       ],
+       "median": -11.8333,
+       "median_ci": [
+        -36.8333,
+        3.1667
+       ],
+       "unscored": 13
+      },
+      "13|watch": {
+       "n": 11,
+       "mean": -18.6887,
+       "mean_ci": [
+        -36.5325,
+        0.9035
+       ],
+       "median": -14.8333,
+       "median_ci": [
+        -47.8333,
+        2.1667
+       ]
+      },
+      "33|fade": {
+       "n": 4,
+       "hits": 2,
+       "share": 0.5,
+       "wilson": [
+        0.15,
+        0.85
+       ],
+       "mean": -0.4667,
+       "mean_ci": [
+        -18.2667,
+        21.4167
+       ],
+       "median": -5.8333,
+       "median_ci": [
+        -23.2,
+        33.0
+       ],
+       "unscored": 4
+      },
+      "14|watch": {
+       "n": 0,
+       "unscored": 11
+      },
+      "14|buy": {
+       "n": 0,
+       "unscored": 6
+      },
+      "33|buy": {
+       "n": 0,
+       "unscored": 4
+      }
+     },
+     "coin_flip": {
+      "n": 68,
+      "above": 35,
+      "share": 0.5147,
+      "wilson": [
+       0.3983,
+       0.6295
+      ],
+      "median": 2.875
+     },
+     "unscored": [
+      {
+       "name": "Puka Nacua",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Ja'Marr Chase",
+       "finding": 17,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Jaxon Smith-Njigba",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Josh Allen",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Josh Allen",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Drake Maye",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Brock Bowers",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Brock Bowers",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Trey McBride",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Joe Burrow",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Lamar Jackson",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Lamar Jackson",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Lamar Jackson",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Dak Prescott",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 1
+      },
+      {
+       "name": "Colston Loveland",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jayden Daniels",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Matthew Stafford",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Jalen Hurts",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Jalen Hurts",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Tyler Warren",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Tyler Warren",
+       "finding": 33,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Brock Purdy",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Tucker Kraft",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Tucker Kraft",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Harold Fannin",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Harold Fannin",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "George Kittle",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "George Kittle",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 0
+      },
+      {
+       "name": "Jared Goff",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 2
+      },
+      {
+       "name": "Jared Goff",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 2
+      },
+      {
+       "name": "Patrick Mahomes",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Dallas Goedert",
+       "finding": 16,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Dallas Goedert",
+       "finding": 18,
+       "dir": "watch",
+       "neighbours": 1
+      },
+      {
+       "name": "Dallas Goedert",
+       "finding": 33,
+       "dir": "fade",
+       "neighbours": 1
+      },
+      {
+       "name": "Justin Herbert",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 2
+      },
+      {
+       "name": "Bo Nix",
+       "finding": 16,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jaxson Dart",
+       "finding": 14,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Jaxson Dart",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Baker Mayfield",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Kyler Murray",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Jordan Love",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Tyler Shough",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "C.J. Stroud",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "C.J. Stroud",
+       "finding": 18,
+       "dir": "buy",
+       "neighbours": 0
+      },
+      {
+       "name": "Sam Darnold",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Malik Willis",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      },
+      {
+       "name": "Daniel Jones",
+       "finding": 14,
+       "dir": "watch",
+       "neighbours": 0
+      }
+     ],
+     "detail": [
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Jahmyr Gibbs",
+       "pos": "RB",
+       "team": "DET",
+       "adp_ffc": 1.5,
+       "pts": 228.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 112.0,
+       "neighbours": 5,
+       "resid": 116.0,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Jonathan Taylor",
+       "pos": "RB",
+       "team": "IND",
+       "adp_ffc": 3.6,
+       "pts": 131.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 112.0,
+       "neighbours": 5,
+       "resid": 19.0,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Christian McCaffrey",
+       "pos": "RB",
+       "team": "SF",
+       "adp_ffc": 6.8,
+       "pts": 176.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 99.83,
+       "neighbours": 6,
+       "resid": 76.17,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "James Cook",
+       "pos": "RB",
+       "team": "BUF",
+       "adp_ffc": 7.9,
+       "pts": 165.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 94.57,
+       "neighbours": 7,
+       "resid": 70.43,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Amon-Ra St. Brown",
+       "pos": "WR",
+       "team": "DET",
+       "adp_ffc": 9.3,
+       "pts": 122.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 78.5,
+       "neighbours": 4,
+       "resid": 43.5,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "De'Von Achane",
+       "pos": "RB",
+       "team": "MIA",
+       "adp_ffc": 11.4,
+       "pts": 15.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 94.57,
+       "neighbours": 7,
+       "resid": -79.57,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "CeeDee Lamb",
+       "pos": "WR",
+       "team": "DAL",
+       "adp_ffc": 13.2,
+       "pts": 160.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 71.8,
+       "neighbours": 5,
+       "resid": 88.2,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "CeeDee Lamb",
+       "pos": "WR",
+       "team": "DAL",
+       "adp_ffc": 13.2,
+       "pts": 160.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 71.8,
+       "neighbours": 5,
+       "resid": 88.2,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "CeeDee Lamb",
+       "pos": "WR",
+       "team": "DAL",
+       "adp_ffc": 13.2,
+       "pts": 160.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 71.8,
+       "neighbours": 5,
+       "resid": 88.2,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Drake London",
+       "pos": "WR",
+       "team": "ATL",
+       "adp_ffc": 14.3,
+       "pts": 82.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 71.8,
+       "neighbours": 5,
+       "resid": 10.2,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Justin Jefferson",
+       "pos": "WR",
+       "team": "MIN",
+       "adp_ffc": 15.5,
+       "pts": 75.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 71.8,
+       "neighbours": 5,
+       "resid": 3.2,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Justin Jefferson",
+       "pos": "WR",
+       "team": "MIN",
+       "adp_ffc": 15.5,
+       "pts": 75.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 71.8,
+       "neighbours": 5,
+       "resid": 3.2,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Kenneth Walker",
+       "pos": "RB",
+       "team": "KC",
+       "adp_ffc": 17.8,
+       "pts": 164.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 92.75,
+       "neighbours": 8,
+       "resid": 71.25,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "George Pickens",
+       "pos": "WR",
+       "team": "DAL",
+       "adp_ffc": 18.0,
+       "pts": 110.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 72.67,
+       "neighbours": 6,
+       "resid": 37.33,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "George Pickens",
+       "pos": "WR",
+       "team": "DAL",
+       "adp_ffc": 18.0,
+       "pts": 110.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 72.67,
+       "neighbours": 6,
+       "resid": 37.33,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "A.J. Brown",
+       "pos": "WR",
+       "team": "NE",
+       "adp_ffc": 18.6,
+       "pts": 10.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 72.67,
+       "neighbours": 6,
+       "resid": -62.67,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Omarion Hampton",
+       "pos": "RB",
+       "team": "LAC",
+       "adp_ffc": 22.9,
+       "pts": 76.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 92.75,
+       "neighbours": 8,
+       "resid": -16.75,
+       "hit": null
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Zay Flowers",
+       "pos": "WR",
+       "team": "BAL",
+       "adp_ffc": 23.9,
+       "pts": 94.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 69.0,
+       "neighbours": 7,
+       "resid": 25.0,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Chris Olave",
+       "pos": "WR",
+       "team": "NO",
+       "adp_ffc": 25.5,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 27.12,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Chris Olave",
+       "pos": "WR",
+       "team": "NO",
+       "adp_ffc": 25.5,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 27.12,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Ashton Jeanty",
+       "pos": "RB",
+       "team": "LV",
+       "adp_ffc": 25.7,
+       "pts": 116.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 90.78,
+       "neighbours": 9,
+       "resid": 25.22,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Javonte Williams",
+       "pos": "RB",
+       "team": "DAL",
+       "adp_ffc": 25.7,
+       "pts": 156.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 90.78,
+       "neighbours": 9,
+       "resid": 65.22,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Tee Higgins",
+       "pos": "WR",
+       "team": "CIN",
+       "adp_ffc": 30.6,
+       "pts": 124.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 57.12,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Tee Higgins",
+       "pos": "WR",
+       "team": "CIN",
+       "adp_ffc": 30.6,
+       "pts": 124.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 57.12,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Tee Higgins",
+       "pos": "WR",
+       "team": "CIN",
+       "adp_ffc": 30.6,
+       "pts": 124.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 57.12,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Jameson Williams",
+       "pos": "WR",
+       "team": "DET",
+       "adp_ffc": 31.6,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 27.12,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Jameson Williams",
+       "pos": "WR",
+       "team": "DET",
+       "adp_ffc": 31.6,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 27.12,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Emeka Egbuka",
+       "pos": "WR",
+       "team": "TB",
+       "adp_ffc": 35.4,
+       "pts": 44.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": -22.88,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Travis Etienne",
+       "pos": "RB",
+       "team": "NO",
+       "adp_ffc": 35.6,
+       "pts": 27.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 73.14,
+       "neighbours": 7,
+       "resid": -46.14,
+       "hit": true
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Davante Adams",
+       "pos": "WR",
+       "team": "LAR",
+       "adp_ffc": 35.8,
+       "pts": 69.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 2.12,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Davante Adams",
+       "pos": "WR",
+       "team": "LAR",
+       "adp_ffc": 35.8,
+       "pts": 69.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 2.12,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Davante Adams",
+       "pos": "WR",
+       "team": "LAR",
+       "adp_ffc": 35.8,
+       "pts": 69.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 66.88,
+       "neighbours": 8,
+       "resid": 2.12,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "D'Andre Swift",
+       "pos": "RB",
+       "team": "CHI",
+       "adp_ffc": 39.2,
+       "pts": 132.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 74.8,
+       "neighbours": 5,
+       "resid": 57.2,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Terry McLaurin",
+       "pos": "WR",
+       "team": "WAS",
+       "adp_ffc": 43.2,
+       "pts": 29.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.8,
+       "neighbours": 10,
+       "resid": -40.8,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Terry McLaurin",
+       "pos": "WR",
+       "team": "WAS",
+       "adp_ffc": 43.2,
+       "pts": 29.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 69.8,
+       "neighbours": 10,
+       "resid": -40.8,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Rome Odunze",
+       "pos": "WR",
+       "team": "CHI",
+       "adp_ffc": 44.9,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 68.11,
+       "neighbours": 9,
+       "resid": -11.11,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Bucky Irving",
+       "pos": "RB",
+       "team": "TB",
+       "adp_ffc": 46.8,
+       "pts": 145.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 67.5,
+       "neighbours": 6,
+       "resid": 77.5,
+       "hit": null
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Christian Watson",
+       "pos": "WR",
+       "team": "GB",
+       "adp_ffc": 47.7,
+       "pts": 127.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 70.25,
+       "neighbours": 8,
+       "resid": 56.75,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Christian Watson",
+       "pos": "WR",
+       "team": "GB",
+       "adp_ffc": 47.7,
+       "pts": 127.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 70.25,
+       "neighbours": 8,
+       "resid": 56.75,
+       "hit": true
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "DJ Moore",
+       "pos": "WR",
+       "team": "BUF",
+       "adp_ffc": 49.2,
+       "pts": 68.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 68.0,
+       "neighbours": 9,
+       "resid": 0.0,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "DJ Moore",
+       "pos": "WR",
+       "team": "BUF",
+       "adp_ffc": 49.2,
+       "pts": 68.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 68.0,
+       "neighbours": 9,
+       "resid": 0.0,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Bhayshul Tuten",
+       "pos": "RB",
+       "team": "JAX",
+       "adp_ffc": 49.5,
+       "pts": 126.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 64.57,
+       "neighbours": 7,
+       "resid": 61.43,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "David Montgomery",
+       "pos": "RB",
+       "team": "HOU",
+       "adp_ffc": 51.4,
+       "pts": 46.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 64.57,
+       "neighbours": 7,
+       "resid": -18.57,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Josh Jacobs",
+       "pos": "RB",
+       "team": "GB",
+       "adp_ffc": 54.1,
+       "pts": 30.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 60.5,
+       "neighbours": 8,
+       "resid": -30.5,
+       "hit": true
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Mike Evans",
+       "pos": "WR",
+       "team": "SF",
+       "adp_ffc": 55.2,
+       "pts": 75.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 67.7,
+       "neighbours": 10,
+       "resid": 7.3,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Alec Pierce",
+       "pos": "WR",
+       "team": "IND",
+       "adp_ffc": 56.6,
+       "pts": 7.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 65.56,
+       "neighbours": 9,
+       "resid": -58.56,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Alec Pierce",
+       "pos": "WR",
+       "team": "IND",
+       "adp_ffc": 56.6,
+       "pts": 7.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 65.56,
+       "neighbours": 9,
+       "resid": -58.56,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "TreVeyon Henderson",
+       "pos": "RB",
+       "team": "NE",
+       "adp_ffc": 58.0,
+       "pts": 24.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 63.67,
+       "neighbours": 6,
+       "resid": -39.67,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Luther Burden",
+       "pos": "WR",
+       "team": "CHI",
+       "adp_ffc": 58.2,
+       "pts": 83.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 62.38,
+       "neighbours": 8,
+       "resid": 20.62,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Luther Burden",
+       "pos": "WR",
+       "team": "CHI",
+       "adp_ffc": 58.2,
+       "pts": 83.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 62.38,
+       "neighbours": 8,
+       "resid": 20.62,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Rhamondre Stevenson",
+       "pos": "RB",
+       "team": "NE",
+       "adp_ffc": 58.6,
+       "pts": 81.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 63.67,
+       "neighbours": 6,
+       "resid": 17.33,
+       "hit": null
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Courtland Sutton",
+       "pos": "WR",
+       "team": "DEN",
+       "adp_ffc": 62.4,
+       "pts": 34.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 57.0,
+       "neighbours": 8,
+       "resid": -23.0,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jaylen Warren",
+       "pos": "RB",
+       "team": "PIT",
+       "adp_ffc": 65.4,
+       "pts": 114.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 51.14,
+       "neighbours": 7,
+       "resid": 62.86,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Marvin Harrison",
+       "pos": "WR",
+       "team": "ARI",
+       "adp_ffc": 66.5,
+       "pts": 25.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 48.25,
+       "neighbours": 8,
+       "resid": -23.25,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Marvin Harrison",
+       "pos": "WR",
+       "team": "ARI",
+       "adp_ffc": 66.5,
+       "pts": 25.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 48.25,
+       "neighbours": 8,
+       "resid": -23.25,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Brian Thomas",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "pts": 31.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 48.43,
+       "neighbours": 7,
+       "resid": -17.43,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Brian Thomas",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "pts": 31.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 48.43,
+       "neighbours": 7,
+       "resid": -17.43,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Brian Thomas",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "pts": 31.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 48.43,
+       "neighbours": 7,
+       "resid": -17.43,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Quentin Johnston",
+       "pos": "WR",
+       "team": "LAC",
+       "adp_ffc": 77.8,
+       "pts": 28.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 57.82,
+       "neighbours": 11,
+       "resid": -29.82,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Quentin Johnston",
+       "pos": "WR",
+       "team": "LAC",
+       "adp_ffc": 77.8,
+       "pts": 28.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 57.82,
+       "neighbours": 11,
+       "resid": -29.82,
+       "hit": true
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Chuba Hubbard",
+       "pos": "RB",
+       "team": "CAR",
+       "adp_ffc": 80.5,
+       "pts": 168.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 44.71,
+       "neighbours": 7,
+       "resid": 123.29,
+       "hit": null
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Chris Godwin",
+       "pos": "WR",
+       "team": "TB",
+       "adp_ffc": 81.3,
+       "pts": 25.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 57.82,
+       "neighbours": 11,
+       "resid": -32.82,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jordan Addison",
+       "pos": "WR",
+       "team": "MIN",
+       "adp_ffc": 82.4,
+       "pts": 34.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 57.82,
+       "neighbours": 11,
+       "resid": -23.82,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Jakobi Meyers",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 90.7,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 50.69,
+       "neighbours": 13,
+       "resid": 6.31,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jakobi Meyers",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 90.7,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 50.69,
+       "neighbours": 13,
+       "resid": 6.31,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Jakobi Meyers",
+       "pos": "WR",
+       "team": "JAX",
+       "adp_ffc": 90.7,
+       "pts": 57.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 50.69,
+       "neighbours": 13,
+       "resid": 6.31,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Xavier Worthy",
+       "pos": "WR",
+       "team": "KC",
+       "adp_ffc": 90.7,
+       "pts": 40.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 50.69,
+       "neighbours": 13,
+       "resid": -10.69,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Xavier Worthy",
+       "pos": "WR",
+       "team": "KC",
+       "adp_ffc": 90.7,
+       "pts": 40.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 50.69,
+       "neighbours": 13,
+       "resid": -10.69,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Kyle Monangai",
+       "pos": "RB",
+       "team": "CHI",
+       "adp_ffc": 96.1,
+       "pts": 53.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 39.17,
+       "neighbours": 6,
+       "resid": 13.83,
+       "hit": true
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Blake Corum",
+       "pos": "RB",
+       "team": "LAR",
+       "adp_ffc": 102.6,
+       "pts": 94.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 40.6,
+       "neighbours": 5,
+       "resid": 53.4,
+       "hit": null
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Wan'Dale Robinson",
+       "pos": "WR",
+       "team": "TEN",
+       "adp_ffc": 105.7,
+       "pts": 38.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 43.67,
+       "neighbours": 15,
+       "resid": -5.67,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Kenny Gainwell",
+       "pos": "RB",
+       "team": "TB",
+       "adp_ffc": 120.3,
+       "pts": 48.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 68.67,
+       "neighbours": 3,
+       "resid": -20.67,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "RJ Harvey",
+       "pos": "RB",
+       "team": "DEN",
+       "adp_ffc": 121.4,
+       "pts": 37.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 70.5,
+       "neighbours": 4,
+       "resid": -33.5,
+       "hit": true
+      },
+      {
+       "finding": 33,
+       "dir": "fade",
+       "name": "Sam LaPorta",
+       "pos": "TE",
+       "team": "DET",
+       "adp_ffc": 122.2,
+       "pts": 61.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.33,
+       "neighbours": 3,
+       "resid": 1.67,
+       "hit": false
+      },
+      {
+       "finding": 33,
+       "dir": "fade",
+       "name": "Kyle Pitts",
+       "pos": "TE",
+       "team": "ATL",
+       "adp_ffc": 122.4,
+       "pts": 46.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.33,
+       "neighbours": 3,
+       "resid": -13.33,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Jerry Jeudy",
+       "pos": "WR",
+       "team": "CLE",
+       "adp_ffc": 124.8,
+       "pts": 24.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 42.92,
+       "neighbours": 12,
+       "resid": -18.92,
+       "hit": false
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Zach Charbonnet",
+       "pos": "RB",
+       "team": "SEA",
+       "adp_ffc": 133.0,
+       "pts": 18.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 64.29,
+       "neighbours": 7,
+       "resid": -46.29,
+       "hit": null
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Rachaad White",
+       "pos": "RB",
+       "team": "WAS",
+       "adp_ffc": 134.1,
+       "pts": 50.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 64.29,
+       "neighbours": 7,
+       "resid": -14.29,
+       "hit": false
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Calvin Ridley",
+       "pos": "WR",
+       "team": "TEN",
+       "adp_ffc": 136.9,
+       "pts": 20.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 36.21,
+       "neighbours": 14,
+       "resid": -16.21,
+       "hit": true
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Woody Marks",
+       "pos": "RB",
+       "team": "HOU",
+       "adp_ffc": 139.1,
+       "pts": 56.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 56.43,
+       "neighbours": 7,
+       "resid": -0.43,
+       "hit": null
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Woody Marks",
+       "pos": "RB",
+       "team": "HOU",
+       "adp_ffc": 139.1,
+       "pts": 56.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 56.43,
+       "neighbours": 7,
+       "resid": -0.43,
+       "hit": false
+      },
+      {
+       "finding": 33,
+       "dir": "fade",
+       "name": "Travis Kelce",
+       "pos": "TE",
+       "team": "KC",
+       "adp_ffc": 139.8,
+       "pts": 85.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 52.0,
+       "neighbours": 6,
+       "resid": 33.0,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Dalton Kincaid",
+       "pos": "TE",
+       "team": "BUF",
+       "adp_ffc": 140.0,
+       "pts": 55.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 52.0,
+       "neighbours": 6,
+       "resid": 3.0,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Dalton Kincaid",
+       "pos": "TE",
+       "team": "BUF",
+       "adp_ffc": 140.0,
+       "pts": 55.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 52.0,
+       "neighbours": 6,
+       "resid": 3.0,
+       "hit": null
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Jauan Jennings",
+       "pos": "WR",
+       "team": "MIN",
+       "adp_ffc": 140.1,
+       "pts": 6.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 34.64,
+       "neighbours": 14,
+       "resid": -28.64,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Jauan Jennings",
+       "pos": "WR",
+       "team": "MIN",
+       "adp_ffc": 140.1,
+       "pts": 6.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 34.64,
+       "neighbours": 14,
+       "resid": -28.64,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Keenan Allen",
+       "pos": "WR",
+       "team": "IND",
+       "adp_ffc": 141.9,
+       "pts": 47.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 29.12,
+       "neighbours": 17,
+       "resid": 17.88,
+       "hit": true
+      },
+      {
+       "finding": 17,
+       "dir": "buy",
+       "name": "Keenan Allen",
+       "pos": "WR",
+       "team": "IND",
+       "adp_ffc": 141.9,
+       "pts": 47.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 29.12,
+       "neighbours": 17,
+       "resid": 17.88,
+       "hit": true
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Isiah Pacheco",
+       "pos": "RB",
+       "team": "DET",
+       "adp_ffc": 142.0,
+       "pts": 0.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 56.43,
+       "neighbours": 7,
+       "resid": -56.43,
+       "hit": null
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Jalen Nailor",
+       "pos": "WR",
+       "team": "LV",
+       "adp_ffc": 143.6,
+       "pts": 14.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 30.94,
+       "neighbours": 16,
+       "resid": -16.94,
+       "hit": true
+      },
+      {
+       "finding": 16,
+       "dir": "fade",
+       "name": "Kayshon Boutte",
+       "pos": "WR",
+       "team": "HOU",
+       "adp_ffc": 148.7,
+       "pts": 50.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 33.28,
+       "neighbours": 18,
+       "resid": 16.72,
+       "hit": false
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Kayshon Boutte",
+       "pos": "WR",
+       "team": "HOU",
+       "adp_ffc": 148.7,
+       "pts": 50.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 33.28,
+       "neighbours": 18,
+       "resid": 16.72,
+       "hit": false
+      },
+      {
+       "finding": 18,
+       "dir": "buy",
+       "name": "Kayshon Boutte",
+       "pos": "WR",
+       "team": "HOU",
+       "adp_ffc": 148.7,
+       "pts": 50.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 33.28,
+       "neighbours": 18,
+       "resid": 16.72,
+       "hit": true
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tyjae Spears",
+       "pos": "RB",
+       "team": "TEN",
+       "adp_ffc": 149.5,
+       "pts": 10.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -49.83,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tyrone Tracy",
+       "pos": "RB",
+       "team": "NYG",
+       "adp_ffc": 149.9,
+       "pts": 23.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -36.83,
+       "hit": null
+      },
+      {
+       "finding": 18,
+       "dir": "watch",
+       "name": "Tyrone Tracy",
+       "pos": "RB",
+       "team": "NYG",
+       "adp_ffc": 149.9,
+       "pts": 23.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -36.83,
+       "hit": null
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Jake Ferguson",
+       "pos": "TE",
+       "team": "DAL",
+       "adp_ffc": 150.2,
+       "pts": 33.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 56.2,
+       "neighbours": 5,
+       "resid": -23.2,
+       "hit": false
+      },
+      {
+       "finding": 33,
+       "dir": "fade",
+       "name": "Jake Ferguson",
+       "pos": "TE",
+       "team": "DAL",
+       "adp_ffc": 150.2,
+       "pts": 33.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 56.2,
+       "neighbours": 5,
+       "resid": -23.2,
+       "hit": true
+      },
+      {
+       "finding": 10,
+       "dir": "fade",
+       "name": "Cooper Kupp",
+       "pos": "WR",
+       "team": "SEA",
+       "adp_ffc": 150.4,
+       "pts": 42.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 30.5,
+       "neighbours": 16,
+       "resid": 11.5,
+       "hit": false
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Cooper Kupp",
+       "pos": "WR",
+       "team": "SEA",
+       "adp_ffc": 150.4,
+       "pts": 42.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 30.5,
+       "neighbours": 16,
+       "resid": 11.5,
+       "hit": true
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Chris Rodriguez",
+       "pos": "RB",
+       "team": "JAX",
+       "adp_ffc": 150.9,
+       "pts": 48.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -11.83,
+       "hit": null
+      },
+      {
+       "finding": 16,
+       "dir": "buy",
+       "name": "Chris Rodriguez",
+       "pos": "RB",
+       "team": "JAX",
+       "adp_ffc": 150.9,
+       "pts": 48.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -11.83,
+       "hit": false
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tank Bigsby",
+       "pos": "RB",
+       "team": "PHI",
+       "adp_ffc": 157.0,
+       "pts": 12.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -47.83,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Tyler Allgeier",
+       "pos": "RB",
+       "team": "ARI",
+       "adp_ffc": 159.7,
+       "pts": 63.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": 3.17,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Brian Robinson",
+       "pos": "RB",
+       "team": "ATL",
+       "adp_ffc": 163.7,
+       "pts": 45.0,
+       "weeks_with_score": 9,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": -14.83,
+       "hit": null
+      },
+      {
+       "finding": 13,
+       "dir": "watch",
+       "name": "Alvin Kamara",
+       "pos": "RB",
+       "team": "NO",
+       "adp_ffc": 166.0,
+       "pts": 62.0,
+       "weeks_with_score": 10,
+       "found_in_espn": true,
+       "baseline": 59.83,
+       "neighbours": 6,
+       "resid": 2.17,
+       "hit": null
+      },
+      {
+       "finding": 17,
+       "dir": "fade",
+       "name": "Ryan Flournoy",
+       "pos": "WR",
+       "team": "DAL",
+       "adp_ffc": 168.4,
+       "pts": 63.0,
+       "weeks_with_score": 11,
+       "found_in_espn": true,
+       "baseline": 28.77,
+       "neighbours": 13,
+       "resid": 34.23,
+       "hit": false
+      }
+     ]
+    }
+   },
+   "marks_total": 180,
+   "marked_players": 132,
+   "off_board_marked": [
+    "AJ Barner",
+    "Aaron Rodgers",
+    "Bryce Young",
+    "Cam Ward",
+    "Carson Beck",
+    "Dalton Schultz",
+    "Deshaun Watson",
+    "Dylan Sampson",
+    "Elic Ayomanor",
+    "Emanuel Wilson",
+    "Fernando Mendoza",
+    "Geno Smith",
+    "J.J. McCarthy",
+    "Jacoby Brissett",
+    "Jarquez Hunter",
+    "Jayden Higgins",
+    "Justin Fields",
+    "Kimani Vidal",
+    "Michael Penix",
+    "Oronde Gadsden",
+    "Ray Davis",
+    "Shedeur Sanders",
+    "Theo Johnson",
+    "Ty Simpson"
+   ],
+   "both_buy_and_fade": [
+    "Alec Pierce",
+    "Chris Olave",
+    "Christian Watson",
+    "Cooper Kupp",
+    "Davante Adams",
+    "George Pickens",
+    "Jake Ferguson",
+    "Jakobi Meyers",
+    "Jalen Hurts",
+    "Kayshon Boutte",
+    "Lamar Jackson",
+    "Luther Burden",
+    "Tee Higgins",
+    "Terry McLaurin"
+   ],
+   "board_rows_priced": 182,
+   "board_not_in_espn": [
+    "Bub Means",
+    "Darius Slayton"
+   ],
+   "both_ways": {
+    "buy": {
+     "included": {
+      "n": 33,
+      "hits": 14,
+      "share": 0.4242,
+      "wilson": [
+       0.2724,
+       0.5919
+      ],
+      "mean": 1.2848,
+      "mean_ci": [
+       -10.4418,
+       13.8258
+      ],
+      "median": -8.0,
+      "median_ci": [
+       -11.67,
+       5.86
+      ]
+     },
+     "excluded": {
+      "n": 20,
+      "hits": 6,
+      "share": 0.3,
+      "wilson": [
+       0.1455,
+       0.519
+      ],
+      "mean": -1.6985,
+      "mean_ci": [
+       -17.3195,
+       15.958
+      ],
+      "median": -11.32,
+      "median_ci": [
+       -23.42,
+       -3.125
+      ]
+     }
+    },
+    "fade": {
+     "included": {
+      "n": 36,
+      "hits": 15,
+      "share": 0.4167,
+      "wilson": [
+       0.2714,
+       0.578
+      ],
+      "mean": 4.6772,
+      "mean_ci": [
+       -8.2847,
+       17.6733
+      ],
+      "median": 9.38,
+      "median_ci": [
+       -11.0,
+       16.75
+      ]
+     },
+     "excluded": {
+      "n": 23,
+      "hits": 11,
+      "share": 0.4783,
+      "wilson": [
+       0.2924,
+       0.6704
+      ],
+      "mean": 1.43,
+      "mean_ci": [
+       -16.7761,
+       20.0591
+      ],
+      "median": 9.33,
+      "median_ci": [
+       -26.0,
+       20.25
+      ]
+     }
+    }
+   },
+   "coverage": [
+    {
+     "finding": 10,
+     "dir": "fade",
+     "pos": "WR",
+     "marks": 11,
+     "scored": 10,
+     "no_ffc_adp": 0,
+     "too_few_neighbours": 1
+    },
+    {
+     "finding": 13,
+     "dir": "watch",
+     "pos": "RB",
+     "marks": 14,
+     "scored": 8,
+     "no_ffc_adp": 3,
+     "too_few_neighbours": 3
+    },
+    {
+     "finding": 14,
+     "dir": "buy",
+     "pos": "QB",
+     "marks": 6,
+     "scored": 0,
+     "no_ffc_adp": 0,
+     "too_few_neighbours": 6
+    },
+    {
+     "finding": 14,
+     "dir": "watch",
+     "pos": "QB",
+     "marks": 22,
+     "scored": 0,
+     "no_ffc_adp": 11,
+     "too_few_neighbours": 11
+    },
+    {
+     "finding": 16,
+     "dir": "buy",
+     "pos": "QB",
+     "marks": 5,
+     "scored": 0,
+     "no_ffc_adp": 1,
+     "too_few_neighbours": 4
+    },
+    {
+     "finding": 16,
+     "dir": "buy",
+     "pos": "RB",
+     "marks": 12,
+     "scored": 6,
+     "no_ffc_adp": 2,
+     "too_few_neighbours": 4
+    },
+    {
+     "finding": 16,
+     "dir": "buy",
+     "pos": "TE",
+     "marks": 4,
+     "scored": 1,
+     "no_ffc_adp": 2,
+     "too_few_neighbours": 1
+    },
+    {
+     "finding": 16,
+     "dir": "buy",
+     "pos": "WR",
+     "marks": 11,
+     "scored": 8,
+     "no_ffc_adp": 0,
+     "too_few_neighbours": 3
+    },
+    {
+     "finding": 16,
+     "dir": "fade",
+     "pos": "QB",
+     "marks": 5,
+     "scored": 0,
+     "no_ffc_adp": 1,
+     "too_few_neighbours": 4
+    },
+    {
+     "finding": 16,
+     "dir": "fade",
+     "pos": "RB",
+     "marks": 11,
+     "scored": 8,
+     "no_ffc_adp": 0,
+     "too_few_neighbours": 3
+    },
+    {
+     "finding": 16,
+     "dir": "fade",
+     "pos": "TE",
+     "marks": 6,
+     "scored": 0,
+     "no_ffc_adp": 1,
+     "too_few_neighbours": 5
+    },
+    {
+     "finding": 16,
+     "dir": "fade",
+     "pos": "WR",
+     "marks": 10,
+     "scored": 7,
+     "no_ffc_adp": 1,
+     "too_few_neighbours": 2
+    },
+    {
+     "finding": 17,
+     "dir": "buy",
+     "pos": "WR",
+     "marks": 12,
+     "scored": 7,
+     "no_ffc_adp": 1,
+     "too_few_neighbours": 4
+    },
+    {
+     "finding": 17,
+     "dir": "fade",
+     "pos": "WR",
+     "marks": 12,
+     "scored": 10,
+     "no_ffc_adp": 1,
+     "too_few_neighbours": 1
+    },
+    {
+     "finding": 18,
+     "dir": "buy",
+     "pos": "QB",
+     "marks": 5,
+     "scored": 0,
+     "no_ffc_adp": 1,
+     "too_few_neighbours": 4
+    },
+    {
+     "finding": 18,
+     "dir": "buy",
+     "pos": "WR",
+     "marks": 13,
+     "scored": 11,
+     "no_ffc_adp": 0,
+     "too_few_neighbours": 2
+    },
+    {
+     "finding": 18,
+     "dir": "watch",
+     "pos": "RB",
+     "marks": 5,
+     "scored": 4,
+     "no_ffc_adp": 0,
+     "too_few_neighbours": 1
+    },
+    {
+     "finding": 18,
+     "dir": "watch",
+     "pos": "TE",
+     "marks": 4,
+     "scored": 0,
+     "no_ffc_adp": 1,
+     "too_few_neighbours": 3
+    },
+    {
+     "finding": 33,
+     "dir": "buy",
+     "pos": "TE",
+     "marks": 4,
+     "scored": 0,
+     "no_ffc_adp": 0,
+     "too_few_neighbours": 4
+    },
+    {
+     "finding": 33,
+     "dir": "fade",
+     "pos": "TE",
+     "marks": 8,
+     "scored": 1,
+     "no_ffc_adp": 0,
+     "too_few_neighbours": 7
+    }
+   ]
+  },
+  "b11_wr_archetypes": {
+   "status": "ok",
+   "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "provisional": true,
+   "missing_weeks": [],
+   "pool_wrs": 136,
+   "results": {
+    "08": {
+     "ADP 36\u2013120": {
+      "flagged": {
+       "label": "flagged",
+       "n": 5,
+       "hits": 1,
+       "busts": 2,
+       "hit": 0.2,
+       "hit_ci": [
+        0.0362,
+        0.6245
+       ],
+       "bust": 0.4,
+       "bust_ci": [
+        0.1176,
+        0.7693
+       ]
+      },
+      "peers": {
+       "label": "peers (neither flag)",
+       "n": 28,
+       "hits": 5,
+       "busts": 13,
+       "hit": 0.1786,
+       "hit_ci": [
+        0.0788,
+        0.3559
+       ],
+       "bust": 0.4643,
+       "bust_ci": [
+        0.2953,
+        0.6419
+       ]
+      }
+     },
+     "whole board": {
+      "flagged": {
+       "label": "flagged",
+       "n": 12,
+       "hits": 6,
+       "busts": 2,
+       "hit": 0.5,
+       "hit_ci": [
+        0.2538,
+        0.7462
+       ],
+       "bust": 0.1667,
+       "bust_ci": [
+        0.047,
+        0.448
+       ]
+      },
+      "peers": {
+       "label": "peers (neither flag)",
+       "n": 65,
+       "hits": 17,
+       "busts": 34,
+       "hit": 0.2615,
+       "hit_ci": [
+        0.1702,
+        0.3795
+       ],
+       "bust": 0.5231,
+       "bust_ci": [
+        0.4038,
+        0.6398
+       ]
+      }
+     },
+     "players": [
+      {
+       "name": "Ja'Marr Chase",
+       "team": "CIN",
+       "adp_ffc": 4.6,
+       "team_win_2025": 0.3529,
+       "finish_2024": 1,
+       "finish_2025": 5,
+       "finish_2026": 3,
+       "pts_2026": 129.0
+      },
+      {
+       "name": "CeeDee Lamb",
+       "team": "DAL",
+       "adp_ffc": 13.2,
+       "team_win_2025": 0.4118,
+       "finish_2024": 10,
+       "finish_2025": 20,
+       "finish_2026": 2,
+       "pts_2026": 160.0
+      },
+      {
+       "name": "Rashee Rice",
+       "team": "KC",
+       "adp_ffc": 21.9,
+       "team_win_2025": 0.3529,
+       "finish_2024": 94,
+       "finish_2025": 36,
+       "finish_2026": 41,
+       "pts_2026": 51.0
+      },
+      {
+       "name": "Chris Olave",
+       "team": "NO",
+       "adp_ffc": 25.5,
+       "team_win_2025": 0.3529,
+       "finish_2024": 92,
+       "finish_2025": 6,
+       "finish_2026": 11,
+       "pts_2026": 94.0
+      },
+      {
+       "name": "Malik Nabers",
+       "team": "NYG",
+       "adp_ffc": 31.4,
+       "team_win_2025": 0.2353,
+       "finish_2024": 8,
+       "finish_2025": 86,
+       "finish_2026": 15,
+       "pts_2026": 87.0
+      },
+      {
+       "name": "Garrett Wilson",
+       "team": "NYJ",
+       "adp_ffc": 41.8,
+       "team_win_2025": 0.1765,
+       "finish_2024": 13,
+       "finish_2025": 56,
+       "finish_2026": 20,
+       "pts_2026": 77.0
+      },
+      {
+       "name": "Terry McLaurin",
+       "team": "WAS",
+       "adp_ffc": 43.2,
+       "team_win_2025": 0.2941,
+       "finish_2024": 5,
+       "finish_2025": 50,
+       "finish_2026": 82,
+       "pts_2026": 29.0
+      },
+      {
+       "name": "Marvin Harrison",
+       "team": "ARI",
+       "adp_ffc": 66.5,
+       "team_win_2025": 0.1765,
+       "finish_2024": 22,
+       "finish_2025": 47,
+       "finish_2026": 89,
+       "pts_2026": 25.0
+      },
+      {
+       "name": "Carnell Tate",
+       "team": "TEN",
+       "adp_ffc": 72.8,
+       "team_win_2025": 0.1765,
+       "finish_2024": null,
+       "finish_2025": null,
+       "finish_2026": 43,
+       "pts_2026": 50.0
+      },
+      {
+       "name": "KC Concepcion",
+       "team": "CLE",
+       "adp_ffc": 112.4,
+       "team_win_2025": 0.2941,
+       "finish_2024": null,
+       "finish_2025": null,
+       "finish_2026": 39,
+       "pts_2026": 53.0
+      },
+      {
+       "name": "Tre Tucker",
+       "team": "LV",
+       "adp_ffc": 125.5,
+       "team_win_2025": 0.1765,
+       "finish_2024": 63,
+       "finish_2025": 37,
+       "finish_2026": 19,
+       "pts_2026": 78.0
+      },
+      {
+       "name": "Malik Washington",
+       "team": "MIA",
+       "adp_ffc": 147.2,
+       "team_win_2025": 0.4118,
+       "finish_2024": 122,
+       "finish_2025": 59,
+       "finish_2026": 42,
+       "pts_2026": 51.0
+      }
+     ]
+    },
+    "09": {
+     "ADP 36\u2013120": {
+      "flagged": {
+       "label": "flagged",
+       "n": 5,
+       "hits": 2,
+       "busts": 3,
+       "hit": 0.4,
+       "hit_ci": [
+        0.1176,
+        0.7693
+       ],
+       "bust": 0.6,
+       "bust_ci": [
+        0.2307,
+        0.8824
+       ]
+      },
+      "peers": {
+       "label": "peers (neither flag)",
+       "n": 28,
+       "hits": 5,
+       "busts": 13,
+       "hit": 0.1786,
+       "hit_ci": [
+        0.0788,
+        0.3559
+       ],
+       "bust": 0.4643,
+       "bust_ci": [
+        0.2953,
+        0.6419
+       ]
+      }
+     },
+     "whole board": {
+      "flagged": {
+       "label": "flagged",
+       "n": 7,
+       "hits": 3,
+       "busts": 4,
+       "hit": 0.4286,
+       "hit_ci": [
+        0.1582,
+        0.7495
+       ],
+       "bust": 0.5714,
+       "bust_ci": [
+        0.2505,
+        0.8418
+       ]
+      },
+      "peers": {
+       "label": "peers (neither flag)",
+       "n": 65,
+       "hits": 17,
+       "busts": 34,
+       "hit": 0.2615,
+       "hit_ci": [
+        0.1702,
+        0.3795
+       ],
+       "bust": 0.5231,
+       "bust_ci": [
+        0.4038,
+        0.6398
+       ]
+      }
+     },
+     "players": [
+      {
+       "name": "Malik Nabers",
+       "team": "NYG",
+       "adp_ffc": 31.4,
+       "team_win_2025": 0.2353,
+       "finish_2024": 8,
+       "finish_2025": 86,
+       "finish_2026": 15,
+       "pts_2026": 87.0
+      },
+      {
+       "name": "Garrett Wilson",
+       "team": "NYJ",
+       "adp_ffc": 41.8,
+       "team_win_2025": 0.1765,
+       "finish_2024": 13,
+       "finish_2025": 56,
+       "finish_2026": 20,
+       "pts_2026": 77.0
+      },
+      {
+       "name": "Terry McLaurin",
+       "team": "WAS",
+       "adp_ffc": 43.2,
+       "team_win_2025": 0.2941,
+       "finish_2024": 5,
+       "finish_2025": 50,
+       "finish_2026": 82,
+       "pts_2026": 29.0
+      },
+      {
+       "name": "Mike Evans",
+       "team": "SF",
+       "adp_ffc": 55.2,
+       "team_win_2025": 0.7059,
+       "finish_2024": 7,
+       "finish_2025": 69,
+       "finish_2026": 22,
+       "pts_2026": 75.0
+      },
+      {
+       "name": "Brian Thomas",
+       "team": "JAX",
+       "adp_ffc": 69.9,
+       "team_win_2025": 0.7647,
+       "finish_2024": 4,
+       "finish_2025": 46,
+       "finish_2026": 79,
+       "pts_2026": 31.0
+      },
+      {
+       "name": "Jordan Addison",
+       "team": "MIN",
+       "adp_ffc": 82.4,
+       "team_win_2025": 0.5294,
+       "finish_2024": 19,
+       "finish_2025": 42,
+       "finish_2026": 70,
+       "pts_2026": 34.0
+      },
+      {
+       "name": "Jerry Jeudy",
+       "team": "CLE",
+       "adp_ffc": 124.8,
+       "team_win_2025": 0.2941,
+       "finish_2024": 16,
+       "finish_2025": 57,
+       "finish_2026": 94,
+       "pts_2026": 24.0
+      }
+     ]
+    }
+   },
+   "unmatched": [
+    "Darius Slayton",
+    "Bub Means"
+   ]
+  },
+  "finding15_momentum": {
+   "status": "ok",
+   "anchor": 8,
+   "through_week": 11,
+   "missing_weeks": [],
+   "results": {
+    "primary": {
+     "pooled (z within pos)": {
+      "n": 125,
+      "players": 125,
+      "r_std": 0.4898,
+      "r_last3": 0.2636,
+      "partial_last3": -0.0755,
+      "partial_ci": [
+       -0.2125,
+       0.063
+      ],
+      "partial_std_given_last3": 0.4333
+     },
+     "QB": {
+      "n": 21,
+      "players": 21,
+      "r_std": 0.2264,
+      "r_last3": 0.1665,
+      "partial_last3": 0.0187,
+      "partial_ci": [
+       -0.5173,
+       0.461
+      ],
+      "partial_std_given_last3": 0.1566
+     },
+     "RB": {
+      "n": 38,
+      "players": 38,
+      "r_std": 0.5247,
+      "r_last3": 0.3749,
+      "partial_last3": 0.047,
+      "partial_ci": [
+       -0.1857,
+       0.2953
+      ],
+      "partial_std_given_last3": 0.3984
+     },
+     "WR": {
+      "n": 43,
+      "players": 43,
+      "r_std": 0.5831,
+      "r_last3": 0.2795,
+      "partial_last3": -0.1582,
+      "partial_ci": [
+       -0.4055,
+       0.0802
+      ],
+      "partial_std_given_last3": 0.5495
+     },
+     "TE": {
+      "n": 23,
+      "players": 23,
+      "r_std": 0.4924,
+      "r_last3": 0.1344,
+      "partial_last3": -0.2058,
+      "partial_ci": [
+       -0.5704,
+       0.1448
+      ],
+      "partial_std_given_last3": 0.5111
+     }
+    },
+    "all_anchors": {
+     "pooled (z within pos)": {
+      "n": 379,
+      "players": 149,
+      "r_std": 0.4788,
+      "r_last3": 0.3091,
+      "partial_last3": -0.0337,
+      "partial_ci": [
+       -0.1394,
+       0.0714
+      ],
+      "partial_std_given_last3": 0.3858
+     },
+     "QB": {
+      "n": 66,
+      "players": 24,
+      "r_std": 0.2513,
+      "r_last3": 0.1349,
+      "partial_last3": -0.0385,
+      "partial_ci": [
+       -0.4089,
+       0.2576
+      ],
+      "partial_std_given_last3": 0.2173
+     },
+     "RB": {
+      "n": 112,
+      "players": 45,
+      "r_std": 0.5226,
+      "r_last3": 0.4802,
+      "partial_last3": 0.1274,
+      "partial_ci": [
+       -0.0732,
+       0.2966
+      ],
+      "partial_std_given_last3": 0.2657
+     },
+     "WR": {
+      "n": 131,
+      "players": 53,
+      "r_std": 0.5496,
+      "r_last3": 0.3566,
+      "partial_last3": -0.011,
+      "partial_ci": [
+       -0.1831,
+       0.1587
+      ],
+      "partial_std_given_last3": 0.4478
+     },
+     "TE": {
+      "n": 70,
+      "players": 27,
+      "r_std": 0.4892,
+      "r_last3": 0.1082,
+      "partial_last3": -0.2844,
+      "partial_ci": [
+       -0.4877,
+       -0.0738
+      ],
+      "partial_std_given_last3": 0.5409
+     }
+    }
+   },
+   "play_evidence_weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "zero_weeks": {
+    "zero_player_weeks": 1164,
+    "in_covered_weeks": 1164,
+    "played": 476,
+    "did_not_play": 688,
+    "uncovered": 0
+   },
+   "sensitivity_espn_only": {
+    "n": 157,
+    "players": 157,
+    "r_std": 0.563,
+    "r_last3": 0.3508,
+    "partial_last3": -0.0149,
+    "partial_ci": [
+     -0.1555,
+     0.1243
+    ],
+    "partial_std_given_last3": 0.4704
+   },
+   "season_level": {
+    "status": "not yet possible",
+    "needs": [
+     "2026 weeks 14-17 ESPN points (week 17 final)",
+     "2027 season ESPN points"
+    ],
+    "design": "partial r(last-4 PPG 2026, PPG 2027 | full-season PPG 2026), rosterable players, >=8 games 2026, >=6 games 2027, as finding 15"
+   }
+  },
+  "finding21_injuries": {
+   "status": "ok",
+   "report_source": "data/weekly/injuries_2026.csv",
+   "weeks_graded": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "weeks_ungraded": [],
+   "play": {
+    "Questionable": {
+     "n": 107,
+     "played": 75,
+     "rate": 0.7009,
+     "wilson": [
+      0.6085,
+      0.7795
+     ]
+    },
+    "Doubtful": {
+     "n": 5,
+     "played": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.4345
+     ]
+    },
+    "Out": {
+     "n": 110,
+     "played": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.0337
+     ]
+    },
+    "Questionable|QB": {
+     "n": 9,
+     "played": 4,
+     "rate": 0.4444,
+     "wilson": [
+      0.1888,
+      0.7333
+     ]
+    },
+    "Questionable|RB": {
+     "n": 30,
+     "played": 19,
+     "rate": 0.6333,
+     "wilson": [
+      0.4551,
+      0.7813
+     ]
+    },
+    "Questionable|WR": {
+     "n": 60,
+     "played": 46,
+     "rate": 0.7667,
+     "wilson": [
+      0.6456,
+      0.8556
+     ]
+    },
+    "Questionable|TE": {
+     "n": 8,
+     "played": 6,
+     "rate": 0.75,
+     "wilson": [
+      0.4093,
+      0.9285
+     ]
+    }
+   },
+   "snaps_crosscheck": {
+    "Questionable": {
+     "n": 107,
+     "played": 76,
+     "rate": 0.7103,
+     "wilson": [
+      0.6182,
+      0.7878
+     ]
+    },
+    "Doubtful": {
+     "n": 5,
+     "played": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.4345
+     ]
+    },
+    "Out": {
+     "n": 110,
+     "played": 0,
+     "rate": 0.0,
+     "wilson": [
+      0.0,
+      0.0337
+     ]
+    }
+   },
+   "espn_non_null": {
+    "Questionable": {
+     "n": 105,
+     "non_null": 105
+    },
+    "Doubtful": {
+     "n": 5,
+     "non_null": 5
+    },
+    "Out": {
+     "n": 108,
+     "non_null": 107
+    }
+   },
+   "strength": {
+    "healthy_control": {
+     "n": 1261,
+     "median": 0.9091
+    },
+    "ALL": {
+     "n": 52,
+     "median": 0.8613,
+     "mean": 0.9719,
+     "mean_ci": [
+      0.792,
+      1.1555
+     ],
+     "median_ci": [
+      0.6667,
+      1.1782
+     ],
+     "pooled": 0.942
+    },
+    "QB": {
+     "n": 4,
+     "median": 0.841,
+     "mean": 1.1304,
+     "mean_ci": [
+      0.6698,
+      1.875
+     ],
+     "median_ci": [
+      0.5895,
+      2.25
+     ],
+     "pooled": 0.9384
+    },
+    "RB": {
+     "n": 13,
+     "median": 0.6481,
+     "mean": 0.9558,
+     "mean_ci": [
+      0.5591,
+      1.3431
+     ],
+     "median_ci": [
+      0.4286,
+      1.7143
+     ],
+     "pooled": 0.9082
+    },
+    "WR": {
+     "n": 31,
+     "median": 0.8654,
+     "mean": 0.9214,
+     "mean_ci": [
+      0.7192,
+      1.1223
+     ],
+     "median_ci": [
+      0.6897,
+      1.17
+     ],
+     "pooled": 0.9256
+    },
+    "TE": {
+     "n": 4,
+     "median": 1.0771,
+     "mean": 1.2578,
+     "mean_ci": [
+      0.4059,
+      2.2154
+     ],
+     "median_ci": [
+      0.1452,
+      2.7317
+     ],
+     "pooled": 1.2227
+    }
+   }
+  },
+  "finding27_dst": {
+   "status": "ok",
+   "main": {
+    "per_week": [
+     {
+      "week": 1,
+      "n": 32,
+      "rho": 0.3437,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 2,
+      "n": 32,
+      "rho": 0.2869,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 3,
+      "n": 32,
+      "rho": 0.0886,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 4,
+      "n": 32,
+      "rho": 0.5974,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 5,
+      "n": 30,
+      "rho": 0.4154,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 6,
+      "n": 28,
+      "rho": 0.1579,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 7,
+      "n": 28,
+      "rho": 0.1777,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 8,
+      "n": 28,
+      "rho": 0.3296,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 9,
+      "n": 30,
+      "rho": 0.5135,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 10,
+      "n": 28,
+      "rho": 0.5977,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 11,
+      "n": 26,
+      "rho": 0.5883,
+      "provider": [
+       "nflverse"
+      ]
+     }
+    ],
+    "skipped": [],
+    "weeks": 11,
+    "team_weeks": 326,
+    "mean_rho": 0.3724,
+    "mean_ci": [
+     0.2642,
+     0.4754
+    ]
+   },
+   "reviewer_dst_files_only": {
+    "per_week": [
+     {
+      "week": 1,
+      "n": 32,
+      "rho": 0.3437,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 2,
+      "n": 32,
+      "rho": 0.2869,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 3,
+      "n": 32,
+      "rho": 0.0886,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 4,
+      "n": 32,
+      "rho": 0.5974,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 5,
+      "n": 30,
+      "rho": 0.4154,
+      "provider": [
+       "nflverse"
+      ]
+     }
+    ],
+    "skipped": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "weeks": 5,
+    "team_weeks": 158,
+    "mean_rho": 0.3464,
+    "mean_ci": [
+     0.1906,
+     0.4957
+    ]
+   },
+   "with_pregame": {
+    "per_week": [
+     {
+      "week": 1,
+      "n": 32,
+      "rho": 0.3437,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 2,
+      "n": 32,
+      "rho": 0.2869,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 3,
+      "n": 32,
+      "rho": 0.0886,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 4,
+      "n": 32,
+      "rho": 0.5974,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 5,
+      "n": 30,
+      "rho": 0.4154,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 6,
+      "n": 28,
+      "rho": 0.1579,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 7,
+      "n": 28,
+      "rho": 0.1777,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 8,
+      "n": 28,
+      "rho": 0.3296,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 9,
+      "n": 30,
+      "rho": 0.5135,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 10,
+      "n": 28,
+      "rho": 0.5977,
+      "provider": [
+       "nflverse"
+      ]
+     },
+     {
+      "week": 11,
+      "n": 26,
+      "rho": 0.5883,
+      "provider": [
+       "nflverse"
+      ]
+     }
+    ],
+    "skipped": [],
+    "weeks": 11,
+    "team_weeks": 326,
+    "mean_rho": 0.3724,
+    "mean_ci": [
+     0.2642,
+     0.4754
+    ]
+   },
+   "pregame_weeks": [],
+   "weeks_without_lines": []
+  },
+  "lineups_ecr_rule": {
+   "status": "ok",
+   "weeks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "weeks_graded": [
+    2,
+    3,
+    4,
+    6,
+    8
+   ],
+   "weeks_without_snapshot": [
+    1,
+    5,
+    7,
+    9,
+    10,
+    11
+   ],
+   "rule_minus_actual_total": 21.0,
+   "start_sit_differences": 5,
+   "weeks_with_a_difference": 4,
+   "starters_no_score": 2,
+   "starters_no_score_on_bye": 2
+  }
+ }
+}

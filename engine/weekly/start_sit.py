@@ -1,45 +1,64 @@
 """Start/sit evidence for 2-4 players competing for one lineup spot.
 
 Pure functions, no network. The MCP tool `start_sit` (mcp_server.py)
-gathers the live inputs -- ESPN league identities and projections, the
-official club reports through injury_check, this week's lines -- and
-hands them here. Everything below is arithmetic and fixed wording, so
-the same inputs always give the same report.
+gathers the live inputs -- ESPN league identities, the official club
+reports through injury_check, this week's Vegas lines, FantasyPros
+expert consensus -- and hands them here. Everything below is arithmetic
+and fixed wording, so the same inputs always give the same report.
 
 The players compared, their teammates and every number in the report
 come from data files or live reads. Nothing is named from memory: the
 teammates are the team's top usage players in the saved play-by-play
 usage, and a teammate ESPN now lists on another team is dropped.
 
-Projection used for the comparison (shown term by term in the output):
+No projection of any kind is computed or shown: not ESPN's, not a
+blend, not usage expected points scaled into a forecast. The report
+gives the Vegas line, the FantasyPros consensus rank and tier, and what
+each player's past usage was worth game by game (the opportunity score:
+his carries and targets priced by field position and depth, a
+description of last week, not a prediction of this one).
 
-  usage_ep_adj = usage EP (EWMA) * clip(sqrt(team implied / 22.5), 0.8, 1.2)
-  blend        = mean of {ESPN projection, usage_ep_adj} (whichever exist)
-  adjusted     = blend * official designation multiplier
-                 (Out 0, Doubtful 0.15, Questionable 0.8; none yet 1.0)
-
-It is the advisor.project recipe with one change: the injury multiplier
-comes from the official club designation, never from ESPN's lagging tag.
-
-Default pick rule: the highest adjusted projection among players whose
+Order rule: FantasyPros expert consensus rank (positional when every
+player shares a position, the FLX ranking otherwise) among players whose
 official designation is not Out or Doubtful and whose game has not
-started. A gap under TOSS_UP points is reported as a toss-up. The rule
-does not read news, Reddit or teammate injuries; those are listed as
-facts the projection does not include.
+started. Two players in the same tier are a toss-up: the experts do not
+separate them. Unranked players (outside the consensus list) come last.
+No answer (pick None, said plainly) when this week's ranking file is
+missing, has no rows for the board, or is stale, or when no eligible
+player is ranked: never an alphabetical order or another week's ranking.
+News, Reddit and teammate injuries are listed for reading, never scored.
 """
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-import advisor
-
 EASTERN = ZoneInfo("America/New_York")
-DESIGNATION_MULT = {"out": 0.0, "doubtful": 0.15, "questionable": 0.8}
-TOSS_UP = 1.0           # projected-point gap below which the order is a toss-up
 ROLE_SHARE = 0.15       # a teammate with this target or carry share has a real role
 PARTIAL_SNAPS = 0.5     # a game under this snap share is flagged as partial
 INACTIVES_LEAD = timedelta(minutes=90)
+RANKING_MAX_AGE = timedelta(days=7)    # same limit as mcp_server.ECR_MAX_AGE_DAYS
+
+
+def ranking_problem(ranking: dict | None, now: datetime) -> str | None:
+    """Why the expert ranking cannot order this answer, or None. Missing,
+    unchecked, unreadable `generated_at` and older than RANKING_MAX_AGE all
+    count as stale: no answer is better than an order from an unknown-age file."""
+    if not ranking:
+        return "the expert ranking file's state was not checked"
+    if not ranking.get("ok"):
+        return ranking.get("problem") or "the expert ranking is unavailable"
+    raw = ranking.get("generated_at")
+    try:
+        gen = datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        if gen.tzinfo is None:
+            gen = gen.replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return (f"the expert ranking file's generated_at is unreadable ({raw!r}); "
+                "an unknown age counts as stale")
+    if now - gen > RANKING_MAX_AGE:
+        return f"STALE expert ranking: generated {raw}, more than {RANKING_MAX_AGE.days} days ago"
+    return None
 
 
 def _f(v) -> float:
@@ -108,30 +127,29 @@ def top_teammates(tu: dict, exclude: set[str], n: int) -> list[str]:
     return qbs[:1] + skill
 
 
-def projection(espn: float | None, ewma: float | None, imp_own: float | None,
-               designation: str | None) -> dict:
-    """Every term of the comparison number, rounded for display."""
-    factor = advisor.matchup_factor(imp_own)
-    ep_adj = ewma * factor if ewma is not None else None
-    have = [v for v in (espn, ep_adj) if v is not None]
-    blend = sum(have) / len(have) if have else None
-    d = (designation or "").strip().lower()
-    mult = DESIGNATION_MULT.get(d, 1.0)
-    adjusted = blend * mult if blend is not None else None
+def opportunity_by_week(rows: list[dict], pid: str | None, weeks: list[int], fmt: str) -> dict:
+    """Opportunity score (expected points from that game's usage) and actual
+    points per team week, aligned with `weeks`; None = no usage row."""
+    by = {int(r["week"]): r for r in rows if pid and r.get("player_id") == pid}
 
-    def r(v):
-        return round(v, 2) if v is not None else None
-    return {"espn": r(espn), "usage_ep": r(ewma), "matchup_factor": round(factor, 3),
-            "usage_ep_adj": r(ep_adj), "blend": r(blend),
-            "designation": d or "none yet", "designation_mult": mult, "adjusted": r(adjusted)}
+    def col(key):
+        return [round(_f(by[w].get(f"{key}_{fmt}")), 1) if w in by else None for w in weeks]
+    return {"weeks": weeks, "opportunity": col("ep"), "points": col("pts")}
 
 
-def projection_text(p: dict) -> str:
-    def v(x):
-        return f"{x:.1f}" if x is not None else "n/a"
-    return (f"ESPN {v(p['espn'])} | usage EP {v(p['usage_ep'])} x matchup {p['matchup_factor']:.2f} "
-            f"= {v(p['usage_ep_adj'])} | blend {v(p['blend'])} | designation {p['designation']} "
-            f"x{p['designation_mult']:g} -> {v(p['adjusted'])}")
+def ecr_text(e: dict | None, board: str) -> str:
+    """'WR5, tier 1 (experts ranged 3-7, sd 1.4)' or the reason it is missing."""
+    if not e or e.get("rank") is None:
+        return f"not in FantasyPros' {board} consensus this week (unranked: outside their list)"
+    out = f"{board}{e['rank']:.0f}"
+    if e.get("tier") is not None:
+        out += f", tier {e['tier']:.0f}"
+    spread = []
+    if e.get("min") is not None and e.get("max") is not None:
+        spread.append(f"experts ranged {e['min']:.0f}-{e['max']:.0f}")
+    if e.get("sd") is not None:
+        spread.append(f"sd {e['sd']:.1f}")
+    return out + (f" ({', '.join(spread)})" if spread else "")
 
 
 def results(games: list[dict], team: str, before_week: int, last: int) -> list[str]:
@@ -180,11 +198,12 @@ def et(dt: datetime | None) -> str:
     return dt.astimezone(EASTERN).strftime("%a %m/%d %H:%M ET") if dt else "unknown"
 
 
-def not_in_projection(player: dict, teammates: list[dict], line: dict | None) -> list[str]:
-    """Facts the comparison number does not account for, in a fixed order."""
+def to_check(player: dict, teammates: list[dict], line: dict | None) -> list[str]:
+    """Facts the expert order does not settle, in a fixed order."""
     out = []
     st = player.get("status")
-    if st in ("pending", "listed_without_designation"):
+    if st in ("pending", "listed_without_designation") or (
+            st == "not_listed" and player.get("designations_published") is False):
         out.append(f"{player['name']}: official designation not out yet ({player.get('final_report') or 'final report date unknown'}).")
     if st in ("unavailable", "unresolved", "identity_unverified", "schedule_unavailable"):
         out.append(f"{player['name']}: official status could not be established ({st}).")
@@ -193,7 +212,7 @@ def not_in_projection(player: dict, teammates: list[dict], line: dict | None) ->
         out.append(f"{player['name']}: no usage in week(s) {', '.join(map(str, u['no_usage_weeks']))} of the sample.")
     if u.get("partial_weeks"):
         out.append(f"{player['name']}: partial game(s) under {int(PARTIAL_SNAPS * 100)}% snaps in week(s) "
-                   f"{', '.join(map(str, u['partial_weeks']))}; usage EP includes them.")
+                   f"{', '.join(map(str, u['partial_weeks']))}; their opportunity scores are low for that reason.")
     for t in teammates:
         why = teammate_flag(t)
         if why:
@@ -222,9 +241,20 @@ def teammate_flag(t: dict) -> str | None:
     return None
 
 
-def decide(players: list[dict], now: datetime) -> dict:
-    """Apply the default pick rule. players carry name, status, kickoff_utc
-    (datetime or None) and projection['adjusted']."""
+def decide(players: list[dict], now: datetime, ranking: dict | None = None, floor: dict | None = None) -> dict:
+    """Apply the order rule. players carry name, pos, status, kickoff_utc
+    (datetime or None), locked, ecr (positional {rank, tier} or None) and
+    ecr_flx (FLX board entry or None).
+
+    Players at different positions are compared by expert_order.cross_order,
+    the same function lineup_recommendation uses: FLX rank where on the board,
+    an elite player the truncated FLX board omits ranks above its top, and a
+    comparison the data cannot make is NO ANSWER (undecided), never "unranked".
+    floor: expert_order.flx_floor of the week's ranking file.
+
+    ranking: the ranking file's state ({ok, problem}, mcp_server._ecr_state).
+    A missing or stale ranking file, or no eligible player in the consensus,
+    is a refusal: pick None and the reason in plain words. Never an order by name."""
     excluded, eligible = [], []
     for p in players:
         ko = p.get("kickoff_utc")
@@ -232,24 +262,72 @@ def decide(players: list[dict], now: datetime) -> dict:
             excluded.append(f"{p['name']} (officially {p['status']})")
         elif p.get("locked") or (ko and ko <= now):
             excluded.append(f"{p['name']} (game started; lineup locked)")
-        elif (p.get("projection") or {}).get("adjusted") is None:
-            excluded.append(f"{p['name']} (no projection)")
         else:
             eligible.append(p)
-    eligible.sort(key=lambda p: (-p["projection"]["adjusted"], p["name"]))
+
+    def rank(p):
+        return (p.get("ecr") or {}).get("rank")
+    eligible.sort(key=lambda p: (rank(p) is None, rank(p) or 0, p["name"]))
     if not eligible:
-        return {"pick": None, "gap": None, "toss_up": False, "excluded": excluded,
+        return {"pick": None, "toss_up": False, "excluded": excluded,
                 "text": "No eligible player: " + "; ".join(excluded)}
-    pick = eligible[0]
-    gap = round(pick["projection"]["adjusted"] - eligible[1]["projection"]["adjusted"], 2) if len(eligible) > 1 else None
-    toss = gap is not None and gap < TOSS_UP
-    order = " > ".join(f"{p['name']} {p['projection']['adjusted']:.1f}" for p in eligible)
-    text = (f"{pick['name']}" + (f" (toss-up: gap {gap:.1f} < {TOSS_UP:g})" if toss else
-                                 f" (gap {gap:.1f})" if gap is not None else "")
-            + f". Order: {order}.")
-    if excluded:
-        text += " Excluded: " + "; ".join(excluded) + "."
-    return {"pick": pick["name"], "gap": gap, "toss_up": toss, "excluded": excluded, "text": text}
+    problem = ranking_problem(ranking, now)
+    if problem:
+        ranking = {"ok": False, "problem": problem}
+    if not ranking["ok"]:
+        names = ", ".join(p["name"] for p in eligible)
+        text = (f"NO ANSWER: {ranking.get('problem') or 'the expert ranking is unavailable'}. The order rule needs "
+                f"this week's expert consensus, so no pick is made between {names} (not alphabetical, not by "
+                "another week's ranking).")
+        if excluded:
+            text += " Excluded: " + "; ".join(excluded) + "."
+        return {"pick": None, "toss_up": False, "excluded": excluded, "refused": True, "text": text}
+    # One comparison for every pair, the same one lineup_recommendation uses
+    # (expert_order.compare): positional rank within a position, the FLX board
+    # across positions, a player past the positional limit at his FLX rank.
+    import expert_order
+    cross = len({p.get("pos") for p in eligible}) > 1 and all(p.get("pos") for p in eligible)
+    boards = {"flx": floor} if floor else None
+    chosen, kind, _note = expert_order.choose(eligible, None, boards)
+    ordered = expert_order.order(eligible, boards)
+    tail = (" Excluded: " + "; ".join(excluded) + ".") if excluded else ""
+    if kind == "undecided":
+        names = ", ".join(p["name"] for p in ordered)
+        if all(rank(p) is None and (p.get("ecr_flx") or {}).get("rank") is None for p in eligible):
+            text = (f"NO ANSWER: none of {names} is in this week's expert consensus, so nothing orders "
+                    "them (no alphabetical pick).")
+        else:
+            facts = "; ".join(f"{p['name']} ({expert_order.ecr_text(p)})" for p in ordered) if cross else names
+            text = f"NO ANSWER: this week's ranks cannot order them. Each player's facts: {facts}."
+        return {"pick": None, "toss_up": False, "excluded": excluded, "refused": True, "text": text + tail}
+    pick = chosen
+    rest = [p for p in ordered if p is not pick]
+    toss = kind == "toss_up"
+    if cross:
+        why = f" (toss-up: the experts do not separate him from {rest[0]['name']})" if toss and rest else ""
+
+        def label(p):
+            e, f = p.get("ecr") or {}, p.get("ecr_flx") or {}
+            out = f"{p['pos']}{e['rank']:.0f}" + (f" T{e['tier']:.0f}" if e.get("tier") is not None else "") \
+                if e.get("rank") is not None else f"{p['pos']} unranked"
+            return out + (f", FLX{f['rank']:.0f}" if f.get("rank") is not None else ", off the FLX board")
+        text = f"{pick['name']}{why}. Expert order: " + " > ".join(f"{p['name']} {label(p)}" for p in [pick] + rest) + "."
+        return {"pick": pick["name"], "toss_up": toss, "excluded": excluded, "refused": False, "text": text + tail}
+    if rank(pick) is None and not rest:
+        why = " (the only eligible player; he is not in the expert consensus)"
+    elif toss and rest:
+        why = f" (toss-up: same expert tier as {rest[0]['name']})"
+    else:
+        why = ""
+
+    def show(p):
+        if rank(p) is not None:
+            return f"#{rank(p):.0f}" + (f" T{p['ecr']['tier']:.0f}" if p["ecr"].get("tier") is not None else "")
+        f = (p.get("ecr_flx") or {}).get("rank")
+        return f"FLX{f:.0f} (past the positional list)" if f is not None else "unranked"
+    order = " > ".join(f"{p['name']} {show(p)}" for p in [pick] + rest)
+    return {"pick": pick["name"], "toss_up": toss, "excluded": excluded, "refused": False,
+            "text": f"{pick['name']}{why}. Expert order: {order}." + tail}
 
 
 def swap_window(players: list[dict], pick: str | None) -> str | None:

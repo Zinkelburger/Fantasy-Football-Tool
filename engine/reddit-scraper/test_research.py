@@ -36,7 +36,7 @@ class ResearchTests(unittest.TestCase):
         return N.discover(self.cache, self.factory, ['nfl', 'fantasyfootball'], 'Breece Hall', **kwargs)
 
     def test_retained_thread_reads_offline_without_becoming_current(self):
-        key = ['detail-v1', 'abc', False]
+        key = [N.DETAIL_KEY, 'abc', False]
         self.cache.get_or_fetch(key, 'detail', N.DETAIL_TTL,
                                 lambda: {'thread': {'id': 'abc'}, 'comments': []})
         self.now += N.DETAIL_TTL + 1
@@ -50,7 +50,7 @@ class ResearchTests(unittest.TestCase):
 
     def test_refresh_obeys_budget_and_negative_cache(self):
         fetch = Mock(return_value={'thread': {'id': 'abc'}, 'comments': []})
-        key = ['detail-v1', 'abc', False]
+        key = [N.DETAIL_KEY, 'abc', False]
         self.cache.get_or_fetch(key, 'detail', 300, fetch)
         self.cache.get_or_fetch(key, 'detail', 300, fetch, refresh=True)
         self.assertEqual(fetch.call_count, 2)
@@ -66,14 +66,14 @@ class ResearchTests(unittest.TestCase):
         fail.assert_called_once()
 
     def test_retention_limit_removes_old_snapshots(self):
-        key = ['detail-v1', 'abc', False]
+        key = [N.DETAIL_KEY, 'abc', False]
         self.cache.get_or_fetch(key, 'detail', 300, lambda: {})
         self.now += N.RETENTION + 1
         with self.assertRaises(N.RetrievalStopped):
             self.cache.get_or_fetch(key, 'detail', 300, Mock(), cache_only=True)
 
     def test_failed_refresh_retains_prior_snapshot_for_offline_review(self):
-        key = ['detail-v1', 'abc', False]
+        key = [N.DETAIL_KEY, 'abc', False]
         self.cache.get_or_fetch(key, 'detail', 300,
                                 lambda: {'thread': {'id': 'abc'}, 'comments': []})
         self.now += 301
@@ -87,7 +87,7 @@ class ResearchTests(unittest.TestCase):
     def test_local_thread_search_excludes_discovery_and_expired_retention(self):
         detail = {'thread': {'id': 'abc', 'title': 'Breece Hall update', 'posted_at': 'original'},
                   'comments': [{'body': 'Practice report'}]}
-        self.cache.get_or_fetch(['detail-v1', 'abc', True], 'detail', 300, lambda: detail)
+        self.cache.get_or_fetch([N.DETAIL_KEY, 'abc', True], 'detail', 300, lambda: detail)
         self.cache.get_or_fetch(['discovery-v1'], 'discovery', 300, lambda: detail)
         self.now += 301
         result = self.cache.saved_threads('breece hall')
@@ -176,19 +176,30 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(self.client.subreddit.call_args.args[0], 'fantasyfootball+nfl')
         self.assertTrue(result['scan_limit_reached'])
 
-    def test_selected_detail_no_expansion_and_cached(self):
+    def test_selected_detail_reads_whole_tree_chronologically_without_scores(self):
         class Forest(list):
             def replace_more(self, limit):
                 if limit != 0:
                     raise AssertionError('Expensive comment expansion')
+
+            def list(self):
+                return [c for top in self for c in [top, *getattr(top, 'replies', [])]]
         post = SimpleNamespace(**vars(Post()))
-        post.comments = Forest([SimpleNamespace(id='c1', parent_id='t3_abc', body='Observation',
-                              score=2, created_utc=NOW, permalink='/comments/abc/c1/')])
+        reply = SimpleNamespace(id='c3', parent_id='t1_c1', body='Reply under the first', score=0,
+                                created_utc=NOW - 5, permalink='/comments/abc/c3/')
+        post.comments = Forest([
+            SimpleNamespace(id='c2', parent_id='t3_abc', body='Later, upvoted', score=900,
+                            created_utc=NOW, permalink='/comments/abc/c2/'),
+            SimpleNamespace(id='c1', parent_id='t3_abc', body='Earlier, ignored', score=1,
+                            created_utc=NOW - 10, permalink='/comments/abc/c1/', replies=[reply])])
         self.client.submission = Mock(return_value=post)
         a = N.read_thread(self.cache, self.factory, 'abc', 5)
         b = N.read_thread(self.cache, self.factory, 'abc', 10)
-        self.assertEqual(post.comment_limit, 25)
-        self.assertEqual(post.comment_sort, 'top')
+        self.assertEqual(post.comment_limit, N.COMMENT_LIMIT)
+        self.assertEqual(post.comment_sort, 'old')
+        # Every comment in the tree, replies included, oldest first, no scores.
+        self.assertEqual([c['id'] for c in a['comments']], ['c1', 'c3', 'c2'])
+        self.assertTrue(all('score' not in c for c in a['comments']))
         self.assertEqual(a['comments'][0]['parent_id'], 't3_abc')
         self.assertTrue(b['retrieval']['cache_hit'])
         self.client.submission.assert_called_once()
@@ -290,6 +301,18 @@ class ToolIntegrationTests(unittest.TestCase):
         self.assertIn('research_brief', tools)
         self.assertIn('read_research_thread', tools)
         self.assertNotIn('_age_str', tools)
+        for name in ('gem_candidates', 'log_gem', 'player_gems'):
+            self.assertIn(name, tools)
+        # Retired 2026-11-30: claim extraction, prose notes, leases, adjudication,
+        # nickname mining. None may come back by accident.
+        for name in ('distill_thread', 'submit_claims', 'player_claims', 'note_queue', 'write_note',
+                     'next_threads', 'thread_shortlist', 'release_thread', 'claims_stats',
+                     'next_batch', 'submit_verdicts', 'adjudication_stats',
+                     'nickname_candidates', 'add_nickname'):
+            self.assertNotIn(name, tools)
+        self.assertNotIn('min_score', tools['game_thread_report'].input_schema['properties'])
+        self.assertNotIn('prune', tools['thread_digest'].input_schema['properties'])
+        self.assertIn('no gem found', self.server.mcp.instructions)
         for name in ['search_reddit', 'latest_threads']:
             self.assertEqual(tools[name].input_schema['properties']['comments_per_thread']['default'], 0)
         self.assertIn('injury', tools['research_brief'].input_schema['properties']['focus']['enum'])
@@ -351,9 +374,11 @@ class ToolIntegrationTests(unittest.TestCase):
         self.assertEqual(R.nickname_collisions(players), [])
         trial = [copy.copy(p) for p in players]
         hubbard = next(p for p in trial if p.player_name == 'Chuba Hubbard')
-        hubbard.player_nickname = 'Chubb|Allen|Bengals|Skat'
+        # Todd Bowles is a registered coach: his surname may not be a nickname.
+        self.assertIn('todd bowles', R.NON_PLAYER_NAMES)
+        hubbard.player_nickname = 'Bowles|Allen|Bengals|Skat'
         found = {nick: why for nick, who, why in R.nickname_collisions(trial) if who == 'Chuba Hubbard'}
-        self.assertEqual(found['Chubb'], 'surname of a registered non-player')
+        self.assertEqual(found['Bowles'], 'surname of a registered non-player')
         self.assertTrue(found['Allen'].startswith('name of '))
         self.assertEqual(found['Bengals'], 'team word')
         self.assertEqual(found['Skat'], 'name of Cam Skattebo')
@@ -373,26 +398,7 @@ class ToolIntegrationTests(unittest.TestCase):
         self.assertEqual([t for _, t in resolve('I think Brown keeps the lead role this week.')],
                          ['ambiguous'])
 
-    def test_add_nickname_refuses_collisions_and_writes_the_pool(self):
-        import shutil
-        s = self.server
-        temp = Path(tempfile.mkdtemp())
-        self.addCleanup(shutil.rmtree, temp)
-        copy_csv = temp / 'pool.csv'
-        shutil.copy(s.POOL_CSV, copy_csv)
-        with patch.object(s, 'POOL_CSV', copy_csv):
-            s._pool = None
-            self.assertTrue(s.add_nickname('Chuba Hubbard', 'Chubb').startswith('refused'))
-            self.assertTrue(s.add_nickname('Chuba Hubbard', 'Allen').startswith('refused'))
-            self.assertIn('not in the pool', s.add_nickname('Example Newcomer', 'Newk'))
-            self.assertTrue(s.add_nickname('Chuba Hubbard', 'Chuubs').startswith('added'))
-            self.assertEqual(s.add_nickname('Chuba Hubbard', 'Chuubs'), "'Chuubs' is already a nickname for Chuba Hubbard")
-            self.assertEqual(s._names_in('I think Chuubs looked great in the fourth quarter'), {'Chuba Hubbard'})
-            self.assertIn('Chuubs', copy_csv.read_text())
-        s._pool = None
-        self.assertNotIn('Chuubs', s.POOL_CSV.read_text())
-
-    def test_shared_nickname_has_no_default_and_is_adjudicated_by_context(self):
+    def test_shared_nickname_has_no_default_and_is_settled_by_context(self):
         s = self.server
         R = s.R
         players, aliases, keys, cap, defaults, firsts = s.pool()
@@ -405,14 +411,6 @@ class ToolIntegrationTests(unittest.TestCase):
         self.assertEqual([t for _, t in tiers('Praying JJ learns the playbook this week')], ['ambiguous'])
         self.assertEqual(tiers('Our QB JJ learns the playbook this week'), [('J.J. McCarthy', 'context')])
         self.assertEqual(tiers('Start JJ at WR this week'), [('Justin Jefferson', 'context')])
-        # promote() must not recreate a default for a token recorded as shared.
-        import adjudicate as A
-        with tempfile.TemporaryDirectory() as d:
-            path = Path(d) / 'ov.json'
-            path.write_text('{"jj": ["Justin Jefferson", "J.J. McCarthy"]}')
-            decisions = {str(i): {'token': 'jj', 'player': 'Justin Jefferson'} for i in range(5)}
-            self.assertEqual(A.promote(decisions, players, path), [])
-            self.assertIsInstance(__import__('json').loads(path.read_text())['jj'], list)
 
     def test_default_only_resolution_is_labelled_not_context(self):
         s = self.server
@@ -517,6 +515,411 @@ class ToolIntegrationTests(unittest.TestCase):
         self.assertIn('[ambiguous:', text)
         self.assertIn('Chase Brown gets 62%', text)
         self.assertNotIn('Bijan', text)
+
+    def _hermetic(self):
+        """Point the server's corpus, research cache and gems log at a temp dir."""
+        import shutil
+        temp = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, temp)
+        s = self.server
+        patches =[patch.object(s, 'CORPUS', temp), patch.object(s, 'POSTS', temp / 'posts.jsonl'),
+                   patch.object(s, 'COMMENTS', temp / 'comments.jsonl'),
+                   patch.object(s.G, 'GEMS_DIR', temp / 'gems'),
+                   patch.object(s.G, 'QUOTES_DIR', temp / 'quotes'), patch.object(s.G, 'LOCK_DIR', temp / 'locks')]
+        for p in patches:
+            p.start()
+            self.addCleanup(p.stop)
+        return temp
+
+    def _corpus(self, temp, comments, title='Bengals backfield notes', sub='bengals', pid='tt1'):
+        import json
+        (temp / 'posts.jsonl').write_text(json.dumps({
+            'id': pid, 'title': title, 'selftext': '', 'score': 5, 'num_comments': len(comments),
+            'created_utc': NOW - 86400, 'permalink': f'/r/{sub}/comments/{pid}/x/'}) + '\n')
+        (temp / 'comments.jsonl').write_text(''.join(json.dumps(
+            {'id': cid, 'post_id': pid, 'parent_id': parent, 'score': score, 'body': body,
+             'created_utc': NOW - 3600 + i}) + '\n' for i, (cid, parent, score, body) in enumerate(comments)))
+
+    def test_research_brief_says_no_gem_found_without_candidates(self):
+        self._hermetic()
+        data = {'posts': [N.post_record(Post('a1', 'Chase Brown limited in practice', url='https://example.com/a'))],
+                'retrieval': {'cache_hit': False}, 'scanned': 1}
+        with patch.object(self.server.NEWS, 'discover', return_value=data):
+            result = self.server.research_brief(['Chase Brown'])
+        self.assertEqual(result['gems'], 'no gem found')
+        self.assertEqual(result['gem_candidates'], [])
+        self.assertEqual(result['logged_gems'], {})
+
+    def test_research_brief_returns_gem_candidates_with_a_draft_check(self):
+        self._hermetic()
+        data = {'posts': [N.post_record(Post('g1', 'Chase Brown gets 62% of the carries in camp',
+                                             url='https://example.com/g'))],
+                'retrieval': {'cache_hit': False}, 'scanned': 1}
+        with patch.object(self.server.NEWS, 'discover', return_value=data):
+            result = self.server.research_brief(['Chase Brown'], focus='usage')
+        [cand] = result['gem_candidates']
+        self.assertTrue(cand['draft_check'].startswith('position_rush_share >= 0.62'))
+        self.assertIn('Chase Brown', [p['name'] for p in cand['players']])
+        self.assertNotIn('score', cand)
+        self.assertIn('1 candidate(s)', result['gems'])
+        self.assertNotIn('no gem found', result['gems'])
+        self.assertIn('READING STEP', result['reading_brief'])
+
+    def test_read_research_thread_returns_prefilter_survivors_not_top_votes(self):
+        self._hermetic()
+        detail = {'thread': {'id': 'abc', 'title': 'Bengals RB room', 'subreddit': 'bengals'},
+                  'comments': [
+                      {'id': 'c1', 'parent_id': 't3_abc', 'body': 'lol this sub is cooked, see you all next week',
+                       'posted_at': '2026-09-01T00:00:00+00:00', 'permalink': 'https://www.reddit.com/c1'},
+                      {'id': 'c2', 'parent_id': 't3_abc', 'permalink': 'https://www.reddit.com/c2',
+                       'body': 'Beat writer says Chase Brown sits atop the depth chart and took the first-team reps.',
+                       'posted_at': '2026-09-01T01:00:00+00:00'}],
+                  'retrieval': {'stale': False, 'fetched_at': 'now'}}
+        with patch.object(self.server.NEWS, 'read_thread', return_value=detail):
+            result = self.server.read_research_thread('abc', max_comments=5)
+        self.assertEqual([c['id'] for c in result['comments']], ['c2'])
+        self.assertEqual((result['comments_read'], result['comments_passing_prefilter']), (2, 1))
+        self.assertEqual(result['gem_candidates'][0]['comment_id'], 'c2')
+        self.assertIsNotNone(result['gem_candidates'][0]['draft_check'])
+        detail['comments'] = detail['comments'][:1]
+        with patch.object(self.server.NEWS, 'read_thread', return_value=detail):
+            self.assertEqual(self.server.read_research_thread('abc')['gems'], 'no gem found')
+
+    def test_gem_candidates_read_comments_of_any_score(self):
+        temp = self._hermetic()
+        self._corpus(temp, [
+            ('kk1', 't3_tt1', -4, 'Chase Brown should handle 55-65% of the touches, the beat writer says, no committee.'),
+            ('kk2', 't3_tt1', 950, 'Who dey!!! Best fans in the league, see you Sunday everyone.'),
+            ('kk3', 't1_kk1', 0, 'Agreed, he looked like the lead back in every camp practice I watched.')])
+        out = self.server.gem_candidates(thread_id='tt1')
+        self.assertEqual(out['status'], 'candidates')
+        self.assertEqual([c['comment_id'] for c in out['candidates']], ['kk1', 'kk3'])
+        self.assertTrue(all('score' not in c for c in out['candidates']))
+        self.assertIn('55-65%', out['candidates'][1]['replying_to'])
+        by_player = self.server.gem_candidates(player='Chase Brown')
+        self.assertEqual([c['comment_id'] for c in by_player['candidates']], ['kk1'])
+        self._corpus(temp, [('kk9', 't3_tt1', 2, 'Who dey!!! Best fans in the league, see you Sunday everyone.')])
+        self.assertEqual(self.server.gem_candidates(thread_id='tt1')['status'], 'no gem found')
+        with self.assertRaises(ValueError):
+            self.server.gem_candidates()
+
+    def test_log_gem_validates_appends_and_player_gems_reads_back(self):
+        temp = self._hermetic()
+        s = self.server
+        good = dict(player='Chase Brown', claim='Chase Brown gets at least 60% of the Bengals running-back touches in weeks 1-4.',
+                    mechanism='The beat writer has him atop the depth chart with first-team reps.',
+                    quote='Chase Brown should handle 55-65% of the touches, the beat writer says',
+                    permalink='https://www.reddit.com/r/bengals/comments/tt1/_/kk1/', source_type='commenter',
+                    against='market', check='position_touch_share>=0.60 wk1-4', source_date='2026-08-30', season=2026)
+        bad = s.log_gem(**{**good, 'check': 'snap_share>=70 wk1-4'})
+        self.assertEqual(bad['status'], 'rejected')
+        self.assertTrue(any('0-1 share' in p for p in bad['problems']))
+        named = s.log_gem(**{**good, 'quote': 'as u/someone said, Chase Brown gets the work'})
+        self.assertEqual(named['status'], 'rejected')
+        two = s.log_gem(**{**good, 'claim': 'Brown gets the work. He scores a lot.'})
+        self.assertTrue(any('one sentence' in p for p in two['problems']))
+        ok = s.log_gem(**good)
+        self.assertEqual(ok['status'], 'logged')
+        self.assertEqual(ok['gem']['status'], 'open')
+        self.assertEqual(ok['gem']['comment_id'], 'kk1')
+        self.assertEqual(s.log_gem(**good)['status'], 'rejected')          # duplicate id
+        rows = (temp / 'gems' / 'gems_2026.jsonl').read_text().splitlines()
+        self.assertEqual(len(rows), 1)
+        self.assertNotIn('author', rows[0])
+        back = s.player_gems('Chase Brown')
+        self.assertEqual(back['gems'][0]['check'], 'position_touch_share >= 0.6 wk1-4')
+        self.assertEqual(s.player_gems('Bijan Robinson')['summary'], 'no gem found for Bijan Robinson in the gems log.')
+
+    def test_log_gem_in_a_season_without_prices_is_rejected_unless_roster_pct(self):
+        self._hermetic()
+        s = self.server
+        gem = dict(player='Chase Brown', claim='Chase Brown leads Cincinnati running backs in carries in weeks 1-4.',
+                   mechanism='Atop the depth chart.', quote='Chase Brown sits atop the depth chart',
+                   permalink='https://www.reddit.com/r/bengals/comments/tt1/_/kk1/', source_type='commenter',
+                   against='market', check='room_rank_rush_att<=1 wk1-4', source_date='2026-11-01', season=2027)
+        empty = self._hermetic()
+        (empty / 'scraper').mkdir()
+        pool_2027 = {'pool_season': 2027, 'current_season': 2027, 'source': 'x', 'built_at': None,
+                     'stale': False, 'message': ''}
+        with patch.object(s.G, 'RANKS', empty / 'ranks'), patch.object(s.G, 'HERE', empty / 'scraper'), \
+                patch.object(s.R, 'pool_status', return_value=pool_2027):
+            bad = s.log_gem(**gem)
+            self.assertEqual(bad['status'], 'rejected')
+            self.assertIn('no 2027 price file', bad['problems'][0])
+            ok = s.log_gem(**gem, roster_pct=41.0, roster_source='ESPN roster %')
+        self.assertEqual(ok['status'], 'logged')
+        self.assertEqual(ok['gem']['market_at_log']['roster_pct'], 41.0)
+        self.assertRegex(ok['gem']['market_at_log']['source'], r'ESPN roster %, \d{4}-\d{2}-\d{2}')
+
+    def test_research_brief_reads_search_titles_with_the_title_rule(self):
+        self._hermetic()
+        s = self.server
+        # Not Title Case, so only the explicit title marking applies the rule:
+        # "Boston college" is a place, not Denzel Boston.
+        data = {'posts': [N.post_record(Post('bc1', 'Boston college product shines in camp, per the beat',
+                                             url='https://example.com/bc'))],
+                'retrieval': {'cache_hit': False}, 'scanned': 1}
+        with patch.object(s.NEWS, 'discover', return_value=data):
+            result = s.research_brief(['Denzel Boston'])
+        self.assertEqual(result['threads'], [])
+        self.assertEqual(result['players_without_selected_evidence'], ['Denzel Boston'])
+        # A body paragraph is not a title: a bare surname there still counts.
+        data = {'posts': [N.post_record(Post('cn1', 'Camp notes from the weekend', url='https://example.com/cn',
+                                             body='London caught everything in camp today and took first-team snaps.'))],
+                'retrieval': {'cache_hit': False}, 'scanned': 1}
+        with patch.object(s.NEWS, 'discover', return_value=data):
+            result = s.research_brief(['Drake London'])
+        self.assertEqual([t['id'] for t in result['threads']], ['cn1'])
+
+    def test_report_non_player_uses_the_resolvers_suffix_aware_conflict_check(self):
+        s = self.server
+        with patch.object(s.pathlib.Path, 'write_text', side_effect=AssertionError('must not write')):
+            for name in ('Marvin Harrison Jr.', 'Marvin Harrison', 'marvin  harrison'):
+                self.assertIn('not registering', s.report_non_player(name, 'retired'), name)
+            # The father is a different person: the exact-suffix rule depends on
+            # being able to register him (he already is, so nothing is written).
+            sr = s.report_non_player('Marvin Harrison Sr.', 'retired')
+            self.assertNotIn('not registering', sr)
+            self.assertIn('already registered', sr)
+            self.assertIn('full name', s.report_non_player('Harrison'))
+        with patch.object(s.R, 'non_player_conflict', return_value='a test reason') as check:
+            self.assertEqual(s.report_non_player('Someone Else'), 'not registering: a test reason.')
+        check.assert_called_once_with('Someone Else')
+        self.assertNotIn('first name stops resolving', s.report_non_player.__doc__)
+
+    def test_mention_index_treats_alias_defaults_as_uncertain(self):
+        temp = self._hermetic()
+        s = self.server
+        self._corpus(temp, [('aa1', 't3_tt1', 1, 'Allen is a lock this week.'),
+                            ('aa2', 't3_tt1', 1, 'Josh Allen is a lock this week.')],
+                     title='Quarterback chat', sub='fantasyfootball')
+        with patch.object(s, 'INDEX_CACHE', temp / 'index.json'):
+            index, _ = s._mention_index(rebuild=True)
+        counts, _adp = index['tt1']
+        self.assertEqual(counts.get('Josh Allen'), 1)       # the full name only, not the bare default
+
+    def test_brief_says_no_gem_found_only_without_candidates_and_logged_gems(self):
+        temp = self._hermetic()
+        s = self.server
+        data = {'posts': [N.post_record(Post('a1', 'Chase Brown limited in practice', url='https://example.com/a'))],
+                'retrieval': {'cache_hit': False}, 'scanned': 1}
+        gem = s.G.new_entry(season=2026, player='Chase Brown', team='CIN', position='RB', source_date='2026-08-30',
+                            permalink='https://www.reddit.com/r/bengals/comments/tt1/_/kk1/', source_type='commenter',
+                            claim='Chase Brown leads Cincinnati backs in carries in weeks 1-4.', mechanism='Depth chart.',
+                            quote='atop the depth chart', against='market',
+                            market_at_log={'adp_rank': 30, 'source': 't'}, check='room_rank_rush_att<=1 wk1-4',
+                            logged_at='2026-08-31T00:00:00+00:00')
+        s.G.append(gem, s.G.gems_path(2026))
+        with patch.object(s.NEWS, 'discover', return_value=data):
+            result = s.research_brief(['Chase Brown'])
+        self.assertEqual(result['gem_candidates'], [])
+        self.assertNotEqual(result['gems'], 'no gem found')
+        self.assertIn('1 logged gem', result['gems'])
+        self.assertEqual(result['logged_gems']['Chase Brown'][0]['quote'], 'atop the depth chart')  # from the sidecar
+        self.assertIsNone(s.G.load(s.G.gems_path(2026))[0]['quote'])                                   # not committed
+        with patch.object(s.NEWS, 'discover', side_effect=N.RetrievalStopped('budget')):
+            self.assertIn('1 logged gem', s.research_brief(['Chase Brown'])['gems'])
+
+    def test_old_top_voted_cache_samples_never_feed_gem_candidates(self):
+        temp = self._hermetic()
+        s = self.server
+        cache = N.ResearchCache(temp / 'research.sqlite3')
+        role = 'Chase Brown sits atop the depth chart and took every first-team rep.'
+        old = {'thread': {'id': 'old111', 'title': 'Bengals RB notes', 'subreddit': 'bengals'},
+               'comments': [{'id': 'oc1', 'body': role, 'score': 900, 'posted_at': '2026-09-01T00:00:00+00:00'}]}
+        new = {'thread': {'id': 'new111', 'title': 'Bengals RB notes', 'subreddit': 'bengals'},
+               'comments': [{'id': 'nc1', 'body': role, 'posted_at': '2026-09-01T00:00:00+00:00'}]}
+        cache.get_or_fetch(['detail-v1', 'old111', True], 'detail', 300, lambda: old)
+        cache.get_or_fetch([N.DETAIL_KEY, 'new111', True], 'detail', 300, lambda: new)
+        self.assertEqual([t['id'] for t, _ in s._cached_details()], ['new111'])
+        self.assertEqual([t['id'] for t in cache.saved_threads('Chase Brown')['threads']], ['new111'])
+        found = s.gem_candidates(player='Chase Brown')
+        self.assertEqual({c['thread_id'] for c in found['candidates']}, {'new111'})
+
+    def test_select_comments_orders_by_time_never_by_score(self):
+        self._hermetic()
+        body = 'Chase Brown sits atop the depth chart and took every first-team rep, {}.'
+        detail = {'thread': {'id': 'abc', 'title': 'Bengals RB room', 'subreddit': 'bengals'},
+                  'comments': [{'id': 'c3', 'body': body.format('late'), 'score': 999, 'posted_at': '2026-09-03T00:00:00+00:00'},
+                               {'id': 'c1', 'body': body.format('early'), 'score': 1, 'posted_at': '2026-09-01T00:00:00+00:00'},
+                               {'id': 'c2', 'body': body.format('middle'), 'score': 50, 'posted_at': '2026-09-02T00:00:00+00:00'}]}
+        kept, n = self.server._select_comments(detail, 2)
+        self.assertEqual(([c['id'] for c, _ in kept], n), (['c1', 'c2'], 3))
+
+    def test_log_gem_needs_exactly_one_pool_player_and_strips_the_query(self):
+        self._hermetic()
+        s = self.server
+        gem = dict(claim='He leads the backfield in carries in weeks 1-4.', mechanism='Depth chart.',
+                   quote='atop the depth chart', source_type='commenter', against='market',
+                   permalink='https://www.reddit.com/r/bengals/comments/tt1/_/kk1/?context=3',
+                   check='room_rank_rush_att<=1 wk1-4', source_date='2026-08-30', season=2026)
+        for name in ('Jammar Chaise', 'Brown'):
+            out = s.log_gem(player=name, **gem)
+            self.assertEqual(out['status'], 'rejected', name)
+            self.assertIn('exactly one pool player', out['problems'][0])
+        ok = s.log_gem(player='Chase Brown', **gem)
+        self.assertEqual(ok['status'], 'logged')
+        self.assertEqual(ok['gem']['permalink'], 'https://www.reddit.com/r/bengals/comments/tt1/_/kk1/')
+        self.assertEqual(ok['gem']['team'], 'CIN')
+        self.assertNotIn('team', s.log_gem.__code__.co_varnames[:s.log_gem.__code__.co_argcount])
+
+    def test_a_stale_pool_is_named_at_the_top_of_pool_dependent_output(self):
+        temp = self._hermetic()
+        s = self.server
+        self._corpus(temp, [('st1', 't3_tt1', 1, 'Chase Brown sits atop the depth chart and took every first-team rep.')])
+        data = {'posts': [N.post_record(Post('a1', 'Chase Brown limited in practice', url='https://example.com/a'))],
+                'retrieval': {'cache_hit': False}, 'scanned': 1}
+        self.assertEqual(s.pool_warning(), '')                         # the 2026 pool in 2026
+        self.assertFalse(s.roster_context(name_contains='Chase Brown').startswith('POOL WARNING'))
+        with patch.object(s.R, 'current_season', return_value=2027):     # August 2027, pool not rebuilt
+            warn = s.pool_warning()
+            self.assertIn('from 2026, not 2027', warn)
+            self.assertIn('build_pool.py --season 2027', warn)
+            for text in (s.roster_context(name_contains='Chase Brown'), s.resolve_text('Chase Brown starts'),
+                         s.player_threads('Chase Brown')):
+                self.assertTrue(text.startswith('POOL WARNING'), text[:80])
+            with patch.object(s.NEWS, 'discover', return_value=data):
+                brief = s.research_brief(['Chase Brown'])
+            self.assertEqual(next(iter(brief)), 'pool_warning')
+            self.assertEqual(next(iter(s.gem_candidates(thread_id='tt1'))), 'pool_warning')
+            gem = dict(player='Chase Brown', claim='Chase Brown leads Cincinnati backs in carries in weeks 1-4.',
+                       mechanism='Depth chart.', quote='atop the depth chart', source_type='commenter',
+                       against='market', check='room_rank_rush_att<=1 wk1-4', source_date='2026-11-01',
+                       permalink='https://www.reddit.com/r/bengals/comments/tt1/_/st1/', season=2026)
+            bad = s.log_gem(**gem)
+            self.assertEqual(bad['status'], 'rejected')
+            self.assertIn('build_pool.py --season 2027', bad['problems'][0])
+            ok = s.log_gem(**gem, roster_pct=40.0, roster_source='ESPN roster %')
+            self.assertEqual(ok['status'], 'logged')
+        tools = {t.name: t for t in asyncio.run(s.mcp.list_tools())}
+        self.assertIn('players', tools['research_brief'].input_schema['properties'])   # wrapper kept the schema
+
+    def test_a_clock_only_season_mismatch_is_also_named(self):
+        """Spring 2027: SOURCES.json and the pool still say 2026, the calendar
+        says 2027. Not stale (nothing to rebuild from yet), but still warned."""
+        from datetime import date
+        self._hermetic()
+        s = self.server
+        real = s.R.pool_status
+        with patch.object(s.R, 'pool_status', side_effect=lambda *a, **k: real(today=date(2027, 4, 10))):
+            st = s.R.pool_status()
+            self.assertFalse(st['stale'])
+            self.assertTrue(st['warning'])
+            warn = s.pool_warning()
+            self.assertTrue(warn.startswith('POOL WARNING'), warn)
+            self.assertIn('2027', warn)
+            self.assertTrue(s.roster_context(name_contains='Chase Brown').startswith('POOL WARNING'))
+
+    def test_gem_candidates_verdict_counts_logged_gems(self):
+        temp = self._hermetic()
+        s = self.server
+        self._corpus(temp, [('vv1', 't3_tt1', 1, 'Who dey!!! Best fans in the league, see you Sunday everyone.')])
+        self.assertEqual(s.gem_candidates(player='Chase Brown')['gems'], 'no gem found')
+        self.assertEqual(s.player_gems('Chase Brown')['verdict'], 'no gem found')
+        gem = s.G.new_entry(season=2026, player='Chase Brown', team='CIN', position='RB', source_date='2026-08-30',
+                            permalink='https://www.reddit.com/r/bengals/comments/tt1/_/kk1/', source_type='commenter',
+                            claim='Chase Brown leads Cincinnati backs in carries in weeks 1-4.', mechanism='Depth chart.',
+                            quote='atop the depth chart', against='market',
+                            market_at_log={'adp_rank': 30, 'source': 't'}, check='room_rank_rush_att<=1 wk1-4',
+                            logged_at='2026-08-31T00:00:00+00:00')
+        s.G.append(gem, s.G.gems_path(2026))
+        out = s.gem_candidates(player='Chase Brown')
+        self.assertEqual((out['candidates'], len(out['logged_gems'])), ([], 1))
+        self.assertNotIn('no gem found', out['gems'])
+        self.assertNotIn('no gem found', out['brief'])
+        self.assertEqual(out['status'], 'logged gems only')
+        self.assertIn('1 logged gem', s.player_gems('Chase Brown')['verdict'])
+
+    def test_no_tool_says_no_gem_found_while_listing_a_logged_gem(self):
+        import json as _json
+        temp = self._hermetic()
+        s = self.server
+        self._corpus(temp, [('rb1', 't3_tt1', 1, 'Chase Brown sits atop the depth chart and took every first-team rep.')])
+        gem = s.G.new_entry(season=2026, player='Chase Brown', team='CIN', position='RB', source_date='2026-08-30',
+                            permalink='https://www.reddit.com/r/bengals/comments/tt1/_/kk1/', source_type='commenter',
+                            claim='Chase Brown leads Cincinnati backs in carries in weeks 1-4.', mechanism='Depth chart.',
+                            quote='atop the depth chart', against='market',
+                            market_at_log={'adp_rank': 30, 'source': 't'}, check='room_rank_rush_att<=1 wk1-4',
+                            logged_at='2026-08-31T00:00:00+00:00')
+        s.G.append(gem, s.G.gems_path(2026))
+        out = s.gem_candidates(player='Chase Brown')
+        self.assertTrue(out['candidates'] and out['logged_gems'])
+        self.assertNotIn('no gem found', _json.dumps(out))
+        self.assertIn('no new gem found', out['brief'])
+        self.assertIn('quote them', out['brief'])
+        data = {'posts': [N.post_record(Post('g1', 'Chase Brown gets 62% of the carries in camp',
+                                             url='https://example.com/g'))],
+                'retrieval': {'cache_hit': False}, 'scanned': 1}
+        with patch.object(s.NEWS, 'discover', return_value=data):
+            brief = s.research_brief(['Chase Brown'], focus='usage')
+        self.assertTrue(brief['gem_candidates'] and brief['logged_gems'])
+        self.assertNotIn('no gem found', _json.dumps(brief))
+        self.assertIn('no new gem found', brief['reading_brief'])
+        self.assertNotIn('no gem found', _json.dumps(s.player_gems('Chase Brown')))
+        # With nothing logged the plain instruction stays.
+        self.assertIn('say exactly: no gem found', s.G.reading_brief(0))
+
+    def test_log_gem_refuses_a_season_the_pool_was_not_built_for(self):
+        temp = self._hermetic()
+        s = self.server
+        gem = dict(player='Chase Brown', claim='Chase Brown leads Cincinnati backs in carries in weeks 1-4.',
+                   mechanism='Depth chart.', quote='atop the depth chart', source_type='commenter',
+                   against='market', check='room_rank_rush_att<=1 wk1-4', source_date='2026-11-01',
+                   permalink='https://www.reddit.com/r/bengals/comments/tt1/_/kk1/', roster_pct=40.0)
+        # The clock says 2027; data/ranks/SOURCES.json and the pool still say 2026.
+        with patch.object(s.G, 'current_season', return_value=2027):
+            out = s.log_gem(**gem)
+        self.assertEqual(out['status'], 'rejected')
+        self.assertIn('this gem is for 2027 but the player pool', out['problems'][0])
+        self.assertIn('build_pool.py --season 2027', out['problems'][0])
+        self.assertFalse((temp / 'gems' / 'gems_2027.jsonl').exists())
+        self.assertEqual(s.log_gem(**gem, season=2026)['status'], 'logged')
+
+    def test_team_spellings_go_through_the_resolvers_alias_table(self):
+        s = self.server
+        for code, want in (('JAX', 'JAC'), ('LA', 'LAR'), ('WSH', 'WAS'), ('LVR', 'LV')):
+            self.assertEqual(s.SRC.team_code(code), want, code)
+        written = []
+        with patch.object(s.pathlib.Path, 'write_text', side_effect=lambda *a, **k: written.append(a)):
+            for code in ('JAX', 'LA', 'WSH', 'LVR'):
+                out = s.report_non_player('Testy Coachman', 'coach', team=code)
+                self.assertNotIn('unknown team code', out, code)
+            self.assertIn('unknown team code', s.report_non_player('Testy Coachman', 'coach', team='ZZZ'))
+        self.assertEqual(len(written), 4)
+        self.assertIn('"team": "JAC"', written[0][0])
+        s._pool = None
+
+    def test_thread_digest_keeps_every_comment_and_marks_candidates(self):
+        temp = self._hermetic()
+        self._corpus(temp, [
+            ('dd1', 't3_tt1', -2, 'Chase Brown sits atop the depth chart and took every first-team rep today.'),
+            ('dd2', 't1_dd1', 0, 'ok')])
+        text = self.server.thread_digest('tt1')
+        self.assertIn('[dd1 · [candidate]]', text)
+        self.assertIn('[dd2]', text)                # a score-0 leaf is still shown
+        self.assertNotIn('pts]', text)
+
+    def test_game_thread_report_orders_by_time_not_votes(self):
+        temp = self._hermetic()
+        self._corpus(temp, [
+            ('mm1', 't3_tt1', 999, 'Chase Brown with another catch, what a game today'),
+            ('mm2', 't3_tt1', 1, 'Chase Brown limping to the blue tent, not good')],
+            title='OFFICIAL Game Thread', sub='fantasyfootball')
+        text = self.server.game_thread_report('tt1', refresh=False)
+        section = text.split('PLAYERS BY MENTIONS')[1]
+        self.assertLess(section.index('limping'), section.index('another catch'))
+        self.assertNotIn('999', text)
+
+    def test_draft_window_follows_the_source_date(self):
+        from datetime import datetime, timezone
+        w = self.server._draft_window
+        ts = lambda y, m, d: datetime(y, m, d, tzinfo=timezone.utc).timestamp()
+        self.assertEqual(w(ts(2026, 8, 26)), [1, 7])                  # preseason
+        self.assertEqual(w(ts(2026, 9, 22)), [3, 5])                  # kickoff 2026-09-10, week 2
+        self.assertEqual(w(ts(2027, 1, 3)), [18, 18])                 # capped at week 18
+        self.assertEqual(w(weeks="5-7"), [5, 7])
+        with self.assertRaises(ValueError):
+            w(weeks="7-5")
 
     def test_expand_pool_adds_only_missing_skill_players(self):
         import expand_pool as X

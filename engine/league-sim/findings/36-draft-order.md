@@ -14,6 +14,29 @@ Almost nothing about draft order matters. One thing does.
   on your bench — all inside the noise. Stop agonising.
 - **A backup TE is the one thing that's actively worse than nothing.**
 
+> **Draft-card backtest, corrected 2026-11-30** ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md), preregistered;
+> all-play ×1000 against plain board order, family / sharp / league
+> rooms, 12 / 12 / 6 seasons). The first run had a simulator defect
+> (week-1 lineups were set before any free-agent pickup) and is
+> superseded.
+> No QB before round 4: +0.4, −0.1, +6.0. QB by round 6: +1.0 [−4.5,
+> +6.5], +11.3 [−5.8, +28.5], +7.7 [−7.0, +22.4], positive point
+> estimates that cannot be told from zero. No earliest QB round from 1
+> to 6 differs from round 4.
+> Inside this simulator no draft rule can be told apart from taking the
+> next player on the board, at a resolution of roughly 0.15–0.3 wins a
+> season; no gate survives Holm adjustment across the 23 contrasts.
+>
+> How that squares with this page: this page forces a QB *window* on a
+> disciplined drafter and finds a monotone cost of waiting (round 4 +10,
+> round 10 −17); the backtest adds deadlines and floors to plain board
+> order, which already takes a QB in the early-middle rounds, so it sees
+> little to fix. Its later QB deadlines (rounds 7–12) were no better than
+> round 6 in any decision room; neither study shows a QB floor before
+> round 4 helps. On the other draft-order rules the backtest
+> found "no backup QB or TE first" −3.3 / +5.5 / −16.0 (cannot tell), and
+> its TE timing gate never changed a pick.
+
 ## QB timing is the lever
 
 Timing windows only. No caps on RB/WR counts, so no arm is ever forced
@@ -96,9 +119,12 @@ Waiting costs you 18 points **in the TE slot** (91 → 73) and costs the
 team nothing, because the pick buys a better player somewhere else.
 That's what a fungible position looks like.
 
-Every arm sits inside its own interval. Take the TE whenever — but see
-[finding 33](33-te-same-pick.md), which has the sharper same-pick
-result: rounds 1–4 or round 10+, never the 5–9 middle.
+Every arm sits inside its own interval. Take the TE whenever the board
+says he is the value. [Finding 33](33-te-same-pick.md) used to add
+"rounds 1–4 or round 10+, never the 5–9 middle"; it withdrew that on
+2026-11-30 (its own same-pick and title-sim tables do not support it,
+and this sweep is flat). The draft card's TE timing gate never changed a
+pick in the preregistered backtest ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md)).
 
 **Streaming TE is worse than it was.** Undrafted TEs cracking the
 year's top 8 went 3, 2, 3 in 2020–22 then 0, 1, 0 in 2023–25
@@ -169,7 +195,10 @@ same direction.
 
 1. **Rounds 1–4:** RBs. Take two or three. Don't force a fourth.
 2. **Round 5–6:** best QB available. Don't let it slide past 6.
-3. **TE:** elite in rounds 1–4 or wait until round 10+. Never 5–9.
+3. **TE:** whenever the board says he is the value; never pay a
+   premium to get one. (The old "never rounds 5–9" was withdrawn with
+   finding 33's 2026-11-30 rewrite; the card's TE gate never changed a
+   pick in [`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md).)
 4. **Everything else:** WRs, wherever they fall.
 5. **Rounds 9–15:** genuinely doesn't matter. No TE2.
 6. **In season:** fix empty starting slots off the wire. Ignore the
@@ -197,7 +226,7 @@ same direction.
   backup QB/TE". Every arm here constrains *when*, not *how many*.
 - One room, the calibrated family bots. A sharper room changes the
   QB timing result most (early QB gains value against sharp rooms —
-  [finding 03](03-adp-discipline-is-not-an-edge.md)).
+  [finding 03](03-discipline-is-the-edge.md)).
 - Injuries are the real historical record, not resampled. A player who
   missed eight games misses eight in every sim, so none of this sees
   the tail where your top three RBs all go down at once.

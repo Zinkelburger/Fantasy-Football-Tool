@@ -1,14 +1,31 @@
-"""Per-player draft marks derived from the findings.
+"""Per-player draft marks derived from the findings. RESEARCH ONLY.
+
+**Not a product input (2026-11-30).** The draft tool no longer shows
+buy/fade marks (owner decision). findings/42-marks-vs-price.md graded
+these rules against draft price (2018-2025, 2026 held out): none is
+shown to beat same-price players out of sample. Finding 16 is a fairly
+tight null, 17 a near-miss, 18 uninformative, 10 an in-sample effect;
+single marks are underpowered (detectable effect ~17-26 pts/season). Keep this
+file for research and for research/draft_card_backtest (which imports
+it unchanged); do not wire its output into webapp/, site/ or any
+weekly tool. The marks shown on draft day 2026 are frozen in
+research/season-review-2026/marks_draftday_2026-09-06.csv; the CSVs this
+script writes were regenerated on 2026-11-26 and are not that record.
 
 Findings 10 (WR age), 16 (TD luck), 17 (targets over efficiency) and 18
 (the injury-prone label) each imply a rule you can run against one
 season's stats. This script runs those rules two ways:
 
-  default   apply to 2025 stats + the 2026 ADP board and write
-            data/market/findings_marks_2026.csv — one row per
-            (player, finding): buy / fade / watch plus a plain-English
-            note carrying the player's own numbers. Consumed by
-            webapp/build_data.py (draft-tool note pane + tooltip).
+  default   apply to 2025 stats + the 2026 draft board and write
+            data/market/findings_marks_2026{,_half,_ppr}.csv — one
+            per scoring format, one row per (player, finding): buy /
+            fade / watch plus a plain-English note carrying the
+            player's own numbers. Board-derived marks (10/13/14/33) are
+            priced off that format's own board ADP (engine/
+            draft_board.py chain; a fallback price is named in the
+            note) and carry price, price_src, board_round and
+            board_sha256. Historically consumed by webapp/build_data.py
+            and site/build_site.py; research only from 2026-11-30.
   --grade   apply the SAME rules one season earlier (2024 stats, 2025
             ADP board) and print every flagged player's actual 2025
             outcome — the honesty check the findings promise. Writes
@@ -70,14 +87,44 @@ DATA = ROOT / "data"
 MKT = DATA / "market"
 sys.path.insert(0, str(ROOT / "scripts"))
 import next_season_signal as nss                    # noqa: E402
+sys.path.insert(0, str(ROOT.parent))                 # engine/
+import draft_board as dbd                           # noqa: E402
 
-TEAMS = 12                # league size the round-band findings were run at
+REPO = ROOT.parent.parent
+RANKS = REPO / "data" / "ranks"
+LEAGUE_JSON = REPO / "data" / "draft_league.json"
 _SUFFIX = re.compile(r"\s+(jr|sr|ii|iii|iv|v)\.?$")
 
 
-def rnd(adp):
-    """Draft round an ADP lands in, in a 12-team league."""
-    return max(1, -(-int(round(float(adp))) // TEAMS))
+def league_teams():
+    """League size: data/draft_league.json (written by engine/
+    draft_preflight.py from the ESPN league) when present, else 12 —
+    the size the round-band findings were run at and FFC samples."""
+    try:
+        return int(json.loads(LEAGUE_JSON.read_text())["teams"])
+    except (OSError, KeyError, TypeError, ValueError):
+        return dbd.DEFAULT_TEAMS
+
+
+TEAMS = league_teams()
+ROUND_MARKS = (14, 33)       # findings whose note names a draft round
+ROUND_TOLERANCE = 1          # a round mark may sit at most 1 round off the board
+SRC_WORDS = {"sleeper": "Sleeper", "espn": "ESPN", "ffc_std": "FFC standard",
+             "ffc_half": "FFC half-PPR", "ffc_ppr": "FFC PPR"}
+
+
+def rnd(adp, teams=None):
+    """Draft round an overall pick lands in (league size from TEAMS)."""
+    return dbd.draft_round(adp, teams or TEAMS)
+
+
+def round_words(c, teams=None):
+    """'Round 7', or 'Round 16 by Sleeper price' when the board has no
+    ADP for him, so a fallback price is never read as the board's."""
+    r = rnd(c["adp"], teams)
+    if c.get("price_src", "board") == "board":
+        return r, f"Round {r}"
+    return r, f"Round {r} by {SRC_WORDS.get(c['price_src'], c['price_src'])} price"
 
 
 def norm(name):
@@ -100,7 +147,7 @@ def slug(finding):
 MAX_NOTE = 90
 
 
-def mark(name, pos, team, finding, direction, note, pid=None):
+def mark(name, pos, team, finding, direction, note, pid=None, **price):
     """One row for the draft tool.
 
     `note` is a fragment, not an argument. The chip beside it links to
@@ -115,7 +162,16 @@ def mark(name, pos, team, finding, direction, note, pid=None):
             f"finding {finding} note is {len(note)} chars, max {MAX_NOTE}: "
             f"{note!r}")
     return dict(name=name, pos=pos, team=team or "", finding=finding,
-                slug=slug(finding), dir=direction, note=note, pid=pid)
+                slug=slug(finding), dir=direction, note=note, pid=pid, **price)
+
+
+def priced(c, board_round=None):
+    """The price columns a board-derived mark carries: which number it
+    was priced from, so the build and the preflight can check it."""
+    out = dict(price=f"{c['adp']:g}", price_src=c.get("price_src", "board"))
+    if board_round is not None:
+        out["board_round"] = str(board_round)
+    return out
 
 
 # ---------------------------------------------------------- aux tables
@@ -132,16 +188,35 @@ def ages_at_sept(year):
     return out
 
 
-def adp_board(draft_year, pos=None):
+def board_2026(fmt="STD", pos=None, ranks_dir=None):
+    """Every priced row of the board the draft tool shows for `fmt`
+    (data/ranks), priced by engine/draft_board.py's chain: the board's
+    own FFC ADP first, a labelled fallback only where it has none.
+    This used to be ESPN all-league ADP (`espn.fillna(ffc_std)`), so a
+    TE the board put in round 7 was marked "Round 4"."""
+    boards = dbd.load_boards(ranks_dir or RANKS)
+    idx = dbd.board_index(boards)
+    rows = []
+    for r in boards.get(fmt, []):
+        if pos and r["POS"] != pos:
+            continue
+        price, src = dbd.price_for(fmt, r, idx)
+        if price is None:
+            continue
+        rows.append(dict(name=r["Player"], team=r["Team"], pos=r["POS"],
+                         adp=price, price_src=src))
+    return sorted(rows, key=lambda r: (r["adp"], r["name"]))
+
+
+def board_sha(fmt="STD", ranks_dir=None):
+    return dbd.sha256_file((ranks_dir or RANKS) / dbd.FORMATS[fmt])
+
+
+def adp_board(draft_year, pos=None, fmt="STD", ranks_dir=None):
     """Every priced player that draft year, sorted by ADP. `pos` filters
     to one position; None returns the whole board."""
     if draft_year == 2026:
-        a = pd.read_csv(MKT / "adp_2026.csv")
-        a["adp"] = a.espn.fillna(a.ffc_std)   # both are overall picks
-        if pos:
-            a = a[a.pos == pos]
-        rows = [dict(name=r.player, team=r.team, pos=r.pos, adp=float(r.adp))
-                for r in a.dropna(subset=["adp"]).itertuples()]
+        return board_2026(fmt, pos, ranks_dir)
     else:
         rows = [dict(name=x["name"], team=x["team"], pos=x["pos"],
                      adp=float(x["adp"]))
@@ -150,9 +225,9 @@ def adp_board(draft_year, pos=None):
     return sorted(rows, key=lambda r: r["adp"])
 
 
-def adp_wrs(draft_year):
+def adp_wrs(draft_year, fmt="STD", ranks_dir=None):
     """Every WR with an ADP that draft year, sorted by ADP."""
-    return adp_board(draft_year, "WR")
+    return adp_board(draft_year, "WR", fmt, ranks_dir)
 
 
 def wr_finishes(ps, season):
@@ -255,7 +330,7 @@ def f18_injury_label(im, season, team):
     return out
 
 
-def wr_age_marks(draft_year):
+def wr_age_marks(draft_year, fmt="STD", ranks_dir=None):
     """Finding 10, the only WR archetype left standing.
 
     08 and 09 used to mark here too. The board-wide re-test
@@ -267,46 +342,47 @@ def wr_age_marks(draft_year):
     reader who wants the history should find it."""
     out = []
     ages = ages_at_sept(draft_year)
-    for c in adp_wrs(draft_year):
+    for c in adp_wrs(draft_year, fmt, ranks_dir):
         age = ages.get(norm(c["name"]))
         if age is not None and age >= 29:
             out.append(mark(
                 c["name"], "WR", c["team"], 10, "fade",
-                f"{age} years old — lower ceiling at this price."))
+                f"{age} years old — lower ceiling at this price.",
+                **(priced(c) if draft_year == 2026 else {})))
     return out
 
 
-def f33_te_timing(draft_year):
+def f33_te_timing(draft_year, fmt="STD", ranks_dir=None, teams=None):
     """Finding 33: rounds 1-4 TEs beat the WR/RB taken at the same pick
     69% of the time; rounds 5-9 is the trap band both 33 and 05 found."""
     out = []
-    for c in adp_board(draft_year, "TE"):
-        r = rnd(c["adp"])
+    for c in adp_board(draft_year, "TE", fmt, ranks_dir):
+        r, words = round_words(c, teams)
         if r <= 4:
             out.append(mark(
                 c["name"], "TE", c["team"], 33, "buy",
-                f"Round {r} — early tight end pays off."))
+                f"{words} — early tight end pays off.", **priced(c, r)))
         elif r <= 9:
             out.append(mark(
                 c["name"], "TE", c["team"], 33, "fade",
-                f"Round {r} — the tight end dead zone."))
+                f"{words} — the tight end dead zone.", **priced(c, r)))
     return out
 
 
-def f14_qb_timing(draft_year):
+def f14_qb_timing(draft_year, fmt="STD", ranks_dir=None, teams=None):
     """Finding 14's round sweep: 4-6 peaks, 2-8 is nearly as good,
     waiting past 10 costs about 4 points of all-play."""
     out = []
-    for c in adp_board(draft_year, "QB"):
-        r = rnd(c["adp"])
+    for c in adp_board(draft_year, "QB", fmt, ranks_dir):
+        r, words = round_words(c, teams)
         if 4 <= r <= 6:
             out.append(mark(
                 c["name"], "QB", c["team"], 14, "buy",
-                f"Round {r} — the tested sweet spot."))
+                f"{words} — the tested sweet spot.", **priced(c, r)))
         elif r <= 3:
             out.append(mark(
                 c["name"], "QB", c["team"], 14, "watch",
-                f"Round {r} — fairly priced, not a bargain."))
+                f"{words} — fairly priced, not a bargain.", **priced(c, r)))
         elif r >= 11:
             # Finding 14 is about when you take your FIRST quarterback,
             # not about the player. A round-12 QB is a perfectly good
@@ -314,17 +390,25 @@ def f14_qb_timing(draft_year):
             # to say which of the two situations it is talking about.
             out.append(mark(
                 c["name"], "QB", c["team"], 14, "watch",
-                f"Round {r} — fine as your QB2, too late for your QB1."))
+                f"{words} — fine as your QB2, too late for your QB1.",
+                **priced(c, r)))
     return out
 
 
-def f13_handcuff(draft_year, rooms):
+def f13_handcuff(draft_year, rooms, fmt="STD", ranks_dir=None):
     """Finding 13: the backup behind a workhorse is real insurance and
-    fairly priced. Worth naming, never worth reaching for."""
+    fairly priced. Worth naming, never worth reaching for.
+
+    Only the room's second RB is a handcuff: the man ahead of him has to
+    be the starter (room rank 1). The room's third RB used to be marked
+    "Backup to" the second — a backup to a backup, which insures
+    nothing."""
     out = []
-    for c in adp_board(draft_year, "RB"):
+    for c in adp_board(draft_year, "RB", fmt, ranks_dir):
         rm = rooms.get((norm(c["name"]), "RB"))
         if not rm or not rm.get("ahead") or rm.get("ahead_gap") is None:
+            continue
+        if rm.get("rank") != 2:
             continue
         # Only a real handcuff: the starter costs a lot more than he does.
         if rm["ahead_gap"] < 60:
@@ -332,7 +416,7 @@ def f13_handcuff(draft_year, rooms):
         out.append(mark(
             c["name"], "RB", c["team"], 13, "watch",
             f"Backup to {rm['ahead']}, {rm['ahead_gap']} picks cheaper. "
-            f"Insurance, fairly priced."))
+            f"Insurance, fairly priced.", **priced(c)))
     return out
 
 
@@ -346,11 +430,11 @@ def f13_handcuff(draft_year, rooms):
 # him", which is the shape we are no longer willing to print.
 
 
-def load_rooms():
+def load_rooms(fmt="STD"):
     """(normalized name, pos) -> who is priced ahead of him in his own
-    team's position room. analysis/position_room.py writes it; only the
-    STD board is needed, since the handcuff rule is about roles."""
-    p = MKT / "position_room_2026.csv"
+    team's position room, and his rank in it. analysis/position_room.py
+    writes one file per format (rooms follow that format's prices)."""
+    p = MKT / f"position_room_2026{dbd.FORMAT_SUFFIX[fmt]}.csv"
     if not p.exists():
         print(f"WARNING: no {p.name} — finding 13 marks skipped "
               "(run analysis/position_room.py)")
@@ -359,6 +443,7 @@ def load_rooms():
     for r in pd.read_csv(p).itertuples():
         gap = r.room_ahead_gap
         out[(norm(r.name), r.pos)] = {
+            "rank": None if pd.isna(r.room_rank) else int(r.room_rank),
             "ahead": r.room_ahead if isinstance(r.room_ahead, str) else None,
             "ahead_gap": None if pd.isna(gap) else int(gap),
         }
@@ -366,21 +451,61 @@ def load_rooms():
 
 
 # ------------------------------------------------------------- driver
-def all_marks(ps, m, im, adv, season):
+def stat_marks(ps, m, im, adv, season):
+    """Marks from last season's stats alone: the same for every format."""
     team = season_teams(adv, season)
-    draft_year = season + 1
-    out = (f16_td_luck(m, season, team)
-           + f17_targets(m, season, team) + f18_injury_label(im, season, team)
-           + wr_age_marks(draft_year))
-    # 13/14/30/33 read this year's board and this year's betting lines,
-    # and none of them is a stat rule --grade could score: each was
-    # settled by a sim or a same-pick test in its own write-up, so the
-    # mark only reports which tested band the player falls in. Skip them
-    # when replaying an older draft.
+    return (f16_td_luck(m, season, team)
+            + f17_targets(m, season, team) + f18_injury_label(im, season, team))
+
+
+def board_marks(draft_year, fmt="STD", ranks_dir=None, rooms=None, teams=None):
+    """Marks that read this year's board for one scoring format.
+
+    13/14/33 read this year's board, and none of them is a stat rule
+    --grade could score: each was settled by a sim or a same-pick test in
+    its own write-up, so the mark only reports which tested band the
+    player falls in. Skip them when replaying an older draft."""
+    out = wr_age_marks(draft_year, fmt, ranks_dir)
     if draft_year == 2026:
-        out += (f33_te_timing(draft_year) + f14_qb_timing(draft_year)
-                + f13_handcuff(draft_year, load_rooms()))
+        out += (f33_te_timing(draft_year, fmt, ranks_dir, teams)
+                + f14_qb_timing(draft_year, fmt, ranks_dir, teams)
+                + f13_handcuff(draft_year,
+                               load_rooms(fmt) if rooms is None else rooms,
+                               fmt, ranks_dir))
     return out
+
+
+def all_marks(ps, m, im, adv, season, fmt="STD"):
+    return stat_marks(ps, m, im, adv, season) + board_marks(season + 1, fmt)
+
+
+def check_round_marks(marks, fmt="STD", ranks_dir=None, teams=None):
+    """Every mark that names a round must sit within ROUND_TOLERANCE of
+    the round the board itself puts the player in (for a player the
+    board does not price: the round of his labelled fallback price).
+    Raises — a contradiction between a mark and the board is a build
+    failure, not something to ship and explain on the clock."""
+    price = {(norm(c["name"]), c["pos"]): c
+             for c in board_2026(fmt, None, ranks_dir)}
+    bad = []
+    for mk in marks:
+        if mk["finding"] not in ROUND_MARKS:
+            continue
+        c = price.get((norm(mk["name"]), mk["pos"]))
+        named = int(mk.get("board_round") or re.match(
+            r"Round (\d+)", mk["note"]).group(1))
+        if c is None:
+            bad.append(f"{mk['name']}: names round {named}, no {fmt} price")
+            continue
+        have = rnd(c["adp"], teams)
+        if abs(named - have) > ROUND_TOLERANCE or (
+                mk.get("price_src") and mk["price_src"] != c["price_src"]):
+            bad.append(f"{mk['name']}: names round {named} "
+                       f"({mk.get('price_src', '?')}), {fmt} board says "
+                       f"round {have} ({c['price_src']} {c['adp']:g})")
+    if bad:
+        raise ValueError(f"{len(bad)} {fmt} round marks disagree with the "
+                         "board:\n  " + "\n  ".join(bad))
 
 
 def grade(ps, m, im, adv):
@@ -460,13 +585,40 @@ def main():
     if args.grade:
         grade(ps, m, im, adv)
         return
-    marks = all_marks(ps, m, im, adv, 2025)
-    df = pd.DataFrame(marks).drop(columns=["pid"])
-    df = df.sort_values(["finding", "dir", "name"])
-    p = MKT / "findings_marks_2026.csv"
-    df.to_csv(p, index=False)
-    print(f"{p} written: {len(df)} marks on {df.name.nunique()} players")
-    print(df.groupby(["finding", "dir"]).size().to_string())
+    stats = stat_marks(ps, m, im, adv, 2025)
+    for fmt, sfx in dbd.FORMAT_SUFFIX.items():
+        marks = stats + board_marks(2026, fmt)
+        check_round_marks(marks, fmt)
+        p = MKT / f"findings_marks_2026{sfx}.csv"
+        df = marks_frame(marks, fmt)
+        df.to_csv(p, index=False)
+        print(f"{p.name} written: {len(df)} marks on {df.name.nunique()} "
+              f"players, priced off the {fmt} board")
+        print(df.groupby(["finding", "dir"]).size().to_string())
+
+
+MARK_COLS = ["name", "pos", "team", "finding", "slug", "dir", "note",
+             "price", "price_src", "board_round", "board_sha256"]
+
+
+def marks_frame(marks, fmt="STD", ranks_dir=None):
+    """One format's marks as the CSV the draft tool and site read. Every
+    mark on a board player carries the price it was read at and its
+    source; board_sha256 ties the file to the exact board CSV, so
+    build_data.py and the preflight can tell when a ranks refresh left
+    it behind."""
+    price = {(norm(c["name"]), c["pos"]): c
+             for c in board_2026(fmt, None, ranks_dir)}
+    rows = []
+    for mk in marks:
+        r = {k: mk.get(k, "") for k in MARK_COLS}
+        c = price.get((norm(mk["name"]), mk["pos"]))
+        if c is not None and not r["price"]:
+            r["price"], r["price_src"] = f"{c['adp']:g}", c["price_src"]
+        r["board_sha256"] = board_sha(fmt, ranks_dir)
+        rows.append(r)
+    df = pd.DataFrame(rows, columns=MARK_COLS)
+    return df.sort_values(["finding", "dir", "name"], kind="stable")
 
 
 if __name__ == "__main__":

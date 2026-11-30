@@ -18,7 +18,10 @@ RULES
   - Some blocks are used as hover tooltips or plain labels. Those get
     their formatting stripped, so write them as plain sentences.
   - `{{posts}}` is replaced with the real number of research write-ups
-    at build time. `{word}` placeholders are filled in by the page.
+    at build time, `{{season}}` with the draft season (the draft board's
+    season, data/ranks/SOURCES.json) and `{{last_season}}` with the one
+    before it. Never type a year that should roll over. `{word}`
+    placeholders are filled in by the page.
   - Text NOT in this file: the <title> and search-engine description in
     index.html's <head>, the column headers inside the data tables, and
     the research posts (site/posts/*.md) and cheat sheet
@@ -89,8 +92,8 @@ The draft plan
 Everything worth doing on draft night, in the order the rounds come at
 you: who to take early, when to take a quarterback, what to do about
 tight end, and which popular ideas to ignore. Pick standard, half PPR
-or full PPR at the top and the plan changes with it — about a third of
-the rules do.
+or full PPR at the top: most of the plan holds in every format, and the
+rules that don't are flagged.
 
 Every rule links to the write-up behind it, so you can check any of it
 rather than taking our word.
@@ -162,9 +165,17 @@ Everything we have tested, reduced to what you actually do on draft
 night. Every rule links to the write-up behind it, where you can read
 the data and how sure we are.
 
+The headline first: inside our simulator, no draft rule could be told
+apart from taking the next player on your board, at a resolution of
+about 0.15 to 0.3 wins a season ([the draft-card
+backtest](https://github.com/Zinkelburger/Fantasy-Football-Tool/blob/main/research/draft_card_backtest/VERDICT.md)). So the plan is mostly about not reaching, not leaving
+a starting slot empty, and knowing which popular rules the evidence
+doesn't back: there is no quarterback timing, tight-end timing or
+backup rule here.
+
 Pick your league's scoring first. Whether a catch is worth nothing,
-half a point or a full point changes what the good advice is — not for
-every rule, but for enough of them to matter.
+half a point or a full point moves whole positions, tight end most of
+all. Most rules hold in every format; the ones that don't are flagged.
 
 # plan.scoring.label
 Scoring
@@ -290,7 +301,7 @@ report and are refreshed Tuesday and Saturday.
 
 
 # board.title
-2026 draft: kickers and defenses
+{{season}} draft: kickers and defenses
 
 # board.subtitle
 The only two positions worth ranking.
@@ -298,14 +309,15 @@ The only two positions worth ranking.
 
 # board.blurb
 Draft everyone else in the order your app already lists them, and
-don't reach. In 9,000 practice drafts that won 2.5 times as many
+don't reach. In 1,800 simulated leagues per strategy that won 2.5 times as many
 titles as an average drafter, and it beat every ranking we built,
 including our own.
 
 Kickers and defenses are the exception. Their points come from their
 team's offense and their schedule, not from the player, and a model
-predicts those better than the draft order does.
-[Finding 32](#/blog/32-draft-sim)
+built on the Vegas lines predicts them far better than their own past
+stats do. [Finding 27](#/blog/27-dst-model)
+[Finding 28](#/blog/28-kicker-model)
 
 # board.k.title
 Kickers
@@ -322,7 +334,7 @@ His points come from his offense, so draft the offense.
 # board.dst.blurb
 Take a defense with your other last pick, off this list. A defense's
 points come mostly from the offenses it has to play, so the list is
-sorted by how much its 2026 opponents are expected to score.
+sorted by how much its {{season}} opponents are expected to score.
 [Defense model](#/blog/27-dst-model)
 
 
@@ -344,7 +356,7 @@ they changed teams. We graded it against the draft market on the same
 set of players. The market ranked them better at every position, .598
 to .544. [Finding 25](#/blog/25-player-model)
 
-Then we tested it in 9,000 simulated leagues with full drafts and full
+Then we tested it in 1,800 simulated leagues per strategy, with full drafts and full
 seasons. Drafting by the model instead of by ADP cut the odds of
 winning a title roughly in half, from 20.7% down to 10.8%. Every blend
 of the two finished behind plain ADP.
@@ -366,20 +378,23 @@ the next one: expected points, touchdown-luck regression, and the
 position-room note in the draft tool. The code and the dead ends are
 kept in `archive/season-projection-model/`.
 
-## Expected points, the "2025 expected" column
+## Expected points, the "{{last_season}} expected" column
 
 This is not a prediction. It is a review of last season.
 
-For every play in 2025 it asks what an average player would have scored
+For every play in {{last_season}} it asks what an average player would have scored
 from the same situation: who got the ball, where on the field, and on
 what down and distance. Then it adds those up. A player who scored well
 above his expected points usually got there on touchdown luck, which
 does not repeat. The opportunities themselves do repeat.
 
-The gap between the two is the strongest buy-or-avoid signal in our
-research at receiver and tight end.
+That gap describes last season. It is not shown to be a reason to buy
+or avoid a player on draft day: against players who cost the same pick,
+touchdown luck looks priced in, and the targets signal is a near-miss we
+could not prove either way.
 [Finding 16](#/blog/16-td-luck-regresses)
 [Finding 17](#/blog/17-buy-targets-not-efficiency)
+[Finding 42](#/blog/42-marks-vs-price)
 
 ## Kicker model
 
@@ -398,7 +413,7 @@ past stats predict almost nothing.
 **Reads:** how many points Vegas expects the opposing offense to score.
 That does about 97% of the work. Every point off the opponent's
 expected total is worth about 0.38 more defense points. The season list
-adds this up across all 17 games of the 2026 schedule.
+adds this up across all 17 games of the {{season}} schedule.
 [Finding 27](#/blog/27-dst-model)
 
 ## Weekly player model, starting in September
@@ -425,7 +440,7 @@ how much he is slowed in his first game back.
 
 This one is not ours. It is the betting market's.
 
-Add up the lines for all 272 games on the 2026 schedule and you get the
+Add up the lines for all 272 games on the {{season}} schedule and you get the
 points per game expected from every offense. The kicker and defense
 models both read it.
 
@@ -752,11 +767,11 @@ see, after how much his offense is expected to score. Wind costs about
 
 # tip.own-season
 How many points Vegas expects this offense to score per game, averaged
-over the whole 2026 season. A kicker's points follow his offense, not
+over the whole {{season}} season. A kicker's points follow his offense, not
 his own past stats.
 
 # tip.dome-schedule
-How many indoor games this team plays in 2026, home and away. Each one
+How many indoor games this team plays in {{season}}, home and away. Each one
 is worth about 0.7 kicker points, so a 10-dome schedule beats a 0-dome
 schedule by roughly 0.4 points a game (finding 28). Use it to break a
 tie, not as a reason to reach.
@@ -767,7 +782,7 @@ points a game over the season.
 
 # tip.opp-season
 How many points this defense's opponents are expected to score,
-averaged over the whole 2026 season. Every point lower is worth about
+averaged over the whole {{season}} season. Every point lower is worth about
 0.38 more defense points a week (finding 27). Preseason win totals are
 the best season-long signal we have, better than any signal built from
 past stats (finding 26).

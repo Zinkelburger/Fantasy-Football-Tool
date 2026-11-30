@@ -1,7 +1,7 @@
 # 06 — Early QB is fairly priced; late-QB-plus-streaming costs
 
-**Confidence: Medium-High.** Sim and data agree; effect sizes are
-moderate. Environment v3 — see finding 13's version table.
+**Confidence: Medium.** Sim and data agree; effect sizes are
+moderate. (Relabelled 2026-11-30 to the README's three-level scale; it was "Medium-High".) Environment v3 — see finding 13's version table.
 
 Expensive quarterbacks are worth it. They are just not a bargain.
 Early QBs really do score more — roughly 8 more PPG at the top of the
@@ -10,7 +10,21 @@ right. Taking one early neither helps nor hurts: .592 all-play, even
 with .591 for drafting with no QB opinion at all. What *does* hurt is
 waiting past round 10 and planning to stream off waivers: −2.9
 points, because most years the wire holds no good QBs. Take a top-6
-QB in rounds ~3–6 (finding 14 sweeps every round: 4–6 is the peak).
+QB in rounds ~3–6. (Finding 14's sweep said 4–6 is the peak; it is
+simulator v3, now Low.)
+
+> **Draft-card backtest, corrected 2026-11-30** ([`research/draft_card_backtest/VERDICT.md`](../../../research/draft_card_backtest/VERDICT.md), preregistered;
+> all-play ×1000 against plain board order, family / sharp / league
+> rooms, 12 / 12 / 6 seasons). The first run had a simulator defect
+> (week-1 lineups were set before any free-agent pickup) and is
+> superseded.
+> No QB before round 4: +0.4, −0.1, +6.0. QB by round 6: +1.0 [−4.5,
+> +6.5], +11.3 [−5.8, +28.5], +7.7 [−7.0, +22.4], positive point
+> estimates that cannot be told from zero. No earliest QB round from 1
+> to 6 differs from round 4.
+> Inside this simulator no draft rule can be told apart from taking the
+> next player on the board, at a resolution of roughly 0.15–0.3 wins a
+> season; no gate survives Holm adjustment across the 23 contrasts.
 
 ## The data
 

@@ -51,7 +51,7 @@ a reliable next-week improvement. They are descriptive context, not score inputs
 
 ## Weekly steps
 
-1. Wait for the Tuesday `weekly.yml` build (10:00 UTC) or run
+1. Wait for the Tuesday `weekly.yml` build (15:00 UTC) or run
    `.venv-league-sim/bin/python engine/weekly/build_week.py` yourself after the
    Monday night game is in nflverse. The Saturday build and a Monday run are
    pregame for the week in progress and miss Monday night: check that

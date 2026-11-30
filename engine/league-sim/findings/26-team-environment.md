@@ -110,6 +110,46 @@ forecast** — by the time you see 20mph wind, the total has moved. Use
 weather through the implied total, and for the RB-relative tilt in
 truly bad games.
 
+### Update 2026-10-30: Gridcast post, rain, and the forecast archive
+
+A r/fantasyfootballcoding post (1xjl6d4, self-promotion for the
+"Gridcast" Chrome extension, 2016–25) claimed wind 15+ cuts QBs ~10%
+and kickers ~8% and lifts D/ST ~22%; rain cuts QBs/WRs ~12%; RBs dip
+slightly; TEs only care at 20+ mph. A quick check on 2021–25 regular
+seasons (`research/weather/position_effects.py`, std scoring, each
+player vs his own leave-one-out season average, nflverse game-day
+reports, 90% game-bootstrap CIs):
+
+| condition | games | QB | RB | WR | TE | K | D/ST* |
+|---|---|---|---|---|---|---|---|
+| wind 15+ | 96 | −15% | −11% | −12% | −17% | −9% | +9% |
+| rain | 55 | −11% | −12% | −15% | −25% | −2% | +4% |
+
+\*D/ST without yardage tiers. Most CIs are ±7–12 points; 20+ mph
+(20 games) and snow (11) are too small to read.
+
+Direction agrees with the post for QB/WR/K/D-ST. RBs fall here, unlike
+the table above. A season-average baseline is a different measure from
+a trailing EWMA, 5 seasons is a much smaller sample than 24, and the
+whole game environment shrinks in wind. **The 24-season table above
+stands for RBs.** Rain had never been measured here; this is the first
+look, and it is low confidence.
+
+Closing totals (`research/weather/totals_vs_line.py`): windy games
+landed 2.8 points under (90% CI −4.7 to −0.8, 60% unders), rain games
+3.5 under (−6.6 to −0.3, 69%), domes 1.5 over. **Not an edge yet**:
+these games were picked by the weather that actually happened, which is
+often worse than the forecast the line priced. The M5 result above
+(weather adds ~nothing beyond Vegas) still governs.
+
+The fair test needs the forecast as it stood before kickoff. The
+forecast cache keeps 30 days, so `engine/weather/archive.py`
+(`.github/workflows/weather.yml`, Thu/Sat/Sun/Mon) now appends
+pregame forecasts to `data/weather/forecasts_<season>.csv`. Once a
+season or more is saved, grade forecast-flagged games against the
+closing total. Until then weather stays context: `game_weather` prints
+these numbers under flagged games, and no ranking uses them.
+
 ## WR/CB matchups: the signal isn't there
 
 A league-mate asked about FantasyPoints' WR/CB matchup report

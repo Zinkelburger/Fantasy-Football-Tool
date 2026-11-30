@@ -173,6 +173,25 @@ features re-derive information the price already contains.
   picks, and the likeliest feature is prior games missed. Re-test when
   2026 and 2027 land.
 
+## Addendum 2026-11-30: the marks themselves
+
+Findings 16 and 17 shipped 88 buy/fade marks on draft day 2026 built on
+two features (TD luck, prior targets) that this page found add nothing
+detectable to price-only bust AUC, and the draft card's
+`conflict_fade_mark` cited this page. That was a contradiction, and this
+page's test is not enough to settle the marks: on points against
+same-price players, finding 42 found them unproven against price, not
+worthless (16 a fairly tight null, 17 a near-miss, 18 uninformative, 10
+an in-sample effect). [Finding 42](42-marks-vs-price.md) ran
+the marks through this page's protocol and a price-residual grade
+against same-position players at the same ADP, 2018–2025 with 2026
+held out. No mark adds bust AUC (largest +0.0024, finding 16 slightly
+negative), but that test is too blunt to support a null: finding 10's
+~15-point season deficit against same-price WRs, the clearest effect
+found, fails it too. On points, finding 16 is a fairly tight null,
+finding 17 a near-miss (+6 points [−1, +14]), finding 18 uninformative.
+The draft tool stopped showing marks on 2026-11-30 by owner decision.
+
 ## Honest limits
 
 - Eight drafts. A +0.02 AUC edge would need roughly triple this sample

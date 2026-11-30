@@ -66,8 +66,8 @@ class WaiverPolicy:
             if (week <= LOYALTY_WEEKS and draft_round <= EARLY_ROUND_LOYALTY
                     and not p.done_for_season(week)):
                 continue
-            if p.pos == "K":
-                continue  # kickers swap only via hole-fixing
+            if p.pos in ("K", "DST"):
+                continue  # kickers and D/STs swap only via hole-fixing
             if self._opens_hole(team, week, p, league):
                 continue
             cands.append(p)
@@ -85,8 +85,8 @@ class WaiverPolicy:
                 claims.append((add, drop))
 
     def _hole_drop(self, team, week, table, pos, league):
-        if pos == "K":
-            ks = [p for p in team.roster if p.pos == "K"]
+        if pos in ("K", "DST"):
+            ks = [p for p in team.roster if p.pos == pos]
             if ks:
                 return min(ks, key=lambda p: table.keep_value(p, week + 1))
         drops = self.droppable(team, week, table, league)
@@ -267,6 +267,17 @@ def run_waivers(priority: list[Team], teams: list[Team], week: int,
     # agency. Nobody real fields an empty lineup slot because their one
     # claim got sniped Wednesday — they grab the next body. Priority
     # order stands in for reaction speed.
+    log += free_agency_fill(priority, teams, week, table, free_agents, league)
+    return log
+
+
+def free_agency_fill(priority: list[Team], teams: list[Team], week: int,
+                     table: ProjectionTable, free_agents: dict[str, PlayerSeason],
+                     league: LeagueConfig) -> list[tuple]:
+    """First-come free agency: every team that uses it fills any starting
+    slot with no active body for week+1, in priority order. No rng. Also
+    run before week 1 (week=0) when league.fill_holes_before_week1."""
+    log = []
     for _pass in range(3):
         filled = False
         for t in priority:

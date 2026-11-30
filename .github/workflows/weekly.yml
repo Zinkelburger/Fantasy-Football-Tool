@@ -1,23 +1,37 @@
 # Rebuilds the in-season week: Vegas lines, opportunity scores (expected
-# points from usage), D/ST + K ranks, the NFL injury report and depth
-# charts. Commits data/weekly/, and that push makes Cloudflare Pages
-# redeploy foss.football with the new weekly page.
+# points from usage), D/ST + K ranks, the NFL injury report, depth charts and
+# the clubs' own injury reports. Commits data/weekly/, and that push makes
+# Cloudflare Pages redeploy foss.football with the new weekly page.
 #
-# Tuesday 10:00 UTC: Monday night's game is in the play-by-play feed.
+# Tuesday 15:00 UTC: Monday night's game is in the play-by-play feed and the
+#   consensus-rank bucket has rolled to the new week (it updates ~13:00 UTC;
+#   GitHub often starts scheduled runs hours late on top of that).
 # Saturday 12:00 UTC: Friday's injury designations and moved lines.
 # Run it any time from the Actions tab (workflow_dispatch).
 #
-# Optional secret FANTASYPROS_API_KEY adds expert-consensus ranks.
+# Order matters: the import check runs first, so a committed module that
+# imports an uncommitted one fails here with the file names instead of as a
+# ModuleNotFoundError deep in the build (eight silent failures, Oct 31 - Nov 24).
+#
+# The build exits 3 when it wrote the bundle but could not save the week's
+# consensus ranks (ECR, required in the regular season). The data is still
+# committed; the last check step then fails the run, which opens the failure
+# issue. Outside the regular season (Sleeper season_type pre/post/off) the
+# build prints "offseason: ... ECR not expected", builds nothing, exits 0.
+#
+# Optional secret FANTASYPROS_API_KEY adds expert-consensus ranks from the
+# paid API; without it the keyless fftiers bucket is used.
 name: weekly
 
 on:
   schedule:
-    - cron: "0 10 * * 2"
+    - cron: "0 15 * * 2"
     - cron: "0 12 * * 6"
   workflow_dispatch: {}
 
 permissions:
   contents: write
+  issues: write   # the failure step below opens/updates one issue
 
 jobs:
   build-week:
@@ -29,11 +43,29 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install the weekly engine
-        run: pip install -q nflreadpy polars numpy pyarrow requests
+        run: pip install -q -r engine/weekly/requirements.txt
+      - name: Every imported module is committed
+        working-directory: engine/weekly
+        run: python -m unittest -v test_imports
       - name: Build the week
+        id: build
         env:
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
-        run: python engine/weekly/build_week.py
+        run: |
+          code=0
+          python engine/weekly/build_week.py --status-file "$RUNNER_TEMP/sources.json" || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          # 3 = bundle written, a required source missing: commit, then fail below.
+          [ "$code" = 0 ] || [ "$code" = 3 ]
+      # Grade open Reddit gems against the usage file just built. The season is
+      # derived by the script; it writes only data/gems/. An error (exit 2)
+      # must not block the data commit, so it is recorded and failed below.
+      - name: Grade Reddit gems
+        id: gems
+        run: |
+          code=0
+          python engine/reddit-scraper/grade_gems.py || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
       - name: Check the site still builds from it
         run: python3 site/build_site.py
       - name: Commit if anything moved
@@ -43,7 +75,42 @@ jobs:
           # Directory pathspec, not a shell glob: the glob expands to
           # literal names, and `git add` on an explicitly named ignored
           # file aborts the whole step. data/weekly/ecr_* is ignored.
-          git add data/weekly
+          git add data/weekly data/gems
           git diff --cached --quiet && echo "nothing changed" && exit 0
           git commit -m "data: weekly build $(date -u +%F)"
-          git push
+          # The weather workflow pushes to main too: rebase and retry.
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
+          exit 1
+      - name: Gems were graded without error
+        if: always() && steps.gems.outputs.code != ''
+        run: test "${{ steps.gems.outputs.code }}" = 0
+      - name: Every required weekly source was saved
+        if: always() && steps.build.outputs.code != ''
+        run: python engine/weekly/weekly_sources.py check --github "$RUNNER_TEMP/sources.json"
+      # A failed build used to fail silently for weeks. Keep one open issue
+      # per failure streak, close it on the next success. Fixed wording only:
+      # this repo is public, so no league data, no log excerpt, no secrets.
+      # Needs Issues enabled on the repository (Settings > General > Features).
+      - name: Open or update the build-failure issue
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="weekly build failing"
+          body="The scheduled weekly data build failed on $(date -u +%F): $RUN_URL. The site's weekly data is stale until it passes. Check the log. engine/weekly/test_imports.py names any committed module that imports an uncommitted one; weekly_sources.py check names a source (ECR) that could not be saved. cc @$GITHUB_REPOSITORY_OWNER"
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$GITHUB_REPOSITORY" --body "$body"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
+          fi
+      - name: Close the build-failure issue after a good build
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          num=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search '"weekly build failing" in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$num" ]; then
+            gh issue close "$num" --repo "$GITHUB_REPOSITORY" --comment "Weekly build passed on $(date -u +%F)."
+          fi

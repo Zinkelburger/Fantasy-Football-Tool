@@ -11,7 +11,7 @@ job.
 
 ## Steps
 1. Open any player's tab (click him on the board or in search).
-2. Read the line under the player meta, above the findings marks.
+2. Read the line under the player meta, above this season's Reddit gems.
 
 ## Expected
 - One plain sentence naming his rank in his own team's position room on
@@ -28,7 +28,7 @@ job.
   Picks after 100 are not mentioned; a 7th-rounder is not competition.
 - Team codes match the rest of the tool (`DET`, `SF`), not nicknames.
 - The line is **descriptive context, not a model opinion**: it gets no
-  row glyph on the board and is *not* hidden by the **Model marks**
+  row glyph on the board and is *not* hidden by the **Research context**
   switch. The room order is read off ADP, so it is not a disagreement
   with the market — finding 25 measured it adding nothing on top of
   ADP.

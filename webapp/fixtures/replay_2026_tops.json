@@ -1,0 +1,277 @@
+{
+ "about": "Card top recommendation at each of the owner's 2026 turns under data/draft_rules.json. Regenerate with UPDATE_SNAPSHOT=1 after reviewing a rule change.",
+ "board": {
+  "contentHash": "sha256:f1b22b3061ae5d32629616f25f35d406b74515907afc03524e44f62c59dba010",
+  "generatedAt": "2026-09-06T03:53:06Z"
+ },
+ "rulesVersion": "2026-11-30.4",
+ "turns": [
+  {
+   "pick": 11,
+   "top": "Christian McCaffrey",
+   "topWhy": "first on your board",
+   "took": "Christian McCaffrey",
+   "tookCardRank": 1,
+   "warningsOnTook": [],
+   "cardHash": "0b5e11ecb6cc41d2"
+  },
+  {
+   "pick": 14,
+   "top": "De'Von Achane",
+   "topWhy": "first on your board",
+   "took": "De'Von Achane",
+   "tookCardRank": 1,
+   "warningsOnTook": [],
+   "cardHash": "3d0aaf36b667a524"
+  },
+  {
+   "pick": 35,
+   "top": "Zay Flowers",
+   "topWhy": "first on your board",
+   "took": "Zay Flowers",
+   "tookCardRank": 1,
+   "warningsOnTook": [],
+   "cardHash": "557fcde7e0cb312e"
+  },
+  {
+   "pick": 38,
+   "top": "Jameson Williams",
+   "topWhy": "first on your board",
+   "took": "Cam Skattebo",
+   "tookCardRank": 4,
+   "warningsOnTook": [
+    "bye week 8, same as your starter Christian McCaffrey (RB) (byes from the board)"
+   ],
+   "cardHash": "24d5599128c5eb2d"
+  },
+  {
+   "pick": 59,
+   "top": "Jameson Williams",
+   "topWhy": "first on your board",
+   "took": "Jameson Williams",
+   "tookCardRank": 1,
+   "warningsOnTook": [],
+   "cardHash": "aee2cf4cec758da5"
+  },
+  {
+   "pick": 62,
+   "top": "DJ Moore",
+   "topWhy": "first on your board",
+   "took": "Parker Washington",
+   "tookCardRank": null,
+   "warningsOnTook": [],
+   "cardHash": "ddeaacae306fbb93"
+  },
+  {
+   "pick": 83,
+   "top": "Dak Prescott",
+   "topWhy": "first on your board",
+   "took": "Dak Prescott",
+   "tookCardRank": 1,
+   "warningsOnTook": [],
+   "cardHash": "cd9932ee399be143"
+  },
+  {
+   "pick": 86,
+   "top": "Matthew Stafford",
+   "topWhy": "first on your board",
+   "took": "Chris Godwin",
+   "tookCardRank": 5,
+   "warningsOnTook": [],
+   "cardHash": "fefe30d747b00019"
+  },
+  {
+   "pick": 107,
+   "top": "Matthew Stafford",
+   "topWhy": "first on your board",
+   "took": "Dallas Goedert",
+   "tookCardRank": null,
+   "warningsOnTook": [],
+   "cardHash": "090775796d2475dc"
+  },
+  {
+   "pick": 110,
+   "top": "Matthew Stafford",
+   "topWhy": "first on your board",
+   "took": "Stefon Diggs",
+   "tookCardRank": null,
+   "warningsOnTook": [],
+   "cardHash": "f14760a7a90f585b"
+  },
+  {
+   "pick": 131,
+   "top": "Matthew Stafford",
+   "topWhy": "first on your board",
+   "took": "Najee Harris",
+   "tookCardRank": null,
+   "warningsOnTook": [
+    "no FFC ADP · priced Sleeper 190 (round 16)",
+    "reach of 59 picks (4.9 rounds) against his Sleeper price 190",
+    "team changed: the FFC board says LAC; ffc_ppr 2026-09-06 says NYG",
+    "bye week 8, same as your starters Christian McCaffrey (RB), Cam Skattebo (RB) (byes from the board)"
+   ],
+   "cardHash": "3228444bbedc3e51"
+  },
+  {
+   "pick": 134,
+   "top": "Matthew Stafford",
+   "topWhy": "first on your board",
+   "took": "Rashid Shaheed",
+   "tookCardRank": 7,
+   "warningsOnTook": [],
+   "cardHash": "5b7c22fe55bd24b1"
+  },
+  {
+   "pick": 155,
+   "top": "Jared Goff",
+   "topWhy": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP)",
+   "took": "Tre Tucker",
+   "tookCardRank": 6,
+   "warningsOnTook": [
+    "bye week 13, same as your starter Zay Flowers (WR) (byes from the board)"
+   ],
+   "cardHash": "bf3f858e6d913274"
+  },
+  {
+   "pick": 158,
+   "top": "Hunter Henry",
+   "topWhy": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP), Schultz (no FFC ADP) and 2 more",
+   "took": "Denzel Boston",
+   "tookCardRank": 8,
+   "warningsOnTook": [],
+   "cardHash": "bf3ec6c108d2eda5"
+  },
+  {
+   "pick": 179,
+   "top": "D/ST",
+   "topWhy": "forced: 2 picks left for D/ST + K",
+   "took": "Raiders D/ST",
+   "tookCardRank": 1,
+   "warningsOnTook": [],
+   "cardHash": "4432cc5c8669e490"
+  },
+  {
+   "pick": 182,
+   "top": "Kicker",
+   "topWhy": "forced: 1 pick left for K",
+   "took": "Trey Smack",
+   "tookCardRank": 1,
+   "warningsOnTook": [],
+   "cardHash": "291248e401e678c3"
+  }
+ ],
+ "followTheCard": [
+  {
+   "pick": 11,
+   "took": "Christian McCaffrey",
+   "pos": "RB",
+   "why": "first on your board",
+   "open": "Open starting slots: QB, RB ×2, WR ×2, TE, flex, D/ST, K — 16 picks left, 9 must be QB/RB/WR/TE/flex/DST/K"
+  },
+  {
+   "pick": 14,
+   "took": "De'Von Achane",
+   "pos": "RB",
+   "why": "first on your board",
+   "open": "Open starting slots: QB, RB, WR ×2, TE, flex, D/ST, K — 15 picks left, 8 must be QB/RB/WR/TE/flex/DST/K"
+  },
+  {
+   "pick": 35,
+   "took": "Zay Flowers",
+   "pos": "WR",
+   "why": "first on your board",
+   "open": "Open starting slots: QB, WR ×2, TE, flex, D/ST, K — 14 picks left, 7 must be QB/WR/TE/flex/DST/K"
+  },
+  {
+   "pick": 38,
+   "took": "Jameson Williams",
+   "pos": "WR",
+   "why": "first on your board",
+   "open": "Open starting slots: QB, WR, TE, flex, D/ST, K — 13 picks left, 6 must be QB/WR/TE/flex/DST/K"
+  },
+  {
+   "pick": 59,
+   "took": "Cam Skattebo",
+   "pos": "RB",
+   "why": "first on your board",
+   "open": "Open starting slots: QB, TE, flex, D/ST, K — 12 picks left, 5 must be QB/TE/flex/DST/K"
+  },
+  {
+   "pick": 62,
+   "took": "DJ Moore",
+   "pos": "WR",
+   "why": "first on your board",
+   "open": "Open starting slots: QB, TE, D/ST, K — 11 picks left, 4 must be QB/TE/DST/K"
+  },
+  {
+   "pick": 83,
+   "took": "Dak Prescott",
+   "pos": "QB",
+   "why": "first on your board",
+   "open": "Open starting slots: QB, TE, D/ST, K — 10 picks left, 4 must be QB/TE/DST/K"
+  },
+  {
+   "pick": 86,
+   "took": "Matthew Stafford",
+   "pos": "QB",
+   "why": "first on your board",
+   "open": "Open starting slots: TE, D/ST, K — 9 picks left, 3 must be TE/DST/K"
+  },
+  {
+   "pick": 107,
+   "took": "Chris Godwin",
+   "pos": "WR",
+   "why": "first on your board",
+   "open": "Open starting slots: TE, D/ST, K — 8 picks left, 3 must be TE/DST/K"
+  },
+  {
+   "pick": 110,
+   "took": "Jakobi Meyers",
+   "pos": "WR",
+   "why": "first on your board that may go first; above him: Purdy (QB cap of 2 reached), Gadsden (no FFC ADP)",
+   "open": "Open starting slots: TE, D/ST, K — 7 picks left, 3 must be TE/DST/K"
+  },
+  {
+   "pick": 131,
+   "took": "Josh Downs",
+   "pos": "WR",
+   "why": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP)",
+   "open": "Open starting slots: TE, D/ST, K — 6 picks left, 3 must be TE/DST/K"
+  },
+  {
+   "pick": 134,
+   "took": "Dallas Goedert",
+   "pos": "TE",
+   "why": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP), Goff (QB cap of 2 reached) and 3 more",
+   "open": "Open starting slots: TE, D/ST, K — 5 picks left, 3 must be TE/DST/K"
+  },
+  {
+   "pick": 155,
+   "took": "Hunter Henry",
+   "pos": "TE",
+   "why": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP), Schultz (no FFC ADP) and 3 more",
+   "open": "Open starting slots: D/ST, K — 4 picks left, 2 must be DST/K"
+  },
+  {
+   "pick": 158,
+   "took": "Braelon Allen",
+   "pos": "RB",
+   "why": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP), Schultz (no FFC ADP) and 6 more",
+   "open": "Open starting slots: D/ST, K — 3 picks left, 2 must be DST/K"
+  },
+  {
+   "pick": 179,
+   "took": "Card D/ST",
+   "pos": "DST",
+   "why": "forced: 2 picks left for D/ST + K",
+   "open": "Open starting slots: D/ST, K — 2 picks left, 2 must be DST/K"
+  },
+  {
+   "pick": 182,
+   "took": "Card Kicker",
+   "pos": "K",
+   "why": "forced: 1 pick left for K",
+   "open": "Open starting slots: K — 1 pick left, 1 must be K"
+  }
+ ]
+}

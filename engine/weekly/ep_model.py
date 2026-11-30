@@ -47,6 +47,10 @@ import nfl_data
 # Public scoring options; the advisor keeps its existing three formats.
 SCORING_FORMATS = list(FORMATS) + [f + '6' for f in FORMATS]
 
+# HAND-MAINTAINED season list (offseason checklist in engine/weekly/README.md):
+# add the finished season, move HOLDOUT to it, then `python ep_model.py fit`.
+# Outputs scoring a season more than one past the newest fit season carry a
+# "fit through <year>" note (staleness_note) until that refit happens.
 FIT_SEASONS = [2021, 2022, 2023, 2024, 2025]
 HOLDOUT = 2025
 
@@ -194,6 +198,17 @@ def fit(seasons=FIT_SEASONS, holdout=HOLDOUT) -> dict:
 
 def load_coef() -> dict:
     return json.loads(COEF_PATH.read_text())
+
+
+def staleness_note(season: int) -> str | None:
+    """'expected-points model fit through 2025, ...' when the shipped
+    coefficients are more than one season behind `season`; None when current."""
+    from common import fit_note
+    try:
+        seasons = load_coef().get("fit_seasons")
+    except (OSError, ValueError):
+        seasons = None
+    return fit_note(seasons, season, "expected-points (opportunity score) model")
 
 
 if __name__ == "__main__":

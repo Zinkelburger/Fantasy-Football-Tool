@@ -13,7 +13,7 @@ from .config import LeagueConfig
 from .draft import run_draft
 from .lineup import ProjectionTable, lineup_holes, set_lineup
 from .models import PlayerSeason, Team
-from .waivers import run_waivers
+from .waivers import free_agency_fill, run_waivers
 
 
 def round_robin(n: int, rng: random.Random) -> list[list[tuple[int, int]]]:
@@ -103,7 +103,17 @@ def run_season(pool: list[PlayerSeason], strategies: list, league: LeagueConfig,
     teams = [Team(idx=i, name=(names[i] if names else f"{s.label} (seat {i+1})"),
                   strategy=s) for i, s in enumerate(strategies)]
     run_draft(pool, teams, league, rng)
+    return play_season(pool, teams, league, table, rng,
+                       track_wire=track_wire, track_weekly=track_weekly)
 
+
+def play_season(pool: list[PlayerSeason], teams: list[Team], league: LeagueConfig,
+                table: ProjectionTable, rng: random.Random,
+                track_wire: bool = False,
+                track_weekly: bool = False) -> SeasonResult:
+    """Everything after the draft: `teams` already hold their drafted
+    rosters (and drafted_round). run_season() is run_draft() + this, with
+    the same rng stream, so a caller may draft once and replay."""
     rostered = {p.pid for t in teams for p in t.roster}
     free_agents = {p.pid: p for p in pool if p.pid not in rostered}
     # Initial priority is reverse draft order (ESPN). In rolling mode
@@ -130,6 +140,12 @@ def run_season(pool: list[PlayerSeason], strategies: list, league: LeagueConfig,
     weekly_slot_pts: dict[int, dict] = {t.idx: {} for t in teams}
     weekly_holes: dict[int, dict] = {t.idx: {} for t in teams}
     weekly_starters: dict[int, dict] = {t.idx: {} for t in teams}
+
+    if getattr(league, "fill_holes_before_week1", False):
+        # Draft day to kickoff: grab a body for any empty starting slot
+        # (no kicker or D/ST drafted, a starter out for week 1). No rng.
+        transactions += free_agency_fill(waiver_priority(), teams, 0, table,
+                                         free_agents, league)
 
     for week in range(1, league.regular_season_weeks + 1):
         scores = {}
