@@ -222,16 +222,39 @@ def tuesday(season: int, week: int) -> tuple[int, str]:
     return (4 if res["verdict"] == "ERROR" else 0), "\n".join(out)
 
 
+def finished_week(season: int, now: datetime | None = None) -> int | None:
+    """The NFL week that ended before the latest Tuesday 09:00 ET (the week the
+    scheduled digest covers), from the schedule; None when it cannot be told."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent / "schedule"))
+        import kickoff_gate
+        now = now or datetime.now(timezone.utc)
+        return kickoff_gate.digest_week(kickoff_gate.intended_tuesday(now),
+                                        kickoff_gate.load_games(season, now))
+    except Exception as e:  # noqa: BLE001 - caller asks for --week instead
+        print(f"schedule unavailable ({type(e).__name__})", file=sys.stderr)
+        return None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="Scheduled in-season run (read-only).")
     ap.add_argument("phase", choices=["tue", "thu", "sun", "mon"])
     ap.add_argument("--season", type=int, default=0)
-    ap.add_argument("--week", type=int, default=0, help="tue: the week just finished; others: the week to lint")
+    ap.add_argument("--week", type=int, default=0, help="tue: the week just finished (default: from the schedule); others: the week to lint")
     ap.add_argument("--no-notify", action="store_true")
     a = ap.parse_args(argv)
     st = nfl_state()
     season, week = a.season or st["season"], a.week or st["week"]
     import notify
+    if a.phase == "tue" and not a.week:
+        # The digest is about the week that just finished, never Sleeper's
+        # current week: after the Tuesday-night rollover that is the next,
+        # unplayed week. Same rule as kickoff_gate.cmd_tue.
+        week = finished_week(season)
+        if week is None:
+            print("tue: cannot tell which week just finished from the schedule; "
+                  "pass --week N (the week just finished)", file=sys.stderr)
+            return 2
     if a.phase == "tue":
         code, text = tuesday(season, week)
         print(text)

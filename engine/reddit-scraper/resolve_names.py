@@ -861,9 +861,11 @@ def resolve(alias, raw_token, candidates, ctx, sentence, sent_idx=0, word_idx=0)
 
     club_word = (not multiword and alias in CLUB_NAME_WORDS
                  and not any(alias in getattr(c, "_nick_keys", ()) for c in candidates))
-    if len(candidates) == 1 and club_word and not _full_name_in(
-            scored[0][1], ctx.get("comment_toks", " ")):
-        # See CLUB_NAME_WORDS: with no full name beside it the word is the club.
+    if club_word and not any(_full_name_in(c, ctx.get("comment_toks", " "))
+                             for c in candidates):
+        # See CLUB_NAME_WORDS: with no full name beside it the word is the
+        # club, however many players share it. A position or team word nearby
+        # must not pick one of several owners ("Washington RB room").
         score = min(score, SCORE_REVIEW - 1)
         why.append("names a club, player not named in full")
         tier = "rejected"

@@ -252,6 +252,35 @@ class FirstNames(unittest.TestCase):
         self.assertIn("Corwin Green", sure("I would start Green at WR this week."))
         self.assertIn("Milo Pemberton", sure("I would start Pemberton at RB this week."))
 
+    def test_a_club_word_shared_by_several_players_still_needs_the_full_name(self):
+        """'Washington' has several owners: a position word nearby must not
+        pick one of them for a sentence about the Commanders."""
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        csv_path = tmp / "pool.csv"
+        csv_path.write_text(
+            "Player,Team,Bye,POS,Average_ADP,Depth,Depth_Rank,Nickname,espn_id\n"
+            "Ozzie Washington,LV,8,RB70,200.0,RB2,2,,\n"
+            "Wendell Washington,DAL,10,WR70,201.0,WR3,3,,\n"
+            "Corwin Washington,PIT,5,TE40,202.0,TE2,2,,\n", encoding="utf-8")
+        try:
+            _, aliases, keys, cap, defaults, firsts = R.load_pool(str(csv_path), warn=False)
+        finally:
+            R.load_pool(warn=False)
+
+        def sure(text):
+            return {m.player.player_name
+                    for m in R.scan(text, aliases, keys, cap_required=cap, defaults=defaults,
+                                    first_names=firsts)
+                    if m.tier not in ("review", "ambiguous", "default")}
+
+        for text in ("Washington RB room is a mess.",
+                     "Start your RBs against Washington this week.",
+                     "Washington WR depth is thin."):
+            self.assertEqual(sure(text), set(), text)
+        self.assertIn("Ozzie Washington",
+                      sure("Ozzie Washington got the goal-line work. Washington should start him."))
+
     def test_curated_list_is_small_and_unique(self):
         self.assertLessEqual(len(R.CURATED_FIRST_NAMES), 40)
         self.assertEqual(len(set(R.CURATED_FIRST_NAMES.values())), len(R.CURATED_FIRST_NAMES))

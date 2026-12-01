@@ -54,6 +54,16 @@ class Ecr(Base):
         st = ws.snapshot_ecr(2026, 13, fetchers=(("fftiers", lambda: [{}]),))
         self.assertFalse(st["ok"])
 
+    def test_an_older_file_for_the_week_is_not_this_runs_snapshot(self):
+        import os
+        self.writer()()
+        p = ws.ecr_path(2026, 13)
+        old = p.stat().st_mtime - 4 * 86400            # Tuesday's file, read on Saturday
+        os.utime(p, (old, old))
+        st = ws.snapshot_ecr(2026, 13, fetchers=(("fftiers", lambda: [{}]),))
+        self.assertFalse(st["ok"])
+        self.assertIn("not written by this run", st["error"])
+
     def test_local_archive_keeps_every_decision_time_copy(self):
         self.writer()()
         a = ws.archive_ecr(2026, 13, now=datetime(2026, 12, 6, 15, 0, tzinfo=timezone.utc))

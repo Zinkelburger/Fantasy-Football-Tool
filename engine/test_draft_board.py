@@ -83,6 +83,21 @@ class TeamResolverTests(unittest.TestCase):
                          ("NYG", "8", "ffc_ppr", "2026-09-06"))
         self.assertEqual(r["conflict"], [{"src": "carried", "team": "LAC", "asof": None}])
 
+    def test_another_seasons_depth_chart_is_not_a_team_source(self):
+        """2027 board before depth_2027.csv exists: depth_2026.csv (dated inside
+        the cutoff) must not hand the board last December's teams."""
+        with tempfile.TemporaryDirectory() as tmp:
+            write_root(tmp, HDR + ",Najee Harris,LAC,7,RB,,190,\n",
+                       fetched="2027-08-30T03:53:06+00:00")
+            os.makedirs(os.path.join(tmp, "data", "weekly"))
+            with open(os.path.join(tmp, "data", "weekly", "depth_2026.csv"), "w") as f:
+                f.write("dt,team,player_name,pos_abb\n2026-12-20,KC,Najee Harris,RB\n")
+            res = db.resolve_boards(tmp)
+        r = res["formats"]["STD"][("najee harris", "RB")]
+        self.assertEqual(r["team"], "LAC")
+        self.assertFalse(res["depth_used"])
+        self.assertTrue(any("no depth-chart teams used" in w for w in res["warnings"]))
+
     def test_freshest_dated_wins_and_cutoff_hides_in_season_sources(self):
         cands = [{"src": "ffc", "team": "IND", "bye": "11", "asof": "2026-09-06"},
                  {"src": "note", "team": "IND", "bye": "11", "asof": "2026-09-04"},

@@ -111,16 +111,29 @@ def fetch(year, refresh=False, allow_partial=False):
     simfl's load_weekly(fetch=True) writes weekly_<year>.parquet when the
     season is over and weekly_<year>.partial.parquet while it is not; the
     season in progress needs allow_partial=True or it raises. refresh
-    deletes both weekly files first so nothing stale survives."""
+    moves both weekly files aside first so nothing stale survives a good
+    download, and puts them back if the download fails (offline, rate
+    limit): a failed refresh must not leave the season with no input."""
     import nflreadpy as nfl
     sys.path.insert(0, str(ROOT))
     from simfl.config import DEFAULT_SCORING
     from simfl.data import load_weekly
+    aside = []
     if refresh:
         for wk in (DATA / f"weekly_{year}.parquet",
                    DATA / f"weekly_{year}.partial.parquet"):
-            wk.unlink(missing_ok=True)
-    load_weekly(year, DEFAULT_SCORING, fetch=True, allow_partial=allow_partial)
+            if wk.exists():
+                bak = wk.with_name("." + wk.name + ".refreshing")   # outside weekly_* globs
+                wk.replace(bak)
+                aside.append((wk, bak))
+    try:
+        load_weekly(year, DEFAULT_SCORING, fetch=True, allow_partial=allow_partial)
+    except BaseException:
+        for wk, bak in aside:
+            bak.replace(wk)
+        raise
+    for _, bak in aside:
+        bak.unlink(missing_ok=True)
     opp = DATA / f"ff_opportunity_{year}.parquet"
     if refresh or source("ff_opportunity", year) is None:
         nfl.load_ff_opportunity([year]).write_parquet(opp)

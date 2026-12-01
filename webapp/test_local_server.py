@@ -173,6 +173,9 @@ class BridgeTests(unittest.TestCase):
             rel = L.save_draft_log(text, root, datetime(2026, 9, 6, 21, 5, 0))
             self.assertEqual(rel, os.path.join("data", "draft_logs", "2026", "2026-09-06T210500.jsonl"))
             self.assertEqual(Path(root, rel).read_text().splitlines()[1], '{"type":"pick","overall":1}')
+            again = L.save_draft_log(text, root, datetime(2026, 9, 6, 21, 5, 0))   # same second
+            self.assertNotEqual(again, rel)
+            self.assertTrue(Path(root, rel).exists() and Path(root, again).exists())
             with self.assertRaises(ValueError):
                 L.save_draft_log('{"type":"draft_start","settings":{"apiKey":"sk-real"}}\n', root)
             with self.assertRaises(ValueError):

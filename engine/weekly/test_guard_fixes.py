@@ -1082,6 +1082,65 @@ class SeasonEnd(TempLog):
         self.assertIn("next-week holes", text)
 
 
+class TuesdayDefaultWeek(unittest.TestCase):
+    """A hand-run `inseason.py tue` with no --week digests the week that just
+    finished, never Sleeper's current (rolled-over, unplayed) week."""
+    def test_default_is_the_finished_week_not_sleepers(self):
+        with patch.object(inseason, "nfl_state", return_value={"season": 2026, "week": 14}), \
+                patch.object(inseason, "finished_week", return_value=13), \
+                patch.object(inseason, "tuesday", return_value=(0, "digest")) as tue:
+            self.assertEqual(inseason.main(["tue", "--no-notify"]), 0)
+        tue.assert_called_once_with(2026, 13)
+
+    def test_explicit_week_wins_and_unknown_week_refuses(self):
+        with patch.object(inseason, "nfl_state", return_value={"season": 2026, "week": 14}), \
+                patch.object(inseason, "finished_week", side_effect=AssertionError("not consulted")), \
+                patch.object(inseason, "tuesday", return_value=(0, "digest")) as tue:
+            inseason.main(["tue", "--week", "12", "--no-notify"])
+        tue.assert_called_once_with(2026, 12)
+        with patch.object(inseason, "nfl_state", return_value={"season": 2026, "week": 14}), \
+                patch.object(inseason, "finished_week", return_value=None), \
+                patch.object(inseason, "tuesday") as tue:
+            self.assertEqual(inseason.main(["tue", "--no-notify"]), 2)
+        tue.assert_not_called()
+
+    def test_finished_week_reads_the_schedule(self):
+        import sys as _sys
+        _sys.path.insert(0, str(Path(inseason.__file__).resolve().parent / "schedule"))
+        import kickoff_gate as kg
+        wed = datetime(2026, 12, 2, 18, 0, tzinfo=timezone.utc)        # Wednesday of week 13
+        games = [Mock(week=13, kickoff=datetime(2026, 11, 30, 1, 20, tzinfo=timezone.utc)),
+                 Mock(week=14, kickoff=datetime(2026, 12, 4, 1, 15, tzinfo=timezone.utc))]
+        with patch.object(kg, "load_games", return_value=games):
+            self.assertEqual(inseason.finished_week(2026, wed), 13)
+
+
+class LeaguePointsFailures(unittest.TestCase):
+    def test_every_failed_week_is_named(self):
+        lg = Mock()
+        lg.settings.return_value = {"slots": {}}
+        lg.my_roster.return_value = []
+
+        def week_points(lg_, season, w, pos, final=True):
+            if w in (3, 7):
+                raise OSError("ESPN timeout")
+            return []
+        with patch("espn_league.League", return_value=lg), \
+                patch("league_points.week_points", side_effect=week_points), \
+                patch("schedule_view.completed_weeks", return_value=list(range(1, 9))), \
+                patch.object(lineup_lint, "tag_history"), \
+                patch.object(lineup_lint, "byes_for", return_value=set()), \
+                patch.object(lineup_lint, "kickoffs_for", return_value={}), \
+                patch.object(lineup_lint, "official_live", return_value=({}, None)), \
+                patch.object(lineup_lint, "freshness", return_value=([], {})), \
+                patch.object(lineup_lint, "kickoff_source_text", return_value=""), \
+                patch.object(lineup_lint, "git_sha", return_value="x"):
+            c = lineup_lint.live_context(2026, 9, "tue")
+        note = [s for s in c["stale"] if "league points" in s]
+        self.assertEqual(len(note), 1)
+        self.assertIn("weeks 3 (OSError), 7 (OSError)", note[0])
+
+
 class MidSeasonScheduleMissingE2E(TempLog):
     """Final verifier, item 1: week 12, schedule cache missing, the drop is RB1 by
     league points and was undrafted. The real propose -> execute path must block

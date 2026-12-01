@@ -273,19 +273,21 @@ def live_context(season: int, week: int, phase: str, now: datetime | None = None
     official, note = official_live(season, week, roster, server)
     points: dict = {p["id"]: {} for p in roster}
     done = set(schedule_view.completed_weeks(season))
-    ppg_note = None
+    ppg_failed: list[str] = []
     for w in range(1, week):
         try:
             for r in league_points.week_points(lg, season, w, "", final=w in done):
                 if r["id"] in points:
                     points[r["id"]][w] = actual_points(r.get("espn_actual"))
         except Exception as e:  # noqa: BLE001
-            ppg_note = f"league points for week {w} unavailable ({type(e).__name__}); fixes rank on fewer games"
+            ppg_failed.append(f"{w} ({type(e).__name__})")
     stale, fr = freshness(season, week, now, official, kickoffs, roster)
     if note:
         stale.append(note)
-    if ppg_note:
-        stale.append(ppg_note)
+    if ppg_failed:
+        # Name every missing week, not just the last one that failed.
+        stale.append(f"league points for week{'s' if len(ppg_failed) > 1 else ''} "
+                     f"{', '.join(ppg_failed)} unavailable; fixes rank on fewer games")
     fr["roster_read_at"] = read_at
     fr["kickoff_source"] = kickoff_source_text(ksrc)
     return {"season": season, "week": week, "phase": phase, "now": now,

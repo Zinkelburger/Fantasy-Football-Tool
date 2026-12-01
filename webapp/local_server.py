@@ -185,9 +185,18 @@ def save_draft_log(text, root=REPO, now=None):
     stamp = (now or datetime.now()).strftime("%Y-%m-%dT%H%M%S")
     folder = Path(root) / "data" / "draft_logs" / season
     folder.mkdir(parents=True, exist_ok=True)
-    path = folder / f"{stamp}.jsonl"
-    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    return str(path.relative_to(root))
+    body = "\n".join(lines) + "\n"
+    # Two saves in the same second (double click, autosave + export) must not
+    # overwrite each other: open exclusively and add a counter on collision.
+    for n in range(1000):
+        path = folder / (f"{stamp}.jsonl" if n == 0 else f"{stamp}-{n}.jsonl")
+        try:
+            with open(path, "x", encoding="utf-8") as f:
+                f.write(body)
+            return str(path.relative_to(root))
+        except FileExistsError:
+            continue
+    raise ValueError("Too many draft logs saved in the same second.")
 
 
 class DraftServer(ThreadingHTTPServer):

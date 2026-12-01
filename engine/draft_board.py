@@ -352,8 +352,16 @@ def resolve_boards(root, team_asof=None):
     # note headers stay a dated team source here.
     notes = {k: h for k, h in load_note_headers(os.path.join(root, "data", "notes")).items()
              if not season or int(h["asof"][:4]) >= season}
-    depth_rel, _, depth_warn = season_file(root, DEPTH_TEMPLATE, season)
-    depth = load_depth_teams(os.path.join(root, depth_rel))
+    depth_rel, depth_season, depth_warn = season_file(root, DEPTH_TEMPLATE, season)
+    if depth_warn:
+        # Another season's depth chart is never a team source (AGENTS.md: no
+        # season reads another season's file). Its rows are dated, so last
+        # December's teams would beat this board's carried teams.
+        depth_warn = (f"{DEPTH_TEMPLATE.format(season=season)} missing: no depth-chart "
+                      f"teams used (season {depth_season}'s file is not this board's season)")
+        depth = {}
+    else:
+        depth = load_depth_teams(os.path.join(root, depth_rel))
     out = {}
     for fmt, rows in boards.items():
         res = out.setdefault(fmt, {})

@@ -42,6 +42,7 @@ import argparse
 import json
 import shutil
 import sys
+import time
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -85,6 +86,7 @@ def snapshot_ecr(season: int, week: int, schedule: dict | None = None, archive: 
                     ("fftiers", lambda: fftiers.fetch(season, week, schedule=schedule)))
     errors = []
     for name, fn in fetchers:
+        started = time.time()
         try:
             rows = fn()
         except Exception as e:  # noqa: BLE001 - try the next provider, report all
@@ -95,8 +97,11 @@ def snapshot_ecr(season: int, week: int, schedule: dict | None = None, archive: 
                 errors.append(f"{name}: no rows")
             continue
         p = ecr_path(season, week)
-        if not p.exists():
-            errors.append(f"{name}: returned rows but {p.name} was not written")
+        # An older file for the same week (local runs keep it) is not proof
+        # that this run wrote anything: the file must be from this fetch.
+        # 2 s of slack covers coarse filesystem timestamps.
+        if not p.exists() or p.stat().st_mtime < started - 2:
+            errors.append(f"{name}: returned rows but {p.name} was not written by this run")
             continue
         out = _status("ecr", True, provider=name, rows=len(rows), path=_rel(p))
         if archive:

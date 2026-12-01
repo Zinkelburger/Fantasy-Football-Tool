@@ -220,6 +220,33 @@ class Rollover(unittest.TestCase):
         self.assertGreater(len(out), 400)
         self.assertTrue((mkt / "opportunity_weekly_2026.csv").exists())
 
+    def test_failed_refresh_keeps_the_old_weekly_files(self):
+        """Offline or rate-limited: --fetch must not leave the season with no input."""
+        import export_opportunity as eo
+        import simfl.data as sd
+        data = self.tmp / "data"
+        data.mkdir()
+        (data / "weekly_2026.parquet").write_bytes(b"old-final")
+        (data / "weekly_2026.partial.parquet").write_bytes(b"old-partial")
+
+        def offline(*a, **k):
+            raise OSError("network unreachable")
+        real = sys.modules.get("nflreadpy")
+        sys.modules["nflreadpy"] = mock.Mock()
+        try:
+            with mock.patch.object(eo, "DATA", data), mock.patch.object(sd, "load_weekly", offline):
+                with self.assertRaises(OSError):
+                    eo.fetch(2026, refresh=True, allow_partial=True)
+        finally:
+            if real is None:
+                sys.modules.pop("nflreadpy", None)
+            else:
+                sys.modules["nflreadpy"] = real
+        self.assertEqual((data / "weekly_2026.parquet").read_bytes(), b"old-final")
+        self.assertEqual((data / "weekly_2026.partial.parquet").read_bytes(), b"old-partial")
+        self.assertEqual(sorted(p.name for p in data.iterdir()),
+                         ["weekly_2026.parquet", "weekly_2026.partial.parquet"])
+
     # ------------------------------------------------------- position_room
     def test_position_room_stops_without_2027_adp_or_draft(self):
         import position_room as pr
