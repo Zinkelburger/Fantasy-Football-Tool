@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-11-30T05:25:52Z",
+  "generated_at": "2026-12-01T16:05:06Z",
   "source": "nflverse play-by-play (nflfastR), computed locally",
   "baseline": {
     "fit_seasons": [
@@ -11,7 +11,8 @@
       2025
     ],
     "team_games": 2718,
-    "fitted": "2026-09-17T15:58:06Z"
+    "fitted": "2026-09-17T15:58:06Z",
+    "staleness": null
   },
   "definitions": {
     "proe": "mean nflfastR pass_oe over pass/rush plays, in points of pass rate",
@@ -96,9 +97,9 @@
     },
     {
       "week": 12,
-      "teams": 28,
-      "plays": 1769,
-      "teams_above_play_floor": 28
+      "teams": 32,
+      "plays": 2017,
+      "teams_above_play_floor": 32
     }
   ]
 }

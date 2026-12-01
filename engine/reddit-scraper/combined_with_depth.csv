@@ -129,7 +129,7 @@ Jared Goff,DET,6,QB16,130.0,QB1,1,,
 Jonathon Brooks,CAR,5,RB46,130.5,RB2,2,,
 Xavier Worthy,KC,5,WR48,131.0,WR2,2,,
 Alvin Kamara,NO,8,RB47,133.5,RB2,2,,
-Josh Downs,IND,13,WR49,134.0,WR2,2,,
+Josh Downs,KC,5,WR49,134.0,WR2,2,,
 Tyjae Spears,TEN,9,RB48,134.5,RB2,2,,
 Brenton Strange,JAC,7,TE19,135.0,TE1,1,,
 Houston Texans DST   (8),,,DST1,139.0,DST0,0,,
@@ -195,7 +195,7 @@ Carson Beck,ARI,14,QB34,196.0,QB1,1,,
 Antonio Williams,WAS,7,WR66,196.5,WR2,2,,
 George Holani,SEA,11,RB71,197.0,RB3,3,,
 Nicholas Singleton,TEN,9,RB60,197.5,RB3,3,,
-Kirk Cousins,LV,13,QB35,198.0,QB1,1,,
+Kirk Cousins,MIN,6,QB35,198.0,QB1,1,,
 Kimani Vidal,LAC,7,RB61,198.5,RB3,3,,
 Greg Dulcich,MIA,6,TE34,199.0,TE1,1,,
 Cam Ward,TEN,9,QB24,199.5,QB1,1,,
@@ -208,14 +208,14 @@ Pat Freiermuth,PIT,9,TE35,204.0,TE1,1,Muth,
 Harrison Mevis,LAR,11,K7,206.5,K1,1,,
 Bryce Young,CAR,5,QB25,206.5,QB1,1,,
 Eli Stowers,PHI,10,TE28,207.5,TE2,2,,
-Daniel Jones,IND,13,QB26,208.0,QB1,1,,
+Daniel Jones,ATL,11,QB26,208.0,QB1,1,,
 Travis Hunter,JAC,7,WR68,208.0,WR4,4,,
 Devin Neal,WAS,7,RB76,209.0,RB3,3,,
 Jacksonville Jaguars DST   (7),,,DST8,209.0,DST0,0,,
 Fernando Mendoza,LV,13,QB27,209.5,QB2,2,,
 Adonai Mitchell,NYJ,13,WR69,209.5,WR3,3,,
 Baltimore Ravens DST   (13),,,DST9,210.0,DST0,0,,
-Jacoby Brissett,ARI,14,QB28,213.5,QB2,2,,
+Jacoby Brissett,BAL,13,QB28,213.5,QB2,2,,
 Terrance Ferguson,LAR,11,TE29,214.0,TE1,1,,
 Jake Bates,DET,6,K8,215.5,K1,1,,
 Kaelon Black,SF,8,RB77,216.0,RB2,2,,
@@ -235,7 +235,7 @@ Harrison Butker,KC,5,K11,224.5,K1,1,,
 Jaylen Wright,MIA,6,RB66,225.5,RB2,2,,
 Demond Claiborne,MIN,6,RB67,225.5,RB3,3,,
 Mason Taylor,NYJ,13,TE30,226.0,TE2,2,,
-Kendre Miller,NO,8,RB80,226.0,RB4,4,,
+Kendre Miller,DAL,14,RB80,226.0,RB4,4,,
 Colby Parkinson,LAR,11,TE31,226.5,TE2,2,,
 Tre' Harris,LAC,7,WR72,226.5,WR3,3,,
 De'Zhaun Stribling,SF,8,WR73,227.5,WR3,3,,
@@ -248,9 +248,9 @@ Eddy Pineiro,SF,8,K12,233.0,K1,1,,
 Jaydon Blue,PHI,10,RB68,233.5,RB2,2,,
 Justin Fields,KC,5,QB38,237.0,QB2,2,,
 Will Reichard,MIN,6,K13,237.0,K1,1,,
-Brandon Aiyuk,SF,8,WR77,237.5,WR4,4,,
+Brandon Aiyuk,WAS,7,WR77,237.5,WR4,4,,
 Los Angeles Chargers DST   (7),,,DST11,238.5,DST0,0,,
-Audric Estime,CLE,11,RB82,239.0,RB5,5,,
+Audric Estime,NO,8,RB82,239.0,RB5,5,,
 Caleb Douglas,MIA,6,WR90,239.0,WR3,3,,
 Detroit Lions DST   (6),,,DST12,239.5,DST0,0,,
 Jaylin Noel,HOU,8,WR91,240.0,WR4,4,,
@@ -289,7 +289,7 @@ J.J. McCarthy,NYG,8,QB37,261.5,QB2,2,,
 Dontayvion Wicks,PHI,10,WR102,263.0,WR3,3,,
 LeQuint Allen,JAC,7,RB85,265.0,RB3,3,,
 Chris Brazzell,CAR,5,WR88,268.0,WR3,3,,
-Keenan Allen,IND,13,WR89,268.0,WR4,4,,
+Keenan Allen,SF,8,WR89,268.0,WR4,4,,
 Alexander Mattison,,,RB86,268.0,RB0,0,,
 Kareem Hunt,,,RB87,270.0,RB0,0,,
 Jahan Dotson,ATL,11,WR105,271.0,WR3,3,,
@@ -333,7 +333,7 @@ Miami Dolphins DST   (6),,,DST31,299.0,DST0,0,,
 Ollie Gordon,MIA,6,RB91,300.0,RB3,3,,
 Jerome Ford,ARI,14,RB92,301.0,RB4,4,,
 Isaiah Davis,NYJ,13,RB93,304.0,RB3,3,,
-Emari Demercado,DAL,14,RB94,305.0,RB4,4,,
+Emari Demercado,HOU,8,RB94,305.0,RB4,4,,
 Adam Randall,BAL,13,RB95,306.0,RB3,3,,
 Seth McGowan,IND,13,RB96,309.0,RB3,3,,
 Gardner Minshew II,ARI,14,QB99,999,QB2,2,,4038524
@@ -366,7 +366,7 @@ Josh Cuevas,BAL,13,TE99,999,TE3,3,,4876132
 Nick Vannett,BAL,13,TE99,999,TE4,4,,2576399
 Durham Smythe,BAL,13,TE99,999,TE5,5,,3052897
 Devontez Walker,BAL,13,WR99,999,WR4,4,,4696882
-LaJohntay Wester,BAL,13,WR99,999,WR5,5,,4690143
+LaJohntay Wester,NYG,8,WR99,999,WR5,5,,4690143
 Kyle Allen,BUF,7,QB99,999,QB2,2,,3115293
 Dawson Knox,BUF,7,TE99,999,TE2,2,,3930086
 Jackson Hawes,BUF,7,TE99,999,TE3,3,,4573699
@@ -413,7 +413,7 @@ Colbie Young,CIN,6,WR99,999,WR5,5,,5092508
 Andrei Iosivas,CIN,6,WR99,999,WR6,6,,4368003
 Dillon Gabriel,CLE,11,QB99,999,QB3,3,,4427238
 Taylen Green,CLE,11,QB99,999,QB4,4,,4431325
-Jaleel McLaughlin,CLE,11,RB99,999,RB3,3,,4722893
+Jaleel McLaughlin,LAC,7,RB99,999,RB3,3,,4722893
 Raheim Sanders,CLE,11,RB99,999,RB5,5,,4601080
 Blake Whiteheart,CLE,11,TE99,999,TE2,2,,4362018
 Joe Royer,CLE,11,TE99,999,TE3,3,,4565859
@@ -494,7 +494,7 @@ Jake Briningstool,KC,5,TE99,999,TE3,3,,4431196
 Jared Wiley,KC,5,TE99,999,TE4,4,,4430723
 John Michael Gyllenborg,KC,5,TE99,999,TE5,5,,4708490
 Jalen Royals,KC,5,WR99,999,WR3,3,,5082630
-Nikko Remigio,KC,5,WR99,999,WR5,5,,4372716
+Nikko Remigio,HOU,8,WR99,999,WR5,5,,4372716
 Andrew Armstrong,KC,5,WR99,999,WR6,6,,5093923
 Tyquan Thornton,KC,5,WR99,999,WR7,7,,4362921
 Jeff Caldwell,KC,5,WR99,999,WR8,8,,4885466
@@ -513,7 +513,7 @@ Alex Bachman,LAR,11,WR99,999,WR6,6,,3919510
 DJ Uiagalelei,LAC,7,QB99,999,QB2,2,,4429020
 Trey Lance,LAC,7,QB99,999,QB3,3,,4383351
 Charlie Kolar,LAC,7,TE99,999,TE1,1,,4241263
-Hayden Rucci,LAC,7,TE99,999,TE3,3,,4428396
+Hayden Rucci,PHI,10,TE99,999,TE3,3,,4428396
 KeAndre Lambert-Smith,LAC,7,WR99,999,WR4,4,,4430870
 Theo Wease Jr.,LAC,7,WR99,999,WR6,6,,4426535
 Derius Davis,LAC,7,WR99,999,WR7,7,,4362477
@@ -523,7 +523,7 @@ Chris Collier,LV,13,RB99,999,RB4,4,,4698191
 Michael Mayer,LV,13,TE99,999,TE2,2,,4429086
 Ian Thomas,LV,13,TE99,999,TE3,3,,4045305
 Carter Runyon,LV,13,TE99,999,TE4,4,,5155825
-Cody White,LV,13,WR99,999,WR3,3,,4241983
+Cody White,MIN,6,WR99,999,WR3,3,,4241983
 Dont'e Thornton Jr.,LV,13,WR99,999,WR4,4,,4432775
 Malik Benson,LV,13,WR99,999,WR5,5,,5150247
 Dareke Young,LV,13,WR99,999,WR6,6,,4401805
@@ -584,7 +584,7 @@ Arian Smith,NYJ,13,WR99,999,WR7,7,,4429105
 Tanner McKee,PHI,10,QB99,999,QB1,1,,4685201
 Joe Milton III,PHI,10,QB99,999,QB2,2,,4360698
 Cole Payton,PHI,10,QB99,999,QB3,3,,4879250
-Dameon Pierce,PHI,10,RB99,999,RB2,2,,4360238
+Dameon Pierce,CHI,10,RB99,999,RB2,2,,4360238
 Elijah Mitchell,PHI,10,RB99,999,RB3,3,,4241555
 Will Shipley,PHI,10,RB99,999,RB5,5,,4431545
 Johnny Mundt,PHI,10,TE99,999,TE2,2,,3052096
@@ -608,7 +608,7 @@ Cole Burgess,PIT,9,WR99,999,WR7,7,,5192448
 Drew Lock,SEA,11,QB99,999,QB2,2,,3924327
 Jalen Milroe,SEA,11,QB99,999,QB3,3,,4432734
 Velus Jones Jr.,SEA,11,RB99,999,RB4,4,,4035693
-Robert Henry Jr.,SEA,11,RB99,999,RB5,5,,5151317
+Robert Henry Jr.,WAS,7,RB99,999,RB5,5,,5151317
 Eric Saubert,SEA,11,TE99,999,TE2,2,,2975863
 Nick Kallerup,SEA,11,TE99,999,TE3,3,,4569547
 Elijah Arroyo,SEA,11,TE99,999,TE4,4,,4678006
@@ -648,3 +648,30 @@ Treylon Burks,WAS,7,WR99,999,WR3,3,,4567156
 Dyami Brown,WAS,7,WR99,999,WR4,4,,4361577
 Luke McCaffrey,WAS,7,WR99,999,WR5,5,,4426948
 Jaylin Lane,WAS,7,WR99,999,WR7,7,,4602667
+Kedon Slovis,ARI,14,QB99,999,QB2,2,,4428512
+Josh Johnson,ARI,14,QB99,999,QB3,3,,11394
+Joey Aguilar,ARI,14,QB99,999,QB4,4,,5151948
+Harrison Wallace III,ARI,14,WR99,999,WR2,2,,4699354
+Khalil Herbert,ATL,11,RB99,999,RB2,2,,4035886
+Gage Larvadain,BAL,13,WR99,999,WR6,6,,4877203
+Stephen Carlson,CHI,10,TE99,999,TE3,3,,3948283
+James Mitchell,DAL,14,TE99,999,TE4,4,,4361988
+Shane Buechele,IND,13,QB99,999,QB3,3,,4039034
+Quez Watkins,IND,13,WR99,999,WR5,5,,4050373
+Nick Westbrook-Ikhine,IND,13,WR99,999,WR6,6,,3929785
+Jack Stoll,LAR,11,TE99,999,TE4,4,,4034862
+Xavier Smith,LAR,11,WR99,999,WR3,3,,4386544
+Brennan Presley,LAR,11,WR99,999,WR5,5,,4431342
+Jake Browning,LAC,7,QB99,999,QB3,3,,3886812
+Brady Cook,MIA,6,QB99,999,QB2,2,,4429435
+DeeJay Dallas,MIN,6,RB99,999,RB3,3,,4240631
+Jeshaun Jones,MIN,6,WR99,999,WR5,5,,4360637
+Lan Larison,NE,11,RB99,999,RB3,3,,4698253
+Chris Manhertz,NYG,8,TE99,999,TE2,2,,2531358
+Jalin Hyatt,NYG,8,WR99,999,WR4,4,,4692590
+Xavier Gipson,NYG,8,WR99,999,WR5,5,,4427278
+Zach Ertz,PHI,10,TE99,999,TE3,3,,15835
+Max Hurleman,PIT,9,WR99,999,WR5,5,,4694237
+Easton Stick,TB,10,QB99,999,QB3,3,,3120590
+Xavier Restrepo,TEN,9,WR99,999,WR5,5,,4431353
+Van Jefferson,WAS,7,WR99,999,WR4,4,,3930066
