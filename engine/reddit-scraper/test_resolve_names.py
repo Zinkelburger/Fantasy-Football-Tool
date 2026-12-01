@@ -208,10 +208,49 @@ class FirstNames(unittest.TestCase):
 
     def test_uncurated_first_names_are_not_aliases(self):
         players, aliases, *_ = pool()
+        # The key may still exist as somebody's surname (the weekly pool
+        # refresh adds depth-chart players); no owner may hold it as a given name.
         for first in ("matt", "adam", "mike", "andy", "josh", "dallas", "kc", "tj", "gardner", "ryan"):
-            self.assertNotIn(first, aliases, first)
+            by_given_name = [p.player_name for p in aliases.get(first, ())
+                             if R._tok(p.player_name)[:1] == [first]]
+            self.assertEqual(by_given_name, [], first)
         self.assertEqual(confident("My theory stands: Matt Nagy ruins every offense."), set())
         self.assertEqual(confident("Dallas cut him yesterday."), set())
+
+    def test_a_surname_that_names_a_club_needs_the_full_name(self):
+        """Invented pool, so the rule holds whoever this week's pool contains."""
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, True)
+        csv_path = tmp / "pool.csv"
+        csv_path.write_text(
+            "Player,Team,Bye,POS,Average_ADP,Depth,Depth_Rank,Nickname,espn_id\n"
+            "Ozzie Dallas,MIN,6,RB70,200.0,RB3,3,,\n"
+            "Wendell Houston,HOU,8,WR70,201.0,WR3,3,,\n"
+            "Corwin Green,ARI,14,WR71,202.0,WR3,3,,\n"
+            "Milo Pemberton,MIN,6,RB71,203.0,RB2,2,,\n", encoding="utf-8")
+        try:
+            _, aliases, keys, cap, defaults, firsts = R.load_pool(str(csv_path), warn=False)
+        finally:
+            R.load_pool(warn=False)                  # leave module state as the real pool's
+
+        def sure(text):
+            return {m.player.player_name
+                    for m in R.scan(text, aliases, keys, cap_required=cap, defaults=defaults,
+                                    first_names=firsts)
+                    if m.tier not in ("review", "ambiguous", "default")}
+
+        for text in ("Dallas cut him yesterday.",
+                     "I think Dallas wins the division.",
+                     "Minnesota at Dallas this week, start your RBs.",
+                     "The Dallas RB room is a mess.",
+                     "Vikings backfield is thin, and Dallas comes to town.",
+                     "Houston WR depth is thin and Houston knows it."):
+            self.assertEqual(sure(text) - {"Milo Pemberton"}, set(), text)
+        self.assertIn("Ozzie Dallas", sure("Ozzie Dallas got the goal-line work. Dallas should start."))
+        self.assertIn("Wendell Houston", sure("Wendell Houston ran every route."))
+        # half of a two-word city is an ordinary surname
+        self.assertIn("Corwin Green", sure("I would start Green at WR this week."))
+        self.assertIn("Milo Pemberton", sure("I would start Pemberton at RB this week."))
 
     def test_curated_list_is_small_and_unique(self):
         self.assertLessEqual(len(R.CURATED_FIRST_NAMES), 40)

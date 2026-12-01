@@ -692,6 +692,16 @@ TEAM_SENSE_TOKENS = frozenset(
     [w for words in TEAM_WORDS.values() for w in words.split()]
     + [a.lower() for a in TEAM_WORDS] + [a.lower() for a in TEAM_ALIASES])
 
+# The team words that name a club on their own. Half of a two-word city does
+# not ("Green" is nobody's team), so those stay ordinary surnames. A bare
+# "Dallas" is the Cowboys first: the weekly pool refresh added a depth-chart
+# running back with that surname, he was its only owner, and every "Dallas cut
+# him" in the corpus became him. For these words, being the only owner in the
+# pool is not evidence, and neither is a position word or a team word nearby
+# ("Minnesota at Dallas, start your RBs"). Only the player's full name in the
+# same comment is.
+CLUB_NAME_WORDS = TEAM_SENSE_TOKENS - frozenset("green bay city las new san england".split())
+
 
 def fuzzy_alias(token, raw_token, alias_keys, cutoff=0.86,
                 corroborated=lambda alias: False):
@@ -849,7 +859,15 @@ def resolve(alias, raw_token, candidates, ctx, sentence, sent_idx=0, word_idx=0)
     scored = _apply_default(scored, ctx.get("default"))
     scored.sort(key=lambda t: (-t[0], t[1].player_adp))
 
-    if len(candidates) == 1:
+    club_word = (not multiword and alias in CLUB_NAME_WORDS
+                 and not any(alias in getattr(c, "_nick_keys", ()) for c in candidates))
+    if len(candidates) == 1 and club_word and not _full_name_in(
+            scored[0][1], ctx.get("comment_toks", " ")):
+        # See CLUB_NAME_WORDS: with no full name beside it the word is the club.
+        score = min(score, SCORE_REVIEW - 1)
+        why.append("names a club, player not named in full")
+        tier = "rejected"
+    elif len(candidates) == 1:
         best = scored[0]
         score += 2 + best[0]; why.append("unique in pool"); why += best[2]
         tier = "unique"
