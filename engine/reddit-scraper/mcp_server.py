@@ -30,6 +30,7 @@ import sqlite3
 import time
 from collections import Counter, defaultdict
 from datetime import date, datetime, timedelta, timezone
+from types import SimpleNamespace
 from typing import Annotated, Any, Literal
 
 from mcp.server.mcpserver import MCPServer
@@ -157,7 +158,92 @@ def _canon_name(raw):
     loose = {}
     for p in players:
         loose.setdefault(norm(p.player_name), p.player_name)
-    return loose.get(norm(raw))
+    hit = loose.get(norm(raw))
+    if hit:
+        return hit
+    # Name rule 1 (see _name_key): ESPN writes "Ollie Gordon II", FantasyPros
+    # "Ollie Gordon"; "AJ Brown", "Jaxon Smith Njigba", "Tre Harris" are the
+    # same people too. Never a guess: two candidates, or a suffix naming
+    # another generation ("Marvin Harrison Sr."), returns None.
+    key = _name_key(raw)
+    cands = [p for p in players if _name_key(p.player_name) == key]
+    if not cands:
+        # Name rule 5: nflverse writes "Josh Palmer", the pool "Joshua
+        # Palmer"; only when no player has the name exactly as written.
+        keys = {_name_key(v) for v in _first_name_variants(raw)}
+        cands = [p for p in players if _name_key(p.player_name) in keys]
+    cands = R._suffix_compatible(cands, R._suffix_of(raw))
+    found = {p.player_name for p in cands}
+    return found.pop() if len(found) == 1 else None
+
+
+# Name rule 5: formal and short first names are the same first name. A fixed
+# table, not a guess; add a pair when test_real_names finds two sources
+# writing one player both ways.
+_FIRST_NAME_GROUPS = [
+    {"joshua", "josh"}, {"andrew", "drew", "andy"}, {"irvin", "irv"},
+    {"michael", "mike"}, {"christopher", "chris"}, {"matthew", "matt"},
+    {"nicholas", "nick"}, {"zachary", "zach"}, {"cameron", "cam"},
+    {"benjamin", "ben"}, {"jonathan", "jon"}, {"william", "will", "bill"},
+    {"robert", "rob", "bob", "bobby"}, {"anthony", "tony"}, {"thomas", "tom", "tommy"},
+    {"james", "jim", "jimmy"}, {"jacob", "jake"}, {"gabriel", "gabe"},
+    {"daniel", "dan", "danny"}, {"joseph", "joe", "joey"}, {"samuel", "sam"},
+    {"timothy", "tim"}, {"kenneth", "ken", "kenny"}, {"edward", "ed", "eddie"},
+    {"richard", "rich", "rick", "ricky"}, {"patrick", "pat"}, {"gregory", "greg"},
+    {"jeffrey", "jeff"}, {"steven", "stephen", "steve"}, {"douglas", "doug"},
+    {"donald", "don"}, {"ronald", "ron", "ronnie"}, {"charles", "chuck", "charlie"},
+    {"alexander", "alex"}, {"frederick", "fred"}, {"theodore", "theo", "ted"},
+    {"maxwell", "max"}, {"dominic", "dom"}, {"david", "dave"},
+]
+_FIRST_NAME_FORMS = {}
+for _group in _FIRST_NAME_GROUPS:
+    for _first in _group:
+        _FIRST_NAME_FORMS.setdefault(_first, set()).update(_group)
+
+
+def _first_name_variants(name):
+    """"Joshua Palmer" -> {"Joshua Palmer", "Josh Palmer"} (rule 5)."""
+    toks = str(name).split()
+    if len(toks) < 2:
+        return {str(name)}
+    forms = _FIRST_NAME_FORMS.get(toks[0].lower(), {toks[0].lower()})
+    return {" ".join([toks[0] if f == toks[0].lower() else f.capitalize(), *toks[1:]])
+            for f in forms}
+
+
+def _drop_suffix(name):
+    """"Ollie Gordon II" -> "Ollie Gordon"; a two-word name is left alone."""
+    toks = str(name).split()
+    if len(toks) > 2 and R._key_exact(toks[-1]) in R.SUFFIX_TOKENS:
+        toks = toks[:-1]
+    return " ".join(toks)
+
+
+def _name_key(name):
+    """Name rule 1: two names are the same player when their letters match
+    once a trailing Jr./Sr./II-V is dropped, ignoring case, spaces and
+    punctuation. Sources disagree on exactly those things."""
+    return "".join(ch for ch in _drop_suffix(name).lower() if ch.isalnum())
+
+
+def _search_forms(name):
+    """Name rule 2: the full-name phrases sent to Reddit search for one
+    player, in every way people write them. Without the suffix, because the
+    phrase "Ollie Gordon" also finds "Ollie Gordon II" but not the reverse;
+    as written, without periods and apostrophes ("AJ Brown", "JaMarr Chase")
+    and with a hyphen as a space ("Jaxon Smith Njigba"), so nothing rests on
+    how Reddit's search splits punctuation."""
+    plain = _drop_suffix(re.sub(r"\s*\(\d+\)\s*$", "", " ".join(str(name).split())))
+    toks = plain.split()
+    if toks and re.fullmatch(r"[A-Z]{2,3}", toks[0]):           # "CJ" -> "C.J." too
+        plain_dotted = " ".join([".".join(toks[0]) + ".", *toks[1:]])
+    else:
+        plain_dotted = plain
+    forms = set()
+    for base in {plain, plain_dotted}:
+        for v in _first_name_variants(base):        # rule 5: "Josh Palmer" too
+            forms |= {v, re.sub(r"[.'’]", "", v), v.replace("-", " ")}
+    return {f for f in forms if len(f.split()) >= 2}
 
 
 @mcp.tool()
@@ -1258,6 +1344,53 @@ def _search_aliases(name, aliases, cap):
     return out
 
 
+def _brief_terms(raw):
+    """(canonical name, search terms) research_brief uses for one name as
+    given: the pool name when rule 1 or 5 finds it, else the name itself;
+    every search form of both, plus the player's unique aliases."""
+    _, aliases, _, cap, _, _ = pool()
+    name = _canon_name(raw) or raw
+    return name, _search_forms(name) | _search_forms(raw) | _search_aliases(name, aliases, cap)
+
+
+def _brief_mentions(text, thread_title=""):
+    """The resolver as research_brief reads a title, excerpt or paragraph.
+
+    Fuzzy on: a title that misspells a unique surname ("Skatebo") is still
+    about him; the resolver's own rule (a misspelling is never a dictionary
+    word) keeps "Maybe" from becoming Drake Maye. When the text's first line
+    is a post title it is passed as thread_title, so the title rule applies
+    whatever its capitalisation ("All", "Green Bay", "Boston" are not
+    players there)."""
+    _, aliases, keys, cap, defaults, firsts = pool()
+    return list(R.scan(text, aliases, keys, cap_required=cap, defaults=defaults,
+                       first_names=firsts, fuzzy=True, thread_title=thread_title))
+
+
+def _brief_match(text, names, thread_title=""):
+    """Which of `names` (canonical, as research_brief holds them) the text
+    names confidently: the resolver, plus name rule 3 for players the
+    preseason pool lacks (full names in any search form, never a fuzzy
+    surname)."""
+    found = {m.player.player_name for m in _brief_mentions(text, thread_title)
+             if m.tier in ("exact", "unique", "context")}
+    # Possessive first: "Jim Cook's" is "jim cook", not "jim cooks".
+    normalized = re.sub(r"[^\w\s]", "", re.sub(r"['’]s\b", "", text.lower()))
+    by_name = {p.player_name: p for p in pool()[0]}
+    for name in names:
+        # A suffix written after the name must fit him: "Marvin Harrison
+        # Sr." is the father, not the receiver. A name outside the pool
+        # carries only the suffix it was given ("X Jr." is not "X Sr.").
+        who = by_name.get(name) or SimpleNamespace(player_name=name)
+        for form in _search_forms(name):
+            needle = re.sub(r"[^\w\s]", "", form.lower())
+            for m in re.finditer(r"(?<!\w)" + re.escape(needle) + r"(?!\w)(?:\s+(\w+))?", normalized):
+                if R._suffix_compatible([who], m.group(1) or ""):
+                    found.add(name)
+                    break
+    return found
+
+
 MAX_BRIEF_GEMS = 8
 
 
@@ -1356,26 +1489,15 @@ def research_brief(players: Annotated[list[str], Field(min_length=1, max_length=
         raw = " ".join(raw.split())
         if not 3 <= len(raw) <= 80 or not re.fullmatch(r"[\w .’'()-]+", raw) or len(raw.split()) < 2:
             raise InputError("Use full player names, not surnames or search syntax")
-        name = _canon_name(raw) or raw
+        name, own = _brief_terms(raw)
         if name not in names:
             names.append(name)
-        terms.add(name)
-        terms.update(_search_aliases(name, aliases, cap))
+        terms.update(own)
     known_titles = set()     # titles of the posts under consideration
 
     def mentions(text):
-        _, aliases, keys, cap, defaults, firsts = pool()
-        # Fuzzy on: a title that misspells a unique surname ("Skatebo") is
-        # still about him. The resolver's own rule — a misspelling is never
-        # a dictionary word — keeps "Maybe" from becoming Drake Maye.
-        # The shortlist scans "title\nexcerpt", a bare title, or one body
-        # paragraph. When the first line is a post title, pass it as the
-        # thread title so the resolver's title rule applies to it whatever its
-        # capitalisation ("All", "Green Bay", "Boston" are not players there).
         first = text.split("\n", 1)[0]
-        return list(R.scan(text, aliases, keys, cap_required=cap, defaults=defaults,
-                           first_names=firsts, fuzzy=True,
-                           thread_title=first if first in known_titles else ""))
+        return _brief_mentions(text, first if first in known_titles else "")
 
     def uncertain(text):
         """Requested players who are merely a candidate for a bare name here."""
@@ -1391,16 +1513,8 @@ def research_brief(players: Annotated[list[str], Field(min_length=1, max_length=
         return out
 
     def match(text):
-        found = {m.player.player_name for m in mentions(text)
-                 if m.tier in ("exact", "unique", "context")}
-        # Current ESPN players can be absent from the preseason pool. Accept
-        # their full names with punctuation normalization, never fuzzy surnames.
-        normalized = re.sub(r"[^\w\s]", "", text.lower())
-        for name in names:
-            needle = re.sub(r"[^\w\s]", "", name.lower())
-            if re.search(r"(?<!\w)" + re.escape(needle) + r"(?!\w)", normalized):
-                found.add(name)
-        return found
+        first = text.split("\n", 1)[0]
+        return _brief_match(text, names, first if first in known_titles else "")
     query = " OR ".join('"' + term + '"' for term in sorted(terms))
     try:
         result = NEWS.discover(_research_cache(), _research_reddit,
@@ -1424,7 +1538,7 @@ def research_brief(players: Annotated[list[str], Field(min_length=1, max_length=
     if result.get("scan_limit_reached") and selected["players_without_selected_evidence"]:
         seen = {p["id"] for p in posts}
         for name in selected["players_without_selected_evidence"][:MAX_SPLIT_QUERIES]:
-            own = {name} | _search_aliases(name, aliases, cap)
+            own = _search_forms(name) | _search_aliases(name, aliases, cap)
             try:
                 more = NEWS.discover(_research_cache(), _research_reddit, SRC.WEEKLY_SEARCH,
                                      " OR ".join('"' + t + '"' for t in sorted(own)), days)

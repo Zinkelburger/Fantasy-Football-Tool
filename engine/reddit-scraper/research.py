@@ -269,7 +269,10 @@ def read_thread(cache, reddit_factory, thread_id, max_comments=5, *, refresh=Fal
 
 
 SIGNALS = {
-    "injury": re.compile(r"\b(injur\w*|practic\w*|questionable|doubtful|ruled out|inactive|concuss\w*|hamstring|ankle|knee|limited|healthy|cleared|return\w*)\b", re.I),
+    # In-game wording counts too: "to the medical tent", "exits
+    # with a calf injury", "carted off", "left the game", "MRI".
+    "injury": re.compile(r"\b(injur\w*|practic\w*|questionable|doubtful|ruled out|inactive|concuss\w*|hamstring|ankle|knee|limited|healthy|cleared|return\w*"
+                         r"|medical tent|blue tent|carted|cart off|exits|exited|left the game|mri|x-?rays?|calf|groin|quad|achilles|acl|mcl|shoulder|hip|toe)\b", re.I),
     # "touch share", "rush share" and "split" are how usage posts are actually
     # titled: "Bengals will 'continually assess' touch share between Perine,
     # Chase Brown" (655 upvotes) was dropped here for lacking "touches".

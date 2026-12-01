@@ -247,6 +247,38 @@ from r/KansasCityChiefs and another from a self-identified Panthers fan.
 
 ## Name resolution
 
+**Name rules for names given to the tools** (`mcp_server._canon_name`,
+`_search_forms`, `_brief_terms`, `_brief_match`). Sources write one player
+several ways: ESPN "Ollie Gordon II", the FantasyPros pool "Ollie Gordon",
+nflverse "Josh Palmer" for the pool's "Joshua Palmer", people "AJ Brown" or
+"Jaxon Smith Njigba".
+
+1. *Same player*: names match when their letters match once a trailing
+   Jr./Sr./II–V is dropped, ignoring case, spaces and punctuation. Never a
+   guess: two candidates, or a suffix naming another generation ("Marvin
+   Harrison Sr."), is refused.
+2. *Search*: every full name is sent without its suffix (the phrase "Ollie
+   Gordon" also finds "Ollie Gordon II"), as written, without periods and
+   apostrophes, with a hyphen as a space, and with initials dotted ("CJ"
+   also as "C.J.").
+3. *Match*: a title naming the player in any of those forms counts; a
+   possessive is his name ("Jim Cook's"); a suffix written after the name
+   must fit him.
+4. *Short first names*: a fixed table (`_FIRST_NAME_GROUPS`: Joshua/Josh,
+   Andrew/Drew, Irvin/Irv, Michael/Mike…). Either form looks up, is searched
+   and matches; the lookup uses it only when no player has the name as
+   written.
+5. *Tests* (`test_real_names.py`): names as the ESPN depth chart, nflverse,
+   the official injury reports and the FantasyPros rankings write them,
+   identified by ID, never by name; every pool player in every typed form
+   inside realistic titles; every full name in the local Reddit corpus; and
+   each real miss as a regression. A source that writes names a new way
+   fails there, naming every miss, instead of silently in a search.
+
+Before these rules (2026-12-01), 22 ESPN names (Ollie Gordon II, Kenneth
+Walker III, Marvin Harrison Jr....) silently fell back to a literal suffixed
+search that missed a medical-tent post naming "Ollie Gordon".
+
 `resolve_names.py` maps text to pool players (`combined_with_depth.csv`).
 Its rules, tests (`test_resolve_names.py`) and registries
 (`non_players.json`, `alias_overrides.json`) are documented in the module
@@ -318,7 +350,7 @@ script app) and `USER_AGENT`. `.mcp.json` starts the server through
 
 ```bash
 cd engine/reddit-scraper
-../../.venv-league-sim/bin/python -m unittest test_gems test_research test_resolve_names
+../../.venv-league-sim/bin/python -m unittest test_gems test_research test_resolve_names test_real_names
 GEMS_CORPUS_TEST=1 ../../.venv-league-sim/bin/python -m unittest test_gems   # + corpus re-measure, ~2 min
 ```
 
@@ -336,7 +368,7 @@ GEMS_CORPUS_TEST=1 ../../.venv-league-sim/bin/python -m unittest test_gems   # +
 | `RedditQuery.py` | PRAW client from `.env` |
 | `build_pool.py`, `refresh_pool.py`, `expand_pool.py`, `combined_with_depth.csv`, `combined_with_depth.meta.json`, `FantasyPros_<season>_Overall_ADP_Rankings.csv` | player pool, its provenance, and ADP |
 | `wordlist/` | vendored English word list used by the resolver |
-| `test_gems.py`, `test_research.py`, `test_resolve_names.py` | offline tests |
+| `test_gems.py`, `test_research.py`, `test_resolve_names.py`, `test_real_names.py` | offline tests |
 
 ## Retired on 2026-11-30
 

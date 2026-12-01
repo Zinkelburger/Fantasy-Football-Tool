@@ -1,5 +1,6 @@
 """Offline regressions; the fake provider fails on hidden comment reads."""
 import asyncio
+import re
 import tempfile
 import unittest
 from pathlib import Path
@@ -477,6 +478,70 @@ class ToolIntegrationTests(unittest.TestCase):
         with patch.object(s.NEWS, 'discover', return_value=dict(first, scan_limit_reached=False)) as fetch:
             result = s.research_brief(['Jameson Williams', 'Samaje Perine'])
         self.assertEqual((fetch.call_count, result['extra_queries']), (1, 0))
+
+    # Name rules (mcp_server._name_key / _search_forms): sources write the same
+    # player differently ("Ollie Gordon II" on ESPN, "Ollie Gordon" in the
+    # FantasyPros pool). On 2026-12-01 the brief searched only the literal
+    # "Ollie Gordon II" and missed "Ollie Gordon is headed to the blue medical
+    # tent"; 22 ESPN depth-chart names failed the same way.
+
+    def test_espn_suffix_name_finds_the_pool_player_and_searches_without_it(self):
+        s = self.server
+        data = {'posts': [N.post_record(Post('og', 'Ollie Gordon walks to the medical tent',
+                                             url='https://example.com/og'))],
+                'retrieval': {'cache_hit': False}, 'scanned': 1}
+        with patch.object(s.NEWS, 'discover', return_value=data) as fetch:
+            result = s.research_brief(['Ollie Gordon II'], focus='injury')
+        query = fetch.call_args.args[3]
+        self.assertIn('"Ollie Gordon"', query)
+        self.assertEqual(result['players'], ['Ollie Gordon'])
+        self.assertEqual([t['id'] for t in result['threads']], ['og'])
+
+    def test_every_written_form_of_every_pool_name_looks_up_the_same_player(self):
+        s = self.server
+        for p in s.pool()[0]:
+            name = p.player_name
+            if 'DST' in name:
+                continue
+            plain = s._drop_suffix(name)
+            forms = {name, plain, name.lower(), plain.upper(),
+                     re.sub(r"[.'’]", "", name), name.replace('-', ' '),
+                     re.sub(r"[.'’\-]", "", plain)}
+            for form in forms:
+                self.assertEqual(s._canon_name(form), name, form)
+            self.assertIn(plain, s._search_forms(name), name)
+
+    def test_every_espn_depth_chart_name_looks_up_its_pool_player(self):
+        s, R = self.server, self.server.R
+        path = R.ROOT / R.DEPTH_TEMPLATE.format(season=R.current_season())
+        if not path.exists():
+            self.skipTest(f'{path} missing')
+        by_key = {}
+        for p in s.pool()[0]:
+            by_key.setdefault(s._name_key(p.player_name), set()).add(p.player_name)
+        shared = {k: v for k, v in by_key.items() if len(v) > 1}
+        self.assertEqual(shared, {}, 'two pool players share a name key; lookups for them refuse')
+        import csv
+        with open(path, encoding='utf-8', newline='') as fh:
+            espn = {' '.join(r['player_name'].split()) for r in csv.DictReader(fh) if r.get('player_name')}
+        for n in espn:
+            want = by_key.get(s._name_key(n))
+            if want:
+                self.assertEqual(s._canon_name(n), next(iter(want)), n)
+
+    def test_name_rules_never_guess(self):
+        s = self.server
+        self.assertIsNone(s._canon_name('Marvin Harrison Sr.'))   # the father, not the receiver
+        self.assertIsNone(s._canon_name('Hall'))
+        self.assertEqual(s._canon_name('Marvin Harrison Jr.'), 'Marvin Harrison')
+
+    def test_six_longest_names_fit_the_search_limit(self):
+        s = self.server
+        players, aliases, _, cap, _, _ = s.pool()
+        cost = sorted((sum(len(t) + 6 for t in s._search_forms(p.player_name)
+                           | s._search_aliases(p.player_name, aliases, cap)))
+                      for p in players if 'DST' not in p.player_name)
+        self.assertLess(sum(cost[-6:]), 800)
 
     def test_misspelled_title_still_matches_a_unique_surname(self):
         s = self.server
