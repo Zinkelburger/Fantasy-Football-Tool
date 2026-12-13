@@ -65,3 +65,4 @@ season,week,game_id,away,home,venue_id,roof,kickoff_utc,retrieved_utc,hours_befo
 2026,14,2026_14_NYG_SEA,NYG,SEA,SEA00,outdoor,2026-12-13T21:25+00:00,2026-12-13T06:31+00:00,14.9,NWS hourly forecast,2026-12-12T23:31:13+00:00,46,47,5.0,,84,,precipitation likely
 2026,14,2026_14_BUF_GB,BUF,GB,GNB00,outdoor,2026-12-14T01:20+00:00,2026-12-13T06:31+00:00,18.8,NWS hourly forecast,2026-12-13T06:11:15+00:00,27,29,3.0,,0,,freezing (27F)
 2026,14,2026_14_PIT_JAX,PIT,JAX,JAX00,outdoor,2026-12-15T01:15+00:00,2026-12-13T06:31+00:00,42.7,NWS hourly forecast,2026-12-13T04:56:37+00:00,64,68,10.0,,99,,precipitation likely
+2026,14,2026_14_BUF_GB,BUF,GB,GNB00,outdoor,2026-12-14T01:20+00:00,2026-12-13T23:55+00:00,1.4,NWS hourly forecast,2026-12-13T23:11:20+00:00,28,33,6.0,,0,,freezing (28F)
