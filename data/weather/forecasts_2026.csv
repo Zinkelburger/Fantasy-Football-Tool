@@ -90,3 +90,4 @@ season,week,game_id,away,home,venue_id,roof,kickoff_utc,retrieved_utc,hours_befo
 2026,15,2026_15_JAX_HOU,JAX,HOU,HOU00,retractable,2026-12-20T18:00+00:00,2026-12-19T19:54+00:00,22.1,NWS hourly forecast,2026-12-19T18:21:24+00:00,62,64,10.0,,49,,
 2026,15,2026_15_MIA_GB,MIA,GB,GNB00,outdoor,2026-12-20T18:00+00:00,2026-12-19T19:54+00:00,22.1,NWS hourly forecast,2026-12-19T19:41:33+00:00,32,38,9.0,,57,,precipitation likely; freezing (32F)
 2026,15,2026_15_NO_TB,NO,TB,TAM00,outdoor,2026-12-20T18:00+00:00,2026-12-19T19:54+00:00,22.1,NWS hourly forecast,2026-12-19T18:57:18+00:00,63,66,6.0,,0,,
+2026,15,2026_15_NYJ_ARI,NYJ,ARI,PHO00,retractable,2026-12-20T21:05+00:00,2026-12-19T23:12+00:00,21.9,NWS hourly forecast,2026-12-19T23:06:40+00:00,71,74,5.0,,0,,
