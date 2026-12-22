@@ -130,6 +130,22 @@ def author_feed(handle: str, limit: int = 30, token: str | None = None) -> list[
     return out
 
 
+def author_feed_since(handle: str, since: str, max_pages: int = 400) -> list[dict]:
+    """Every own post of one account back to the day `since` (YYYY-MM-DD),
+    newest first. A feed is not limited to its newest 100: it pages back for
+    years, so an August nobody saved can still be read in December."""
+    out, cursor = [], None
+    for _ in range(max_pages):
+        page = {"cursor": cursor} if cursor else {}
+        d = _get("app.bsky.feed.getAuthorFeed", actor=handle, limit=100, filter="posts_no_replies", **page)
+        own = [_flatten(i["post"]) for i in d.get("feed", []) if not i.get("reason")]
+        out += [p for p in own if p["created_at"][:10] >= since]
+        cursor = d.get("cursor")
+        if not cursor or any(p["created_at"][:10] < since for p in own):
+            return out
+    raise RuntimeError(f"{handle}: {max_pages} pages did not reach {since}")
+
+
 def search(query: str, limit: int = 25, token: str | None = None) -> list[dict]:
     """Keyword search across Bluesky. Needs a session; raises 403 without."""
     d = _get("app.bsky.feed.searchPosts", token=token,

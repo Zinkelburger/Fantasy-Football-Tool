@@ -291,6 +291,43 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(weekly['threads'][0]['signals'], ['title'])
 
 
+class FetchThreadTests(unittest.TestCase):
+    """Three real threads failed at once on 2026-12-22 with no reason given; a minute later they read fine."""
+
+    def fetch(self, tmp, answers):
+        import mcp_server as S
+        comment = SimpleNamespace(id='c1', parent_id='t3_abc', score=1, body='one\u2028two', created_utc=NOW)
+
+        def comments():
+            got = answers.pop(0)
+            if got:
+                raise got
+            return SimpleNamespace(replace_more=lambda limit: None, list=lambda: [comment])
+
+        class Thread(Post):
+            comments = property(lambda self: comments())
+        client = SimpleNamespace(reddit=SimpleNamespace(submission=lambda id: Thread(id)))
+        folder = Path(tmp)
+        with patch.multiple(S, CORPUS=folder, POSTS=folder / 'p.jsonl', COMMENTS=folder / 'c.jsonl', _reddit=lambda: client), patch.object(S.time, 'sleep') as slept:
+            try:
+                return S.fetch_thread('abc'), slept.call_count, S._read_jsonl(folder / 'c.jsonl')
+            except S.InputError as e:
+                return str(e), slept.call_count, S._read_jsonl(folder / 'c.jsonl')
+
+    def test_a_busy_moment_is_retried(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            text, slept, saved = self.fetch(tmp, [OSError('busy'), None, None])
+            self.assertIn('1 new comments', text)
+            self.assertEqual((slept, [c['body'] for c in saved]), (1, ['one\u2028two']))
+
+    def test_a_lasting_failure_says_why_and_saves_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            text, slept, saved = self.fetch(tmp, [OSError('secret detail')] * 3)
+            self.assertIn('after 3 tries (OSError)', text)
+            self.assertNotIn('secret detail', text)
+            self.assertEqual((slept, saved), (2, []))
+
+
 class ToolIntegrationTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

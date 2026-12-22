@@ -1,0 +1,22 @@
+group,outcome,n,players,effect,lo,hi,p,right
+"newest: OUT, last 14 days",p,42,37,-0.6736,-1.032,-0.3151,0.0002,0.2857
+"newest: OUT, last 14 days",miss4,42,37,1.8218,1.2975,2.3462,0.0,0.6905
+"newest: OUT, last 14 days",ppg,32,29,0.1746,-0.2042,0.5534,0.3663,0.5
+"newest: HURT, last 14 days",p,104,87,-0.1637,-0.3691,0.0416,0.1181,0.4615
+"newest: HURT, last 14 days",miss4,104,87,0.0785,-0.1763,0.3334,0.5458,0.3269
+"newest: HURT, last 14 days",ppg,99,84,-0.1988,-0.4087,0.011,0.0633,0.3939
+"newest: BACK, last 14 days",p,103,90,-0.1812,-0.3795,0.0171,0.0733,0.3883
+"newest: BACK, last 14 days",miss4,103,90,0.008,-0.3103,0.3263,0.9609,0.2816
+"newest: BACK, last 14 days",ppg,99,86,-0.1978,-0.4204,0.0249,0.0817,0.3939
+"newest: BACK, and an OUT before it",p,45,42,-0.2295,-0.564,0.1049,0.1785,0.3778
+"newest: BACK, and an OUT before it",miss4,45,42,0.1793,-0.1626,0.5213,0.304,0.3111
+"newest: BACK, and an OUT before it",ppg,41,38,-0.0178,-0.3347,0.299,0.9121,0.4634
+"newest: BACK, never an OUT",p,161,127,-0.0972,-0.2719,0.0775,0.2755,0.441
+"newest: BACK, never an OUT",miss4,161,127,-0.078,-0.2542,0.0982,0.3858,0.2609
+"newest: BACK, never an OUT",ppg,154,123,-0.1208,-0.3067,0.0652,0.203,0.4026
+hurt 21+ days and still OUT or HURT,p,72,62,-0.5766,-0.8137,-0.3395,0.0,0.3333
+hurt 21+ days and still OUT or HURT,miss4,72,62,1.1864,0.7932,1.5796,0.0,0.5833
+hurt 21+ days and still OUT or HURT,ppg,63,56,-0.2121,-0.4794,0.0551,0.1197,0.381
+OUT only before August 1,p,26,24,-0.215,-0.5548,0.1249,0.2151,0.4615
+OUT only before August 1,miss4,26,24,0.0674,-0.2557,0.3906,0.6825,0.2692
+OUT only before August 1,ppg,24,22,-0.1832,-0.4831,0.1167,0.2311,0.4167

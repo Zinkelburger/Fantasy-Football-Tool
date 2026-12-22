@@ -12,6 +12,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-20",
+     "k": "report",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Reiner] Jalen Hurts and AJ Brown after practice, photographed by Yong Kim.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mtjqjda7mo2i"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -43,9 +50,8 @@
      "t": "Listed WR1, ahead of Doubs (pick 97), Douglas (no price) and Williams (pick 217)."
     }
    ],
-   "line": "2025: 91% of snaps, 30% of PHI targets in 15 games. New team (PHI to NE). Diggs, Boutte and 1 more left 36% of targets. Listed WR1; next is Doubs (pick 97). Does his PHI role carry over?",
+   "line": "Availability news Aug 20 (Bluesky @nflnewsposter.bsky.social). 2025: 91% of snaps, 30% of PHI targets in 15 games. New team (PHI to NE). Listed WR1; next is Doubs (pick 97). Does his PHI role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his PHI role carry over?",
@@ -237,6 +243,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB4, behind Henry (pick 7), Hill (pick 200) and Ali (no price)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "About a teammate: Fowler: Derrick Henry will get \"normal heavy workload\" this season. Ravens have introduced more perimeter designed runs and will also try to get Henry involved in the passing game.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3msssbzqi3s22"
     }
    ],
    "line": "On injured reserve (Aug 30). Rookie, pick 174. Mitchell left 12% of carries. New play-caller Doyle. Listed RB4 behind Ali (no price). When can he play, and who has the job by then?",
@@ -301,6 +314,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed WR2, behind Wilson (pick 42) and ahead of Cooper (pick 167)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Adonai Mitchell: Viewed as No. 2 receiver",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mssqt5gdzk24"
     }
    ],
    "line": "2025: 51% of snaps, 15% of NYJ targets in 16 games. Metchie left 10% of targets. Listed WR2; next is Cooper (pick 167). Which role returns: 15% of targets all year or 25% over the last six weeks?",
@@ -321,6 +341,13 @@
     "tgt": 0.18
    },
    "facts": [
+    {
+     "date": "2026-09-03",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Alec Pierce: Practices fully Thursday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mun4inriep2u"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -346,9 +373,8 @@
      "t": "Listed WR1, ahead of Downs (pick 101) and Allen (pick 142)."
     }
    ],
-   "line": "2025: 86% of snaps, 18% of IND targets in 15 games. Pittman left 21% of targets. Listed WR1; next is Downs (pick 101). Who takes the targets that left?",
+   "line": "Availability news Sep 3 (Bluesky @rotowirenfl.bsky.social). 2025: 86% of snaps, 18% of IND targets in 15 games. Pittman left 21% of targets. Listed WR1; next is Downs (pick 101). Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -364,6 +390,13 @@
     "tgt": 0.105
    },
    "facts": [
+    {
+     "date": "2026-08-24",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Former Falcons LB Deion Jones reunites with 49ers DC Raheem Morris, and Saints get RB depth with Alvin Kamara dealing with a knee injury.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mtsalgovkv26"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -387,11 +420,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Etienne (pick 36) and ahead of Miller (pick 200) and Estime (pick 210)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Alvin Kamara: Listed as co-RB1 with Etienne",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mstjc6my622v"
     }
    ],
-   "line": "2025: 47% of NO carries, 10% of targets, in 11 games. Neal left 13% of carries. Listed RB2 behind Etienne (pick 36). Does he get work with Etienne healthy?",
+   "line": "Availability news Aug 24 (Bluesky @adamscheftermirror.bsky.social). 2025: 47% of NO carries, 10% of targets, in 11 games. Neal left 13% of carries. Listed RB2 behind Etienne (pick 36). Does he get work with Etienne healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Etienne healthy?",
@@ -511,6 +550,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Ashton Jeanty: Remains sidelined Wednesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mukbrxb4th2v"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -549,9 +595,8 @@
      "t": "Listed RB1, ahead of Washington (pick 155) and Laube (no price)."
     }
    ],
-   "line": "2025: 72% of LV carries, 15% of targets, 11 of 13 carries inside the 5, in 17 games. Listed RB1; next is Washington (pick 155). Which role returns: 72% of carries all year or 82% over the last six weeks?",
+   "line": "Availability news Sep 2 (Bluesky @rotowirenfl.bsky.social). 2025: 72% of LV carries, 15% of targets, 11 of 13 carries inside the 5, in 17 games. Which role returns: 72% of carries all year or 82% over the last six weeks?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Which role returns: 72% of carries all year or 82% over the last six weeks?",
@@ -590,6 +635,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB4, behind Etienne (pick 36), Kamara (pick 166) and Miller (pick 200)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Travis Etienne: Co-RB1 with Kamara on depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mstip6lyew23"
     }
    ],
    "line": "2025: 35% of NO carries, 8% of targets, 3 of 6 carries inside the 5, in 5 games. Neal left 13% of carries. Listed RB4 behind Miller (pick 200). Does he get work with Miller healthy?",
@@ -696,6 +748,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Bhayshul Tuten: Misses practice with illness",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3muk7lnxug22p"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -718,11 +777,24 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Rodriguez (pick 151) and Allen (no price)."
+    },
+    {
+     "date": "2026-07-15",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Bhayshul Tuten: Backfield timeshare likely",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mqovoios732m"
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Bhayshul Tuten: Listed as co-starter on unofficial depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mst7iiwuot23"
     }
    ],
-   "line": "2025: 19% of JAX carries, 3% of targets, 8 of 30 carries inside the 5, in 15 games. Etienne left 53% of carries. Listed RB1; next is Rodriguez (pick 151). Who takes the carries that left?",
+   "line": "Availability news Sep 2 (Bluesky @rotowirenfl.bsky.social). 2025: 19% of JAX carries, 3% of targets, 8 of 30 carries inside the 5, in 15 games. Listed RB1; next is Rodriguez (pick 151). Who takes the carries that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the carries that left?",
@@ -847,6 +919,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Bo Nix, Nik Bonitto involved in fight at Broncos practice on Tuesday.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mteu44y4ss2k"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -879,9 +958,8 @@
      "t": "Listed QB1, ahead of Stidham (no price) and Ehlinger (no price)."
     }
    ],
-   "line": "2025: 100% of DEN passes when active, 4.9 carries a game, in 17 games. New play-caller Webb. Listed QB1; nobody behind him has a price.",
+   "line": "Availability news Aug 18 (Bluesky @insidenflnews.bsky.social). 2025: 100% of DEN passes when active, 4.9 carries a game, in 17 games. New play-caller Webb. Listed QB1; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "DEN's QB1 on the depth chart; nobody behind him has a price. QB7 in standard scoring in 2025: 305 points in 17 games, 17.9 a game. New play-caller Davis Webb, no recent record as one elsewhere."
@@ -933,6 +1011,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Hall (pick 31) and ahead of Davis (no price)."
+    },
+    {
+     "date": "2026-08-10",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Breece Hall: Set to operate as bellcow",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msrbiz4nnq2u"
     }
    ],
    "line": "2025: 16% of NYJ carries, 3% of targets, in 4 games. New QB Smith. New play-caller Reich. Listed RB2 behind Hall (pick 31). Does he get work with Hall healthy?",
@@ -1011,6 +1096,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB3, behind Walker (pick 18) and Johnson (pick 155)."
+    },
+    {
+     "date": "2026-09-01",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "About a teammate: Chiefs view Kenneth Walker as three-down back",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3muid3th2fw2f"
     }
    ],
    "line": "2025: 10% of KC carries, 6% of targets, in 17 games. Hunt and Pacheco left 65% of carries. Listed RB3 behind Johnson (pick 155). Does he get work with Johnson healthy?",
@@ -1031,6 +1123,13 @@
     "tgt": 0.107
    },
    "facts": [
+    {
+     "date": "2026-08-24",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Glenn: Breece Hall (groin) on track for Week 1",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mtubevnfam2n"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -1068,11 +1167,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Allen (pick 144) and Davis (no price)."
+    },
+    {
+     "date": "2026-08-10",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Breece Hall: Set to operate as bellcow",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msrbiz4nnq2u"
     }
    ],
-   "line": "2025: 56% of NYJ carries, 11% of targets, 4 of 12 carries inside the 5, in 16 games. New QB Smith. New play-caller Reich. Listed RB1; next is Allen (pick 144).",
+   "line": "Availability news Aug 24 (Bluesky @rotoworld-fb.bsky.social). 2025: 56% of NYJ carries, 11% of targets, 4 of 12 carries inside the 5, in 16 games. New QB Smith. New play-caller Reich. Listed RB1; next is Allen (pick 144).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "NYJ's RB1 on the depth chart; next is Allen (pick 144). RB18 in standard scoring in 2025: 172 points in 16 games, 10.7 a game. New play-caller Frank Reich: in his games for CAR and IND, 2021-23, running backs got 22% of targets (league 19%) and 23 carries a game (league 22). New quarterback Geno Smith."
@@ -1242,6 +1347,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Brian Thomas Jr. (shoulder) full go in practice",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3muk57lxjdd2f"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -1266,9 +1378,8 @@
      "t": "Listed WR1, ahead of Washington (pick 65), Meyers (pick 91) and Hunter (pick 165)."
     }
    ],
-   "line": "2025: 78% of snaps, 19% of JAX targets in 14 games. Etienne and Brown left 16% of targets. Listed WR1; next is Washington (pick 65).",
+   "line": "Availability news Sep 2 (Bluesky @rotoworld-fb.bsky.social). 2025: 78% of snaps, 19% of JAX targets in 14 games. Etienne and Brown left 16% of targets. Listed WR1; next is Washington (pick 65).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "JAX's WR1 on the depth chart; next is Washington (pick 65). WR45 in standard scoring in 2025: 91 points in 14 games, 6.5 a game."
@@ -1385,6 +1496,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-26",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Bryce Young vs. Texans in joint practice Wednesday: 4 sacks 2 INTs",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mtyotwujb22a"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -1410,9 +1528,8 @@
      "t": "Listed QB1, ahead of Pickett (no price) and King (no price)."
     }
    ],
-   "line": "2025: 97% of CAR passes when active, 3.4 carries a game, in 16 games. New play-caller Idzik. Listed QB1; nobody behind him has a price.",
+   "line": "Availability news Aug 26 (Bluesky @insidenflnews.bsky.social). 2025: 97% of CAR passes when active, 3.4 carries a game, in 16 games. New play-caller Idzik. Listed QB1; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "CAR's QB1 on the depth chart; nobody behind him has a price. QB19 in standard scoring in 2025: 218 points in 16 games, 13.6 a game. New play-caller Brad Idzik, no recent record as one elsewhere."
@@ -1446,6 +1563,13 @@
     "tgt": 0.113
    },
    "facts": [
+    {
+     "date": "2026-08-22",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "3 plays for the Buccaneers, 3 touches for Bucky Irving",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mtphf3jnc22v"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -1487,7 +1611,6 @@
    ],
    "line": "2025: 59% of TB carries, 11% of targets, in 10 games. White left 28% of carries. New play-caller Robinson. Listed RB1; next is Gainwell (pick 120). Who takes the carries that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the carries that left?",
@@ -1503,6 +1626,13 @@
     "tgt": 0.0
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Caserio: If Texans don't get extension done with CJ Stroud before season begins, they will likely reassess after season, via @jonmalexander.bsky.social.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3muhocnh3lc2g"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -1524,7 +1654,6 @@
    ],
    "line": "2025: 91% of HOU passes when active, 3.4 carries a game, in 14 games. Listed QB1; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "HOU's QB1 on the depth chart; nobody behind him has a price. QB21 in standard scoring in 2025: 208 points in 14 games, 14.9 a game."
@@ -1539,6 +1668,13 @@
     "tgt": 0.169
    },
    "facts": [
+    {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Cade Otton: Sitting with undisclosed injury",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtebzfmrij26"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -1578,9 +1714,8 @@
      "t": "Listed TE1, ahead of Durham (no price) and Kieft (no price)."
     }
    ],
-   "line": "2025: 94% of snaps, 17% of TB targets in 15 games. Evans and Shepard left 21% of targets. New play-caller Robinson. Listed TE1; nobody behind him has a price. Who takes the targets that left?",
+   "line": "Availability news Aug 18 (Bluesky @rotowirenfl.bsky.social). 2025: 94% of snaps, 17% of TB targets in 15 games. Evans and Shepard left 21% of targets. Listed TE1; nobody behind him has a price. Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -1591,6 +1726,13 @@
     "slot": 3
    },
    "facts": [
+    {
+     "date": "2026-08-27",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "The Dolphins have two rookie WRs poised to have roles this season: Caleb Douglas, who has impressed in camp, and Chris Bell, who was recently activated off the NFI list.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mu3khyci4e2j"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -1630,9 +1772,8 @@
      "t": "Listed WR3, behind Washington (pick 147) and Tolbert (no price) and ahead of Bell (pick 225)."
     }
    ],
-   "line": "Rookie, pick 75. Waddle, Waller and 1 more left 35% of targets. New QB Willis. New play-caller Slowik. Listed WR3 behind Tolbert (no price). Does he stay on the field in two-receiver sets over Tolbert?",
+   "line": "Availability news Aug 27 (Bluesky @adamscheftermirror.bsky.social). Rookie, pick 75. Waddle, Waller and 1 more left 35% of targets. New QB Willis. Listed WR3 behind Tolbert (no price). Does he stay on the field in two-receiver sets over Tolbert?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Tolbert?",
@@ -1749,6 +1890,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-04",
+     "k": "report",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Alper] Giants RB Cam Skattebo thought about walking away from football after ankle injury.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mup7useci225"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -1779,11 +1927,24 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Tracy (pick 150), Harris (pick 190) and Singletary (pick 307)."
+    },
+    {
+     "date": "2026-08-12",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Cam Skattebo: Listed as co-starter with Tracy",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msvbjrj4sr2h"
+    },
+    {
+     "date": "2026-08-25",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Cam Skattebo: Listed atop unofficial depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtwbffprpr2y"
     }
    ],
-   "line": "2025: 43% of NYG carries, 13% of targets, 10 of 14 carries inside the 5, in 8 games. New play-caller Nagy. Listed RB1; next is Tracy (pick 150). Does he last? He missed 9 games in 2025.",
+   "line": "Availability news Sep 4 (Bluesky @nflnewsposter.bsky.social). 2025: 43% of NYG carries, 13% of targets, 10 of 14 carries inside the 5, in 8 games. Listed RB1; next is Tracy (pick 150). Does he last? He missed 9 games in 2025.",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he last? He missed 9 games in 2025.",
@@ -1845,6 +2006,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Carnell Tate (stiffness) not practicing Tuesday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mui5dxj3xk25"
+    },
+    {
      "date": "2026-04",
      "k": "role",
      "src": "NFL draft",
@@ -1877,9 +2045,8 @@
      "t": "Listed WR1, ahead of Robinson (pick 106), Ridley (pick 137), Dike (pick 195) and Ayomanor (pick 204)."
     }
    ],
-   "line": "Rookie, pick 4. Okonkwo and Jefferson left 25% of targets. New play-caller Daboll. Listed WR1; next is Robinson (pick 106). Does he have the role in week 1?",
+   "line": "Availability news Sep 1 (Bluesky @rotoworld-fb.bsky.social). Rookie, pick 4. Okonkwo and Jefferson left 25% of targets. New play-caller Daboll. Listed WR1; next is Robinson (pick 106). Does he have the role in week 1?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he have the role in week 1?",
@@ -2087,6 +2254,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-27",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "The Dolphins have two rookie WRs poised to have roles this season: Caleb Douglas, who has impressed in camp, and Chris Bell, who was recently activated off the NFI list.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mu3khyci4e2j"
+    },
+    {
      "date": "2026-04",
      "k": "role",
      "src": "NFL draft",
@@ -2125,9 +2299,8 @@
      "t": "Listed WR4, behind Washington (pick 147), Tolbert (no price) and Douglas (pick 158)."
     }
    ],
-   "line": "Rookie, pick 94. Waddle, Waller and 1 more left 35% of targets. New QB Willis. New play-caller Slowik. Listed WR4 behind Douglas (pick 158). Does he stay on the field in two-receiver sets over Douglas?",
+   "line": "Availability news Aug 27 (Bluesky @adamscheftermirror.bsky.social). Rookie, pick 94. Waddle, Waller and 1 more left 35% of targets. New QB Willis. Listed WR4 behind Douglas (pick 158). Does he stay on the field in two-receiver sets over Douglas?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Douglas?",
@@ -2248,6 +2421,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-26",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Chris Olave: Back at practice Wednesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtzkoa7kjr2u"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -2266,9 +2446,8 @@
      "t": "Listed WR1, ahead of Vele (pick 168), Lance (no price) and Tyson (pick 158, IR)."
     }
    ],
-   "line": "2025: 84% of snaps, 29% of NO targets in 16 games. Listed WR1; next is Tyson (pick 158, IR). How long is Tyson out, and what is left when he returns?",
+   "line": "Availability news Aug 26 (Bluesky @rotowirenfl.bsky.social). 2025: 84% of snaps, 29% of NO targets in 16 games. Listed WR1; next is Tyson (pick 158, IR). How long is Tyson out, and what is left when he returns?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How long is Tyson out, and what is left when he returns?",
@@ -2314,6 +2493,20 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Tuten (pick 50) and ahead of Allen (no price)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Chris Rodriguez: Deemed co-starter on unofficial depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mstb4z6rpf24"
+    },
+    {
+     "date": "2026-07-15",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Bhayshul Tuten: Backfield timeshare likely",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mqovoios732m"
     }
    ],
    "line": "2025: 32% of WAS carries, 1% of targets, 14 of 36 carries inside the 5, in 12 games. New team (WAS to JAX). Listed RB2 behind Tuten (pick 50). Does he get work with Tuten healthy?",
@@ -2340,6 +2533,20 @@
      "src": "NBC Sports",
      "t": "on injured reserve",
      "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-08-30/christian-kirk-calf-starts-the-season-on-ir"
+    },
+    {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Christian Kirk (calf) starts the season on IR",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mudizu6s232w"
+    },
+    {
+     "date": "2026-08-30",
+     "k": "hurt",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Reported hurt since Jul 26 (calf), with no report of a return. Newest: on injured reserve, Aug 30.",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mudizu6s232w"
     },
     {
      "date": "2026-01",
@@ -2375,7 +2582,6 @@
    ],
    "line": "On injured reserve (Aug 30). 2025: 51% of snaps, 14% of HOU targets in 11 games. New team (HOU to SF). Listed WR7 behind Stribling (pick 119). When can he play, and who has the job by then?",
    "missing": [
-    "report",
     "gem"
    ],
    "out": true,
@@ -2392,6 +2598,13 @@
     "tgt": 0.235
    },
    "facts": [
+    {
+     "date": "2026-08-23",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Christian McCaffrey: Back at practice Sunday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtrd4rxg6r2z"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -2415,12 +2628,18 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Black (pick 151) and James (pick 152)."
+    },
+    {
+     "date": "2026-09-02",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "About a teammate: Kaelon Black listed as RB2 on 49ers' unofficial depth chart for Week 1.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mukskovh4k2j"
     }
    ],
-   "line": "2025: 65% of SF carries, 24% of targets, 20 of 26 carries inside the 5, in 17 games. Robinson left 19% of carries. Listed RB1; next is Black (pick 151).",
+   "line": "Availability news Aug 23 (Bluesky @rotowirenfl.bsky.social). 2025: 65% of SF carries, 24% of targets, 20 of 26 carries inside the 5, in 17 games. Robinson left 19% of carries. Listed RB1; next is Black (pick 151).",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "why": "SF's RB1 on the depth chart; next is Black (pick 151). Left since last season: Brian Robinson (19% of carries, now ATL). RB2 in standard scoring in 2025: 315 points in 17 games, 18.5 a game."
@@ -2479,6 +2698,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @news.optimusfantasy.com",
+     "t": "📈📈📈 INJURY NEWS 📈📈📈 RB Chuba Hubbard (hamstring) is back at practice on Tuesday. Per Mike Kaye.",
+     "url": "https://bsky.app/profile/news.optimusfantasy.com/post/3muhrne7wzk2l"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -2508,11 +2734,24 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Brooks (pick 89) and Dillon (no price)."
+    },
+    {
+     "date": "2026-06-07",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Panthers believe Chuba Hubbard can still be a workhorse and he'll \"probably\" take the lion's share of touches early on, per Mike Kaye. Jonathon Brooks will probably be used similarly to Rico Dowdle in first 2 weeks of last season.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mnposw5na22u"
+    },
+    {
+     "date": "2026-08-24",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Canales: Chuba Hubbard, Jonathon Brooks will operate in RB by committee in Week 1. Pending Hubbard's availability.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mttpozbchk2j"
     }
    ],
-   "line": "2025: 34% of CAR carries, 9% of targets, in 15 games. Dowdle left 51% of carries. New play-caller Idzik. Listed RB1; next is Brooks (pick 89). How is the work split with Brooks?",
+   "line": "Availability news Sep 1 (Bluesky @news.optimusfantasy.com). 2025: 34% of CAR carries, 9% of targets, in 15 games. Dowdle left 51% of carries. New play-caller Idzik. Listed RB1; next is Brooks (pick 89). How is the work split with Brooks?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How is the work split with Brooks?",
@@ -2762,6 +3001,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-04",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Bears RB D'Andre Swift, who left Thursday’s practice and was said to be in significant discomfort, was said to be experiencing “a cramp”, per sources.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3munq6mp76u26"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -2787,9 +3033,8 @@
      "t": "Listed RB1, ahead of Monangai (pick 96) and Johnson (no price)."
     }
    ],
-   "line": "2025: 48% of CHI carries, 10% of targets, 14 of 26 carries inside the 5, in 16 games. Listed RB1; next is Monangai (pick 96).",
+   "line": "Availability news Sep 4 (Bluesky @adamscheftermirror.bsky.social). 2025: 48% of CHI carries, 10% of targets, 14 of 26 carries inside the 5, in 16 games. Listed RB1; next is Monangai (pick 96).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "CHI's RB1 on the depth chart; next is Monangai (pick 96). RB14 in standard scoring in 2025: 195 points in 16 games, 12.2 a game."
@@ -2804,6 +3049,13 @@
     "tgt": 0.16
    },
    "facts": [
+    {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "DJ Moore: Limited in return to practice Tuesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtegd2argq26"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -2843,9 +3095,8 @@
      "t": "Listed WR1, ahead of Shakir (pick 112), Coleman (pick 172) and Bell (pick 256)."
     }
    ],
-   "line": "2025: 85% of snaps, 16% of CHI targets in 17 games. New team (CHI to BUF). Palmer and Cooks left 15% of targets. New coach Brady. Listed WR1; next is Shakir (pick 112). Does his CHI role carry over?",
+   "line": "Availability news Aug 18 (Bluesky @rotowirenfl.bsky.social). 2025: 85% of snaps, 16% of CHI targets in 17 games. New team (CHI to BUF). Listed WR1; next is Shakir (pick 112). Does his CHI role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his CHI role carry over?",
@@ -2861,6 +3112,13 @@
     "tgt": 0.224
    },
    "facts": [
+    {
+     "date": "2026-08-24",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "DK Metcalf (undisclosed) practicing Monday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mttyy6lfnq22"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -2900,9 +3158,8 @@
      "t": "Listed WR1, ahead of Pittman (pick 90), Wilson (no price) and Bernard (pick 215)."
     }
    ],
-   "line": "2025: 87% of snaps, 22% of PIT targets in 15 games. Gainwell, Austin and 3 more left 49% of targets. New coach McCarthy. Listed WR1; next is Pittman (pick 90). Who takes the targets that left?",
+   "line": "Availability news Aug 24 (Bluesky @rotoworld-fb.bsky.social). 2025: 87% of snaps, 22% of PIT targets in 15 games. Gainwell, Austin and 3 more left 49% of targets. Listed WR1; next is Pittman (pick 90). Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -3193,6 +3450,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-20",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Teams have asked Giants if Darnell Mooney is available for trade, per Art Stapleton.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mtjj7ufhb22e"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -3240,7 +3504,6 @@
    ],
    "line": "2025: 82% of snaps, 16% of ATL targets in 15 games. New team (ATL to NYG). Robinson and Bellinger left 33% of targets. Listed WR3 behind Slayton (pick 164). Does he stay on the field in two-receiver sets over Slayton?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Slayton?",
@@ -3314,6 +3577,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Jonathon Brooks, Darren Waller seen working on the side during practice Tuesday, via Joe Person.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3muhs4gsxrs2h"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -3346,9 +3616,8 @@
      "t": "Listed TE3, behind Tremble (no price) and Evans (no price)."
     }
    ],
-   "line": "2025: 45% of snaps, 14% of MIA targets in 9 games. New team (MIA to CAR). New play-caller Idzik. Listed TE3 behind Evans (no price). The depth chart has Evans first and the price has him first: who starts?",
+   "line": "Availability news Sep 1 (Bluesky @insidenflnews.bsky.social). 2025: 45% of snaps, 14% of MIA targets in 9 games. Listed TE3 behind Evans (no price). The depth chart has Evans first and the price has him first: who starts?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "The depth chart has Evans first and the price has him first: who starts?",
@@ -3364,6 +3633,13 @@
     "tgt": 0.248
    },
    "facts": [
+    {
+     "date": "2026-08-20",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Rams weapons in joint practice vs. Saints, per Nate Atkins: Terrance Ferguson - 2 TDs Davante Adams - 2 TDs Rams are expanding Ferugson's route tree now that he's more comfortable in the playbook.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mtkdz7qtx22e"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -3390,9 +3666,8 @@
      "t": "Listed WR2, behind Nacua (pick 4) and ahead of Whittington (no price)."
     }
    ],
-   "line": "2025: 71% of snaps, 25% of LAR targets in 14 games. Listed WR2; nobody behind him has a price.",
+   "line": "Availability news Aug 20 (Bluesky @insidenflnews.bsky.social). 2025: 71% of snaps, 25% of LAR targets in 14 games. Listed WR2; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "LAR's WR2 on the depth chart, behind Nacua (pick 4). WR7 in standard scoring in 2025: 163 points in 14 games, 11.6 a game."
@@ -3437,6 +3712,20 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Marks (pick 139) and Brooks (no price)."
+    },
+    {
+     "date": "2026-07-07",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "David Montgomery: Viewed as three-down back",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mq3eo4jyvw2c"
+    },
+    {
+     "date": "2026-07-22",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "David Montgomery, Woody Marks expected to split lead back reps, per Jane Slater.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mrakw67nik2l"
     }
    ],
    "line": "2025: 36% of DET carries, 5% of targets, 17 of 27 carries inside the 5, in 17 games. New team (DET to HOU). Listed RB1; next is Marks (pick 139). Does his DET role carry over?",
@@ -3558,6 +3847,20 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Wright (pick 194) and Gordon (no price)."
+    },
+    {
+     "date": "2026-08-12",
+     "k": "job",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Schefter] Dolphins HC Jeff Hafley promised a heavy workload for De'Von Achane during an interview with “The Rich Eisen Show,” saying that the star running back could have games in which he touches the ball more than 40 times.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mstuc4ij2f2t"
+    },
+    {
+     "date": "2026-08-03",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "About a teammate: Hafley: Ollie Gordon can be every-down RB",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3ms6sm5zdow2x"
     }
    ],
    "line": "2025: 58% of MIA carries, 19% of targets, 5 of 13 carries inside the 5, in 16 games. Listed RB1; next is Wright (pick 194). Which role returns: 58% of carries all year or 50% over the last six weeks?",
@@ -3573,6 +3876,13 @@
     "slot": 3
    },
    "facts": [
+    {
+     "date": "2026-08-23",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "De'Zhaun Stribling: Returns to practice Sunday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtrfa4fy7n23"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -3590,12 +3900,18 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed WR3, behind Evans (pick 55) and Samuel (pick 96) and ahead of Kirk (pick 233, IR) and Aiyuk (pick 197)."
+    },
+    {
+     "date": "2026-08-01",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "De'Zhaun Stribling: Set for expanded role sans Pearsall",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mrzwpwzhzo2a"
     }
    ],
-   "line": "Rookie, pick 33. Jennings and Bourne left 26% of targets. Listed WR3 behind Samuel (pick 96). Does he stay on the field in two-receiver sets over Samuel?",
+   "line": "Availability news Aug 23 (Bluesky @rotowirenfl.bsky.social). Rookie, pick 33. Jennings and Bourne left 26% of targets. Listed WR3 behind Samuel (pick 96). Does he stay on the field in two-receiver sets over Samuel?",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Samuel?",
@@ -3611,6 +3927,13 @@
     "tgt": 0.244
    },
    "facts": [
+    {
+     "date": "2026-08-19",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "DeVonta Smith: Remains limited at practice due to hamstring",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtgx3vh5dq2z"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -3650,9 +3973,8 @@
      "t": "Listed WR1, ahead of Wicks (pick 163) and Lemon (pick 125)."
     }
    ],
-   "line": "2025: 84% of snaps, 24% of PHI targets in 17 games. Brown and Dotson left 34% of targets. New play-caller Mannion. Listed WR1; next is Lemon (pick 125). Who takes the targets that left?",
+   "line": "Availability news Aug 19 (Bluesky @rotowirenfl.bsky.social). 2025: 84% of snaps, 24% of PHI targets in 17 games. Brown and Dotson left 34% of targets. New play-caller Mannion. Listed WR1; next is Lemon (pick 125). Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -3783,6 +4105,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed WR3, behind Jeudy (pick 125) and Concepcion (pick 112)."
+    },
+    {
+     "date": "2026-08-10",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "HC Todd Monken said that Denzel Boston will start working with the 1s at WR starting today and Spencer Fano will start working with the 1s at LT, via Camryn Justice.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3msqkng2j2k2y"
     }
    ],
    "line": "Rookie, pick 39. Njoku, Tillman and 1 more left 23% of targets. New QB Watson. New coach Monken. Listed WR3 behind Concepcion (pick 112). Does he stay on the field in two-receiver sets over Concepcion?",
@@ -3840,6 +4169,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Hill (pick 200) and Ali (no price)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Fowler: Derrick Henry will get \"normal heavy workload\" this season. Ravens have introduced more perimeter designed runs and will also try to get Henry involved in the passing game.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3msssbzqi3s22"
     }
    ],
    "line": "2025: 61% of BAL carries, 5% of targets, 27 of 32 carries inside the 5, in 17 games. Mitchell left 12% of carries. New play-caller Doyle. Listed RB1; next is Hill (pick 200).",
@@ -3860,6 +4196,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Devaughn Vele: Sitting out Tuesday's practice",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtf5aaedm224"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -3878,9 +4221,8 @@
      "t": "Listed WR2, behind Olave (pick 26) and ahead of Lance (no price) and Tyson (pick 158, IR)."
     }
    ],
-   "line": "2025: 62% of snaps, 13% of NO targets in 9 games. Listed WR2; next is Tyson (pick 158, IR). How long is Tyson out, and what is left when he returns?",
+   "line": "Availability news Aug 18 (Bluesky @rotowirenfl.bsky.social). 2025: 62% of snaps, 13% of NO targets in 9 games. Listed WR2; next is Tyson (pick 158, IR). How long is Tyson out, and what is left when he returns?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How long is Tyson out, and what is left when he returns?",
@@ -3913,6 +4255,13 @@
      "k": "finish",
      "src": "nflverse",
      "t": "RB68 in standard scoring in 2025: 43 points in 9 games, 4.8 a game."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Travis Etienne: Co-RB1 with Kamara on depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mstip6lyew23"
     }
    ],
    "line": "Released with an injury settlement (Sep 3). 2025: 26% of NO carries, 6% of targets, in 9 games. Does anyone sign him?",
@@ -3966,6 +4315,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB4, behind Skattebo (pick 36), Tracy (pick 150) and Harris (pick 190)."
+    },
+    {
+     "date": "2026-08-25",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Cam Skattebo: Listed atop unofficial depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtwbffprpr2y"
     }
    ],
    "line": "2025: 23% of NYG carries, 4% of targets, 10 of 31 carries inside the 5, in 17 games. New play-caller Nagy. Listed RB4 behind Harris (pick 190). Does he get work with Harris healthy?",
@@ -4115,6 +4471,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-17",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Drake Maye: Sharp at Monday's practice session",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtc3wqekx32l"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -4133,9 +4496,8 @@
      "t": "Listed QB1, ahead of DeVito (no price) and Morton (no price)."
     }
    ],
-   "line": "2025: 98% of NE passes when active, 6.1 carries a game, in 17 games. Listed QB1; nobody behind him has a price.",
+   "line": "Availability news Aug 17 (Bluesky @rotowirenfl.bsky.social). 2025: 98% of NE passes when active, 6.1 carries a game, in 17 games. Listed QB1; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "NE's QB1 on the depth chart; nobody behind him has a price. QB2 in standard scoring in 2025: 351 points in 17 games, 20.6 a game."
@@ -4233,6 +4595,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed TE3, behind Goedert (pick 108) and Mundt (no price)."
+    },
+    {
+     "date": "2026-08-02",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Makai Lemon has been working with 1st-team offense and Eagles seem committed to finding ways to get him the ball, per Zach Berman. Eli Stowers has been \"down the depth chart at TE\" and has yet to showcase his skills.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3ms46kmv4pc2x"
     }
    ],
    "line": "Rookie, pick 54. Brown and Dotson left 34% of targets. New play-caller Mannion. Listed TE3 behind Mundt (no price). The depth chart has Mundt first and the price has him first: who starts?",
@@ -4400,6 +4769,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB3, behind Price (pick 65) and Holani (pick 157) and ahead of Charbonnet (pick 133, PUP)."
+    },
+    {
+     "date": "2026-06-29",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "About a teammate: Jadarian Price not considered immediate 'high-volume' RB",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mpgusy7bmp2t"
     }
    ],
    "line": "2025: 25% of GB carries, 4% of targets, 4 of 27 carries inside the 5, in 17 games. Listed RB3 behind Holani (pick 157). How long is Charbonnet out, and what is left when he returns?",
@@ -4420,6 +4796,13 @@
     "tgt": 0.235
    },
    "facts": [
+    {
+     "date": "2026-09-05",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Rap: Emeka Egbuka (toe) expected to practice next week.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3muqihfu6m22g"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -4459,9 +4842,8 @@
      "t": "Listed WR1, ahead of Godwin (pick 81), McMillan (pick 128) and Hurst (pick 218)."
     }
    ],
-   "line": "2025: 78% of snaps, 24% of TB targets in 17 games. Evans, Shepard and 1 more left 30% of targets. New play-caller Robinson. Listed WR1; next is Godwin (pick 81). Who takes the targets that left?",
+   "line": "Availability news Sep 5 (Bluesky @insidenflnews.bsky.social). 2025: 78% of snaps, 24% of TB targets in 17 games. Evans, Shepard and 1 more left 30% of targets. Listed WR1; next is Godwin (pick 81). Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -4496,6 +4878,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Walker (pick 18) and ahead of Smith (pick 202)."
+    },
+    {
+     "date": "2026-09-01",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "About a teammate: Chiefs view Kenneth Walker as three-down back",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3muid3th2fw2f"
     }
    ],
    "line": "Rookie, pick 161. Hunt and Pacheco left 65% of carries. Listed RB2 behind Walker (pick 18). Does he get work with Walker healthy?",
@@ -4511,6 +4900,13 @@
     "slot": 2
    },
    "facts": [
+    {
+     "date": "2026-08-21",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Raiders HC Klint Kubiak is not ready to name a starting quarterback for the regular season despite sitting Kirk Cousins and having rookie Fernando Mendoza start in Thursday’s 22-20 preseason win over the Texans.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mtlmadjq7w2j"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -4536,11 +4932,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed QB2, behind Cousins (pick 263) and ahead of O'Connell (no price)."
+    },
+    {
+     "date": "2026-09-02",
+     "k": "job",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "About a teammate: [Warren] Klint Kubiak has named Kirk Cousins the starting quarterback of the Raiders. [McFadden] Kubiak said Cousins had a rest day.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mukebkquek2u"
     }
    ],
    "line": "Rookie, pick 1. New coach Kubiak. Listed QB2 behind Cousins (pick 263). The depth chart has Cousins first and the price has him first: who starts?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "The depth chart has Cousins first and the price has him first: who starts?",
@@ -4556,6 +4958,13 @@
     "tgt": 0.337
    },
    "facts": [
+    {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Garrett Wilson: Returns to practice Tuesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mteb3pwul72x"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -4601,9 +5010,8 @@
      "t": "Listed WR1, ahead of Mitchell (pick 156) and Cooper (pick 167)."
     }
    ],
-   "line": "2025: 87% of snaps, 34% of NYJ targets in 7 games. Metchie left 10% of targets. New QB Smith. New play-caller Reich. Listed WR1; next is Mitchell (pick 156). Does he last? He missed 10 games in 2025.",
+   "line": "Availability news Aug 18 (Bluesky @rotowirenfl.bsky.social). 2025: 87% of snaps, 34% of NYJ targets in 7 games. Metchie left 10% of targets. Listed WR1; next is Mitchell (pick 156). Does he last? He missed 10 games in 2025.",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he last? He missed 10 games in 2025.",
@@ -4619,6 +5027,13 @@
     "tgt": 0.02
    },
    "facts": [
+    {
+     "date": "2026-08-15",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "George Holani: Solid with double-digit touches",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mt6a45ai6k26"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -4656,11 +5071,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Price (pick 65) and ahead of Wilson (pick 178) and Charbonnet (pick 133, PUP)."
+    },
+    {
+     "date": "2026-06-29",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "About a teammate: Jadarian Price not considered immediate 'high-volume' RB",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mpgusy7bmp2t"
     }
    ],
    "line": "2025: 16% of SEA carries, 2% of targets, in 4 games. Walker left 44% of carries. New play-caller Fleury. Listed RB2 behind Price (pick 65). How long is Charbonnet out, and what is left when he returns?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How long is Charbonnet out, and what is left when he returns?",
@@ -4676,6 +5097,13 @@
     "tgt": 0.216
    },
    "facts": [
+    {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "George Kittle: Trending toward Week 1 return",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mujy2ks5kt2v"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -4701,10 +5129,9 @@
      "t": "Listed TE1, ahead of Tonges (pick 198) and Farrell (no price)."
     }
    ],
-   "line": "2025: 81% of snaps, 22% of SF targets in 11 games. Jennings and Bourne left 26% of targets. Listed TE1; next is Tonges (pick 198). Who takes the targets that left?",
+   "line": "Availability news Sep 2 (Bluesky @rotowirenfl.bsky.social). 2025: 81% of snaps, 22% of SF targets in 11 games. Jennings and Bourne left 26% of targets. Listed TE1; next is Tonges (pick 198). Who takes the targets that left?",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -5158,6 +5585,13 @@
      "url": "https://www.detroitlions.com/team/transactions/"
     },
     {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Lions placed RB Isiah Pacheco on injured reserve due to a back injury that now will sideline him for at least four games.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3muibtlrw642j"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -5201,11 +5635,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB4, behind Gibbs (pick 2), Vaki (no price) and Saylors (no price)."
+    },
+    {
+     "date": "2026-06-19",
+     "k": "job",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "About a teammate: Lions running back Jahmyr Gibbs is preparing for his upcoming bellcow season by training with MMA legend Rafael Cordeiro.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3monotmmttz2g"
     }
    ],
    "line": "On injured reserve (Sep 1). 2025: 36% of KC carries, 6% of targets, in 13 games. New team (KC to DET). Listed RB4 behind Saylors (no price). When can he play, and who has the job by then?",
    "missing": [
-    "report",
     "gem"
    ],
    "out": true,
@@ -5223,6 +5663,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-28",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Report: J.J. McCarthy (ankle) won't play Friday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mu6glybysl2b"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -5239,11 +5686,24 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed QB2, behind Murray (pick 139) and ahead of Wentz (no price)."
+    },
+    {
+     "date": "2026-07-28",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "J.J. McCarthy: Continues splitting reps",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mrpz6mfgfd2h"
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "About a teammate: Vikings HC Kevin O'Connell now has informed the team that Kyler Murray has been named the starting QB, per sources.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mst3wvsifm2i"
     }
    ],
-   "line": "2025: 94% of MIN passes when active, 3.7 carries a game, in 10 games. Listed QB2 behind Murray (pick 139). Does he get work with Murray healthy?",
+   "line": "Availability news Aug 28 (Bluesky @rotoworld-fb.bsky.social). 2025: 94% of MIN passes when active, 3.7 carries a game, in 10 games. Listed QB2 behind Murray (pick 139). Does he get work with Murray healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Murray healthy?",
@@ -5259,6 +5719,13 @@
     "tgt": 0.042
    },
    "facts": [
+    {
+     "date": "2026-08-17",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "J.K. Dobbins: Practices Monday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtcdb6ixje26"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -5292,9 +5759,8 @@
      "t": "Listed RB1, ahead of Harvey (pick 121) and Coleman (pick 145)."
     }
    ],
-   "line": "2025: 57% of DEN carries, 4% of targets, 7 of 11 carries inside the 5, in 10 games. New play-caller Webb. Listed RB1; next is Harvey (pick 121). Does he last? He missed 7 games in 2025.",
+   "line": "Availability news Aug 17 (Bluesky @rotowirenfl.bsky.social). 2025: 57% of DEN carries, 4% of targets, 7 of 11 carries inside the 5, in 10 games. Listed RB1; next is Harvey (pick 121). Does he last? He missed 7 games in 2025.",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he last? He missed 7 games in 2025.",
@@ -5305,6 +5771,13 @@
     "slot": 3
    },
    "facts": [
+    {
+     "date": "2026-08-16",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Ja'Kobi Lane rookie debut: 3 targets 3 receptions 38 yards 1 TD",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mt5zisaogc26"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -5340,7 +5813,6 @@
    ],
    "line": "Rookie, pick 80. Hopkins and Likely left 18% of targets. New play-caller Doyle. Listed WR3 behind Bateman (pick 135). Does he stay on the field in two-receiver sets over Bateman?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Bateman?",
@@ -5356,6 +5828,13 @@
     "tgt": 0.322
    },
    "facts": [
+    {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Ja'Marr Chase: Doesn't practice Wednesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mukxdwkuzi2f"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -5375,9 +5854,8 @@
      "t": "Listed WR1, ahead of Higgins (pick 31) and Iosivas (no price)."
     }
    ],
-   "line": "2025: 94% of snaps, 32% of CIN targets in 16 games. Listed WR1; next is Higgins (pick 31).",
+   "line": "Availability news Sep 2 (Bluesky @rotowirenfl.bsky.social). 2025: 94% of snaps, 32% of CIN targets in 16 games. Listed WR1; next is Higgins (pick 31).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "CIN's WR1 on the depth chart; next is Higgins (pick 31). WR5 in standard scoring in 2025: 189 points in 16 games, 11.8 a game."
@@ -5486,6 +5964,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed QB1, ahead of Minshew (no price) and Beck (no price)."
+    },
+    {
+     "date": "2026-07-26",
+     "k": "job",
+     "src": "Bluesky @rapsheet.bsky.social",
+     "t": "Jacoby Brissett, who was serving as his own agent, gets his increased payday and security with his role as starter",
+     "url": "https://bsky.app/profile/rapsheet.bsky.social/post/3mrl24xtq222m"
     }
    ],
    "line": "2025: 89% of ARI passes when active, 2.7 carries a game, in 14 games. New coach LaFleur. Listed QB1; nobody behind him has a price.",
@@ -5505,6 +5990,13 @@
     "tgt": 0.03
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Jacory Croskey-Merritt: Back at practice Tuesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3muhpxyt27o2f"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -5542,12 +6034,18 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of White (pick 134) and Allen (pick 174)."
+    },
+    {
+     "date": "2026-08-10",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Rachaad White: Penciled in as No. 2 RB at camp",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msrccr4sqe2h"
     }
    ],
-   "line": "2025: 36% of WAS carries, 3% of targets, 13 of 37 carries inside the 5, in 17 games. Rodriguez left 23% of carries. New play-caller Blough. Listed RB1; next is White (pick 134). Who takes the carries that left?",
+   "line": "Availability news Sep 1 (Bluesky @rotowirenfl.bsky.social). 2025: 36% of WAS carries, 3% of targets, 13 of 37 carries inside the 5, in 17 games. Listed RB1; next is White (pick 134). Who takes the carries that left?",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "question": "Who takes the carries that left?",
@@ -5558,6 +6056,13 @@
     "slot": 1
    },
    "facts": [
+    {
+     "date": "2026-08-17",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Jadarian Price: Full practice Monday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtcp3ttpvy2o"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -5589,11 +6094,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Holani (pick 157), Wilson (pick 178) and Charbonnet (pick 133, PUP)."
+    },
+    {
+     "date": "2026-06-29",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Jadarian Price not considered immediate 'high-volume' RB",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mpgusy7bmp2t"
     }
    ],
-   "line": "Rookie, pick 32. Walker left 44% of carries. New play-caller Fleury. Listed RB1; next is Charbonnet (pick 133, PUP). How long is Charbonnet out, and what is left when he returns?",
+   "line": "Availability news Aug 17 (Bluesky @rotowirenfl.bsky.social). Rookie, pick 32. Walker left 44% of carries. New play-caller Fleury. Listed RB1; next is Charbonnet (pick 133, PUP). How long is Charbonnet out, and what is left when he returns?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How long is Charbonnet out, and what is left when he returns?",
@@ -5646,6 +6157,20 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Vaki (no price), Saylors (no price) and Pacheco (pick 142, IR)."
+    },
+    {
+     "date": "2026-06-04",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Jahmyr Gibbs: Gets \"bell cow\" label from Campbell",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mnhw7szexg2f"
+    },
+    {
+     "date": "2026-06-19",
+     "k": "job",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Lions running back Jahmyr Gibbs is preparing for his upcoming bellcow season by training with MMA legend Rafael Cordeiro.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3monotmmttz2g"
     }
    ],
    "line": "2025: 55% of DET carries, 17% of targets, 10 of 27 carries inside the 5, in 17 games. Listed RB1; next is Pacheco (pick 142, IR). How long is Pacheco out, and what is left when he returns?",
@@ -5748,6 +6273,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Jakobi Meyers (hand) back at practice on Wednesday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3muk67qzba425"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -5772,9 +6304,8 @@
      "t": "Listed WR3, behind Thomas (pick 70) and Washington (pick 65) and ahead of Hunter (pick 165)."
     }
    ],
-   "line": "2025: 85% of snaps, 23% of JAX targets in 16 games. Etienne and Brown left 16% of targets. Listed WR3 behind Washington (pick 65). Does he stay on the field in two-receiver sets over Washington?",
+   "line": "Availability news Sep 2 (Bluesky @rotoworld-fb.bsky.social). 2025: 85% of snaps, 23% of JAX targets in 16 games. Listed WR3 behind Washington (pick 65). Does he stay on the field in two-receiver sets over Washington?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Washington?",
@@ -5841,6 +6372,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-20",
+     "k": "report",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Reiner] Jalen Hurts and AJ Brown after practice, photographed by Yong Kim.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mtjqjda7mo2i"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -5873,9 +6411,8 @@
      "t": "Listed QB1, ahead of Dalton (no price) and McKee (no price)."
     }
    ],
-   "line": "2025: 99% of PHI passes when active, 6.6 carries a game, in 16 games. New play-caller Mannion. Listed QB1; nobody behind him has a price.",
+   "line": "Availability news Aug 20 (Bluesky @nflnewsposter.bsky.social). 2025: 99% of PHI passes when active, 6.6 carries a game, in 16 games. New play-caller Mannion. Listed QB1; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "PHI's QB1 on the depth chart; nobody behind him has a price. QB8 in standard scoring in 2025: 301 points in 16 games, 18.8 a game. New play-caller Sean Mannion, no recent record as one elsewhere."
@@ -5890,6 +6427,20 @@
     "tgt": 0.122
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Todd Bowles said Emeka Egbuka (toe) and Jalen McMillan (knee) remain day-by-day, week-by-week. Bucs will reevaluate the receivers next week, via River Wells.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3muhslfo6kk2r"
+    },
+    {
+     "date": "2026-09-01",
+     "k": "hurt",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Reported hurt since Aug 6 (knee), with a return in between. Newest: questionable, Sep 1.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3muhslfo6kk2r"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -5929,9 +6480,8 @@
      "t": "Listed WR3, behind Egbuka (pick 35) and Godwin (pick 81) and ahead of Hurst (pick 218)."
     }
    ],
-   "line": "2025: 52% of snaps, 12% of TB targets in 4 games. Evans, Shepard and 1 more left 30% of targets. New play-caller Robinson. Listed WR3 behind Godwin (pick 81). Does he stay on the field in two-receiver sets over Godwin?",
+   "line": "Availability news Sep 1 (Bluesky @insidenflnews.bsky.social). 2025: 52% of snaps, 12% of TB targets in 4 games. Listed WR3 behind Godwin (pick 81). Does he stay on the field in two-receiver sets over Godwin?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Godwin?",
@@ -6025,6 +6575,13 @@
      "url": "https://www.azcardinals.com/team/transactions/"
     },
     {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "James Conner (ankle) to begin the season on IR",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mudgka2k3522"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -6061,11 +6618,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB4, behind Love (pick 30), Allgeier (pick 160) and Knight (no price) and ahead of Benson (pick 126, IR)."
+    },
+    {
+     "date": "2026-07-30",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "About a teammate: Tyler Allgeier has gotten majority of carries with first-team offense through 8 days of training camp, per Josh Weinfuss. Jeremiyah Love got the remaining reps.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mrvndjnuas2b"
     }
    ],
    "line": "On injured reserve (Aug 30). 2025: 42% of ARI carries, 10% of targets, 3 of 5 carries inside the 5, in 3 games. Listed RB4 behind Knight (no price). When can he play, and who has the job by then?",
    "missing": [
-    "report",
     "gem"
    ],
    "out": true,
@@ -6126,6 +6689,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-19",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Jameson Williams (shoulder) limited in return",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mthoehmy552n"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -6164,9 +6734,8 @@
      "t": "Listed WR2, behind St. Brown (pick 9) and ahead of TeSlaa (pick 203)."
     }
    ],
-   "line": "2025: 90% of snaps, 18% of DET targets in 17 games. Raymond and Montgomery left 11% of targets. New play-caller Petzing. Listed WR2; next is TeSlaa (pick 203).",
+   "line": "Availability news Aug 19 (Bluesky @rotoworld-fb.bsky.social). 2025: 90% of snaps, 18% of DET targets in 17 games. Raymond and Montgomery left 11% of targets. New play-caller Petzing. Listed WR2; next is TeSlaa (pick 203).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "DET's WR2 on the depth chart, behind St. Brown (pick 9). WR10 in standard scoring in 2025: 155 points in 17 games, 9.1 a game. New play-caller Drew Petzing (ARI, 2023-25)."
@@ -6225,6 +6794,13 @@
    "cmp": {},
    "facts": [
     {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Jarquez Hunter released by the Dolphins.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mudjappu5k2y"
+    },
+    {
      "date": "2026-07-12",
      "k": "changed",
      "src": "Wikipedia, dated",
@@ -6241,7 +6817,6 @@
    "line": "On no depth chart (Sep 5).",
    "missing": [
     "role",
-    "report",
     "gem"
    ],
    "why": "On no depth chart (Sep 5)."
@@ -6401,6 +6976,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-15",
+     "k": "report",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Hughes] They are now taking Jaxson Dart out and he is being taken to the blue medical tent. Possible concussion check. He was trying to stay in. The medical team is now taking him out.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mt57oc4g2c2r"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -6433,9 +7015,8 @@
      "t": "Listed QB1, ahead of Winston (no price)."
     }
    ],
-   "line": "2025: 80% of NYG passes when active, 6.1 carries a game, in 14 games. New play-caller Nagy. Listed QB1; nobody behind him has a price.",
+   "line": "Availability news Aug 15 (Bluesky @nflnewsposter.bsky.social). 2025: 80% of NYG passes when active, 6.1 carries a game, in 14 games. New play-caller Nagy. Listed QB1; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "NYG's QB1 on the depth chart; nobody behind him has a price. QB13 in standard scoring in 2025: 242 points in 14 games, 17.3 a game. New play-caller Matt Nagy, no recent record as one elsewhere."
@@ -6450,6 +7031,13 @@
     "tgt": 0.0
    },
    "facts": [
+    {
+     "date": "2026-08-16",
+     "k": "report",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Finlay] Dan Quinn asked if the Mariota injury impacts Jayden Daniels playing in the preseason: “I definitely thinking that was like a question on the top of my head.”",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mt7yzpv7522h"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -6483,10 +7071,9 @@
      "t": "Listed QB1, ahead of Mariota (no price) and Kaliakmanis (no price)."
     }
    ],
-   "line": "2025: 93% of WAS passes when active, 8.3 carries a game, in 7 games. New play-caller Blough. Listed QB1; nobody behind him has a price. Does he last? He missed 10 games in 2025.",
+   "line": "Availability news Aug 16 (Bluesky @nflnewsposter.bsky.social). 2025: 93% of WAS passes when active, 8.3 carries a game, in 7 games. New play-caller Blough. Listed QB1; nobody behind him has a price. Does he last? He missed 10 games in 2025.",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "question": "Does he last? He missed 10 games in 2025.",
@@ -6510,6 +7097,13 @@
      "url": "https://www.houstontexans.com/team/transactions/"
     },
     {
+     "date": "2026-08-21",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "With WR Jayden Higgins being placed on IR today, the Texans tried out three veteran WRs: 🏈Sterling Shepard 🏈Josh Reynolds 🏈Zay Jones",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mtmn7eqpkz2x"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -6530,7 +7124,6 @@
    ],
    "line": "On injured reserve (Aug 21). 2025: 57% of snaps, 12% of HOU targets in 17 games. Listed WR7 behind Dell (pick 160, IR). When can he play, and who has the job by then?",
    "missing": [
-    "report",
     "gem"
    ],
    "out": true,
@@ -6590,6 +7183,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Eagles officially signed WR Danny Gray, OL Kiran Amegadjie, CB Robert Longerbeam and RB Jaydon Blue to their practice squad.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3muhsqpmxzz27"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -6629,9 +7229,8 @@
      "t": "On no depth chart (Sep 5)."
     }
    ],
-   "line": "On no depth chart (Sep 5). 2025: 27% of DAL carries, 1% of targets, in 5 games. New team (DAL to PHI). New play-caller Mannion. Does his DAL role carry over?",
+   "line": "On no depth chart (Sep 5). Availability news Sep 1 (Bluesky @adamscheftermirror.bsky.social). 2025: 27% of DAL carries, 1% of targets, in 5 games. New team (DAL to PHI). New play-caller Mannion. Does his DAL role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his DAL role carry over?",
@@ -6647,6 +7246,13 @@
     "tgt": 0.228
    },
    "facts": [
+    {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Jaylen Waddle: In full pads for practice Tuesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtel6wv3ok26"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -6687,9 +7293,8 @@
      "t": "Listed WR1, ahead of Sutton (pick 62), Franklin (pick 191), Mims (pick 214) and Bryant (pick 192)."
     }
    ],
-   "line": "2025: 78% of snaps, 23% of MIA targets in 16 games. New team (MIA to DEN). New play-caller Webb. Listed WR1; next is Sutton (pick 62). Does his MIA role carry over?",
+   "line": "Availability news Aug 18 (Bluesky @rotowirenfl.bsky.social). 2025: 78% of snaps, 23% of MIA targets in 16 games. New team (MIA to DEN). New play-caller Webb. Listed WR1; next is Sutton (pick 62). Does his MIA role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his MIA role carry over?",
@@ -6742,6 +7347,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Dowdle (pick 77) and Heidenreich (no price)."
+    },
+    {
+     "date": "2026-08-05",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Jaylen Warren listed at RB1 ahead of Rico Dowdle on Steelers' initial preseason depth chart.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3msees3xn7s2l"
     }
    ],
    "line": "2025: 56% of PIT carries, 9% of targets, 14 of 26 carries inside the 5, in 16 games. Gainwell and Johnson left 35% of carries. Listed RB1; next is Dowdle (pick 77). How is the work split with Dowdle?",
@@ -6799,6 +7411,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Achane (pick 11) and ahead of Gordon (no price)."
+    },
+    {
+     "date": "2026-08-12",
+     "k": "job",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "About a teammate: [Schefter] Dolphins HC Jeff Hafley promised a heavy workload for De'Von Achane during an interview with “The Rich Eisen Show,” saying that the star running back could have games in which he touches the ball more than 40 times.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mstuc4ij2f2t"
     }
    ],
    "line": "2025: 26% of MIA carries, 4% of targets, 4 of 12 carries inside the 5, in 9 games. New QB Willis. New play-caller Slowik. Listed RB2 behind Achane (pick 11). Does he get work with Achane healthy?",
@@ -6820,6 +7439,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Jaylin Noel: Makes unexpected return to practice Tuesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtegydlcp322"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -6838,9 +7464,8 @@
      "t": "Listed WR3, behind Collins (pick 20) and Hutchinson (no price) and ahead of Boutte (pick 149), Dell (pick 160, IR) and Higgins (pick 140, IR)."
     }
    ],
-   "line": "2025: 26% of snaps, 6% of HOU targets in 17 games. Listed WR3 behind Hutchinson (no price). How long is Higgins out, and what is left when he returns?",
+   "line": "Availability news Aug 18 (Bluesky @rotowirenfl.bsky.social). 2025: 26% of snaps, 6% of HOU targets in 17 games. Listed WR3 behind Hutchinson (no price). How long is Higgins out, and what is left when he returns?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How long is Higgins out, and what is left when he returns?",
@@ -6851,6 +7476,13 @@
     "slot": 1
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Jeremiyah Love: Present Tuesday, but not practicing",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mui6cgqu4c27"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -6882,11 +7514,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Allgeier (pick 160), Knight (no price), Conner (pick 99, IR) and Benson (pick 126, IR)."
+    },
+    {
+     "date": "2026-07-30",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "About a teammate: Tyler Allgeier has gotten majority of carries with first-team offense through 8 days of training camp, per Josh Weinfuss. Jeremiyah Love got the remaining reps.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mrvndjnuas2b"
     }
    ],
-   "line": "Rookie, pick 3. Carter and Demercado left 37% of carries. New coach LaFleur. Listed RB1; next is Conner (pick 99, IR). How long is Conner out, and what is left when he returns?",
+   "line": "Availability news Sep 1 (Bluesky @rotowirenfl.bsky.social). Rookie, pick 3. Carter and Demercado left 37% of carries. New coach LaFleur. Listed RB1; next is Conner (pick 99, IR). How long is Conner out, and what is left when he returns?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How long is Conner out, and what is left when he returns?",
@@ -6907,6 +7545,13 @@
      "src": "CBS Sports",
      "t": "released with an injury settlement",
      "url": "https://www.cbssports.com/fantasy/football/news/jerome-ford-let-go-with-injury-settlement/"
+    },
+    {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Commanders’ roster moves: 🏈Signed LB Krys Barnes, DT Maurice Hurst II, TE Tre McKitty and RB Craig Reynolds. 🏈Released P Matt Haack and K Jake Moody. 🏈Placed WR River Cracraft and RB Jerome Ford on the Reserve/Injured List.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mte6hgyfnh2d"
     },
     {
      "date": "2026-01",
@@ -6945,12 +7590,18 @@
      "src": "Wikipedia, dated",
      "t": "David Blough replaced Kliff Kingsbury as offensive coordinator.",
      "url": "https://en.wikipedia.org/w/index.php?oldid=1363746358"
+    },
+    {
+     "date": "2026-08-10",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Rachaad White: Penciled in as No. 2 RB at camp",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msrccr4sqe2h"
     }
    ],
    "line": "Released with an injury settlement (Aug 23). 2025: 7% of CLE carries, 8% of targets, 3 of 20 carries inside the 5, in 13 games. New team (CLE to WAS). Rodriguez left 23% of carries. Does anyone sign him?",
    "missing": [
     "room",
-    "report",
     "gem"
    ],
    "out": true,
@@ -7158,6 +7809,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Jonathon Brooks, Darren Waller seen working on the side during practice Tuesday, via Joe Person.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3muhs4gsxrs2h"
+    },
+    {
      "date": "2026-09-05",
      "k": "changed",
      "src": "nflverse, depth chart",
@@ -7175,12 +7833,25 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Hubbard (pick 80) and ahead of Dillon (no price)."
+    },
+    {
+     "date": "2026-08-24",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Canales: Chuba Hubbard, Jonathon Brooks will operate in RB by committee in Week 1. Pending Hubbard's availability.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mttpozbchk2j"
+    },
+    {
+     "date": "2026-06-07",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "About a teammate: Panthers believe Chuba Hubbard can still be a workhorse and he'll \"probably\" take the lion's share of touches early on, per Mike Kaye. Jonathon Brooks will probably be used similarly to Rico Dowdle in first 2 weeks of last season.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mnposw5na22u"
     }
    ],
-   "line": "Dowdle left 51% of carries. New play-caller Idzik. Listed RB2 behind Hubbard (pick 80). Does he get work with Hubbard healthy?",
+   "line": "Availability news Sep 1 (Bluesky @insidenflnews.bsky.social). Dowdle left 51% of carries. New play-caller Idzik. Listed RB2 behind Hubbard (pick 80). Does he get work with Hubbard healthy?",
    "missing": [
     "role",
-    "report",
     "gem"
    ],
    "question": "Does he get work with Hubbard healthy?",
@@ -7250,6 +7921,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB3, behind McCaffrey (pick 7) and Black (pick 151)."
+    },
+    {
+     "date": "2026-09-02",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "About a teammate: Kaelon Black listed as RB2 on 49ers' unofficial depth chart for Week 1.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mukskovh4k2j"
     }
    ],
    "line": "Robinson left 19% of carries. Listed RB3 behind Black (pick 151). Does he get work with Black healthy?",
@@ -7309,6 +7987,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Jordan Mason: Co-starting RB with Jones",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mulaejglun2o"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -7335,7 +8020,6 @@
    ],
    "line": "2025: 42% of MIN carries, 4% of targets, 7 of 13 carries inside the 5, in 16 games. Listed RB2 behind Jones (pick 114). The depth chart has Jones first and the price has him first: who starts?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "The depth chart has Jones first and the price has him first: who starts?",
@@ -7354,6 +8038,13 @@
      "url": "https://www.neworleanssaints.com/team/transactions/"
     },
     {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Jordyn Tyson lands on IR, out at least four games",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mudhk2mfzz2e"
+    },
+    {
      "date": "2026-04",
      "k": "role",
      "src": "NFL draft",
@@ -7368,7 +8059,6 @@
    ],
    "line": "On injured reserve (Aug 30). Rookie, pick 8. Listed WR5 behind Lance (no price). When can he play, and who has the job by then?",
    "missing": [
-    "report",
     "gem"
    ],
    "out": true,
@@ -7429,6 +8119,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @news.optimusfantasy.com",
+     "t": "📈📈📈 INJURY NEWS 📈📈📈 Josh Downs (calf), Alec Pierce (ankle/heel), and Tyler Warren (groin) returned to practice on Tuesday. Per Jake Arthur.",
+     "url": "https://bsky.app/profile/news.optimusfantasy.com/post/3muhlwcog4k2l"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -7453,9 +8150,8 @@
      "t": "Listed WR2, behind Pierce (pick 57) and ahead of Allen (pick 142)."
     }
    ],
-   "line": "2025: 59% of snaps, 18% of IND targets in 16 games. Pittman left 21% of targets. Listed WR2; next is Allen (pick 142). Who takes the targets that left?",
+   "line": "Availability news Sep 1 (Bluesky @news.optimusfantasy.com). 2025: 59% of snaps, 18% of IND targets in 16 games. Pittman left 21% of targets. Listed WR2; next is Allen (pick 142). Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -7477,6 +8173,13 @@
      "src": "NFL.com",
      "t": "on the commissioner's exempt list",
      "url": "https://www.nfl.com/news/nfl-places-packers-rb-josh-jacobs-commissioner-exempt-list"
+    },
+    {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "With Josh Jacobs on the commissioner exempt list, the Packers have three running backs on their 53-man roster: Chris Brooks, MarShawn Lloyd and Kaleb Johnson, who was acquired today in a trade with the Steelers.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mudi672y4t2r"
     },
     {
      "date": "2026-01",
@@ -7501,11 +8204,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB4, behind Lloyd (pick 119), Brooks (no price) and Johnson (pick 193)."
+    },
+    {
+     "date": "2026-09-01",
+     "k": "job",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "About a teammate: [Schneidman] New RB1 MarShawn Lloyd: “I play ball. I’m just ready to play ball. I’m looking for any opportunity. I haven’t played in two years, so anything is good for me.”",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mui3i6v27227"
     }
    ],
    "line": "On the commissioner's exempt list (Aug 30). 2025: 56% of GB carries, 10% of targets, 20 of 24 carries inside the 5, in 15 games. When can he play, and who has the job by then?",
    "missing": [
-    "report",
     "gem"
    ],
    "out": true,
@@ -7559,6 +8268,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Henry (pick 7) and ahead of Ali (no price)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "About a teammate: Fowler: Derrick Henry will get \"normal heavy workload\" this season. Ravens have introduced more perimeter designed runs and will also try to get Henry involved in the passing game.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3msssbzqi3s22"
     }
    ],
    "line": "2025: 6% of BAL carries, 11% of targets, in 10 games. Mitchell left 12% of carries. New play-caller Doyle. Listed RB2 behind Henry (pick 7). Does he get work with Henry healthy?",
@@ -7631,6 +8347,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Justin Herbert: Starting Preseason Week 2",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtendwtzme25"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -7665,7 +8388,6 @@
    ],
    "line": "2025: 98% of LAC passes when active, 5.2 carries a game, in 16 games. New play-caller McDaniel. Listed QB1; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "LAC's QB1 on the depth chart; nobody behind him has a price. QB10 in standard scoring in 2025: 287 points in 16 games, 17.9 a game. New play-caller Mike McDaniel (MIA, 2022-25)."
@@ -7812,6 +8534,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-18",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Kaelon Black: Shines in return to practice",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtezfh7izt22"
+    },
+    {
      "date": "2026-04",
      "k": "role",
      "src": "NFL draft",
@@ -7828,12 +8557,25 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind McCaffrey (pick 7) and ahead of James (pick 152)."
+    },
+    {
+     "date": "2026-08-19",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Kaelon Black runs as lead back with CMC out",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mth2p4wqap2n"
+    },
+    {
+     "date": "2026-09-02",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Kaelon Black listed as RB2 on 49ers' unofficial depth chart for Week 1.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mukskovh4k2j"
     }
    ],
-   "line": "Rookie, pick 90. Robinson left 19% of carries. Listed RB2 behind McCaffrey (pick 7). Does he get work with McCaffrey healthy?",
+   "line": "Availability news Aug 18 (Bluesky @rotowirenfl.bsky.social). Rookie, pick 90. Robinson left 19% of carries. Listed RB2 behind McCaffrey (pick 7). Does he get work with McCaffrey healthy?",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "question": "Does he get work with McCaffrey healthy?",
@@ -7849,6 +8591,13 @@
     "tgt": 0.007
    },
    "facts": [
+    {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "With Josh Jacobs on the commissioner exempt list, the Packers have three running backs on their 53-man roster: Chris Brooks, MarShawn Lloyd and Kaleb Johnson, who was acquired today in a trade with the Steelers.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mudi672y4t2r"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -7879,11 +8628,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB3, behind Lloyd (pick 119) and Brooks (no price) and ahead of Jacobs (pick 54, exempt list)."
+    },
+    {
+     "date": "2026-09-01",
+     "k": "job",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "About a teammate: [Schneidman] New RB1 MarShawn Lloyd: “I play ball. I’m just ready to play ball. I’m looking for any opportunity. I haven’t played in two years, so anything is good for me.”",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mui3i6v27227"
     }
    ],
-   "line": "2025: 12% of PIT carries, 1% of targets, in 10 games. New team (PIT to GB). Wilson left 25% of carries. Listed RB3 behind Brooks (no price). How long is Jacobs out, and what is left when he returns?",
+   "line": "Availability news Aug 30 (Bluesky @adamscheftermirror.bsky.social). 2025: 12% of PIT carries, 1% of targets, in 10 games. New team (PIT to GB). Listed RB3 behind Brooks (no price). How long is Jacobs out, and what is left when he returns?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How long is Jacobs out, and what is left when he returns?",
@@ -7936,6 +8691,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-20",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Rap: Kayshon Boutte \"makes sense\" as a potential trade candidate for Texans following Jayden Higgins injury.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mtjsfn6dqk24"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -7961,9 +8723,8 @@
      "t": "Listed WR4, behind Collins (pick 20), Hutchinson (no price) and Noel (pick 211) and ahead of Dell (pick 160, IR) and Higgins (pick 140, IR)."
     }
    ],
-   "line": "2025: 68% of snaps, 12% of NE targets in 14 games. New team (NE to HOU). Listed WR4 behind Noel (pick 211). How long is Higgins out, and what is left when he returns?",
+   "line": "Availability news Aug 20 (Bluesky @insidenflnews.bsky.social). 2025: 68% of snaps, 12% of NE targets in 14 games. New team (NE to HOU). Listed WR4 behind Noel (pick 211). How long is Higgins out, and what is left when he returns?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How long is Higgins out, and what is left when he returns?",
@@ -8005,6 +8766,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB3, behind Croskey-Merritt (pick 88) and White (pick 134)."
+    },
+    {
+     "date": "2026-08-10",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Rachaad White: Penciled in as No. 2 RB at camp",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msrccr4sqe2h"
     }
    ],
    "line": "Rookie, pick 187. Rodriguez left 23% of carries. New play-caller Blough. Listed RB3 behind White (pick 134). Does he get work with White healthy?",
@@ -8026,6 +8794,13 @@
     "tgt": 0.04
    },
    "facts": [
+    {
+     "date": "2026-09-03",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Keaton Mitchell: Remains out of practice Thursday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mun4ujopr22q"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -8066,9 +8841,8 @@
      "t": "Listed RB2, behind Hampton (pick 23) and ahead of Vidal (pick 156)."
     }
    ],
-   "line": "2025: 14% of BAL carries, 4% of targets, in 13 games. New team (BAL to LAC). New play-caller McDaniel. Listed RB2 behind Hampton (pick 23). Does he get work with Hampton healthy?",
+   "line": "Availability news Sep 3 (Bluesky @rotowirenfl.bsky.social). 2025: 14% of BAL carries, 4% of targets, in 13 games. New team (BAL to LAC). New play-caller McDaniel. Listed RB2 behind Hampton (pick 23). Does he get work with Hampton healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Hampton healthy?",
@@ -8084,6 +8858,13 @@
     "tgt": 0.224
    },
    "facts": [
+    {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Keenan Allen could face three-game suspension",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mucxeqfdxr24"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -8116,9 +8897,8 @@
      "t": "Listed WR3, behind Pierce (pick 57) and Downs (pick 101)."
     }
    ],
-   "line": "2025: 56% of snaps, 22% of LAC targets in 17 games. New team (LAC to IND). Pittman left 21% of targets. Listed WR3 behind Downs (pick 101). Does he stay on the field in two-receiver sets over Downs?",
+   "line": "Availability news Aug 30 (Bluesky @rotoworld-fb.bsky.social). 2025: 56% of snaps, 22% of LAC targets in 17 games. New team (LAC to IND). Listed WR3 behind Downs (pick 101). Does he stay on the field in two-receiver sets over Downs?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Downs?",
@@ -8134,6 +8914,13 @@
     "tgt": 0.022
    },
    "facts": [
+    {
+     "date": "2026-08-24",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Kendre Miller expects to see bigger role with Kamara sidelined",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mtuc4bj4cj2w"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -8157,11 +8944,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB3, behind Etienne (pick 36) and Kamara (pick 166) and ahead of Estime (pick 210)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Travis Etienne: Co-RB1 with Kamara on depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mstip6lyew23"
     }
    ],
-   "line": "2025: 26% of NO carries, 2% of targets, in 7 games. Neal left 13% of carries. Listed RB3 behind Kamara (pick 166). Does he get work with Kamara healthy?",
+   "line": "Availability news Aug 24 (Bluesky @rotoworld-fb.bsky.social). 2025: 26% of NO carries, 2% of targets, in 7 games. Neal left 13% of carries. Listed RB3 behind Kamara (pick 166). Does he get work with Kamara healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Kamara healthy?",
@@ -8177,6 +8970,13 @@
     "tgt": 0.079
    },
    "facts": [
+    {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Kenneth Walker: Returns to full practice Wednesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mukfq4ggg22t"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -8214,11 +9014,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Johnson (pick 155) and Smith (pick 202)."
+    },
+    {
+     "date": "2026-09-01",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Chiefs view Kenneth Walker as three-down back",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3muid3th2fw2f"
     }
    ],
-   "line": "2025: 44% of SEA carries, 8% of targets, 8 of 28 carries inside the 5, in 17 games. New team (SEA to KC). Listed RB1; next is Johnson (pick 155). Does his SEA role carry over?",
+   "line": "Availability news Sep 2 (Bluesky @rotowirenfl.bsky.social). 2025: 44% of SEA carries, 8% of targets, 8 of 28 carries inside the 5, in 17 games. Listed RB1; next is Johnson (pick 155). Does his SEA role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his SEA role carry over?",
@@ -8293,6 +9099,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-25",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Jets OC Frank Reich on Kenyon Sadiq (hernia) missing time in training camp, via @zackblatt.bsky.social: \"There's no doubt we'll scale [his role] back. We'll have to work him in slowly.\"",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mtwjf7nbxk2c"
+    },
+    {
      "date": "2026-04",
      "k": "role",
      "src": "NFL draft",
@@ -8333,7 +9146,6 @@
    ],
    "line": "Rookie, pick 16. Metchie left 10% of targets. New QB Smith. New play-caller Reich. Listed TE2 behind Taylor (pick 151). The depth chart has Taylor first and the price has him first: who starts?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "The depth chart has Taylor first and the price has him first: who starts?",
@@ -8349,6 +9161,13 @@
     "tgt": 0.174
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Keon Coleman: Gets back on practice field",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mui5hp6xai2n"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -8379,11 +9198,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed WR3, behind Moore (pick 49) and Shakir (pick 112) and ahead of Bell (pick 256)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Keon Coleman: Listed as starter on unofficial depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mstizxkrlp2f"
     }
    ],
-   "line": "2025: 66% of snaps, 17% of BUF targets in 12 games. Palmer and Cooks left 15% of targets. New coach Brady. Listed WR3 behind Shakir (pick 112). Does he stay on the field in two-receiver sets over Shakir?",
+   "line": "Availability news Sep 1 (Bluesky @rotowirenfl.bsky.social). 2025: 66% of snaps, 17% of BUF targets in 12 games. Listed WR3 behind Shakir (pick 112). Does he stay on the field in two-receiver sets over Shakir?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Shakir?",
@@ -8399,6 +9224,13 @@
     "tgt": 0.211
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Khalil Shakir: Still not practicing",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mui4snafed2v"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -8431,9 +9263,8 @@
      "t": "Listed WR2, behind Moore (pick 49) and ahead of Coleman (pick 172) and Bell (pick 256)."
     }
    ],
-   "line": "2025: 60% of snaps, 21% of BUF targets in 16 games. Palmer and Cooks left 15% of targets. New coach Brady. Listed WR2; next is Coleman (pick 172).",
+   "line": "Availability news Sep 1 (Bluesky @rotowirenfl.bsky.social). 2025: 60% of snaps, 21% of BUF targets in 16 games. Palmer and Cooks left 15% of targets. New coach Brady. Listed WR2; next is Coleman (pick 172).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "BUF's WR2 on the depth chart, behind Moore (pick 49). WR42 in standard scoring in 2025: 94 points in 16 games, 5.9 a game."
@@ -8500,6 +9331,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rapsheet.bsky.social",
+     "t": "Raiders coach Klint Kubiak has made it official, naming Kirk Cousins as the starting QB for Week 1.",
+     "url": "https://bsky.app/profile/rapsheet.bsky.social/post/3mukgp3htas2i"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -8537,11 +9375,24 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed QB1, ahead of Mendoza (pick 208) and O'Connell (no price)."
+    },
+    {
+     "date": "2026-08-24",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Kirk Cousins: Listed atop depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtulte2ubg2u"
+    },
+    {
+     "date": "2026-09-02",
+     "k": "job",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Warren] Klint Kubiak has named Kirk Cousins the starting quarterback of the Raiders. [McFadden] Kubiak said Cousins had a rest day.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mukebkquek2u"
     }
    ],
    "line": "2025: 84% of ATL passes when active, 1.4 carries a game, in 10 games. New team (ATL to LV). New coach Kubiak. Listed QB1; next is Mendoza (pick 208). Does his ATL role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his ATL role carry over?",
@@ -8557,6 +9408,13 @@
     "tgt": 0.056
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @news.optimusfantasy.com",
+     "t": "UPDATE: Kyle Monangai (knee) is still considered week-to-week. Per Chris Emma.",
+     "url": "https://bsky.app/profile/news.optimusfantasy.com/post/3muhzw65yis2l"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -8583,9 +9441,8 @@
      "t": "Listed RB2, behind Swift (pick 39) and ahead of Johnson (no price)."
     }
    ],
-   "line": "2025: 34% of CHI carries, 6% of targets, 12 of 28 carries inside the 5, in 17 games. Listed RB2 behind Swift (pick 39). Does he get work with Swift healthy?",
+   "line": "Availability news Sep 1 (Bluesky @news.optimusfantasy.com). 2025: 34% of CHI carries, 6% of targets, 12 of 28 carries inside the 5, in 17 games. Listed RB2 behind Swift (pick 39). Does he get work with Swift healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Swift healthy?",
@@ -8688,6 +9545,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed WR5, behind Brown (pick 19), Doubs (pick 97) and Douglas (no price)."
+    },
+    {
+     "date": "2026-07-27",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Kyle Williams: Appears buried on depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mrna67reev2r"
     }
    ],
    "line": "2025: 33% of snaps, 5% of NE targets in 14 games. Diggs, Boutte and 1 more left 36% of targets. Listed WR5 behind Douglas (no price). Does he stay on the field in two-receiver sets over Douglas?",
@@ -8732,6 +9596,20 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed QB1, ahead of McCarthy (pick 238) and Wentz (no price)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Vikings HC Kevin O'Connell now has informed the team that Kyler Murray has been named the starting QB, per sources.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mst3wvsifm2i"
+    },
+    {
+     "date": "2026-07-28",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: J.J. McCarthy: Continues splitting reps",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mrpz6mfgfd2h"
     }
    ],
    "line": "2025: 99% of ARI passes when active, 5.8 carries a game, in 5 games. New team (ARI to MIN). Listed QB1; next is McCarthy (pick 238). Does his ARI role carry over?",
@@ -8853,6 +9731,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "GM Eric DeCosta: Ravens \"optimistic\" they'll reach extension with Lamar Jackson.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mukuxz4we22j"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -8887,7 +9772,6 @@
    ],
    "line": "2025: 93% of BAL passes when active, 5.2 carries a game, in 13 games. New play-caller Doyle. Listed QB1; nobody behind him has a price. Does he last? He missed 4 games in 2025.",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he last? He missed 4 games in 2025.",
@@ -8903,6 +9787,13 @@
     "tgt": 0.128
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Luther Burden: Practicing Tuesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mui3dejgx42v"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -8935,9 +9826,8 @@
      "t": "Listed WR2, behind Odunze (pick 45) and ahead of Raymond (no price)."
     }
    ],
-   "line": "2025: 40% of snaps, 13% of CHI targets in 15 games. Listed WR2; nobody behind him has a price. Which role returns: 13% of targets all year or 21% over the last six weeks?",
+   "line": "Availability news Sep 1 (Bluesky @rotowirenfl.bsky.social). 2025: 40% of snaps, 13% of CHI targets in 15 games. Listed WR2; nobody behind him has a price. Which role returns: 13% of targets all year or 21% over the last six weeks?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Which role returns: 13% of targets all year or 21% over the last six weeks?",
@@ -8948,6 +9838,13 @@
     "slot": 3
    },
    "facts": [
+    {
+     "date": "2026-08-24",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Makai Lemon (hamstring) believes he will be ready for Week 1",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mttx7xo4w52y"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -8979,11 +9876,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed WR3, behind Smith (pick 36) and Wicks (pick 163)."
+    },
+    {
+     "date": "2026-08-10",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Makai Lemon: Unlikely to break camp as starter",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msq6sk6hal25"
     }
    ],
-   "line": "Rookie, pick 20. Brown and Dotson left 34% of targets. New play-caller Mannion. Listed WR3 behind Wicks (pick 163). Does he stay on the field in two-receiver sets over Wicks?",
+   "line": "Availability news Aug 24 (Bluesky @rotoworld-fb.bsky.social). Rookie, pick 20. Brown and Dotson left 34% of targets. New play-caller Mannion. Listed WR3 behind Wicks (pick 163). Does he stay on the field in two-receiver sets over Wicks?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Wicks?",
@@ -9025,6 +9928,20 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed WR4, behind Nabers (pick 31), Slayton (pick 164) and Mooney (pick 216)."
+    },
+    {
+     "date": "2026-08-07",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Malachi Fields making 'early claim' for WR2 spot",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3msitbfkpwv25"
+    },
+    {
+     "date": "2026-08-28",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Raanan: Malachi Fields 'likely' to be Giants' No. 2 WR",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mu5lqpwa6a2y"
     }
    ],
    "line": "Rookie, pick 74. Robinson and Bellinger left 33% of targets. New play-caller Nagy. Listed WR4 behind Mooney (pick 216). Does he stay on the field in two-receiver sets over Mooney?",
@@ -9045,6 +9962,13 @@
     "tgt": 0.287
    },
    "facts": [
+    {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Hughes] Brief viewing portion of practice today. Malik Nabers was out there to begin practice.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mukhipoluw25"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -9084,9 +10008,8 @@
      "t": "Listed WR1, ahead of Slayton (pick 164), Mooney (pick 216) and Fields (pick 161)."
     }
    ],
-   "line": "2025: 80% of snaps, 29% of NYG targets in 4 games. Robinson and Bellinger left 33% of targets. New play-caller Nagy. Listed WR1; next is Fields (pick 161). Who takes the targets that left?",
+   "line": "Availability news Sep 2 (Bluesky @nflnewsposter.bsky.social). 2025: 80% of snaps, 29% of NYG targets in 4 games. Robinson and Bellinger left 33% of targets. New play-caller Nagy. Listed WR1; next is Fields (pick 161). Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -9219,6 +10142,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "With Josh Jacobs on the commissioner exempt list, the Packers have three running backs on their 53-man roster: Chris Brooks, MarShawn Lloyd and Kaleb Johnson, who was acquired today in a trade with the Steelers.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mudi672y4t2r"
+    },
+    {
      "date": "2026-09-05",
      "k": "changed",
      "src": "nflverse, depth chart",
@@ -9229,12 +10159,18 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Brooks (no price), Johnson (pick 193) and Jacobs (pick 54, exempt list)."
+    },
+    {
+     "date": "2026-09-01",
+     "k": "job",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Schneidman] New RB1 MarShawn Lloyd: “I play ball. I’m just ready to play ball. I’m looking for any opportunity. I haven’t played in two years, so anything is good for me.”",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mui3i6v27227"
     }
    ],
-   "line": "Wilson left 25% of carries. Listed RB1; next is Jacobs (pick 54, exempt list). How long is Jacobs out, and what is left when he returns?",
+   "line": "Availability news Aug 30 (Bluesky @adamscheftermirror.bsky.social). Wilson left 25% of carries. Listed RB1; next is Jacobs (pick 54, exempt list). How long is Jacobs out, and what is left when he returns?",
    "missing": [
     "role",
-    "report",
     "gem"
    ],
    "question": "How long is Jacobs out, and what is left when he returns?",
@@ -9597,6 +10533,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-26",
+     "k": "report",
+     "src": "Bluesky @rapsheet.bsky.social",
+     "t": "Falcons coach Kevin Stefanski told reporters that Michael Penix Jr won't play in the preseason final, with Penix adding that three practices is just too soon. But Penix has put himself in position to win the job with his play.",
+     "url": "https://bsky.app/profile/rapsheet.bsky.social/post/3mtyud6zfck2f"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -9627,12 +10570,18 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed QB2, behind Tagovailoa (pick 241) and ahead of Rush (no price)."
+    },
+    {
+     "date": "2026-07-13",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Tua Tagovailoa: Competing for starting role",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mqjwuzg6jx2d"
     }
    ],
-   "line": "2025: 93% of ATL passes when active, 2.3 carries a game, in 9 games. New play-caller Rees. Listed QB2 behind Tagovailoa (pick 241). The depth chart has Tagovailoa first and the price has him first: who starts?",
+   "line": "Availability news Aug 26 (Bluesky @rapsheet.bsky.social). 2025: 93% of ATL passes when active, 2.3 carries a game, in 9 games. Listed QB2 behind Tagovailoa (pick 241). The depth chart has Tagovailoa first and the price has him first: who starts?",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "question": "The depth chart has Tagovailoa first and the price has him first: who starts?",
@@ -9648,6 +10597,13 @@
     "tgt": 0.209
    },
    "facts": [
+    {
+     "date": "2026-08-24",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Michael Pittman (undisclosed) back practicing Monday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mttyyap3z72t"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -9694,9 +10650,8 @@
      "t": "Listed WR2, behind Metcalf (pick 63) and ahead of Wilson (no price) and Bernard (pick 215)."
     }
    ],
-   "line": "2025: 86% of snaps, 21% of IND targets in 17 games. New team (IND to PIT). Gainwell, Austin and 3 more left 49% of targets. Listed WR2; next is Bernard (pick 215). Does his IND role carry over?",
+   "line": "Availability news Aug 24 (Bluesky @rotoworld-fb.bsky.social). 2025: 86% of snaps, 21% of IND targets in 17 games. New team (IND to PIT). Listed WR2; next is Bernard (pick 215). Does his IND role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his IND role carry over?",
@@ -9731,6 +10686,13 @@
     "tgt": 0.204
    },
    "facts": [
+    {
+     "date": "2026-09-03",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "More about the Cardinals signing Michael Wilson to a three-year, $75 million extension, via @joshweinfuss:",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3munc7kskcl23"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -9772,7 +10734,6 @@
    ],
    "line": "2025: 81% of snaps, 20% of ARI targets in 17 games. Carter and Dortch left 13% of targets. New coach LaFleur. Listed WR2; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "ARI's WR2 on the depth chart, behind Harrison (pick 66). WR14 in standard scoring in 2025: 143 points in 17 games, 8.4 a game. New play-caller Mike LaFleur (LAR and NYJ, 2021-25)."
@@ -9787,6 +10748,13 @@
     "tgt": 0.231
    },
    "facts": [
+    {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Mike Evans (abductor) back at practice Wednesday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mukmveld3b23"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -9819,10 +10787,9 @@
      "t": "Listed WR1, ahead of Samuel (pick 96), Stribling (pick 119), Kirk (pick 233, IR) and Aiyuk (pick 197)."
     }
    ],
-   "line": "2025: 66% of snaps, 23% of TB targets in 8 games. New team (TB to SF). Jennings and Bourne left 26% of targets. Listed WR1; next is Samuel (pick 96). Does his TB role carry over?",
+   "line": "Availability news Sep 2 (Bluesky @rotoworld-fb.bsky.social). 2025: 66% of snaps, 23% of TB targets in 8 games. New team (TB to SF). Listed WR1; next is Samuel (pick 96). Does his TB role carry over?",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "question": "Does his TB role carry over?",
@@ -9833,6 +10800,13 @@
     "slot": 2
    },
    "facts": [
+    {
+     "date": "2026-08-23",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Mike Washington: Takes first-team reps after Jeanty exits practice",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtrtl3oacj2z"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -9866,9 +10840,8 @@
      "t": "Listed RB2, behind Jeanty (pick 26) and ahead of Laube (no price)."
     }
    ],
-   "line": "Rookie, pick 122. New QB Cousins. New coach Kubiak. Listed RB2 behind Jeanty (pick 26). Does he get work with Jeanty healthy?",
+   "line": "Availability news Aug 23 (Bluesky @rotowirenfl.bsky.social). Rookie, pick 122. New QB Cousins. New coach Kubiak. Listed RB2 behind Jeanty (pick 26). Does he get work with Jeanty healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Jeanty healthy?",
@@ -9884,6 +10857,13 @@
     "tgt": 0.028
    },
    "facts": [
+    {
+     "date": "2026-08-17",
+     "k": "report",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Garafolo] The Giants waived RB Dante Miller after he suffered a groin injury the other day. The team worked out veteran Najee Harris. No decision there yet.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mtckleu66h2y"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -9922,11 +10902,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB3, behind Skattebo (pick 36) and Tracy (pick 150) and ahead of Singletary (pick 307)."
+    },
+    {
+     "date": "2026-08-25",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Cam Skattebo: Listed atop unofficial depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtwbffprpr2y"
     }
    ],
-   "line": "2025: 19% of LAC carries, 3% of targets, in 3 games. New team (LAC to NYG). New play-caller Nagy. Listed RB3 behind Tracy (pick 150). Does he get work with Tracy healthy?",
+   "line": "Availability news Aug 17 (Bluesky @nflnewsposter.bsky.social). 2025: 19% of LAC carries, 3% of targets, in 3 games. New team (LAC to NYG). New play-caller Nagy. Listed RB3 behind Tracy (pick 150). Does he get work with Tracy healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Tracy healthy?",
@@ -10180,6 +11166,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-23",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Parker Washington (undisclosed) practicing Sunday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mtr3ugjasp2e"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -10204,9 +11197,8 @@
      "t": "Listed WR2, behind Thomas (pick 70) and ahead of Meyers (pick 91) and Hunter (pick 165)."
     }
    ],
-   "line": "2025: 61% of snaps, 18% of JAX targets in 16 games. Etienne and Brown left 16% of targets. Listed WR2; next is Meyers (pick 91).",
+   "line": "Availability news Aug 23 (Bluesky @rotoworld-fb.bsky.social). 2025: 61% of snaps, 18% of JAX targets in 16 games. Etienne and Brown left 16% of targets. Listed WR2; next is Meyers (pick 91).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "JAX's WR2 on the depth chart, behind Thomas (pick 70). WR21 in standard scoring in 2025: 127 points in 16 games, 7.9 a game."
@@ -10330,6 +11322,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-23",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Patrick Mahomes (knee) said he's \"extremely confident\" he can play Week 1.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mtpmsycs4c2v"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -10355,9 +11354,8 @@
      "t": "Listed QB1, ahead of Fields (pick 293) and Nussmeier (no price)."
     }
    ],
-   "line": "2025: 99% of KC passes when active, 4.6 carries a game, in 14 games. Listed QB1; next is Fields (pick 293).",
+   "line": "Availability news Aug 23 (Bluesky @insidenflnews.bsky.social). 2025: 99% of KC passes when active, 4.6 carries a game, in 14 games. Listed QB1; next is Fields (pick 293).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "KC's QB1 on the depth chart; next is Fields (pick 293). QB11 in standard scoring in 2025: 285 points in 14 games, 20.3 a game."
@@ -10372,6 +11370,13 @@
     "tgt": 0.303
    },
    "facts": [
+    {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Puka Nacua (psoas) returns to practice",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mudkjo6xew2n"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -10398,9 +11403,8 @@
      "t": "Listed WR1, ahead of Adams (pick 36) and Whittington (no price)."
     }
    ],
-   "line": "2025: 68% of snaps, 30% of LAR targets in 16 games. Listed WR1; next is Adams (pick 36).",
+   "line": "Availability news Aug 30 (Bluesky @rotoworld-fb.bsky.social). 2025: 68% of snaps, 30% of LAR targets in 16 games. Listed WR1; next is Adams (pick 36).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "LAR's WR1 on the depth chart; next is Adams (pick 36). WR1 in standard scoring in 2025: 246 points in 16 games, 15.4 a game."
@@ -10415,6 +11419,13 @@
     "tgt": 0.201
    },
    "facts": [
+    {
+     "date": "2026-08-22",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Quentin Johnston: Idle for Saturday's practice",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtoojgpdt322"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -10454,9 +11465,8 @@
      "t": "Listed WR2, behind McConkey (pick 44) and ahead of Harris (pick 199) and Thompson (pick 448)."
     }
    ],
-   "line": "2025: 79% of snaps, 20% of LAC targets in 13 games. Allen left 22% of targets. New play-caller McDaniel. Listed WR2; next is Harris (pick 199). Who takes the targets that left?",
+   "line": "Availability news Aug 22 (Bluesky @rotowirenfl.bsky.social). 2025: 79% of snaps, 20% of LAC targets in 13 games. Allen left 22% of targets. New play-caller McDaniel. Listed WR2; next is Harris (pick 199). Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -10472,6 +11482,13 @@
     "tgt": 0.083
    },
    "facts": [
+    {
+     "date": "2026-08-24",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Quinshon Judkins back practicing on Monday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mttuq3olw42e"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -10511,9 +11528,8 @@
      "t": "Listed RB1, ahead of Sampson (pick 143) and Sanders (no price)."
     }
    ],
-   "line": "2025: 66% of CLE carries, 8% of targets, 12 of 20 carries inside the 5, in 14 games. Listed RB1; next is Sampson (pick 143). Which role returns: 66% of carries all year or 58% over the last six weeks?",
+   "line": "Availability news Aug 24 (Bluesky @rotoworld-fb.bsky.social). 2025: 66% of CLE carries, 8% of targets, 12 of 20 carries inside the 5, in 14 games. Which role returns: 66% of carries all year or 58% over the last six weeks?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Which role returns: 66% of carries all year or 58% over the last six weeks?",
@@ -10581,6 +11597,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-24",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Rachaad White (hamstring) will participate in individual drills on Monday.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mttvkoxz5c27"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -10623,12 +11646,18 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Croskey-Merritt (pick 88) and ahead of Allen (pick 174)."
+    },
+    {
+     "date": "2026-08-10",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Rachaad White: Penciled in as No. 2 RB at camp",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msrccr4sqe2h"
     }
    ],
-   "line": "2025: 28% of TB carries, 8% of targets, 9 of 22 carries inside the 5, in 17 games. New team (TB to WAS). Listed RB2 behind Croskey-Merritt (pick 88). Does he get work with Croskey-Merritt healthy?",
+   "line": "Availability news Aug 24 (Bluesky @insidenflnews.bsky.social). 2025: 28% of TB carries, 8% of targets, 9 of 22 carries inside the 5, in 17 games. Listed RB2 behind Croskey-Merritt (pick 88). Does he get work with Croskey-Merritt healthy?",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "question": "Does he get work with Croskey-Merritt healthy?",
@@ -10745,6 +11774,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "No other players will be placed on the commissioner exempt list today. Other matters still remain under the league’s review: Puka Nacua and Alaric Jackson in Los Angeles, Rashod Bateman in Baltimore.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mud4ymvyeq2o"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -10783,9 +11819,8 @@
      "t": "Listed WR2, behind Flowers (pick 24) and ahead of Lane (pick 159) and Sarratt (pick 224)."
     }
    ],
-   "line": "2025: 69% of snaps, 11% of BAL targets in 13 games. Hopkins and Likely left 18% of targets. New play-caller Doyle. Listed WR2; next is Lane (pick 159). Does he last? He missed 4 games in 2025.",
+   "line": "Availability news Aug 30 (Bluesky @adamscheftermirror.bsky.social). 2025: 69% of snaps, 11% of BAL targets in 13 games. Hopkins and Likely left 18% of targets. Listed WR2; next is Lane (pick 159). Does he last? He missed 4 games in 2025.",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he last? He missed 4 games in 2025.",
@@ -10801,6 +11836,13 @@
     "tgt": 0.027
    },
    "facts": [
+    {
+     "date": "2026-08-15",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Ray Davis: Seven touches in preseason opener",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mt5v6zmbks2z"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -10829,7 +11871,6 @@
    ],
    "line": "2025: 11% of BUF carries, 3% of targets, in 17 games. New coach Brady. Listed RB2 behind Cook (pick 8). Does he get work with Cook healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Cook healthy?",
@@ -10845,6 +11886,13 @@
     "tgt": 0.094
    },
    "facts": [
+    {
+     "date": "2026-08-17",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Rhamondre Stevenson: Set to share backfield with Henderson",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtcgnwqhc226"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -10862,11 +11910,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Henderson (pick 58) and Kiner (no price)."
+    },
+    {
+     "date": "2026-08-17",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: TreVeyon Henderson: Likely looking at '50-50' split",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtci7fdotz2d"
     }
    ],
    "line": "2025: 32% of NE carries, 9% of targets, 12 of 24 carries inside the 5, in 14 games. Listed RB1; next is Henderson (pick 58). How is the work split with Henderson?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How is the work split with Henderson?",
@@ -10882,6 +11936,13 @@
     "tgt": 0.104
    },
    "facts": [
+    {
+     "date": "2026-08-21",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Rico Dowdle: Five carries Friday, just like Warren",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtnb7lzob32z"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -10926,11 +11987,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Warren (pick 65) and ahead of Heidenreich (no price)."
+    },
+    {
+     "date": "2026-08-05",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Rico Dowdle: Listed behind Warren on depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msegah4s3s2q"
     }
    ],
    "line": "2025: 51% of CAR carries, 10% of targets, 9 of 14 carries inside the 5, in 17 games. New team (CAR to PIT). Listed RB2 behind Warren (pick 65). Does he get work with Warren healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Warren healthy?",
@@ -10946,6 +12013,13 @@
     "tgt": 0.237
    },
    "facts": [
+    {
+     "date": "2026-09-03",
+     "k": "report",
+     "src": "Bluesky @news.optimusfantasy.com",
+     "t": "UPDATE: Preliminary indications are that Bears WR Rome Odunze should be all good after leaving today’s practice. Per Dan Wiederer",
+     "url": "https://bsky.app/profile/news.optimusfantasy.com/post/3munjrfjjqk2e"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -10978,9 +12052,8 @@
      "t": "Listed WR1, ahead of Burden (pick 58) and Raymond (no price)."
     }
    ],
-   "line": "2025: 88% of snaps, 24% of CHI targets in 12 games. Moore and Zaccheaus left 28% of targets. Listed WR1; next is Burden (pick 58). Who takes the targets that left?",
+   "line": "Availability news Sep 3 (Bluesky @news.optimusfantasy.com). 2025: 88% of snaps, 24% of CHI targets in 12 games. Moore and Zaccheaus left 28% of targets. Listed WR1; next is Burden (pick 58). Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -10996,6 +12069,13 @@
     "tgt": 0.189
    },
    "facts": [
+    {
+     "date": "2026-08-15",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Romeo Doubs: Dominates in joint practice",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mt53iyfavi2w"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -11028,9 +12108,8 @@
      "t": "Listed WR2, behind Brown (pick 19) and ahead of Douglas (no price) and Williams (pick 217)."
     }
    ],
-   "line": "2025: 78% of snaps, 19% of GB targets in 16 games. New team (GB to NE). Diggs, Boutte and 1 more left 36% of targets. Listed WR2; next is Williams (pick 217). Does his GB role carry over?",
+   "line": "Availability news Aug 15 (Bluesky @rotowirenfl.bsky.social). 2025: 78% of snaps, 19% of GB targets in 16 games. New team (GB to NE). Listed WR2; next is Williams (pick 217). Does his GB role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his GB role carry over?",
@@ -11135,6 +12214,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-25",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Sam LaPorta: Practicing again Tuesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtwiul7etv26"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -11167,9 +12253,8 @@
      "t": "Listed TE1, ahead of Wright (no price) and Conklin (no price)."
     }
    ],
-   "line": "2025: 91% of snaps, 19% of DET targets in 9 games. New play-caller Petzing. Listed TE1; nobody behind him has a price. Does he last? He missed 8 games in 2025.",
+   "line": "Availability news Aug 25 (Bluesky @rotowirenfl.bsky.social). 2025: 91% of snaps, 19% of DET targets in 9 games. New play-caller Petzing. Listed TE1; nobody behind him has a price. Does he last? He missed 8 games in 2025.",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he last? He missed 8 games in 2025.",
@@ -11330,6 +12415,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-24",
+     "k": "report",
+     "src": "Bluesky @news.optimusfantasy.com",
+     "t": "🚨🚨🚨 BREAKING NEWS 🚨🚨🚨 The Browns are naming Deshaun Watson as their starting QB. Shedeur Sanders will be the backup. Per Jordan Schultz.",
+     "url": "https://bsky.app/profile/news.optimusfantasy.com/post/3mtthfuehfk2b"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -11360,11 +12452,31 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed QB2, behind Watson (no price) and ahead of Green (no price)."
+    },
+    {
+     "date": "2026-08-23",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Shedeur Sanders: QB1 decision expected to come Monday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtrivcctpo2z"
+    },
+    {
+     "date": "2026-08-24",
+     "k": "job",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "More about the Browns naming Deshaun Watson, not Shedeur Sanders, as their QB1, via @DanielOyefusi:",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mttjwmjbi62r"
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Deshaun Watson: To be listed as co-starter on depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mst4x2cxxo2u"
     }
    ],
    "line": "2025: 95% of CLE passes when active, 2.6 carries a game, in 8 games. New coach Monken. Listed QB2 behind Watson (no price). The depth chart has Watson first and the price has him first: who starts?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "The depth chart has Watson first and the price has him first: who starts?",
@@ -11375,6 +12487,13 @@
     "slot": 5
    },
    "facts": [
+    {
+     "date": "2026-08-21",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Skyler Bell dealing with groin injury",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mtm75jvvoc2n"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -11401,9 +12520,8 @@
      "t": "Listed WR5, behind Moore (pick 49), Shakir (pick 112) and Coleman (pick 172)."
     }
    ],
-   "line": "Rookie, pick 125. Palmer and Cooks left 15% of targets. New coach Brady. Listed WR5 behind Coleman (pick 172). Does he stay on the field in two-receiver sets over Coleman?",
+   "line": "Availability news Aug 21 (Bluesky @rotoworld-fb.bsky.social). Rookie, pick 125. Palmer and Cooks left 15% of targets. New coach Brady. Listed WR5 behind Coleman (pick 172). Does he stay on the field in two-receiver sets over Coleman?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over Coleman?",
@@ -11533,6 +12651,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-19",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Tank Bigsby (toe) returns to practice",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mtgxhp3xvs24"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -11565,9 +12690,8 @@
      "t": "Listed RB2, behind Barkley (pick 12) and ahead of Shipley (no price)."
     }
    ],
-   "line": "2025: 19% of PHI carries, 1% of targets, 6 of 18 carries inside the 5, in 11 games. New play-caller Mannion. Listed RB2 behind Barkley (pick 12). Does he get work with Barkley healthy?",
+   "line": "Availability news Aug 19 (Bluesky @rotoworld-fb.bsky.social). 2025: 19% of PHI carries, 1% of targets, 6 of 18 carries inside the 5, in 11 games. New play-caller Mannion. Listed RB2 behind Barkley (pick 12). Does he get work with Barkley healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Barkley healthy?",
@@ -11586,6 +12710,20 @@
      "url": "https://www.houstontexans.com/team/transactions/"
     },
     {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Caserio: Tank Dell (knee/IR) 'close' to return",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3muhyv4ikdb2o"
+    },
+    {
+     "date": "2026-08-30",
+     "k": "hurt",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Reported hurt since Aug 5 (knee), with a return in between. Newest: on injured reserve, Aug 30.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mudfevpkii26"
+    },
+    {
      "date": "2026-09-05",
      "k": "room",
      "src": "ESPN depth chart via nflverse",
@@ -11595,7 +12733,6 @@
    "line": "On injured reserve (Aug 30). Listed WR6 behind Boutte (pick 149). When can he play, and who has the job by then?",
    "missing": [
     "role",
-    "report",
     "gem"
    ],
    "out": true,
@@ -11607,6 +12744,13 @@
     "slot": 4
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Licht: Ted Hurst 'going to play a role' this year",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3muijrygska27"
+    },
     {
      "date": "2026-04",
      "k": "role",
@@ -11642,7 +12786,6 @@
    ],
    "line": "Rookie, pick 84. Evans, Shepard and 1 more left 30% of targets. New play-caller Robinson. Listed WR4 behind McMillan (pick 128). Does he stay on the field in two-receiver sets over McMillan?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he stay on the field in two-receiver sets over McMillan?",
@@ -11658,6 +12801,13 @@
     "tgt": 0.186
    },
    "facts": [
+    {
+     "date": "2026-09-02",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Tee Higgins: No practice Wednesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mukwrtrjgi2f"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -11677,9 +12827,8 @@
      "t": "Listed WR2, behind Chase (pick 5) and ahead of Iosivas (no price)."
     }
    ],
-   "line": "2025: 81% of snaps, 19% of CIN targets in 15 games. Listed WR2; nobody behind him has a price.",
+   "line": "Availability news Sep 2 (Bluesky @rotowirenfl.bsky.social). 2025: 81% of snaps, 19% of CIN targets in 15 games. Listed WR2; nobody behind him has a price.",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "CIN's WR2 on the depth chart, behind Chase (pick 5). WR11 in standard scoring in 2025: 153 points in 15 games, 10.2 a game."
@@ -11694,6 +12843,13 @@
     "tgt": 0.065
    },
    "facts": [
+    {
+     "date": "2026-08-20",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Rams weapons in joint practice vs. Saints, per Nate Atkins: Terrance Ferguson - 2 TDs Davante Adams - 2 TDs Rams are expanding Ferugson's route tree now that he's more comfortable in the playbook.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mtkdz7qtx22e"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -11720,9 +12876,8 @@
      "t": "Listed TE3, behind Parkinson (pick 149) and Higbee (no price) and ahead of Klare (pick 235)."
     }
    ],
-   "line": "2025: 44% of snaps, 6% of LAR targets in 11 games. Listed TE3 behind Higbee (no price). The depth chart has Higbee first and the price has him first: who starts?",
+   "line": "Availability news Aug 20 (Bluesky @insidenflnews.bsky.social). 2025: 44% of snaps, 6% of LAR targets in 11 games. Listed TE3 behind Higbee (no price). The depth chart has Higbee first and the price has him first: who starts?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "The depth chart has Higbee first and the price has him first: who starts?",
@@ -11903,6 +13058,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-19",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Tony Pollard: Returns to practice Wednesday",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mth223jqo22x"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -11935,9 +13097,8 @@
      "t": "Listed RB1, ahead of Spears (pick 150) and Singleton (pick 185)."
     }
    ],
-   "line": "2025: 64% of TEN carries, 8% of targets, 4 of 11 carries inside the 5, in 17 games. New play-caller Daboll. Listed RB1; next is Spears (pick 150).",
+   "line": "Availability news Aug 19 (Bluesky @rotowirenfl.bsky.social). 2025: 64% of TEN carries, 8% of targets, 4 of 11 carries inside the 5, in 17 games. New play-caller Daboll. Listed RB1; next is Spears (pick 150).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "TEN's RB1 on the depth chart; next is Spears (pick 150). RB23 in standard scoring in 2025: 153 points in 17 games, 9.0 a game. New play-caller Brian Daboll: in his games for BUF and NYG, 2021-24, running backs got 16% of targets (league 18%) and 19 carries a game (league 22)."
@@ -12004,6 +13165,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-19",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Travis Etienne: Could get larger role if Kamara misses time",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtgujzpdmb2o"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -12033,11 +13201,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB1, ahead of Kamara (pick 166), Miller (pick 200) and Estime (pick 210)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Travis Etienne: Co-RB1 with Kamara on depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mstip6lyew23"
     }
    ],
    "line": "2025: 53% of JAX carries, 10% of targets, 12 of 34 carries inside the 5, in 17 games. New team (JAX to NO). Listed RB1; next is Kamara (pick 166). Does his JAX role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his JAX role carry over?",
@@ -12070,6 +13244,13 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed WR4, behind Thomas (pick 70), Washington (pick 65) and Meyers (pick 91)."
+    },
+    {
+     "date": "2026-08-11",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Travis Hunter: Listed as backup at WR, starter at CB",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3msti4cnfvl2v"
     }
    ],
    "line": "2025: 66% of snaps, 18% of JAX targets in 7 games. Etienne and Brown left 16% of targets. Listed WR4 behind Meyers (pick 91). Does he stay on the field in two-receiver sets over Meyers?",
@@ -12260,6 +13441,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-05",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "TreVeyon Henderson (ankle) not practicing Saturday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mus6nofif52x"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -12276,11 +13464,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Stevenson (pick 59) and ahead of Kiner (no price)."
+    },
+    {
+     "date": "2026-08-17",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "TreVeyon Henderson: Likely looking at '50-50' split",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtci7fdotz2d"
     }
    ],
-   "line": "2025: 36% of NE carries, 9% of targets, 8 of 29 carries inside the 5, in 17 games. Listed RB2 behind Stevenson (pick 59). The depth chart has Stevenson first and the price has him first: who starts?",
+   "line": "Availability news Sep 5 (Bluesky @rotoworld-fb.bsky.social). 2025: 36% of NE carries, 9% of targets, 8 of 29 carries inside the 5, in 17 games. The depth chart has Stevenson first and the price has him first: who starts?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "The depth chart has Stevenson first and the price has him first: who starts?",
@@ -12340,6 +13534,13 @@
      "url": "https://www.rotowire.com/football/headlines/trey-benson-injury-reverts-to-ir-634818"
     },
     {
+     "date": "2026-08-25",
+     "k": "report",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Running back Trey Benson cleared waivers today and he now reverts back to the Arizona Cardinals injured reserve list.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mtwugwitag2x"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -12376,11 +13577,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB5, behind Love (pick 30), Allgeier (pick 160), Knight (no price) and Conner (pick 99, IR)."
+    },
+    {
+     "date": "2026-07-30",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "About a teammate: Tyler Allgeier has gotten majority of carries with first-team offense through 8 days of training camp, per Josh Weinfuss. Jeremiyah Love got the remaining reps.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mrvndjnuas2b"
     }
    ],
    "line": "On injured reserve (Aug 25). 2025: 31% of ARI carries, 12% of targets, in 4 games. Listed RB5 behind Conner (pick 99, IR). When can he play, and who has the job by then?",
    "missing": [
-    "report",
     "gem"
    ],
    "out": true,
@@ -12499,6 +13706,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-05",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Rap: Tua Tagovailoa will be on \"short leash\" if named starting QB based in part on health of Michael Penix Jr.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3muqhvkp4fc2g"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -12536,12 +13750,18 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed QB1, ahead of Penix (pick 240) and Rush (no price)."
+    },
+    {
+     "date": "2026-07-13",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Tua Tagovailoa: Competing for starting role",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mqjwuzg6jx2d"
     }
    ],
    "line": "2025: 96% of MIA passes when active, 1.4 carries a game, in 14 games. New team (MIA to ATL). New play-caller Rees. Listed QB1; next is Penix (pick 240). Does his MIA role carry over?",
    "missing": [
     "status",
-    "report",
     "gem"
    ],
    "question": "Does his MIA role carry over?",
@@ -12557,6 +13777,13 @@
     "tgt": 0.188
    },
    "facts": [
+    {
+     "date": "2026-08-26",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Tucker Kraft: Participating in joint practice",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtyo66u5yp23"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -12582,9 +13809,8 @@
      "t": "Listed TE1, ahead of Smith (no price) and Whyle (no price)."
     }
    ],
-   "line": "2025: 86% of snaps, 19% of GB targets in 8 games. Doubs and Wicks left 29% of targets. Listed TE1; nobody behind him has a price. Who takes the targets that left?",
+   "line": "Availability news Aug 26 (Bluesky @rotowirenfl.bsky.social). 2025: 86% of snaps, 19% of GB targets in 8 games. Doubs and Wicks left 29% of targets. Listed TE1; nobody behind him has a price. Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -12729,6 +13955,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-16",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Tyler Allgeier: Love's injury opens up opportunity",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtamf6gook2l"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -12772,11 +14005,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Love (pick 30) and ahead of Knight (no price), Conner (pick 99, IR) and Benson (pick 126, IR)."
+    },
+    {
+     "date": "2026-07-30",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Tyler Allgeier has gotten majority of carries with first-team offense through 8 days of training camp, per Josh Weinfuss. Jeremiyah Love got the remaining reps.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mrvndjnuas2b"
     }
    ],
-   "line": "2025: 30% of ATL carries, 3% of targets, 10 of 24 carries inside the 5, in 17 games. Listed RB2 behind Love (pick 30). How long is Conner out, and what is left when he returns?",
+   "line": "Availability news Aug 16 (Bluesky @rotowirenfl.bsky.social). 2025: 30% of ATL carries, 3% of targets, 10 of 24 carries inside the 5, in 17 games. How long is Conner out, and what is left when he returns?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "How long is Conner out, and what is left when he returns?",
@@ -12792,6 +14031,13 @@
     "tgt": 0.0
    },
    "facts": [
+    {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @nflnewsposter.bsky.social",
+     "t": "[Fowler] The Saints received trade interest in QB Spencer Rattler but plan to keep him, per sources. Rattler will serve as quality depth behind Tyler Shough, barring a change.",
+     "url": "https://bsky.app/profile/nflnewsposter.bsky.social/post/3mubbn6tzbz2x"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -12813,7 +14059,6 @@
    ],
    "line": "2025: 83% of NO passes when active, 4.1 carries a game, in 11 games. Listed QB1; nobody behind him has a price. Does he last? He missed 6 games in 2025.",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he last? He missed 6 games in 2025.",
@@ -12829,6 +14074,13 @@
     "tgt": 0.211
    },
    "facts": [
+    {
+     "date": "2026-09-01",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Tyler Warren (groin) practices Tuesday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3muhpn3m3rs2p"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -12854,9 +14106,8 @@
      "t": "Listed TE1, ahead of Alie-Cox (no price) and Ogletree (no price)."
     }
    ],
-   "line": "2025: 84% of snaps, 21% of IND targets in 17 games. Pittman left 21% of targets. Listed TE1; nobody behind him has a price. Who takes the targets that left?",
+   "line": "Availability news Sep 1 (Bluesky @rotoworld-fb.bsky.social). 2025: 84% of snaps, 21% of IND targets in 17 games. Pittman left 21% of targets. Listed TE1; nobody behind him has a price. Who takes the targets that left?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Who takes the targets that left?",
@@ -12909,6 +14160,13 @@
    },
    "facts": [
     {
+     "date": "2026-08-29",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Tyrone Tracy (concussion) clears protocol",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mu6rtwnsem2w"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -12939,11 +14197,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Skattebo (pick 36) and ahead of Harris (pick 190) and Singletary (pick 307)."
+    },
+    {
+     "date": "2026-08-25",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: Cam Skattebo: Listed atop unofficial depth chart",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mtwbffprpr2y"
     }
    ],
-   "line": "2025: 40% of NYG carries, 11% of targets, in 15 games. New play-caller Nagy. Listed RB2 behind Skattebo (pick 36). Does he get work with Skattebo healthy?",
+   "line": "Availability news Aug 29 (Bluesky @rotoworld-fb.bsky.social). 2025: 40% of NYG carries, 11% of targets, in 15 games. New play-caller Nagy. Listed RB2 behind Skattebo (pick 36). Does he get work with Skattebo healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Skattebo healthy?",
@@ -12959,6 +14223,13 @@
     "tgt": 0.297
    },
    "facts": [
+    {
+     "date": "2026-08-28",
+     "k": "report",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "Wan'Dale Robinson: Appears to avoid concussion",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mu5yg4b7lw2h"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -13005,9 +14276,8 @@
      "t": "Listed WR2, behind Tate (pick 73) and ahead of Ridley (pick 137), Dike (pick 195) and Ayomanor (pick 204)."
     }
    ],
-   "line": "2025: 91% of snaps, 30% of NYG targets in 16 games. New team (NYG to TEN). Okonkwo and Jefferson left 25% of targets. New play-caller Daboll. Listed WR2; next is Ridley (pick 137). Does his NYG role carry over?",
+   "line": "Availability news Aug 28 (Bluesky @rotowirenfl.bsky.social). 2025: 91% of snaps, 30% of NYG targets in 16 games. New team (NYG to TEN). Listed WR2; next is Ridley (pick 137). Does his NYG role carry over?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does his NYG role carry over?",
@@ -13023,6 +14293,13 @@
     "tgt": 0.069
    },
    "facts": [
+    {
+     "date": "2026-08-21",
+     "k": "report",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "Woody Marks in opening drive: 5 touches 43 scrimmage yards 1 TD",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mtkiiuekjc2e"
+    },
     {
      "date": "2026-01",
      "k": "role",
@@ -13046,11 +14323,24 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB2, behind Montgomery (pick 51) and ahead of Brooks (no price)."
+    },
+    {
+     "date": "2026-07-22",
+     "k": "job",
+     "src": "Bluesky @insidenflnews.bsky.social",
+     "t": "David Montgomery, Woody Marks expected to split lead back reps, per Jane Slater.",
+     "url": "https://bsky.app/profile/insidenflnews.bsky.social/post/3mrakw67nik2l"
+    },
+    {
+     "date": "2026-07-07",
+     "k": "job",
+     "src": "Bluesky @rotowirenfl.bsky.social",
+     "t": "About a teammate: David Montgomery: Viewed as three-down back",
+     "url": "https://bsky.app/profile/rotowirenfl.bsky.social/post/3mq3eo4jyvw2c"
     }
    ],
    "line": "2025: 44% of HOU carries, 7% of targets, 9 of 25 carries inside the 5, in 16 games. Chubb and Jordan left 35% of carries. Listed RB2 behind Montgomery (pick 51). Does he get work with Montgomery healthy?",
    "missing": [
-    "report",
     "gem"
    ],
    "question": "Does he get work with Montgomery healthy?",
@@ -13124,6 +14414,20 @@
      "url": "https://www.seahawks.com/team/transactions/"
     },
     {
+     "date": "2026-08-30",
+     "k": "report",
+     "src": "Bluesky @news.optimusfantasy.com",
+     "t": "📣📣📣 NEWS 📣📣📣 RB Zach Charbonnet will begin the season on PUP. He will miss at least the first four games.",
+     "url": "https://bsky.app/profile/news.optimusfantasy.com/post/3mudkwvc7tk2v"
+    },
+    {
+     "date": "2026-08-31",
+     "k": "hurt",
+     "src": "Bluesky @adamscheftermirror.bsky.social",
+     "t": "Reported hurt since Jul 22, with no report of a return. Newest: on the PUP or NFI list, Aug 31.",
+     "url": "https://bsky.app/profile/adamscheftermirror.bsky.social/post/3mudm3grbxv26"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -13160,11 +14464,17 @@
      "k": "room",
      "src": "ESPN depth chart via nflverse",
      "t": "Listed RB4, behind Price (pick 65), Holani (pick 157) and Wilson (pick 178)."
+    },
+    {
+     "date": "2026-06-29",
+     "k": "job",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "About a teammate: Jadarian Price not considered immediate 'high-volume' RB",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mpgusy7bmp2t"
     }
    ],
    "line": "On the PUP list (Aug 30). 2025: 39% of SEA carries, 6% of targets, 19 of 26 carries inside the 5, in 16 games. When can he play, and who has the job by then?",
    "missing": [
-    "report",
     "gem"
    ],
    "out": true,
@@ -13235,6 +14545,13 @@
    },
    "facts": [
     {
+     "date": "2026-09-03",
+     "k": "report",
+     "src": "Bluesky @rotoworld-fb.bsky.social",
+     "t": "Zay Flowers returns to practice on Thursday",
+     "url": "https://bsky.app/profile/rotoworld-fb.bsky.social/post/3mumv24ygz72f"
+    },
+    {
      "date": "2026-01",
      "k": "role",
      "src": "nflverse",
@@ -13273,9 +14590,8 @@
      "t": "Listed WR1, ahead of Bateman (pick 135), Lane (pick 159) and Sarratt (pick 224)."
     }
    ],
-   "line": "2025: 86% of snaps, 29% of BAL targets in 17 games. Hopkins and Likely left 18% of targets. New play-caller Doyle. Listed WR1; next is Bateman (pick 135).",
+   "line": "Availability news Sep 3 (Bluesky @rotoworld-fb.bsky.social). 2025: 86% of snaps, 29% of BAL targets in 17 games. Hopkins and Likely left 18% of targets. New play-caller Doyle. Listed WR1; next is Bateman (pick 135).",
    "missing": [
-    "report",
     "gem"
    ],
    "why": "BAL's WR1 on the depth chart; next is Bateman (pick 135). WR8 in standard scoring in 2025: 157 points in 17 games, 9.3 a game. New play-caller Declan Doyle, no recent record as one elsewhere."
@@ -13329,7 +14645,7 @@
    "what": "Wikipedia list of head coaches, dated revisions"
   },
   "news": {
-   "items": 0,
+   "items": 2211,
    "what": "club news feeds and followed Bluesky accounts, saved daily"
   },
   "oc": {

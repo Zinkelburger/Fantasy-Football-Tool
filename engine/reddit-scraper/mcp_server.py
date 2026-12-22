@@ -125,11 +125,27 @@ def _reddit():
     return RedditQuery()
 
 
+def _thread(sid, replace_more, waits=(5, 15)):
+    """(post, comments). Reddit turns a busy client away for a moment, so two more
+    tries; then the reason is said, because "error" alone reads as a broken tool."""
+    for wait in (*waits, None):
+        try:
+            s = _reddit().reddit.submission(id=sid)
+            s.comment_sort = "old"
+            s.comments.replace_more(limit=replace_more)
+            return s, s.comments.list()
+        except Exception as e:  # noqa: BLE001 - retried, then named
+            if wait is None:
+                raise InputError(f"Reddit could not be read after {len(waits) + 1} tries ({type(e).__name__}). "
+                                 f"Nothing was saved for {sid}; check the id, or try again in a minute.") from e
+        time.sleep(wait)
+
+
 def _read_jsonl(path):
     if not path.exists():
         return []
     out = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in path.read_text(encoding="utf-8").split("\n"):
         if line.strip():
             try:
                 out.append(json.loads(line))
@@ -258,11 +274,7 @@ def fetch_thread(url_or_id: str, replace_more: int = 20) -> str:
     deduped by id, so calling it twice is harmless. Returns a summary; read
     it back whole with thread_digest, or gem_candidates(thread_id=...)."""
     sid = url_or_id.strip().rstrip("/").split("/comments/")[-1].split("/")[0]
-    r = _reddit()
-    s = r.reddit.submission(id=sid)
-    s.comment_sort = "old"
-    s.comments.replace_more(limit=replace_more)
-    comments = s.comments.list()
+    s, comments = _thread(sid, replace_more)
 
     CORPUS.mkdir(exist_ok=True)
     seen_p = {row["id"] for row in _read_jsonl(POSTS)}

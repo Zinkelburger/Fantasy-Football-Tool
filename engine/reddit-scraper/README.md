@@ -9,29 +9,35 @@ $PY engine/reddit-scraper/reports.py --draft 180                     # draft mor
 ```
 
 `reports.py` reads thread titles and keeps the ones that report a fact: out,
-hurt, holdout, back, moved, or a named reporter on his depth-chart
-spot. Each becomes one short line in our own words with its date and source. No
-comments, opinions, questions, highlights, votes or model.
+hurt, holdout, back, moved, a named reporter on his job, or (June to the opener)
+a named reporter describing a camp play. Each becomes one short line in our own
+words with its date and source. No comments, opinions, questions, highlights,
+votes or model.
 
-Why titles only: the 2024-2026 backtest found availability news was the one
-thing on Reddit that price had not absorbed (`research/reddit-backtest/`). The
-old note writer was handed every loose sentence about a player: 778 of them for
-Blake Corum, and nobody had reported anything.
+What each kind was worth over six summers, 2021-2026, is in
+`research/reddit-summer/README.md`. In short: said to miss games, and hurt for
+three weeks and still open, fell short of price; camp plays finished a little
+above; praise, promised usage, "committee" and new contracts told nothing. So
+`--draft` prints, in this order: cannot play; hurt 21 days or more and still
+open; what was said of the job, with a line about one back shown under the other
+backs of his team; healthy and seen making plays in camp; everybody else.
 
-What the lines were worth on 2026 draft morning
-(`research/reddit-backtest/scripts/09_reports_check.py`, top 180 by price):
+The rules find about half of the injury reports and a quarter of the job reports
+a careful reader finds, and are right three times in four (`research/reddit-summer/rules_score.py`). No line does not mean
+no news, and a line is a pointer: check the club.
 
-| newest line | players | games missed, weeks 1-4 |
-|---|---|---|
-| OUT | 8 | 3.25 |
-| HURT | 16 | 0.44 |
-| BACK | 12 | 0.25 |
-| nothing reported | 134 | 0.41 |
+`--draft` reads this season's posts only and warns when June is missing. Fill the
+summer first, at any time before the draft; it reaches back to June 1:
 
-So `--draft` puts OUT and holdouts on top and gives the rest one line.
-Eight players in one season is a small sample, and the rules were written while
-reading those titles; 2027 is the first real test. The corpus must hold August:
-`sweep_many` from about August 10. A line is a pointer: check the club.
+```bash
+.venv-reddit-scraper/bin/python engine/reddit-scraper/backfill.py --seasons <S>   # ~50 min; again on draft morning
+```
+
+It ends with `done`, or with `NOT COMPLETE, run it again` when a search failed or time ran out; a second run
+makes only the missing searches. It saves posts, not comments: for those, `fetch_thread` on the threads that matter.
+It searches every drafted player in his team's subreddit, r/fantasyfootball and
+r/nfl, and nine camp words in all 32 team subreddits. `sweep_many` sees only what
+is on a front page that day: in 2026 it began on August 10 and never opened ten teams.
 
 ## Gems
 
@@ -370,6 +376,8 @@ the pool's, `R.pool_status()` and the POOL WARNING say so.
 4. `refresh_pool.py` (live teams, then `make_nfl_names.py`).
 5. The invariant tests: `../../.venv-league-sim/bin/python -m unittest test_resolve_names`
    (then `test_gems test_research test_real_names`).
+6. `backfill.py --seasons <S>` for every post since June 1, and again on draft
+   morning. Then `reports.py --draft 180`.
 
 Until step 2 runs, the tools carry the POOL WARNING above.
 

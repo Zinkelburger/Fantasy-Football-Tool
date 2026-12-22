@@ -35,6 +35,8 @@ club behind it.
 | changed | ESPN depth chart (nflverse), club logs, dated Wikipedia revisions for coaches; who calls the plays from Sam Hoppen's list (github.com/samhoppen/NFL_public), as it stood on the as-of day; a missing list is a WARNING |
 | room | ESPN depth chart, prices from the draft board |
 | report | in its own words, the newest item of the last 21 days that names him in full: a club's news feed or an account in `engine/weekly/bluesky.py`. An item on injury, practice, suspension or a holdout goes before any on his role, and the line gives its date. Also the newest reviewed text |
+| hurt | first and newest report of an injury three weeks old and still open, from the same posts since June 1, by the rules of `engine/reddit-scraper/reports.py` |
+| job | what a followed account said of his job since June 1, in its own words: the newest two different things, and for a quarterback or back the newest about a team-mate at his position. Whether he will play is not his job. Fantasy talk, analysts' opinions and one preseason game's starter are left out |
 | gem | `data/gems`, only if logged by the as-of day; one sourced claim, with no measured edge over price |
 
 A list that rests only on the log of a club whose page failed or skips the cut
@@ -51,8 +53,8 @@ or another season's file stop the build with the reason; nothing is written.
 
 ## The daily news job
 
-The club feeds hold 100 items each and Bluesky is read 100 posts back, so August news must be saved
-while it is there. Nothing runs it: no schedule is enabled. To run it by hand
+The Bluesky accounts page back to June 1 at any time, so a missed week fills itself in on the next run.
+The club feeds hold 100 items each: what they drop is gone, so August is still best read daily. Nothing runs it: no schedule is enabled. To run it by hand
 or from your own cron, once a day:
 
 ```
@@ -83,8 +85,9 @@ A replay of the draft on 2026-09-06, as of the day before, on that day's board:
 .venv-league-sim/bin/python engine/player_briefs.py --no-fetch --asof 2026-09-05 --board webapp/fixtures/board_2026_std.json
 ```
 
-It has no `report` facts: the 75 in the prototype were a model's paraphrases of
-Reddit threads that nobody had reviewed, and no news was saved in August 2026.
+Its `report`, `job` and `hurt` facts come from the Bluesky accounts, read back in
+December 2026 to June 1: posts are dated, so nothing later than the as-of day is
+used, but a post deleted since then is missing. The club feeds of that summer are gone.
 The Cowboys' transaction page returns 404 and those of the Falcons, 49ers and
 Commanders skip the cut to 53, so players of all four have `status` in
 `missing` unless a reviewed entry covers them.

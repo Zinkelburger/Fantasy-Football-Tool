@@ -55,7 +55,11 @@ class CommittedBriefs(unittest.TestCase):
 
     def test_no_reddit_and_no_unreviewed_paraphrase(self):
         self.assertNotIn("reddit.com", json.dumps(COMMITTED["byName"]))
-        self.assertEqual([n for n, b in COMMITTED["byName"].items() for f in b["facts"] if f["k"] in ("report", "gem")], [])
+        for n, b in COMMITTED["byName"].items():
+            for f in b["facts"]:
+                self.assertNotEqual(f["k"], "gem", n)
+                if f["k"] in ("report", "job", "hurt") and not f["t"].startswith("His club's log"):
+                    self.assertTrue(f["url"].startswith("https://bsky.app/") and "2026-06-01" <= f["date"] <= COMMITTED["asof"], (n, f))
 
     def test_length_and_no_verdict_or_projection_words(self):
         for n, b in COMMITTED["byName"].items():
@@ -196,7 +200,7 @@ class ClubLogs(unittest.TestCase):
 
 def player(**kw):
     return dict({"team": "SF", "pos": "TE", "price": 60, "slot": 1, "last": None, "rookie": None, "room": [],
-                 "moves": [], "reviewed": [], "news": None, "listed": True, "list": None, "gems": [], "inBrief": True}, **kw)
+                 "moves": [], "reviewed": [], "news": None, "summer": None, "listed": True, "list": None, "gems": [], "inBrief": True}, **kw)
 
 
 class Status(unittest.TestCase):
@@ -325,6 +329,77 @@ class News(unittest.TestCase):
                      {"text": "Al Bee returns to practice", "date": "2026-08-01T00:00:00Z"},     # stale
                      {"text": "Al Bee returns to practice", "date": ""}):
             self.assertEqual(self.got(item), {}, item)
+
+    def heard(self, *posts, names=None, teams=None, team=None):
+        rows = [{"src": "Bluesky @a.x", "team": team, "url": "https://bsky.app/profile/a.x/post/1", "text": t, "date": f"2026-{d}T12:00:00Z"} for d, t in posts]
+        return C.summer(rows, names or self.NAMES, teams or self.TEAMS, ASOF, 2026)
+
+    def test_what_was_said_of_his_job_since_june_in_its_own_words(self):
+        said = "Al Bee can still be a workhorse and will take the lion's share early on, per Jane Doe."
+        got = self.heard(("06-07", said + "\nOriginal post"), ("08-24", "Coach: Al Bee will be part of a committee"))["Al Bee"]
+        self.assertEqual([(j["date"], j["text"]) for j in got["jobs"]], [("2026-06-07", said), ("2026-08-24", "Coach: Al Bee will be part of a committee")])
+        for text in ("Al Bee is great", "Al Bee named the starter for the preseason opener", "Al Bee fantasy projection: workhorse", "Is Al Bee a workhorse?"):
+            self.assertEqual(self.heard(("08-01", text)), {}, text)
+        self.assertEqual(self.heard(("05-30", said)), {}, "before June")
+        self.assertEqual(self.heard(("09-20", said)), {}, "after the as-of day")
+
+    def test_a_line_about_one_back_is_shown_under_the_other(self):
+        names, teams = {"Al Bee": "RB", "Ed Eff": "RB", "Cy Dee": "WR", "Gi Hay": "RB"}, {"Al Bee": "GB", "Ed Eff": "GB", "Cy Dee": "GB", "Gi Hay": "SF"}
+        got = self.heard(("07-30", "Ed Eff has gotten the majority of carries with the first team. Al Bee got the rest."), names=names, teams=teams)
+        self.assertEqual(sorted(got), ["Al Bee", "Ed Eff"])
+        self.assertEqual((got["Al Bee"]["jobs"], got["Al Bee"]["mate"]["date"]), ([], "2026-07-30"))
+        src = {"club": {"failed": [], "partial": []}, "roster": {"used": False}, "usage": {"asof": "2026-01"}, "depth": {"asof": ASOF}}
+        b = B.brief(player(team="GB", pos="RB", summer=got["Al Bee"], rookie=9), dict(Status.F, sources=src, teams={}))
+        self.assertTrue([f["t"] for f in b["facts"] if f["k"] == "job"][0].startswith("About a teammate: Ed Eff has gotten"))
+
+    def test_an_injury_open_for_three_weeks(self):
+        first, still = ("08-01", "Al Bee (knee) carted off the field"), ("08-30", "Al Bee (knee) not practicing")
+        got = self.heard(first, still)["Al Bee"]["hurt"]
+        self.assertEqual((got["since"], got["date"], got["body"], got["between"]), ("2026-08-01", "2026-08-30", "knee", False))
+        self.assertTrue(self.heard(first, ("08-12", "Al Bee returns to practice"), still)["Al Bee"]["hurt"]["between"])
+        self.assertEqual(self.heard(first, still, ("09-02", "Al Bee returns to practice")), {})
+        src = {"club": {"failed": [], "partial": []}, "roster": {"used": False}, "usage": {"asof": "2026-01"}, "depth": {"asof": ASOF}}
+        b = B.brief(player(team="GB", pos="RB", summer=self.heard(first, still)["Al Bee"], rookie=9), dict(Status.F, sources=src, teams={}))
+        self.assertIn("Reported hurt since Aug 1 (knee), with no report of a return. Newest: missed practice, Aug 30.", [f["t"] for f in b["facts"]])
+
+    def test_a_post_with_an_odd_line_separator_does_not_break_the_file(self):
+        with tempfile.TemporaryDirectory() as d:
+            path = pathlib.Path(d) / "news.jsonl"
+            path.write_text(json.dumps({"src": "Bluesky @a.x", "team": None, "date": "2031-08-20T01:00:00Z", "text": "one\u2028two", "url": "u"}, ensure_ascii=False) + "\n", encoding="utf-8")
+            sys.path.insert(0, str(HERE / "weekly"))
+            import bluesky
+            import club_reports
+            with mock.patch.object(bluesky, "ACCOUNTS", {}), mock.patch.object(club_reports, "CLUB_HOSTS", {}):
+                self.assertEqual(C.fetch_news(2031, path), (0, []))
+
+    def test_a_missed_month_fills_itself_in(self):
+        """The accounts are paged back to the newest saved post, or to June 1."""
+        sys.path.insert(0, str(HERE / "weekly"))
+        import bluesky
+        import club_reports
+        asked = []
+
+        def since(handle, day):
+            asked.append((handle, day))
+            return [{"handle": handle, "created_at": "2031-07-02T10:00:00Z", "text": "Al Bee returns", "url": f"https://b/{handle}"}]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(bluesky, "ACCOUNTS", {"a.x": "", "b.x": ""}), \
+                mock.patch.object(bluesky, "author_feed_since", side_effect=since), mock.patch.object(club_reports, "CLUB_HOSTS", {}):
+            path = pathlib.Path(d) / "news.jsonl"
+            path.write_text(json.dumps({"src": "Bluesky @a.x", "team": None, "date": "2031-08-20T01:00:00Z", "text": "t", "url": "u"}) + "\n")
+            self.assertEqual(C.fetch_news(2031, path), (2, []))
+            self.assertEqual(C.fetch_news(2031, path), (0, []), "nothing twice")
+        self.assertEqual(asked, [("a.x", "2031-08-20"), ("b.x", "2031-06-01"), ("a.x", "2031-08-20"), ("b.x", "2031-07-02")])
+
+    def test_paging_stops_at_the_day_and_never_passes_a_gap_off_as_news(self):
+        sys.path.insert(0, str(HERE / "weekly"))
+        import bluesky
+        post = lambda d: {"post": {"author": {"handle": "a.x"}, "uri": "at://x/" + d, "record": {"createdAt": d + "T01:00:00Z", "text": d}}}  # noqa: E731
+        pages = {None: {"feed": [post("2031-08-03"), dict(post("2030-01-01"), reason={"by": "x"})], "cursor": "1"},
+                 "1": {"feed": [post("2031-06-01"), post("2031-05-31")], "cursor": "2"}}
+        with mock.patch.object(bluesky, "_get", side_effect=lambda m, **kw: pages[kw.get("cursor")]):
+            self.assertEqual([p["text"] for p in bluesky.author_feed_since("a.x", "2031-06-01")], ["2031-08-03", "2031-06-01"])
+            with self.assertRaisesRegex(RuntimeError, "did not reach"):
+                bluesky.author_feed_since("a.x", "2031-06-01", max_pages=1)
 
     def test_club_feed_keeps_only_its_own_dated_articles(self):
         xml = """<rss><channel>

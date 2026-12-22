@@ -45,6 +45,7 @@ WIKI = {"oc": "List of current NFL offensive coordinators", "hc": "List of curre
 WIKI_URL = "https://en.wikipedia.org/w/index.php?oldid={}"
 LAST_WEEK = 18                  # regular-season weeks; a feed that stops earlier is unfinished
 DEPTH_MAX_DAYS = 7
+NEWS_START = "06-01"            # the first summer day worth reading: OTAs and minicamp
 NEWS_DAYS = 21                  # older news is not the state of the room
 CALLERS = ("samhoppen/NFL_public", "data/all_playcallers.csv")      # who called each game since 1999, kept by Sam Hoppen
 CALLER_YEARS = 5                # how far back a play-caller's record goes
@@ -158,16 +159,20 @@ def fetch_callers(season, asof, out):
 
 
 def fetch_news(season, out=None):
-    """Append what the 32 club news feeds and the followed Bluesky accounts
-    show now to cache/<season>/news.jsonl; an item already there is skipped.
-    Both feeds forget within days, so this cannot be done later. Returns
-    (new items, failed sources)."""
+    """Append the news of the 32 clubs and the followed Bluesky accounts to
+    cache/<season>/news.jsonl; an item already there is skipped. An account is
+    read back to its newest saved post, or to NEWS_START, so a missed month
+    fills itself in. A club's feed holds 100 items and forgets the rest.
+    Returns (new items, failed sources)."""
     _weekly()
     import bluesky
     import club_reports
     path = pathlib.Path(out or CACHE / str(season) / "news.jsonl")
     path.parent.mkdir(parents=True, exist_ok=True)
-    have = {json.loads(x)["url"] for x in path.read_text(encoding="utf-8").splitlines() if x.strip()} if path.exists() else set()
+    saved = [json.loads(x) for x in path.read_text(encoding="utf-8").split("\n") if x.strip()] if path.exists() else []
+    have, newest = {i["url"] for i in saved}, {}
+    for i in saved:
+        newest[i["src"]] = max(newest.get(i["src"], ""), day(i["date"]))
     items, failed = [], []
     for team, host in sorted(club_reports.CLUB_HOSTS.items()):
         try:
@@ -177,7 +182,7 @@ def fetch_news(season, out=None):
     for handle in bluesky.ACCOUNTS:
         try:
             items += [{"src": f"Bluesky @{p['handle']}", "team": None, "date": p["created_at"], "text": p["text"], "url": p["url"]}
-                      for p in bluesky.author_feed(handle, 100)]
+                      for p in bluesky.author_feed_since(handle, newest.get(f"Bluesky @{handle}") or f"{season}-{NEWS_START}")]
         except Exception as e:  # noqa: BLE001
             failed.append(f"{handle} ({type(e).__name__})")
     new = [i for i in {i["url"]: i for i in items if i["date"] and i["text"]}.values() if i["url"] not in have]
@@ -584,7 +589,7 @@ def news_reports(items, names, teams, asof):
     rx = names_rx(keys)
     out = {}
     for i in sorted(recent(items, asof), key=lambda i: (day(i["date"]), bool(i["team"]), i["date"]), reverse=True):
-        text = " ".join(re.sub(r"(?:https?://|\b(?:twitter|x)\.com/)\S+", "", i["text"]).split())
+        text = said(i["text"])
         if len(text.split()) > 40 or TALK.search(text) or not WORK.search(text):
             continue
         plain = tidy(text)
@@ -593,6 +598,85 @@ def news_reports(items, names, teams, asof):
             health = bool(HEALTH.search(text))
             if (name not in out or health > out[name]["health"]) and (not i["team"] or i["team"] == teams[name]) and fits_position(plain, m.start(), m.end(), names[name]):
                 out[name] = {"date": day(i["date"]), "text": text, "url": i["url"], "src": i["src"], "health": health}
+    return out
+
+
+# What was said of his job and his health since June 1. Preregistered on six summers
+# in research/reddit-summer/: a player hurt for three weeks and still open in the last
+# two fell short of his price, and so did the dearer back when a named report gave the
+# cheaper one the job. Shown as dated facts, never as a verdict.
+ANALYSTS = ("4for4", "pff.")                    # an analyst's opinion of his job told us nothing
+ONE_GAME = re.compile(r"\bpreseason (?:game|opener|finale|week|debut|win|loss)\b|\b(?:first|second|third|final) preseason\b|\bhall of fame\b|\bHOF\b|"
+                      r"\ball[- ]pro\b|\bbetter than (?:him|me)\b|\bfirst[- ]team all\b|\b(?:tonight|vs\.?)(?!\w)", re.I)
+POSITION_WORD = {"QB": r"\b(?:QB|quarterback)", "RB": r"\b(?:RB|running back|bell|three-down back|work ?horse|carries)", "WR": r"\b(?:WR|wideout|receiver|slot)", "TE": r"\b(?:TE|tight end)"}
+
+
+def said(text):
+    """A post without its links and the mirror accounts' tail."""
+    text = re.sub(r"(?:https?://|\b(?:www\.|(?:twitter|x|tinyurl|espn)\.com/))\S+", "", text)
+    return re.sub(r"(?:\s*(?:Original post|Story (?:by|via) @\S+))+\s*$", "", " ".join(text.split())).strip()
+
+
+def summer(items, names, teams, asof, season):
+    """{name: {"jobs": [{date, text, url, src}], "mate": the same or None, "hurt": {...} or None}}
+    from the posts of June 1 to asof, read by the fixed rules of
+    engine/reddit-scraper/reports.py. `jobs`: the two newest different things a
+    reporter or club said of his job, in its own words. `mate`: the newest said of
+    another quarterback or back of his team, because "X leads the backfield" is also a
+    line about the other back. `hurt`: reports.open_injury, the first and newest report
+    of an injury three weeks old that nobody has said is over."""
+    if str(REPO / "engine/reddit-scraper") not in sys.path:
+        sys.path.append(str(REPO / "engine/reddit-scraper"))
+    import reports as rules
+    keys = {name_key(n): n for n in names}
+    rx = names_rx(keys)
+
+    def named(text):
+        plain = tidy(text)
+        hits = ((keys[name_key(re.sub(r"[^A-Za-z]+", " ", m.group(0)))], m) for m in rx.finditer(plain))
+        return {n for n, m in hits if fits_position(plain, m.start(), m.end(), names[n])}
+    jobs, health = collections.defaultdict(list), collections.defaultdict(list)
+    for i in sorted(clip(items, asof, lambda i: i["date"]), key=lambda i: i["date"]):
+        if day(i["date"]) < f"{season}-{NEWS_START}" or any(a in i["src"] for a in ANALYSTS):
+            continue
+        text = said(i["text"])
+        ts = datetime.datetime.fromisoformat(i["date"].replace("Z", "+00:00")).timestamp()
+        for r in rules.parse({"id": "", "title": text, "url": i["url"], "created_utc": ts}, named):
+            n, row = r["player"], {"date": day(i["date"]), "text": text, "url": i["url"], "src": i["src"]}
+            if i["team"] and i["team"] != teams[n]:
+                continue
+            if r["kind"] in ("out", "hurt", "back"):
+                health[n].append(dict(row, kind=r["kind"], what=r["what"], body=r["body"], detail=r["detail"], ts=ts))
+            elif r["kind"] == "role" and len(text.split()) <= 40 and not ONE_GAME.search(text) and not TALK.search(text):
+                other = [k for k, w in POSITION_WORD.items() if re.search(w, r["what"], re.I)]
+                if not other or names[n] in other:
+                    jobs[n].append(dict(row, what=r["what"].lower()))
+    end = datetime.datetime.fromisoformat(f"{asof}T23:59:59+00:00").timestamp()
+    out = {}
+    for n in names:
+        mine = _stories(jobs[n])
+        mates = [j for m in names if m != n and teams[m] == teams[n] and names[m] == names[n] and names[n] in ("QB", "RB")
+                 for j in jobs[m] if j["date"] not in {k["date"] for k in mine[:2]}]
+        mate = _stories(sorted(mates, key=lambda j: j["date"]))[:1]
+        still = rules.open_injury(health[n], end)
+        hurt = still and dict(still[1], since=still[0]["date"], body=still[1]["body"] or still[0]["body"],
+                              between=any(h["kind"] == "back" and h["ts"] > still[0]["ts"] for h in health[n]))
+        keep = [{k: j[k] for k in ("date", "text", "url", "src")} for j in mine[:2]]
+        if keep or mate or hurt:
+            out[n] = {"jobs": keep[::-1], "mate": {k: mate[0][k] for k in ("date", "text", "url", "src")} if mate else None, "hurt": hurt}
+    return out
+
+
+def _stories(rows):
+    """Newest first, one per thing said: of the same words within a week, the longest post."""
+    out = []
+    for r in reversed(rows):
+        same = next((k for k, o in enumerate(out) if o["what"] == r["what"] or o["date"] == r["date"]), None)
+        if same is None:
+            out.append(r)
+        elif len(r["text"]) > len(out[same]["text"]) and \
+                (datetime.date.fromisoformat(out[same]["date"]) - datetime.date.fromisoformat(r["date"])).days <= 7:
+            out[same] = r
     return out
 
 
@@ -720,10 +804,11 @@ def collect(season, asof, board, folder=None, reports_dir=None):
     if stamp["retrieved"] != asof:
         warn(f"the league roster was read on {stamp['retrieved']}, not on {asof}: not used, lists come from the club pages alone")
     path = folder / "news.jsonl"
-    news_rows = [json.loads(x) for x in read_text(path).splitlines() if x.strip()] if path.exists() else []
+    news_rows = [json.loads(x) for x in read_text(path).split("\n") if x.strip()] if path.exists() else []
     if not recent(news_rows, asof):
         warn(f"no saved club or Bluesky news from the {NEWS_DAYS} days up to {asof}: no reports from it (engine/player_briefs.py news, daily)")
     news = news_reports(news_rows, names, teams_of, asof)
+    heard = summer(news_rows, names, teams_of, asof, season)
     checked = reviewed(pathlib.Path(reports_dir or REPORTS) / f"reports_{season}.json", season, names, asof)
     gem, gem_rows = gems(asof, season)
 
@@ -777,7 +862,7 @@ def collect(season, asof, board, folder=None, reports_dir=None):
             "last": use.get(pid), "rookie": None if use.get(pid) else picks.get(k),
             "room": [r for r in room if name_key(r["name"]) != k and (r["price"] or r["slot"] <= 3)][:5],
             "moves": moves.get(p["name"], []), "reviewed": checked.get(p["name"], []),
-            "news": news.get(p["name"]), "gems": gem.get(p["name"], [])}
+            "news": news.get(p["name"]), "summer": heard.get(p["name"]), "gems": gem.get(p["name"], [])}
     if unmatched:
         warn(f"on the board but in no other feed: {', '.join(sorted(unmatched))}")
     return {

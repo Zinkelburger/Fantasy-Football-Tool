@@ -103,7 +103,7 @@ gem prefilter and left out: in 16 sampled cases it was right about half the time
 | when | what |
 |---|---|
 | early August, once | scraper README's August checklist; `fetch_market_data.py` for the rookies |
-| daily from about Aug 10 | `engine/player_briefs.py news`. Cannot be done later |
+| daily from about Aug 10 | `engine/player_briefs.py news`. The clubs' part cannot be done later; the Bluesky part can |
 | draft morning | `engine/draft_data.sh` |
 
 Club pages, depth charts and Wikipedia revisions keep their dates and need no

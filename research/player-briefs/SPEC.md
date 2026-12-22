@@ -15,7 +15,7 @@ Data, step 1 and step 4 are built (`engine/player_briefs.py`,
                         who calls the plays, the quarterback; the facts in sentences, nothing new
   out: true,            only when a dated source has him on IR, PUP, NFI, exempt, suspended, waived injured or released
   question,             the one open question; absent when the facts raise none
-  facts: [{k, t, src, date, url?}],   k = status | role | finish | changed | room | report | gem
+  facts: [{k, t, src, date, url?}],   k = status | role | finish | changed | room | hurt | job | report | gem
   cmp: {car, tgt, gl, snap, games, slot},   numbers for the comparison at the pick
   missing: [k]}}}       fields with no source, so an empty field is visible;
                         "status" there: his club's page could not be read

@@ -394,6 +394,12 @@ def brief(p, facts):
             unsure["source"], unsure["date"], unsure["url"])
     for r in [r for r in p["reviewed"] if r.get("text")][-1:] + ([p["news"]] if p["news"] else []):
         add("report", r["text"], r["src"], r["date"], r["url"])
+    heard = p["summer"] or {"jobs": [], "mate": None, "hurt": None}
+    if heard["hurt"]:
+        h = heard["hurt"]
+        add("hurt", f"Reported hurt since {md(h['since'])}{' (' + h['body'] + ')' if h['body'] else ''}"
+            f"{', with a return in between' if h['between'] else ', with no report of a return'}. Newest: {h['what']}, {md(h['date'])}.",
+            h["src"], h["date"], h["url"])
     if did:
         add("role", did, "nflverse" if p["last"] else "NFL draft", src["usage"]["asof"] if p["last"] else f"{season}-04")
     if finish(p, facts):
@@ -408,6 +414,11 @@ def brief(p, facts):
         add("room", room_fact(p), "ESPN depth chart via nflverse", src["depth"]["asof"])
     elif absent:
         add("room", absent, "ESPN depth chart via nflverse", src["depth"]["asof"])
+    for j in heard["jobs"]:
+        add("job", j["text"], j["src"], j["date"], j["url"])
+    if heard["mate"]:
+        j = heard["mate"]
+        add("job", f"About a teammate: {j['text']}", j["src"], j["date"], j["url"])
     for g in p["gems"][:1]:
         add("gem", g["claim"], "Reddit gem, one sourced claim", g["source_date"], g["permalink"])
     if q:

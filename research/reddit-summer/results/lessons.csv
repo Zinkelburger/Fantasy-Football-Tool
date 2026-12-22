@@ -1,0 +1,10 @@
+group,seasons,n,players,effect,lo,hi,p,right
+"1 dearer back, cheaper one given the job",2021-2025,29,27,-0.4454,-0.793,-0.0979,0.012,0.3103
+"1 dearer back, cheaper one given the job",2026,7,7,0.2999,-1.2026,1.8024,0.6956,0.4286
+2 cheaper back given the job,2021-2025,23,21,0.0579,-0.3844,0.5001,0.7976,0.4783
+2 cheaper back given the job,2026,7,7,0.1965,-0.6284,1.0215,0.6405,0.7143
+"3 dearer back, shared or a rival named",2021-2025,38,32,0.0248,-0.3349,0.3845,0.8925,0.6053
+"3 dearer back, shared or a rival named",2026,8,8,-0.9607,-1.6305,-0.2909,0.0049,0.125
+"4 dearer back, nobody given the job",2021-2025,85,55,0.1074,-0.1802,0.3949,0.4643,0.5882
+"4 dearer back, nobody given the job",2026,13,13,0.1653,-0.4093,0.7399,0.5729,0.4615
+"5 cheaper back, dearer one hurt and open",2021-2025,9,9,-0.3529,-0.9933,0.2875,0.2801,0.2222
