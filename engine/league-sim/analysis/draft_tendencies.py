@@ -1,4 +1,4 @@
-"""How does the Sumfun League actually draft?
+"""How does the owner's league actually draft?
 
 Joins the real ESPN draft picks (2020-2025) to FFC standard ADP and
 rookie status, then reports each tendency we plan to encode in the

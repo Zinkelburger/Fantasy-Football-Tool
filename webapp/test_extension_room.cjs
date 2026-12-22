@@ -430,6 +430,6 @@ test('Sleeper roster adds positions when the panel shows them', () => {
     [{ site: 'sleeper', type: 'roster_players', players: ['Justin Tucker'] }], 'none shown: no positions key');
 });
 
-test('extension manifest is version 1.6.0', () => {
-  assert.equal(JSON.parse(read('manifest.json')).version, '1.6.0');
+test('extension manifest is version 1.7.0', () => {
+  assert.equal(JSON.parse(read('manifest.json')).version, '1.7.0');
 });

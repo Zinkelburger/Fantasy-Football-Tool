@@ -157,7 +157,10 @@ def board_members(year, ppr, ros, adp, root=None):
     still joins his room, under a 'board:' id. Returns
     (team, price, name) dicts keyed by id."""
     fmt = _BOARD_FMT[ppr]
-    resolved = dbd.resolve_boards(str(root or REPO))["formats"].get(fmt, {})
+    # Keyed again by this file's norm_name: the board's keeps hyphens, so
+    # Jaxon Smith-Njigba would miss his roster row and join the room twice.
+    resolved = {(norm_name(b["name"]), pos): b for (_, pos), b in
+                dbd.resolve_boards(str(root or REPO))["formats"].get(fmt, {}).items()}
     out = {}
     seen = set()
     for pid, r in ros.iterrows():

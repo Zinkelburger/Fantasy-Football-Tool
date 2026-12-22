@@ -5,7 +5,7 @@ the same simulator. This file is the one place that explains both.
 
 ## The league being modeled
 
-Sumfun League (ESPN id 112618), verified from the exported league
+The owner's private ESPN league, verified from the exported league
 settings, not assumed: 12 teams, snake draft, **standard non-PPR
 scoring** (1 pt/25 pass yds, 1 pt/10 rush/rec yds with whole-point
 floors, 4-pt pass TD, 6-pt rush/rec TD, −2 INT and fumble lost, FG

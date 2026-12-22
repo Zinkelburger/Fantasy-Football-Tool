@@ -4,7 +4,7 @@
 
 ## TL;DR
 
-The Jackels were the best regular-season team in the league two years
+Our team was the best regular-season team in the league two years
 running — 24-4 combined, #1 seed and most points scored both years —
 and lost the championship game both times. That's not a broken
 process. A title comes down to two single-week coin flips, and even a
@@ -13,9 +13,9 @@ dominant roster only tilts those flips.
 ## What actually happened
 
 2024: 13-1, the most points in the league by 160, the #1 seed — and a
-loss in the final to the Bombers, who had the #3 draft haul. 2025:
+loss in the final to a team that had the #3 draft haul. 2025:
 11-3, most points again, #1 seed again — and a loss in the final to
-the Bullies, who went 7-6 in the regular season and had the
+a team that went 7-6 in the regular season and had the
 seventh-best draft. The league's two best drafting seasons produced
 two silver medals.
 

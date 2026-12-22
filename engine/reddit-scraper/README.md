@@ -268,12 +268,22 @@ nflverse "Josh Palmer" for the pool's "Joshua Palmer", people "AJ Brown" or
    Andrew/Drew, Irvin/Irv, Michael/Mike…). Either form looks up, is searched
    and matches; the lookup uses it only when no player has the name as
    written.
-5. *Tests* (`test_real_names.py`): names as the ESPN depth chart, nflverse,
+5. *Misspelled first names, in text*: "Emmanuel Wilson" is Emanuel Wilson:
+   one letter added, dropped, changed or swapped in a first name of five
+   letters or more, the first letter and the surname exact, two capitalized
+   words side by side, and nobody else's name (rule 6).
+6. *Other NFL players*: a full name in `wordlist/nfl_names.txt.gz` (nflverse's
+   players table, less the pool) is that player, so "Jake Andrews" is not Mark
+   Andrews. The pool always wins. In titles "sharp", "lock" and "ford" need
+   the player's full name, and "downs" in lower case is a word.
+7. *Tests* (`test_real_names.py`): names as the ESPN depth chart, nflverse,
    the official injury reports and the FantasyPros rankings write them,
    identified by ID, never by name; every pool player in every typed form
    inside realistic titles; every full name in the local Reddit corpus; and
    each real miss as a regression. A source that writes names a new way
-   fails there, naming every miss, instead of silently in a search.
+   fails there, naming every miss, instead of silently in a search. The
+   corpus and ranking checks skip, saying why, where those local files are
+   absent (CI).
 
 Before these rules (2026-12-01), 22 ESPN names (Ollie Gordon II, Kenneth
 Walker III, Marvin Harrison Jr....) silently fell back to a literal suffixed
@@ -311,15 +321,20 @@ fuzzy matching) use the copy vendored in `wordlist/english_words.txt.gz`
 `resolve_names.load_dict_words`, so every machine resolves names the same
 way. The system dictionary is never read.
 
+**Other NFL players' names.** `make_nfl_names.py` writes
+`wordlist/nfl_names.txt.gz` and `nfl_names.meta.json` (pool season, source and
+its sha256, build time). `refresh_pool.py` runs it last. When its season is not
+the pool's, `R.pool_status()` and the POOL WARNING say so.
+
 **August checklist for a new season**, in order:
 
 1. Download the season's FantasyPros overall-ADP export into this directory as
    `FantasyPros_<S>_Overall_ADP_Rankings.csv`.
 2. `build_pool.py --season <S>`.
 3. `expand_pool.py` (depth-chart players).
-4. `refresh_pool.py` (live teams).
+4. `refresh_pool.py` (live teams, then `make_nfl_names.py`).
 5. The invariant tests: `../../.venv-league-sim/bin/python -m unittest test_resolve_names`
-   (then `test_gems test_research`).
+   (then `test_gems test_research test_real_names`).
 
 Until step 2 runs, the tools carry the POOL WARNING above.
 

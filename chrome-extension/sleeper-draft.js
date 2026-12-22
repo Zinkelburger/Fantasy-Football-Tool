@@ -8,7 +8,16 @@ function debounce(fn, wait) {
   };
 }
 
+// Which draft this is, from the address bar: with it the app can also read
+// the draft from Sleeper's public API, which gives real pick numbers.
+function sendSleeperDraftId() {
+  const path = typeof location !== 'undefined' ? location.pathname : '';
+  const m = /\/draft\/nfl\/(\d{6,20})/.exec(path);
+  if (m) sendDataToServer({ site: 'sleeper', type: 'draft_source', draftId: m[1] });
+}
+
 function extractSleeperAvailablePlayers() {
+  sendSleeperDraftId();
   const playerElements = document.querySelectorAll('.player-rank-item2 .name-wrapper');
   const playerNames = Array.from(playerElements).map(el => {
     return el.childNodes[0].textContent.trim();
@@ -97,6 +106,7 @@ function startObserverFor(selector, callback) {
 }
 
 function initializeSleeperDraft() {
+    sendSleeperDraftId();
     // For Sleeper, we use the targeted observers.
     startObserverFor('.player-rank-list', extractSleeperAvailablePlayers);
     startObserverFor('.draft-roster2-teams', extractSleeperRosterPlayers);

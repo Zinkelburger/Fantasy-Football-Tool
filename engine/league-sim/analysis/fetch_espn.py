@@ -1,14 +1,19 @@
-"""Fetch Sumfun League history from the ESPN fantasy API.
+"""Fetch the owner's league history from the ESPN fantasy API.
 
 Pulls draft detail, teams, and settings for each season, plus the
 season player-id -> name map, and caches everything under
-data/espn/.  Reads credentials from league-sim/.env.
+data/espn/ with names and member ids stripped
+(anonymize_league.py: this repo is public).  Reads credentials from league-sim/.env.
 """
 
 import json
 import os
+import sys
 import urllib.request
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from anonymize_league import scrub  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "espn"
@@ -53,7 +58,8 @@ def fetch_league(year: int) -> dict:
     data = get(url)
     if isinstance(data, list):
         data = data[0]
-    path.write_text(json.dumps(data))
+    data = scrub(data)
+    path.write_text(json.dumps(data, separators=(",", ":")))
     return data
 
 

@@ -1,40 +1,27 @@
 /* Live matchup tracking: finding 35's model, running in your browser.
  *
- * Three feeds, none of which needs a key or a backend:
- *   - your league        (provider.js: Sleeper or ESPN)
- *   - ESPN scoreboard    (site.api.espn.com, CORS *)  the game clock
- *   - us                 (data/ingame.json)            the model
+ * Feeds, none of which needs a key or a backend:
+ *   - your league        (provider.js: Sleeper or ESPN), scores and lineups
+ *   - ESPN scoreboard    (site.api.espn.com, CORS *)  game clock and score
+ *   - expected points    (data/live-means.json)       one number per player,
+ *                        with its source named. Never ESPN's projections.
+ *   - us                 (data/ingame.json)           the model
  *
- * The model, from findings/35-in-game-model.md:
- *   remaining = decay[pos] x projection x (seconds left / 3600)
- *   sigma     = the fitted full-game spread for that projection, scaled
- *               down the measured clock curve
- *   draw      = pass-catchers independent of each other, the QB built
- *               out of his own pass-catchers, opposing QBs sharing a
- *               game factor
- *   win prob  = P(mine > theirs) over 10k draws, shrunk 0.87 to 50%
+ * The model, every number of it fitted by
+ * engine/league-sim/analysis/ingame_model.py:
+ *   points left  = expected points x the share of a game's scoring that is
+ *                  still to come at this clock reading, nudged by the real
+ *                  game's score (a team that trails throws, one that leads runs)
+ *   draw         = how players with that many points left really finished:
+ *                  zeros, skew and long tail included, not a bell curve
+ *   D/ST         = change from the score showing now, by clock and points
+ *                  allowed, because that score starts high and falls
+ *   links        = measured correlation between every pair of positions in
+ *                  one NFL game, teammates and opponents
+ *   win prob     = share of 10k draws you win, ties counted half
  *
- * Three things this file used to get wrong, all fixed here and all
- * worth naming because each one moved the printed number:
- *
- * 1. **Sigma was scaled by the clock twice.** `sigma_var_fn` is fit at
- *    kickoff — it maps a *full game's* projection to a *full game's*
- *    spread. The old code fed it the already-clock-scaled mean and then
- *    multiplied by sqrt(fraction left) on top, which made a halftime
- *    matchup roughly 17% narrower than the data says. Now the variance
- *    function is evaluated where it was fit, and the clock scaling
- *    comes from the measured sigma-by-clock table.
- *
- * 2. **Two receivers on one team were correlated 0.28.** The old draw
- *    put WR/TE on a shared team shock, which forces WR-to-WR to equal
- *    QB-to-WR. Finding 35 measured WR-to-WR at 0.00 and said so
- *    explicitly. Now pass-catchers are drawn independently and the QB
- *    is built out of them, which reproduces every measured pair.
- *
- * 3. **Players who cannot score were given points.** A starter on a bye
- *    got a positional average and a full 3,600 seconds, inventing about
- *    nine points that could never arrive. Nobody without a projection
- *    gets one now, and the page says which players it can't see.
+ * There is no shrink toward 50%. The old one patched a model that took the
+ * gap between two pregame numbers at face value (finding 35).
  */
 "use strict";
 
@@ -61,64 +48,106 @@ const Live = (() => {
 
   /* --------------------------------------------------------- the model */
 
-  /* Seconds left in a player's game. No game at all means a bye, which
-     is zero — not a full game, which is what the old code assumed and
-     is how bye-week starters used to earn imaginary points. */
+  /* Seconds of regulation left in a player's game. No game means a bye:
+     zero, not a full game. Overtime is not regulation; see overtime(). */
   function secondsLeft(game) {
-    if (!game) return 0;
+    if (!game || game.state === "post") return 0;
     if (game.state === "pre") return 3600;
-    if (game.state === "post") return 0;
-    const [m, s] = (game.clock || "0:00").split(":").map(Number);
-    const inQuarter = (m || 0) * 60 + (s || 0);
-    const quartersLeft = Math.max(0, 4 - (game.period || 1));
-    return Math.min(3600, quartersLeft * 900 + inQuarter);
+    const period = game.period || 1;
+    if (period > 4) return 0;
+    return Math.min(3600, (4 - period) * 900 + clockSeconds(game));
   }
 
-  /* How much of a full game's uncertainty is still ahead at this clock
-     reading, straight off the fitted table (interpolated between its
-     300-second checkpoints). This replaces the sqrt(fraction) guess:
-     for a running back at halftime the table says 0.665 where the
-     square root says 0.707. */
-  function clockScale(pos, secLeft) {
-    const table = (params.sigma || {})[pos];
-    if (!table) return Math.sqrt(secLeft / 3600);
-    const full = table["3600"];
-    if (!full) return Math.sqrt(secLeft / 3600);
-    const keys = Object.keys(table).map(Number).sort((a, b) => a - b);
-    if (secLeft <= keys[0]) return (table[keys[0]] / full) * (secLeft / keys[0]);
-    for (let i = 1; i < keys.length; i++) {
-      if (secLeft <= keys[i]) {
-        const a = keys[i - 1], b = keys[i];
-        const w = (secLeft - a) / (b - a);
-        return ((1 - w) * table[a] + w * table[b]) / full;
+  function clockSeconds(game) {
+    const [m, s] = String(game.clock || "0:00").split(":").map(Number);
+    return (m || 0) * 60 + (s || 0);
+  }
+
+  /* Share of an overtime period still to come: 0 unless the game is in
+     overtime or tied with regulation gone. */
+  function overtime(game) {
+    if (!game || game.state !== "in") return 0;
+    if (game.period > 4) return Math.min(1, clockSeconds(game) / 600);
+    return game.period === 4 && clockSeconds(game) === 0
+      && game.tied ? 1 : 0;
+  }
+
+  /* Linear in a table whose x runs downward from 3600 to 0. */
+  function shareLeft(par, secLeft) {
+    const i = Math.min(11, Math.floor((3600 - secLeft) / 300));
+    const w = (3600 - secLeft) / 300 - i;
+    return (1 - w) * par.left[i] + w * par.left[i + 1];
+  }
+
+  /* One player's expected rest-of-game points. A D/ST is a change from the
+     score showing now, so it can be negative. */
+  function remaining(p, par) {
+    par = par || params.formats[p.fmt];
+    if (!par || !alive(p)) return 0;
+    if (p.pos === "DST") return curveMean(curveOf(p, par));
+    const share = p.ot ? par.ot * p.ot : shareLeft(par, p.secLeft);
+    return Math.max(0.02, share * (par.scale[p.pos] * p.proj
+      + (par.margin[p.pos] || 0) * (p.lead || 0) / 10));
+  }
+
+  const alive = (p) => !!p.playable && (p.secLeft > 0 || p.ot > 0);
+
+  /* The spread of a player's remaining points, as heights at the params.z
+     points of a standard normal. */
+  function curveOf(p, par) {
+    const n = params.z.length;
+    const out = new Float64Array(n);
+    if (p.pos === "DST") {
+      const D = par.dst;
+      const dm = D.slope * (p.proj - D.mbar);
+      if (!p.started) {
+        for (let i = 0; i < n; i++) out[i] = D.mean + dm + D.pre[i];
+        return out;
       }
+      const sec = p.ot ? 300 * p.ot : p.secLeft;
+      let band = 0;
+      while (band < params.bands.length && p.oppPts > params.bands[band]) band++;
+      const x = Math.max(1, (3600 - sec) / 300);
+      const t = Math.min(11, Math.floor(x)), w = x - t;
+      const share = shareLeft(par, sec);
+      for (let i = 0; i < n; i++) {
+        out[i] = (1 - w) * D.cell[t - 1][band][i] + w * D.cell[t][band][i]
+          + share * dm;
+      }
+      return out;
     }
-    return 1;
+    const mu = remaining(p, par);
+    const nodes = par.mu[p.pos], q = par.q[p.pos];
+    let j = 0;
+    while (j < nodes.length && nodes[j] <= mu) j++;
+    if (j === nodes.length) {               // past the last row: scale it
+      const k = mu / nodes[j - 1];
+      for (let i = 0; i < n; i++) out[i] = q[j - 1][i] * k;
+      return out;
+    }
+    const lo = j ? nodes[j - 1] : 0;
+    const w = (mu - lo) / (nodes[j] - lo);
+    for (let i = 0; i < n; i++) {
+      out[i] = (j ? (1 - w) * q[j - 1][i] : 0) + w * q[j][i];
+    }
+    return out;
   }
 
-  /* Full-game spread for a full-game projection, where the variance
-     function was actually fit. */
-  function sigmaAtKickoff(pos, kickoffPred) {
-    const c = (params.sigma_var_fn || {})[pos];
-    const flat = ((params.sigma || {})[pos] || {})["3600"];
-    if (!c) return flat || 6;
-    const v = c[0] + c[1] * kickoffPred + c[2] * kickoffPred * kickoffPred;
-    const floor = Math.pow(0.25 * (flat || 6), 2);
-    return Math.sqrt(Math.max(v, floor));
+  /* Mean of a curve: params.zw is each height's weight under the normal. */
+  function curveMean(c) {
+    let m = 0;
+    for (let i = 0; i < c.length; i++) m += c[i] * params.zw[i];
+    return m;
   }
 
-  /* One player's expected rest-of-game points. */
-  function remaining(p) {
-    if (!p.playable) return 0;
-    const decay = (params.decay || {})[p.pos];
-    if (decay === undefined) return 0;
-    return decay * p.proj * (p.secLeft / 3600);
-  }
-
-  function sdOf(p) {
-    if (!p.playable || p.secLeft <= 0) return 0;
-    const decay = (params.decay || {})[p.pos] || 0.92;
-    return sigmaAtKickoff(p.pos, decay * p.proj) * clockScale(p.pos, p.secLeft);
+  function heightAt(c, z) {
+    const Z = params.z, n = Z.length;
+    if (z <= Z[0]) return c[0];
+    if (z >= Z[n - 1]) return c[n - 1];
+    let i = 1;
+    while (Z[i] < z) i++;
+    const w = (z - Z[i - 1]) / (Z[i] - Z[i - 1]);
+    return (1 - w) * c[i - 1] + w * c[i];
   }
 
   function gauss(rng) {
@@ -128,7 +157,7 @@ const Live = (() => {
     return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v);
   }
 
-  /* mulberry32 — seeded, so the number doesn't jitter between refreshes
+  /* mulberry32: seeded, so the number doesn't jitter between refreshes
      when nothing about the games has actually changed. */
   function seeded(seed) {
     let a = seed >>> 0;
@@ -140,120 +169,142 @@ const Live = (() => {
     };
   }
 
-  /* The correlation structure, built the way finding 35 says the data
-     implies rather than the way that's convenient.
-
-     Every skill player draws his own independent shock. A quarterback
-     is then assembled out of the pass-catchers of his that are in the
-     same lineup, plus a game factor he shares with the opposing
-     quarterback, plus whatever is left over as his own. Loading his own
-     receivers with weight r reproduces corr(QB, that receiver) = r
-     exactly, and leaves receiver-to-receiver at zero, which is what was
-     measured. If none of his receivers are in the lineup there's
-     nothing to load onto and he's simply independent — also correct. */
-  function lineupPlan(lineup) {
-    const C = params.correlation || {};
-    const W = { WR: C.qb_wr_same_team ?? 0.277, TE: C.qb_te_same_team ?? 0.219,
-                RB: C.qb_rb_same_team ?? 0.054 };
-    const rhoGame = C.qb_qb_opposing ?? 0.123;
-
-    const games = [...new Set(lineup.map(p => p.gameId))];
-    return lineup.map((p, i) => {
-      if (p.pos !== "QB") return { i, kind: "plain" };
-      /* his own pass-catchers, in this lineup */
-      const mates = [];
-      let sumSq = 0;
-      lineup.forEach((q, j) => {
-        if (j === i || q.team !== p.team || !W[q.pos]) return;
-        const w = W[q.pos];
-        if (sumSq + w * w + rhoGame > 0.98) return;   // keep the QB's own share real
-        mates.push({ j, w });
-        sumSq += w * w;
-      });
-      const own = Math.sqrt(Math.max(0, 1 - sumSq - rhoGame));
-      return { i, kind: "qb", mates, own, rhoGame,
-               game: games.indexOf(p.gameId) };
-    });
+  const ORDER = { QB: 0, RB: 1, WR: 2, TE: 3, K: 4, DST: 5 };
+  function linkOf(a, b, table) {
+    if (a.gameId !== b.gameId) return 0;
+    const [x, y] = ORDER[a.pos] <= ORDER[b.pos] ? [a, b] : [b, a];
+    return table[`${x.pos}-${y.pos}-${a.team === b.team ? "own" : "opp"}`] || 0;
   }
 
-  /* Simulate one lineup's remaining points SIMS times. */
-  function simulate(lineup, rng, gameShocks) {
-    const plan = lineupPlan(lineup);
-    const mu = lineup.map(remaining);
-    const sd = lineup.map(sdOf);
-    const out = new Float64Array(SIMS);
-    const z = new Float64Array(lineup.length);
-
-    for (let s = 0; s < SIMS; s++) {
-      for (let i = 0; i < lineup.length; i++) z[i] = gauss(rng);
-      let total = 0;
-      for (const step of plan) {
-        const i = step.i;
-        if (mu[i] <= 0 && sd[i] <= 0) continue;
-        let e;
-        if (step.kind === "qb") {
-          e = step.own * z[i]
-            + Math.sqrt(step.rhoGame) * gameShocks[step.game][s];
-          for (const m of step.mates) e += m.w * z[m.j];
-        } else {
-          e = z[i];
+  /* Lower-triangular factor of the correlation matrix. If a lineup stacks
+     enough linked players that the measured pairs can't all hold at once,
+     every link is eased by the same amount until they can. */
+  function factor(list, table) {
+    const n = list.length;
+    for (let ease = 1; ease > 0; ease -= 0.1) {
+      const L = Array.from({ length: n }, () => new Float64Array(n));
+      let ok = true;
+      for (let i = 0; ok && i < n; i++) {
+        for (let j = 0; j <= i; j++) {
+          let s = i === j ? 1 : ease * linkOf(list[i], list[j], table);
+          for (let k = 0; k < j; k++) s -= L[i][k] * L[j][k];
+          if (i === j) {
+            if (s < 1e-6) { ok = false; break; }
+            L[i][i] = Math.sqrt(s);
+          } else L[i][j] = s / L[j][j];
         }
-        total += Math.max(0, mu[i] + e * sd[i]);
       }
-      out[s] = total;
+      if (ok) return L;
     }
-    return out;
+    return Array.from({ length: n }, (_, i) =>
+      Float64Array.from({ length: n }, (_, j) => (i === j ? 1 : 0)));
   }
 
-  function winProbability(mine, theirs) {
-    const rng = seeded(1234567);
-    /* opposing quarterbacks share their game's factor, so it has to be
-       drawn once and handed to both lineups */
-    const games = [...new Set(mine.concat(theirs).map(p => p.gameId))];
-    const gameShocks = games.map(() => {
-      const a = new Float64Array(SIMS);
-      for (let s = 0; s < SIMS; s++) a[s] = gauss(rng);
-      return a;
-    });
-    /* lineupPlan indexes games within its own lineup, so hand each side
-       its shocks in that same order */
-    const shockFor = (l) =>
-      [...new Set(l.map(p => p.gameId))].map(g => gameShocks[games.indexOf(g)]);
-
-    const a = simulate(mine, rng, shockFor(mine));
-    const b = simulate(theirs, rng, shockFor(theirs));
+  /* Both lineups are drawn together: a player on one side can be linked to
+     a player on the other. Points in a whole-point league are rounded, so
+     ties happen as often as they really do. */
+  function winProbability(mine, theirs, sims = SIMS) {
+    const all = mine.map(p => [p, 1]).concat(theirs.map(p => [p, -1]));
+    const live = all.filter(([p]) => alive(p));
+    const list = live.map(([p]) => p);
+    const fmt = (all[0] && all[0][0].fmt) || "std";
+    const par = params.formats[fmt];
+    const whole = fmt === "stdw";
+    const n = list.length;
 
     const nowMine = mine.reduce((s, p) => s + p.scored, 0);
     const nowTheirs = theirs.reduce((s, p) => s + p.scored, 0);
+    const out = { nowMine, nowTheirs, left: n,
+                  projMine: nowMine, projTheirs: nowTheirs };
+    const lead = nowMine - nowTheirs;
+    const point = (d) => (d > 1e-6 ? 1 : d < -1e-6 ? 0 : 0.5);
+    if (!n) return { ...out, p: point(lead), lo: lead, hi: lead };
 
-    let wins = 0;
-    const margins = new Float64Array(SIMS);
-    for (let s = 0; s < SIMS; s++) {
-      const diff = (nowMine + a[s]) - (nowTheirs + b[s]);
+    const curves = list.map(p => curveOf(p, par));
+    const L = factor(list, par.corr);
+    const rng = seeded(1234567);
+    const z = new Float64Array(n);
+    const margins = new Float64Array(sims);
+    let wins = 0, sumMine = 0, sumTheirs = 0;
+    for (let s = 0; s < sims; s++) {
+      /* every draw is followed by its mirror image, which cancels most of
+         the luck in one fixed set of 10,000 */
+      for (let i = 0; i < n; i++) z[i] = s % 2 ? -z[i] : gauss(rng);
+      let diff = lead;
+      for (let i = 0; i < n; i++) {
+        let e = 0;
+        for (let k = 0; k <= i; k++) e += L[i][k] * z[k];
+        let r = heightAt(curves[i], e);
+        if (whole) r = Math.round(r);
+        diff += live[i][1] * r;
+        if (live[i][1] > 0) sumMine += r; else sumTheirs += r;
+      }
       margins[s] = diff;
-      if (diff > 0) wins++;
+      wins += point(diff);
     }
-    const raw = wins / SIMS;
-    const shrink = params.shrink || 0.87;
     margins.sort();
     return {
-      raw,
-      /* finding 35: the raw simulation is overconfident at the tails,
-         and one shrink constant beats every structural fix tried. */
-      p: 0.5 + shrink * (raw - 0.5),
-      nowMine, nowTheirs,
-      projMine: nowMine + a.reduce((s, v) => s + v, 0) / SIMS,
-      projTheirs: nowTheirs + b.reduce((s, v) => s + v, 0) / SIMS,
-      lo: margins[Math.floor(SIMS * 0.1)],
-      hi: margins[Math.floor(SIMS * 0.9)],
+      ...out, p: wins / sims,
+      projMine: nowMine + sumMine / sims, projTheirs: nowTheirs + sumTheirs / sims,
+      lo: margins[Math.floor(sims * 0.1)], hi: margins[Math.floor(sims * 0.9)],
     };
+  }
+
+  /* What gets printed. Never surer than the test seasons support: the most
+     confident calls there were right `display[1]` of the time. */
+  function percentText(wp) {
+    if (!wp.left) return wp.p === 1 ? "Won" : wp.p === 0 ? "Lost" : "Tied";
+    const [lo, hi] = params.display.map(v => Math.round(v * 100));
+    const v = Math.round(wp.p * 100);
+    return v > hi ? `>${hi}%` : v < lo ? `<${lo}%` : `${v}%`;
+  }
+
+  /* With one player left in the whole matchup, the points that decide it. */
+  function lastOne(mine, theirs) {
+    const m = mine.filter(alive), o = theirs.filter(alive);
+    if (m.length + o.length !== 1) return null;
+    const p = m[0] || o[0];
+    const sum = (l) => l.reduce((s, q) => s + q.scored, 0);
+    const behind = m.length ? sum(theirs) - sum(mine) : sum(mine) - sum(theirs);
+    return { name: p.name, behind };
+  }
+
+  /* Can these players fill these slots? Strict slots first, then flexes. */
+  function legal(list, slots) {
+    const flex = Provider.FLEX || {};
+    const pos = list.map(p => p.pos);
+    const need = (slots || []).slice().sort((a, b) =>
+      (flex[a] || [a]).length - (flex[b] || [b]).length);
+    if (need.length < pos.length) return false;
+    for (const s of need) {
+      const i = pos.findIndex(x => (flex[s] || [s]).includes(x));
+      if (i >= 0) pos.splice(i, 1);
+    }
+    return pos.length === 0;
+  }
+
+  /* The one bench swap, both players still to kick off, that helps most. */
+  function bestSwap(mine, bench, theirs, base, slots) {
+    let best = null;
+    const idle = (p) => p.playable && !p.started && p.secLeft > 0;
+    const open = (p) => !p.started && !(p.game && p.game.state !== "pre");
+    for (const b of bench.filter(idle)) {
+      mine.forEach((s, i) => {
+        const next = mine.map((q, j) => (j === i ? b : q));
+        if (!open(s) || (s.pos !== b.pos && !legal(next, slots))) return;
+        const w = winProbability(next, theirs);
+        if (!best || w.p > best.p) best = { in: b.name, out: s.name, p: w.p };
+      });
+    }
+    /* under two points is inside the simulation's own noise */
+    return best && best.p - base >= 0.02 ? best : null;
   }
 
   /* ------------------------------------------------------------- feeds */
 
   async function loadParams() {
     if (!params) params = await getJSON("data/ingame.json");
-    if (!params.decay) throw new Error("ingame.json has no model in it");
+    if (!params.formats) throw new Error("ingame.json has no model in it");
   }
 
   /* The scoreboard for a specific week, so that looking at Sunday's
@@ -273,8 +324,15 @@ const Live = (() => {
         state: (st.type || {}).state || "pre",
         clock: st.displayClock,
         period: st.period,
+        off: /POSTPONED|CANCELED|FORFEIT/.test((st.type || {}).name || ""),
+        points: {},
       };
-      for (const t of c.competitors || []) byTeam[t.team.abbreviation] = g;
+      for (const t of c.competitors || []) {
+        byTeam[t.team.abbreviation] = g;
+        g.points[t.team.abbreviation] = Number(t.score) || 0;
+      }
+      const pts = Object.values(g.points);
+      g.tied = pts.length === 2 && pts[0] === pts[1];
     }
     const bye = new Set(((d.week || {}).teamsOnBye || []).map(t => t.abbreviation));
     /* If the scoreboard came back thin, we can't tell a bye from a
@@ -283,44 +341,98 @@ const Live = (() => {
     return { byTeam, bye, trustworthy };
   }
 
-  /* The two outside feeds, behind one seam. live-demo.html swaps them
-     for a fixture so these pages can be worked on in August instead of
-     only on a Sunday afternoon in November. */
-  const feeds = { games: loadGames, league: (cfg) => Provider.load(cfg, true) };
+  /* Expected points for one week, {source, built, players: {key: {fmt: n}}},
+     written by research/live-win-prob/means_file.py. The slot does not care
+     where the number came from: consensus rank, own scoring, or market props
+     if a permitted source is added. On this machine the ranked version is
+     read first; it is not published. */
+  async function loadMeans(season, week) {
+    const local = ["localhost", "127.0.0.1"].includes(location.hostname)
+      ? ["../research/live-win-prob/cache/live-means.json"] : [];
+    for (const url of local.concat(["data/live-means.json"])) {
+      const d = await getJSON(url).catch(() => null);
+      if (d && String(d.season) === String(season) && d.week === week) return d;
+    }
+    return null;
+  }
+
+  /* Whole points per 25/10/10 yards, or decimals? ESPN's settings say. */
+  async function wholePoints(ctx) {
+    if (ctx.wholePoints !== undefined) return ctx.wholePoints;
+    if (ctx.kind !== "espn") return false;
+    const d = await Espn.league(ctx.leagueId, ctx.season, ["mSettings"]);
+    const items = ((d.settings || {}).scoringSettings || {}).scoringItems || [];
+    return items.some(i => i.statId === 28 && i.points)
+      && !items.some(i => i.statId === 24 && i.points);
+  }
+
+  /* The outside feeds, behind one seam. live-demo.html swaps them for a
+     fixture so these pages can be worked on in August instead of only on a
+     Sunday afternoon in November. */
+  const feeds = { games: loadGames, league: (cfg) => Provider.load(cfg, true),
+                  means: loadMeans, whole: wholePoints };
 
   /* ---------------------------------------------------------- assembly */
 
-  /* A starting lineup, in the shape the model wants. Anyone who cannot
-     score — on a bye, ruled out, or with no projection anywhere — is
-     marked unplayable rather than handed a stand-in number. */
-  function lineupOf(team, ctx, games) {
-    return (team.starters || []).map(id => {
+  // Leagues and the scoreboard spell three teams differently; use the scoreboard's.
+  const TEAM_FIX = { LA: "LAR", WAS: "WSH", JAC: "JAX" };
+  const keyOf = (info) => (info.pos === "DST"
+    ? `${TEAM_FIX[info.team] || info.team}|DST`
+    : `${String(info.name).toLowerCase().replace(/[^a-z ]/g, "")
+        .replace(/ (jr|sr|ii|iii|iv|v)$/, "").replace(/ /g, "")}|${info.pos}`);
+
+  /* Players in the shape the model wants. Anyone who cannot score is marked
+     unplayable rather than handed a stand-in number. A player the expected-
+     points file doesn't rank gets what unranked players average, and says so. */
+  function playersOf(ids, ctx, games, means, fmt) {
+    return ids.map((id) => {
       const info = ctx.players[id] || { name: `#${id}`, pos: "WR", team: null };
-      const game = info.team ? games.byTeam[info.team] : null;
-      const onBye = info.team ? games.bye.has(info.team) : false;
-      const proj = ctx.proj[id];
-      const ruledOut = info.inj === "O" || info.inj === "IR"
-        || info.inj === "SUSP" || info.inj === "Out";
-      const secLeft = game ? secondsLeft(game)
-        : (games.trustworthy ? 0 : 3600);
+      const team = TEAM_FIX[info.team] || info.team;
+      const game = team ? games.byTeam[team] : null;
+      const onBye = team ? games.bye.has(team) : false;
+      const ruledOut = ["O", "IR", "SUSP", "Out"].includes(info.inj)
+        && !(game && game.state === "post");      // he played; it's just final
+      const row = means && (means.players || {})[keyOf(info)];
+      const base = ((params.means || {})[fmt] || {})[info.pos];
 
       let why = null;
       if (onBye) why = "on bye";
-      else if (!info.team) why = "no NFL team";
+      else if (!team) why = "no NFL team";
+      else if (game && game.off) why = "game postponed";
       else if (ruledOut) why = "ruled out";
-      else if (proj === undefined) why = "no projection";
+      else if (!base) why = "position not modelled";
+      else if (!game && games.trustworthy) why = "no game this week";
 
+      const mean = row && typeof row[fmt] === "number" ? row[fmt] : null;
       return {
-        id, name: info.name, pos: info.pos, team: info.team, inj: info.inj,
-        game, gameId: game ? game.id : `none-${info.team || id}`,
-        secLeft: (onBye || ruledOut) ? 0 : secLeft,
+        id, name: info.name, pos: info.pos, team, inj: info.inj,
+        fmt, game, gameId: game ? game.id : `none-${team || id}`,
+        started: !!game && game.state !== "pre",
+        secLeft: why ? 0 : game ? secondsLeft(game) : 3600,
+        ot: why ? 0 : overtime(game),
+        oppPts: game && game.points ? Number((Object.entries(game.points)
+          .find(([t]) => t !== team) || [0, 0])[1]) : 0,
+        lead: game && game.points && game.state === "in"
+          ? 2 * (game.points[team] || 0)
+            - Object.values(game.points).reduce((s, v) => s + v, 0) : 0,
         scored: ctx.live[id] || 0,
-        proj: proj === undefined ? 0 : proj,
-        playable: !onBye && !ruledOut && proj !== undefined,
+        proj: mean !== null ? mean : base ? base.unranked : 0,
+        unranked: mean === null && !why,
+        playable: !why,
         why,
       };
     });
   }
+
+  function lineupOf(team, ctx, games, means, fmt) {
+    return playersOf(team.starters || [], ctx, games, means,
+                     fmt || formatOf(ctx, false));
+  }
+
+  /* The model is fitted per scoring format. Whole-point scoring only exists
+     for standard; half and full PPR use the decimal fit. */
+  const formatOf = (ctx, whole) =>
+    (ctx.scoring === "std" ? (whole ? "stdw" : "std") : ctx.scoring);
 
   /* ------------------------------------------------------------ render */
 
@@ -340,13 +452,16 @@ const Live = (() => {
     else if (!p.game) st.textContent = "no game";
     else if (p.game.state === "pre") st.textContent = "yet to play";
     else if (p.game.state === "post") st.textContent = "final";
-    else st.textContent = `Q${p.game.period} ${p.game.clock}`;
+    else if (p.game.period > 4) st.textContent = `OT ${p.game.clock}`;
+    else st.textContent = `Q${p.game.period} ${p.game.clock}, `
+      + `${Math.ceil(p.secLeft / 60)} min left`;
     if (p.game && p.game.state === "in" && !p.why) st.classList.add("is-live");
     name.append(st);
     row.append(name);
     row.append(el("div", "live-score", p.scored.toFixed(1)));
-    const rest = remaining(p);
-    const rem = el("div", "live-rem", rest > 0.05 ? `+${rest.toFixed(1)}` : "—");
+    const rest = p.noMeans ? 0 : remaining(p);
+    const rem = el("div", "live-rem", Math.abs(rest) > 0.05
+      ? `${rest > 0 ? "+" : "−"}${Math.abs(rest).toFixed(1)}` : "—");
     rem.title = p.why
       ? Copy.fill("matchup.tip.no-remaining", { why: p.why })
       : Copy.text("matchup.tip.remaining");
@@ -360,20 +475,27 @@ const Live = (() => {
 
     const head = el("div", "live-head");
     const pct = el("div", "live-prob");
-    pct.style.color = probColor(wp.p);
-    pct.textContent = `${Math.round(wp.p * 100)}%`;
+    pct.style.color = wp.p === null ? "" : probColor(wp.p);
+    pct.textContent = wp.p === null ? "—" : percentText(wp);
     const lab = el("div", "live-prob-label");
-    lab.append(el("div", "", Copy.text("matchup.prob.label")));
-    lab.append(el("div", "dim", Copy.text("matchup.prob.caveat")));
+    if (wp.p === null) {
+      lab.append(el("div", "dim", Copy.fill("matchup.no-means", { week })));
+    } else if (wp.left) {
+      lab.append(el("div", "", Copy.text("matchup.prob.label")));
+      lab.append(el("div", "dim", Copy.fill("matchup.prob.caveat",
+        { source: d.means.source, built: d.means.built })));
+    }
     head.append(pct, lab);
     root.append(head);
 
     const bar = el("div", "live-bar");
     const fill = el("div", "live-bar-fill");
-    fill.style.width = `${Math.round(wp.p * 100)}%`;
-    fill.style.background = probColor(wp.p);
-    bar.append(fill);
-    root.append(bar);
+    if (wp.p !== null) {
+      fill.style.width = `${Math.round(wp.p * 100)}%`;
+      fill.style.background = probColor(wp.p);
+      bar.append(fill);
+      root.append(bar);
+    }
 
     const score = el("div", "live-scoreline");
     for (const [name, now, proj] of [[mineName, wp.nowMine, wp.projMine],
@@ -381,17 +503,29 @@ const Live = (() => {
       const box = el("div", "live-team");
       box.append(el("div", "live-team-name", name));
       box.append(el("div", "live-team-now", now.toFixed(1)));
-      box.append(el("div", "dim", `projected final ${proj.toFixed(1)}`));
+      if (wp.p !== null && wp.left) {
+        box.append(el("div", "dim", `average finish ${proj.toFixed(1)}`));
+      }
       score.append(box);
     }
     root.append(score);
 
-    const yetToPlay = mine.filter(p => p.playable && p.secLeft >= 3600).length;
+    const yetToPlay = mine.filter(p => p.playable && !p.started).length;
     const signed = (v) => `${v > 0 ? "+" : ""}${v.toFixed(0)}`;
-    root.append(el("p", "dim live-note", Copy.fill("matchup.note", {
-      week, n: yetToPlay, have: yetToPlay === 1 ? "has" : "have",
-      sims: SIMS.toLocaleString(), lo: signed(wp.lo), hi: signed(wp.hi),
-    })));
+    if (wp.p !== null && wp.left) {
+      root.append(el("p", "dim live-note", Copy.fill("matchup.note", {
+        week, n: yetToPlay, have: yetToPlay === 1 ? "has" : "have",
+        lo: signed(wp.lo), hi: signed(wp.hi),
+      })));
+    }
+    if (d.last && d.last.behind >= 0) {
+      root.append(el("p", "dim live-note", Copy.fill("matchup.need", {
+        name: d.last.name, n: d.last.behind.toFixed(1).replace(/\.0$/, "") })));
+    }
+    if (d.swap) {
+      root.append(el("p", "dim live-note", Copy.fill("matchup.swap", {
+        in: d.swap.in, out: d.swap.out, p: percentText({ p: d.swap.p, left: 1 }) })));
+    }
 
     /* Say out loud who the model is writing off, rather than letting a
        bye-week starter quietly count for nothing. */
@@ -399,6 +533,12 @@ const Live = (() => {
     if (dead.length) {
       root.append(el("p", "dim live-note", Copy.fill("matchup.dead", {
         names: dead.map(p => `${p.name} (${p.why})`).join(", "),
+      })));
+    }
+    const guessed = mine.concat(opp).filter(p => p.unranked && alive(p));
+    if (wp.p !== null && guessed.length) {
+      root.append(el("p", "dim live-note", Copy.fill("matchup.unranked", {
+        names: guessed.map(p => p.name).join(", "),
       })));
     }
 
@@ -429,13 +569,26 @@ const Live = (() => {
         Copy.fill("matchup.no-opponent", { week: ctx.week })));
       return;
     }
-    const games = await feeds.games(ctx.season, ctx.week);
-    const mine = lineupOf(ctx.myTeam, ctx, games);
-    const opp = lineupOf(ctx.opponent, ctx, games);
-    const wp = winProbability(mine, opp);
+    const [games, means, whole] = await Promise.all([
+      feeds.games(ctx.season, ctx.week), feeds.means(ctx.season, ctx.week),
+      feeds.whole(ctx)]);
+    const fmt = formatOf(ctx, whole);
+    const mine = lineupOf(ctx.myTeam, ctx, games, means, fmt);
+    const opp = lineupOf(ctx.opponent, ctx, games, means, fmt);
+    /* Without expected points there is no percentage: scores only. */
+    const total = (l) => l.reduce((s, p) => s + p.scored, 0);
+    let wp = { p: null, nowMine: total(mine), nowTheirs: total(opp) };
+    if (means || !mine.concat(opp).some(alive)) wp = winProbability(mine, opp);
+    else mine.concat(opp).forEach(p => { p.noMeans = true; });
+    const starting = new Set(ctx.myTeam.starters);
+    const bench = means ? playersOf((ctx.myTeam.players || [])
+      .filter(id => !starting.has(id)), ctx, games, means, fmt)
+      .filter(p => !p.unranked) : [];
     renderMatchup(root, {
-      week: ctx.week, mine, opp,
-      mineName: ctx.myTeam.name, oppName: ctx.opponent.name, wp,
+      week: ctx.week, mine, opp, means, wp,
+      mineName: ctx.myTeam.name, oppName: ctx.opponent.name,
+      last: lastOne(mine, opp),
+      swap: wp.p === null ? null : bestSwap(mine, bench, opp, wp.p, ctx.slots),
     });
   }
 
@@ -460,6 +613,7 @@ const Live = (() => {
 
   return { init, startPolling, stopPolling, feeds, lineupOf,
            /* exported for the node tests and the console */
-           _model: { remaining, sdOf, secondsLeft, clockScale, sigmaAtKickoff,
-                     winProbability, lineupPlan, setParams: (p) => { params = p; } } };
+           _model: { remaining, secondsLeft, overtime, shareLeft, curveOf,
+                     curveMean, factor, winProbability, percentText, lastOne,
+                     bestSwap, legal, keyOf, setParams: (p) => { params = p; } } };
 })();

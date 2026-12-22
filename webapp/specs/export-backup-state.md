@@ -24,6 +24,9 @@ different machine.
   can move machines mid-draft; an old backup without them replaces the
   destination's cached draft rather than mixing two drafts.
 
+- Importing stops following a Sleeper draft; the picks come from the file until
+  I follow the link again. A backup of a followed draft (`draft_info`,
+  `draft_clock`: payloads with no list of names) imports like any other.
 - The backup carries your gate switches, name confirmations and the draft's
   own season and dates (`meta`, `season`). Importing archives the current
   draft and prep first, and keeps the backup's season: a 2026 backup

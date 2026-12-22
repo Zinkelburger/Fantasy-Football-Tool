@@ -19,6 +19,35 @@ import position_room as pr                                  # noqa: E402
 import build_data as bd                                     # noqa: E402
 
 
+class BoardMembers(unittest.TestCase):
+    def test_a_hyphenated_player_joins_his_room_once(self):
+        """The board and the roster spell a name into a key differently
+        (one keeps the hyphen), and he must still be one player."""
+        import pandas as pd
+        ros = pd.DataFrame({"position": ["WR", "WR"], "team": ["SEA", "SEA"],
+                            "full_name": ["Jaxon Smith-Njigba", "Cooper Kupp"]},
+                           index=["00-1", "00-2"])
+        board = {(pr.dbd.norm_name(n), "WR"): {"name": n, "team": "SEA", "price": price}
+                 for n, price in (("Jaxon Smith-Njigba", 6.0), ("Cooper Kupp", 120.0))}
+        saved = pr.dbd.resolve_boards
+        pr.dbd.resolve_boards = lambda root: {"formats": {"STD": board}}
+        try:
+            members = pr.board_members(2026, 0.0, ros, {})
+        finally:
+            pr.dbd.resolve_boards = saved
+        self.assertEqual(sorted(m["name"] for m in members.values()),
+                         ["Cooper Kupp", "Jaxon Smith-Njigba"])
+        self.assertEqual(members["00-1"]["price"], 6.0)   # the board's price reaches his roster row
+
+    def test_no_player_is_in_the_saved_rooms_twice(self):
+        import pandas as pd
+        season = pr.board_season()
+        for _, ppr in pr.SCORINGS:
+            rooms = pd.read_csv(pr.MKT / pr.output_name(season, ppr))
+            own = (rooms["name"] == rooms["room_ahead"]) | (rooms["name"] == rooms["room_behind"])
+            self.assertEqual(rooms.loc[own, "name"].tolist(), [])
+
+
 class SeasonNames(unittest.TestCase):
     def test_season_comes_from_the_board(self):
         with tempfile.TemporaryDirectory() as d:

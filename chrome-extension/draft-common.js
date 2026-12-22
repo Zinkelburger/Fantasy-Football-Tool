@@ -1,12 +1,13 @@
-// Shared helpers for the per-site draft scrapers (Yahoo, NFL.com, CBS).
+// Shared helpers for the per-site draft scrapers (Yahoo, CBS).
 // ESPN (espn-draft.js) and Sleeper (sleeper-draft.js) predate this file and
 // keep their own local copies of debounce/observer logic.
 //
 // These sites' draft rooms cannot be inspected without a live mock draft, so
 // every scraper works off *candidate* selector lists plus a generic
 // rows-that-look-like-players fallback, and logs loudly which one matched.
-// Run window.ffdaDiag() in the draft-room console to dump what the scraper
-// sees — paste that output into an issue/Claude session to fix selectors.
+// To fix one, capture the room in a mock draft: see ffda-capture.js.
+// Everything sent from here carries `untested: true`, so the app can say that
+// these picks come from a reader nobody has checked against the real room.
 
 function ffdaDebounce(fn, wait) {
   let timer = null;
@@ -102,7 +103,7 @@ function ffdaWatch(cfg) {
                   `names via "${got.via}" (${got.names.length} found)`);
     }
     if (got.names.length) {
-      sendDataToServer({ site: cfg.site, type: cfg.type, players: got.names });
+      sendDataToServer({ site: cfg.site, type: cfg.type, players: got.names, untested: true });
     }
   }
 
@@ -113,7 +114,7 @@ function ffdaWatch(cfg) {
       if (tries === (cfg.maxRetries || 60)) {
         console.warn(`[ffda:${cfg.site}] ${cfg.type}: no container matched after ` +
           `${tries} tries. Candidates: ${cfg.containers.join(', ')} — run ` +
-          `window.ffdaDiag() and report the output so the selectors can be fixed.`);
+          `document.dispatchEvent(new Event('ffda-diag')) and report the output so the selectors can be fixed.`);
       }
       setTimeout(attach, cfg.retryMs || 1000);
       return;
@@ -127,26 +128,3 @@ function ffdaWatch(cfg) {
 
   attach();
 }
-
-// Console helper for mock-draft debugging: dumps every element whose class or
-// id smells like a draft-room panel, with a text preview, so the right
-// selectors can be identified without digging through DevTools.
-window.ffdaDiag = function () {
-  const smells = ['pick', 'draft', 'result', 'roster', 'team', 'player', 'queue', 'history'];
-  const seen = new Set();
-  const out = [];
-  for (const el of document.querySelectorAll('[class], [id]')) {
-    const cls = typeof el.className === 'string'
-      ? el.className : (el.className && el.className.baseVal) || '';
-    const key = `${el.tagName}.${cls}#${el.id}`;
-    if (seen.has(key)) continue;
-    const idc = (cls + ' ' + el.id).toLowerCase();
-    if (!smells.some(s => idc.includes(s))) continue;
-    seen.add(key);
-    const text = (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 120);
-    if (text) out.push(`${key} :: ${text}`);
-    if (out.length >= 80) break;
-  }
-  console.log('=== ffda diagnostic (paste this back to fix selectors) ===\n' + out.join('\n'));
-  return `${out.length} candidate containers logged`;
-};

@@ -1,0 +1,16 @@
+test,outcome,up,zero,down,n,b,lo,hi,p,mde,small
+FFC price: stance pooled,z_p12,160,177,136,473,0.116,-0.013,0.248,0.077,0.184,false
+FFC price: stance 2024,z_p12,78,46,38,162,0.051,-0.134,0.236,0.572,0.262,false
+FFC price: stance 2025,z_p12,31,66,35,132,0.171,-0.097,0.414,0.201,0.367,false
+FFC price: stance 2026,z_p12,51,65,63,179,0.145,-0.039,0.326,0.124,0.264,false
+FFC price: role,z_p12,189,165,119,473,0.089,-0.02,0.196,0.118,0.157,false
+FFC price: role -> usage wk1-4,z_o4,175,123,109,407,0.129,0.014,0.243,0.031,0.165,false
+FFC price: availability,z_p12,91,382,0,473,-0.262,-0.509,-0.022,0.033,0.349,false
+FFC price: availability -> missed wk1-4,r_miss4,91,382,0,473,0.517,0.222,0.826,0.0,0.428,false
+"availability -> wk1-12 points, players with 4+ games",z_p12,95,440,0,535,-0.117,-0.333,0.093,0.266,0.303,false
+availability -> raw pts/g,r_p12,114,451,0,565,-0.963,-1.782,-0.132,0.021,1.171,false
+"stance, no availability doubt",z_p12,159,177,115,451,0.063,-0.066,0.192,0.333,0.182,false
+"role -> usage, no availability doubt",z_o4,167,117,97,381,0.044,-0.083,0.167,0.5,0.178,false
+role -> raw opportunities/g wk1-4,r_o4,189,144,149,482,0.533,0.145,0.922,0.011,0.561,false
+negative stance vs rest,z_p12,171,394,0,565,-0.128,-0.321,0.06,0.192,0.273,false
+positive stance vs rest,z_p12,173,392,0,565,0.168,-0.029,0.368,0.098,0.284,false

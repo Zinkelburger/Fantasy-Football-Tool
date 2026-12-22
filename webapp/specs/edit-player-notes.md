@@ -20,7 +20,7 @@ stale one) right where I read it.
 - With the Chrome extension installed, edits are also mirrored into extension
   storage, so they survive clearing browser data and follow the tool between
   origins (see live-draft-sync spec).
-- The note's meta line shows "edited" and the table's note preview gets a ✎
+- The note's meta line shows "edited" and his name on the board gets a ✎
   marker when a note is overridden.
 - An in-progress draft survives switching tabs and comes back untouched;
   closing or replacing the tab with unsaved changes asks for confirmation

@@ -1,7 +1,7 @@
 """Truths #3 and #8 (data half): if you punt TE / QB / K, is there a
 good one sitting on waivers after a few weeks?
 
-Uses the players ACTUALLY undrafted in the Sumfun League each year.
+Uses the players ACTUALLY undrafted in the owner's league each year.
 "Hot pickup at week 3" = the undrafted player with the most points
 through weeks 1-3; we then measure his rest-of-season (wk 4-17) ppg
 and where that ranks among ALL players at the position.
@@ -16,7 +16,7 @@ from common import SEASONS, league_drafted, season_totals
 
 
 def hot_pickup(pos: str):
-    print(f"\n== {pos}: best undrafted-in-Sumfun through wk 1-3, then rest-of-season ==")
+    print(f"\n== {pos}: best undrafted-in-this-league through wk 1-3, then rest-of-season ==")
     rows = []
     for y in SEASONS:
         undrafted = ~pl.col("nname").is_in(list(league_drafted(y)))

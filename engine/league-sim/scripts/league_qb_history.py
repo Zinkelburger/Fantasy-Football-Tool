@@ -1,7 +1,7 @@
-"""How the Sumfun League actually drafts QBs, 2020-2025:
+"""How the owner's league actually drafts QBs, 2020-2025:
 QB1/QB2 timing per team from the real ESPN draft exports.
 
-Run:  venv/bin/python scripts/family_qb_history.py
+Run:  venv/bin/python scripts/league_qb_history.py
 """
 
 import json
@@ -53,7 +53,7 @@ if __name__ == "__main__":
                           sorted(r for v in qbs.values() for r in v[:1]))
         jack = qbs.get(1, [])
         print(f"{year}: {n2}/{len(names)} teams drafted 2+ QBs; QB1 rounds "
-              f"{per_year[year][3]}; Jackels QB rounds {jack}"
+              f"{per_year[year][3]}; our QB rounds {jack}"
               + (f"  [{unresolved} unresolved picks]" if unresolved else ""))
     import statistics as st
     print(f"\nOverall: {teams_with_2}/{total_team_drafts} team-drafts took a 2nd QB "

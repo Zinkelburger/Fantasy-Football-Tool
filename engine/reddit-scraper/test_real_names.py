@@ -22,6 +22,8 @@ with its own source of truth:
    skipped elsewhere): every one that plainly contains a player's full name,
    in any source's spelling, must be matched to him.
 4. Regressions: each name miss seen in real use, retold in invented words.
+5. The prefilter's resolver on running text (gems.NameIndex): real
+   misspellings of first names, and titles naming another NFL player.
 
 When a test here fails, it names every miss. Fix the rule, or for a new
 short first name add the pair to mcp_server._FIRST_NAME_GROUPS. Never
@@ -34,12 +36,15 @@ import csv
 import json
 import re
 import sqlite3
+import tempfile
 import unittest
 from collections import defaultdict
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
+import gems as G
+import make_nfl_names as NF
 import mcp_server as S
 import research as N
 import resolve_names as R
@@ -414,6 +419,85 @@ class RealMisses(unittest.TestCase):
     def test_rankings_suffix_name(self):
         # 2026-12-01: FantasyPros rankings write "Patrick Mahomes II"; the pool "Patrick Mahomes".
         self.assertEqual(S._canon_name("Patrick Mahomes II"), "Patrick Mahomes")
+
+
+# --------------------------------------- 5. names in running text (gems.py)
+
+class NamesInText(unittest.TestCase):
+    """Names as the 2026 corpus writes them (2026-12-21); invented sentences."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.index = G.NameIndex.from_csv()
+
+    def named(self, text, is_title=False):
+        return {n for v in self.index.named(text, is_title).values() for n in v}
+
+    def test_first_name_one_letter_off(self):
+        # "Emmanuel Wilson" is how the season's best gem spelled its player.
+        cases = [("Emmanuel Wilson", "Emanuel Wilson"), ("Jonathan Brooks", "Jonathon Brooks"),
+                 ("Devante Adams", "Davante Adams"), ("Garret Wilson", "Garrett Wilson"),
+                 ("Devonte Smith", "DeVonta Smith"), ("Terrence Ferguson", "Terrance Ferguson"),
+                 ("Emmet Johnson", "Emmett Johnson"), ("Bayshul Tuten", "Bhayshul Tuten"),
+                 ("Isiah Likely", "Isaiah Likely"), ("Omarian Hampton", "Omarion Hampton"),
+                 ("Micheal Wilson", "Michael Wilson"), ("Jaxon Dart", "Jaxson Dart")]
+        text = "I think {} gets ten touches a game early on."
+        self.assertEqual([w for w, p in cases if p not in self.named(text.format(w))], [])
+
+    def test_titles_naming_another_nfl_player_or_a_word(self):
+        cases = [("Jake Andrews makes the roster", "Mark Andrews"), ("Evan Neal vs the old right tackle", "Devin Neal"),
+                 ("Report: Geno Stone released", "Geno Smith"), ("Patriots are releasing James Hudson", "Tanner Hudson"),
+                 ("Three takeaways from cut downs", "Josh Downs"), ("Stroud has been sharp today", "Bauer Sharp"),
+                 ("First game at Ford Field", "Jerome Ford")]
+        self.assertEqual([t for t, p in cases if p in self.named(t, True)], [])
+
+    def test_the_players_themselves_still_match(self):
+        for title, player in (("Mark Andrews makes the roster", "Mark Andrews"),
+                              ("Downs leaves practice early", "Josh Downs"),
+                              ("Josh Downs leaves practice early", "Josh Downs"),
+                              ("Jerome Ford leaves practice early", "Jerome Ford")):
+            self.assertIn(player, self.named(title, True), title)
+
+    def test_no_pool_player_is_listed_as_someone_else(self):
+        src = Sources.get()
+        bad = sorted((p, w) for p, ws in src.spellings.items() for w in ws
+                     if " ".join(R._tok(_plain_suffix(w))) in R.NFL_NAMES)
+        self.assertEqual(bad, [], "(pool player, his spelling in wordlist/nfl_names)")
+
+
+class NflNameList(unittest.TestCase):
+    """The committed list belongs to the pool's season, or everyone is told."""
+
+    def test_committed_list_is_for_the_pool(self):
+        st = R.pool_status()
+        self.assertEqual(st["names_season"], st["pool_season"], "run make_nfl_names.py")
+        self.assertEqual(len(R.NFL_NAMES), R.read_pool_meta(R.NFL_NAMES_META)["names"])
+
+    def test_a_list_from_another_season_warns_in_every_tool(self):
+        with tempfile.TemporaryDirectory() as d:
+            old = Path(d) / "names.json"
+            pool = R.read_pool_meta()["season"]
+            old.write_text(json.dumps({"season": pool - 1}))
+            for path in (old, Path(d) / "missing.json"):
+                with patch.object(R, "NFL_NAMES_META", path):
+                    self.assertTrue(R.pool_status()["warning"])
+                    self.assertIn("make_nfl_names.py", S.pool_warning())
+
+    def test_generator_refuses_a_table_older_than_the_pool(self):
+        with self.assertRaisesRegex(SystemExit, "ends in 2025, the pool is 2026"):
+            NF.names_from([{"display_name": "Jake Andrews", "last_season": "2025"}], 2026)
+
+    def test_generator_leaves_out_pool_players_under_any_spelling(self):
+        rows = [{"display_name": n, "last_season": "2026"}
+                for n in ("Jake Andrews", "Josh Palmer", "Mark Andrews", "Marvin Harrison Jr.")]
+        self.assertEqual(NF.names_from(rows, 2026), ["jake andrews"])
+
+    def test_a_short_download_writes_nothing(self):
+        with patch.object(NF, "fetch", return_value=b"display_name,last_season\nJake Andrews,2099\n"), \
+                patch.object(R, "NFL_NAMES_FILE", Path("/nonexistent/x")), \
+                self.assertRaisesRegex(SystemExit, "only 1 names"):
+            NF.main([])
+
 
 if __name__ == "__main__":
     unittest.main()

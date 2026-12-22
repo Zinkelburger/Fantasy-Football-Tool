@@ -1,0 +1,16 @@
+test,outcome,up,zero,down,n,b,lo,hi,p,mde,small
+"market claims, price=rank",z_p12,109,26,29,164,0.239,0.038,0.421,0.021,0.281,false
+"market claims, no availability doubt",z_p12,87,18,17,122,0.191,-0.029,0.418,0.088,0.322,true
+"role claims, price=rank",z_p12,124,24,30,178,0.167,-0.045,0.377,0.113,0.296,false
+"role claims, no availability doubt",z_p12,96,14,22,132,0.205,-0.024,0.42,0.078,0.315,false
+"sentiment claims, price=rank",z_p12,78,16,68,162,0.045,-0.128,0.224,0.608,0.251,false
+"sentiment claims, no availability doubt",z_p12,64,15,45,124,0.019,-0.187,0.221,0.862,0.297,false
+"market claims, price=adp_ffc",z_p12,109,26,29,164,0.22,0.03,0.41,0.026,0.274,false
+"role claims, price=adp_ffc",z_p12,124,24,30,178,0.153,-0.047,0.35,0.144,0.285,false
+"sentiment claims, price=adp_ffc",z_p12,78,16,68,162,0.042,-0.126,0.219,0.64,0.245,false
+"market claims, price=adp_espn",z_p12,103,23,27,153,0.216,0.008,0.42,0.041,0.292,false
+"role claims, price=adp_espn",z_p12,113,22,26,161,0.113,-0.105,0.33,0.313,0.311,false
+"sentiment claims, price=adp_espn",z_p12,73,15,63,151,0.035,-0.155,0.221,0.702,0.269,false
+"market claims, price=adp_sleeper",z_p12,102,23,28,153,0.211,0.005,0.408,0.048,0.291,false
+"role claims, price=adp_sleeper",z_p12,113,23,29,165,0.149,-0.061,0.346,0.15,0.29,false
+"sentiment claims, price=adp_sleeper",z_p12,72,16,63,151,-0.02,-0.206,0.174,0.861,0.273,false

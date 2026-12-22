@@ -94,13 +94,11 @@ test('the card is the top plus a position spread, with every row field filled fr
   assert.deepEqual([count('RB'), count('WR'), count('QB'), count('TE')], [3, 3, 2, 2], 'roster is context, never a filter');
   assert.ok(c.rows.filter(r => r.backup).every(r => /^backs up your /.test(r.backup)), 'plus your RBs\' direct backups');
   assert.equal(c.rows[0].name, c.top);
-  assert.equal(c.next.length, 15);
   for (const r of c.rows) {
-    for (const k of ['vs', 'reason', 'priceText', 'lasts', 'warnings', 'gates', 'gateIds']) assert.ok(k in r, k);
-    for (const k of ['marks', 'conflicts', 'score', 'parts']) assert.ok(!(k in r), `no ${k}: marks and score terms are gone`);
-    assert.ok(r.lasts.at === c.follow, 'the next-pick verdict names the following pick');
+    for (const k of ['vs', 'depth', 'priceText', 'injury', 'warnings', 'gates', 'gateIds']) assert.ok(k in r, k);
+    for (const k of ['marks', 'conflicts', 'score', 'parts', 'waitPts', 'lasts']) assert.ok(!(k in r), `no ${k}: marks, score terms and the wait cost are gone`);
   }
-  assert.match(c.footer.points, /information, never the order/);
+  for (const k of ['waits', 'runs', 'next']) assert.ok(!(k in c), k);
   assert.equal(c.footer.rules, RULES.version);
   assert.equal(c.footer.contentHash, 'abc');
   // Not on the clock: a preview at your next pick, opponents simulated.
@@ -123,15 +121,14 @@ test('forcing: picks left == open starting slots + 1 is not forced, but the slot
   assert.equal(c.myLeft, 7);
   assert.deepEqual(c.forced, []);
   assert.equal(c.openSlots.total, 6);
-  assert.equal(c.openSlots.text, 'Open starting slots: QB, RB, WR, TE, D/ST, K — 7 picks left, 6 must be QB/RB/WR/TE/DST/K');
+  assert.equal(c.openSlots.text, 'Open starting spots: QB, RB, WR, TE, D/ST, K · 7 picks left');
   assert.ok(!c.rows.some(r => r.pos === 'K' || r.pos === 'DST'), 'K/D-ST stay off the card before the forced point');
   for (const pos of ['QB', 'RB', 'WR', 'TE']) {
-    const tagged = c.rows.filter(r => r.fills === pos);
-    assert.equal(tagged.length, 1, `one "fills open ${pos}"`);
-    assert.equal(tagged[0].name, c.rows.filter(r => r.pos === pos).sort((a, b) => a.price - b.price)[0].name);
+    assert.ok(c.menu.some(r => r.pos === pos), pos);
+    assert.ok(c.menu.filter(r => r.pos === pos).every(r => r.fit === 'starts'), `every ${pos} on the menu would start`);
   }
-  assert.match(app.renderCardHtml(c), /fills open TE/);
-  assert.match(app.renderCardHtml(c), /Open starting slots: QB, RB, WR, TE, D\/ST, K/);
+  assert.match(app.renderCardHtml(c), /Open starting spots: QB, RB, WR, TE, D\/ST, K · 7 picks left/);
+  assert.doesNotMatch(app.renderCardHtml(c), /Every pick left has to fill/);
   // Same arithmetic one pick later with a bench RB: 6 left, 5 open — still +1.
   const c2 = app.decisionCard(tinyState(3, [{ name: 'R1', pos: 'RB' }]), D(players), TINY, RULES);
   assert.equal(c2.myLeft, 6);
@@ -150,6 +147,8 @@ test('forcing: picks left == open starting slots puts an open field position fir
   assert.ok(['QB', 'WR', 'TE'].includes(c.rows[0].pos), `top fills an open field slot, got ${c.rows[0].pos}`);
   assert.match(c.topWhy, /^forced: 5 picks left for 5 open starting slots \(QB, WR, TE, D\/ST, K\)/);
   assert.deepEqual(c.rows.filter(r => r.placeholder).map(r => r.pos), ['DST', 'K'], 'K and D/ST listed, not first');
+  // On screen it is said plainly, once, with what to do about K and D/ST.
+  assert.match(app.renderCardHtml(c), /Open starting spots: QB, WR, TE, D\/ST, K · 5 picks left\. Every pick left has to fill one of these\. D\/ST: the defense whose week 1 opponent has the lowest implied total\. K: any kicker\./);
   // The forced top is the first on the board among open-position players.
   const best = c.rows.filter(r => !r.placeholder && ['QB', 'WR', 'TE'].includes(r.pos) && !r.gates.length)
     .sort((a, b) => a.price - b.price)[0];
@@ -175,7 +174,7 @@ test('forcing counts the flex: extra RB/WR fill it, an empty flex is an open slo
   const s = { teams: 2, rounds: 5, slot: 1, scoring: 'STD', starters: { QB: 0, RB: 1, WR: 1, TE: 0, K: 0, DST: 0 }, flex: 1 };
   const players = board().slice(60);
   const withExtra = app.decisionCard(tinyState(0, []), D(players), s, RULES);
-  assert.equal(withExtra.openSlots.text, 'Open starting slots: RB, WR, flex — 5 picks left, 3 must be RB/WR/flex');
+  assert.equal(withExtra.openSlots.text, 'Open starting spots: RB, WR, flex · 5 picks left');
   const flexOnly = app.decisionCard({ picks: board().slice(0, 4).map(p => ({ name: p.name, pos: p.pos })),
     mine: [{ name: 'R1', pos: 'RB' }, { name: 'W1', pos: 'WR' }] }, D(players), { ...s, rounds: 3 }, RULES);
   // Slot 1 of 2 in 3 rounds picks 1, 4, 5: at pick 5, 1 left for the flex.
@@ -201,12 +200,7 @@ test('qb_by_round (off in the shipped file): switched on, from round 6 with no Q
   assert.doesNotMatch(app.decisionCard(r5, D(players), S12, GATES_ON).topWhy, /qb_by_round/);
   const off = app.decisionCard(st, D(players), S12, RULES);
   assert.doesNotMatch(off.topWhy, /qb_by_round/);
-  assert.doesNotMatch(app.guideBands(RULES, 16).bands.map(b => b.text).join(' '), /With no QB by round 6/, 'off: not in the guide');
-  const guideText = app.guideBands(GATES_ON, 16).bands.map(b => b.text).join(' ');
-  assert.match(guideText, /With no QB by round 6, the card puts the first QB on your board first\./);
-  assert.doesNotMatch(guideText, /Still no tight end/);
   const teOn = rules({ rules: { te_by_round: { enabled: true } } });
-  assert.match(app.guideBands(teOn, 16).bands.map(b => b.text).join(' '), /Still no tight end from round 10/);
   const st10 = stateAt(players, 114);           // slot 6, round 10 (pick 115)
   st10.mine = st10.mine.filter(m => m.pos !== 'TE');
   if (!st10.mine.some(m => m.pos === 'QB')) st10.mine.push({ name: 'Own QB', pos: 'QB' });
@@ -275,7 +269,7 @@ test('board order is the default: the top is the cheapest player no gate holds b
     assert.match(c.order, /^Order: your board \(FFC std ADP\), then name\.$/);
     const html = app.renderCardHtml(c);
     assert.ok(!html.includes('>Score</th>'), 'no Score column: there are no score terms');
-    assert.ok(html.includes('vs pick') && html.includes('Next pick') && html.includes('>Wait</th>'), 'information columns stay');
+    assert.ok(html.includes('For you') && html.includes('Gone by&nbsp;#') && !/wait/i.test(html), 'the chance he is gone replaces the wait cost');
   }
 });
 
@@ -300,29 +294,23 @@ test('no_qb_before_round (off as shipped): switched on, a QB is listed but not f
   assert.equal(off.top, qb.name);
 });
 
-test('the pre-pick check states facts with their source: price, reach, team change, lasting, roster, bye, card rank, gems', () => {
+test('the pre-pick check states facts with their source: price, reach, team change, the chance he is gone, roster, board order', () => {
   const players = board();
   const p = players[150];
   Object.assign(p, { rank: '—', rankNum: 9999, priceSrc: 'sleeper', priceFallback: true, teamBoard: 'LAC', team: 'NYG', teamSrc: 'note', teamAsof: '2026-09-04' });
   const st = stateAt(players, 29);
-  const gems = { [app.cleanName(p.name)]: [{ claim: 'Starting on the boundary, 70%+ of snaps', source_date: '2026-09-02', source_type: 'team subreddit',
-    permalink: 'https://www.reddit.com/r/x/comments/1/_/p7/', status: 'open' }] };
-  const chk = app.prePickCheck(st, D(players, gems), S12, RULES, p.name);
+  const chk = app.prePickCheck(st, D(players), S12, RULES, p.name);
   const t = chk.items.map(i => `${i.k}:${i.t}`).join('\n');
   assert.match(t, /warn:no FFC ADP · priced Sleeper 151 \(round 13\)/);
   assert.match(t, /warn:reach of 121 picks \(10\.1 rounds\) against his Sleeper price 151/);
   assert.match(t, /warn:team changed: the FFC board says LAC; note 2026-09-04 says NYG/);
-  assert.match(t, /info:Likely lasts to your next pick \(#43\) in the opponent simulation/);
+  assert.doesNotMatch(t, /Chance he is gone/, 'no chance without an FFC ADP');
   assert.match(t, /on your roster after this pick; your lineup starts \d \w+/);
-  assert.match(t, /info:Open starting slots: /);
-  assert.match(t, /info:Not on the card — \d+ available players are ahead of him on your board/);
-  assert.match(t, /info:Reddit gem, 2026-09-02 \(team subreddit\): Starting on the boundary, 70%\+ of snaps \[open\]/);
-  assert.equal(chk.items.find(i => /Reddit gem/.test(i.t)).href, 'https://www.reddit.com/r/x/comments/1/_/p7/');
-  assert.match(app.renderCheckHtml(chk), /href="https:\/\/www\.reddit\.com\/r\/x\/comments\/1\/_\/p7\/" target="_blank" rel="noopener">source ↗/);
+  assert.match(t, /info:\d+ available players are ahead of him on your board\./);
   assert.equal(chk.clean, false);
   const top = app.decisionCard(st, D(players), S12, RULES).top;
   const clean = app.prePickCheck(st, D(players), S12, RULES, top);
-  assert.match(clean.items.map(i => i.t).join(), /The card's top recommendation/);
+  assert.match(clean.items.map(i => i.t).join('\n'), /^Pick 30 is .* his FFC ADP [\d.]+\.\nChance he is gone: .* by #43\./);
   assert.equal(app.prePickCheck(st, D(players), S12, RULES, 'Some Kicker').unknown, true);
 });
 
@@ -358,19 +346,6 @@ test('divergence: neutral words, rank on the card, the warnings on what he took'
   assert.equal(d.text, `You took ${second.name}; the card had ${c.top} first (${second.name} was #2 on the card) — reach of 20 picks (1.7 rounds) against his FFC ADP 50`);
   const off = app.divergenceFor(c, 'Nobody', 'WR', null);
   assert.match(off.text, /\(Nobody was not on the card\)$/);
-});
-
-test('the round guide comes from the same rules file and drops disabled rules', () => {
-  const g = app.guideBands(RULES, 16);
-  assert.equal(g.bands[g.bands.length - 1].to, 16, 'the last band runs to the last round');
-  const all = g.bands.map(b => b.text).join(' ');
-  assert.doesNotMatch(all, /\{[a-z_]+\./, 'every token filled');
-  assert.doesNotMatch(all, /dead zone|29 and older|handcuff/i, 'no finding-based warnings in the guide');
-  assert.doesNotMatch(all, /holds QBs back|With no QB by round/, 'the QB gates are off as shipped, so the guide says nothing about them');
-  assert.match(app.guideBands(GATES_ON, 16).bands.map(b => b.text).join(' '), /holds QBs back before round 4/);
-  assert.ok(!g.bands.some(b => !b.text), 'a band with no lines left is dropped');
-  const moved = app.guideBands(rules({ rules: { no_qb_before_round: { enabled: true, params: { round: 5 } } } }), 16);
-  assert.match(moved.bands.map(b => b.text).join(' '), /before round 5/);
 });
 
 test('every rule entry has an id, a statement, evidence for the UI, params and a flag; the bundle carries this file', () => {
@@ -414,22 +389,22 @@ test('Ask AI: the cache key covers every byte of the prompt, the model and the d
   // notes, roster names and the previous ranking, and survived "New draft".
   const players = board();
   const c = app.decisionCard(stateAt(players, 29), D(players), S12, RULES);
-  const ctx = { season: 2026, custom: 'mine', roster: 'RB: A', notes: { [c.rows[0].name]: 'note v1' }, previous: null };
+  const ctx = { season: 2026, custom: 'mine', roster: 'RB: A', notes: { [c.menu[0].name]: 'note v1' }, previous: null };
   const key = (over = {}, k = {}) => app.askCacheKey(Object.assign({ system: 'sys', prompt: app.buildCardPrompt(c, Object.assign({}, ctx, over)),
     model: 'claude-sonnet-5-5', draft: 'd1' }, k));
   const k0 = key();
   assert.equal(key(), k0, 'stable for one prompt');
-  assert.notEqual(key({ notes: { [c.rows[0].name]: 'note v2 (edited)' } }), k0, 'an edited note');
+  assert.notEqual(key({ notes: { [c.menu[0].name]: 'note v2 (edited)' } }), k0, 'an edited note');
   assert.notEqual(key({ roster: 'RB: A, B' }), k0, 'roster names');
   assert.notEqual(key({ previous: { pick: 19, ranking: ['X (RB) — Stable'] } }), k0, 'the previous ranking');
-  assert.notEqual(key({ gems: { [c.rows[0].name]: [{ claim: 'c', source_date: '2026-09-01' }] } }), k0, 'gems');
   assert.notEqual(key({ custom: 'other' }), k0);
+  assert.notEqual(key({ briefs: { [c.menu[0].name]: { facts: [{ k: 'report', t: 'New fact', src: 'club', date: '2026-09-02' }] } } }), k0, 'a brief');
   assert.notEqual(key({}, { system: 'sys2' }), k0);
   assert.notEqual(key({}, { model: 'gpt-5-mini' }), k0);
   assert.notEqual(key({}, { draft: 'd2' }), k0, 'a new draft never reuses an old answer');
 });
 
-test('Ask AI: the prompt is the card, says comment-only, and carries the ranking forward only across states', () => {
+test('Ask AI: the prompt is the menu, keeps the spread of positions, and carries the ranking forward only across states', () => {
   const players = board();
   const c1 = app.decisionCard(stateAt(players, 17), D(players), S12, RULES);
   const c2 = app.decisionCard(stateAt(players, 29), D(players), S12, RULES);
@@ -449,14 +424,51 @@ test('Ask AI: the prompt is the card, says comment-only, and carries the ranking
   // The next state quotes state 2's latest answer.
   const c3 = app.decisionCard(stateAt(players, 41), D(players), S12, RULES);
   assert.match(app.buildCardPrompt(c3, { previous: app.advicePrevious(adv, app.cardHash(c3)) }), /at pick 30, ranked: 1\. C \(QB\)/);
-  for (const text of ['Never name, suggest or rank any player who is not on the card', 'I disagree with the card:',
-    'do not invent news or projections', 'DECISION CARD (pick 30)', c2.rows[0].name]) {
+  for (const text of ['Never name, suggest or rank any player who is not on the menu', '**Upside play**, **Stable play**',
+    'Comment on every position on the menu', 'do not name the position with the fewest left as the pick',
+    'Do not invent news or projections', 'MENU (pick 30)', 'WHAT IS LEFT AT EACH POSITION']) {
     assert.ok(p1.includes(text), text);
   }
-  for (const r of c2.rows) assert.ok(p1.includes(`${r.n}. ${r.name}`), r.name);
+  for (const r of c2.menu) assert.ok(p1.includes(`- ${r.name} (${r.pos}, ${r.team}): `), r.name);
+  for (const pos of ['QB', 'RB', 'WR', 'TE']) assert.match(p1, new RegExp(`- ${pos}: the user has \\d; next up `));
+  assert.doesNotMatch(p1, /top recommendation is|the card's #1/, 'no first choice is handed to the model');
   assert.doesNotMatch(p1, /Today is/, 'no wall-clock date in the prompt');
-  assert.deepEqual(app.namesOffCard(`I like ${c2.rows[0].name} and P192 WR`, c2, players.concat([{ name: 'Outside Guy', pos: 'WR' }])), []);
-  assert.deepEqual(app.namesOffCard('Take Outside Guy', c2, players.concat([{ name: 'Outside Guy', pos: 'WR' }])), ['Outside Guy']);
+  assert.deepEqual(app.namesOffCard(`I like ${c2.menu[0].name} and P192 WR`, c2, players.concat([{ name: 'Outside Guy', pos: 'WR' }])), []);
+  const more = players.concat([{ name: 'Outside Guy', pos: 'WR' }]);
+  assert.deepEqual(app.namesOffCard('Take Outside Guy', c2, more), ['Outside Guy']);
+  // Quoting a brief that names a teammate is not bringing in a player; ranking him is.
+  const quoted = `${p1}\n    Behind Outside Guy in camp. [team site, 2026-08-30]`;
+  assert.deepEqual(app.namesOffCard('He was behind Outside Guy in camp.', c2, more, quoted), []);
+  assert.deepEqual(app.namesOffCard('He was behind Outside Guy.\n\n## Ranking\n1. Outside Guy (WR) — Upside, new role', c2, more, quoted), ['Outside Guy']);
+});
+
+test('Ask AI: the prompt says what the status check covers, and gives an out player no role shape', () => {
+  const players = board().map(p => Object.assign(p, { gPrev: 17, room: { rank: 1, ahead: null, aheadGap: null, behind: null, behindGap: null } }));
+  const st = stateAt(players, 17);
+  const first = app.decisionCard(st, D(players), S12, RULES).menu[0].name;
+  assert.match(app.buildCardPrompt(app.decisionCard(st, D(players), S12, RULES)), new RegExp(`- ${first} .*role shape: stable`));
+  players.find(p => p.name === first).injury = { status: 'on injured reserve', src: 'club report', asof: '2026-09-01' };
+  const c = app.decisionCard(st, D(players), S12, RULES);
+  const p = app.buildCardPrompt(c, { briefsAsof: '2026-09-05' });
+  const line = p.split('\n').find(l => l.startsWith(`- ${first} `));
+  assert.match(line, /OUT: on injured reserve/);
+  assert.doesNotMatch(line, /role shape|stable/);
+  assert.match(p, /INJURY STATUS: Checked as of 2026-09-05 .*does not cover practice reports.*No status line does not mean healthy\./);
+  assert.match(app.buildCardPrompt(c), /INJURY STATUS: Not checked for anyone\..*No status line does not mean healthy\./);
+});
+
+test('a room that lists a player as his own neighbour gives no role label', () => {
+  const L = { enabled: true, upside: { contestedAheadGapMax: 12 }, stable: {} };
+  const p = { name: 'A St. Brown', pos: 'WR', gPrev: 17, room: { rank: 2, ahead: 'A St. Brown', aheadGap: 0, behind: 'B Mate', behindGap: 50 } };
+  assert.equal(app.roleLabel(p, L, 2025), null);
+  assert.equal(app.roleLabel(Object.assign({}, p, { room: { rank: 1, ahead: null, aheadGap: null, behind: 'A St. Brown', behindGap: 0 } }), L, 2025), null);
+  assert.equal(app.roleLabel(Object.assign({}, p, { room: { rank: 2, ahead: 'C Mate', aheadGap: 0, behind: null } }), L, 2025).kind, 'upside');
+  // And no board in the bundle has one.
+  const data = fs.readFileSync(path.join(__dirname, 'data', 'players-data.js'), 'utf8');
+  const formats = JSON.parse(data.slice(data.indexOf('window.FF_DATA = ') + 17, data.lastIndexOf(';'))).formats;
+  for (const [f, list] of Object.entries(formats)) {
+    assert.deepEqual(list.filter(x => x.room && [x.room.ahead, x.room.behind].includes(x.name)).map(x => x.name), [], f);
+  }
 });
 
 test('draft log: append-only, export as JSON Lines, read back, and audit his turns', async () => {
@@ -587,26 +599,19 @@ test('opponent order: ESPN rank as shipped; blend = FFC/ESPN average, ESPN alone
   const r = rules({ card: { bots: { rankSource: 'blend', algo: 'need' } } });
   const c = app.decisionCard(stateAt(players, 29), D(players), S12, r);
   assert.match(c.footer.bots, /average of FFC ADP and ESPN ADP rank/);
-  assert.match(app.renderCardHtml(c), /opponents draft by the FFC\/ESPN average/);
 });
 
-test('a gem with a null quote (the committed log) renders claim, date and link in the check and the prompt', () => {
+test('Reddit gems stay out of the menu row and the prompt: they did no better than chance', () => {
   const players = board();
-  const st = stateAt(players, 29);
-  const p = players.find(x => !st.picks.some(y => y.name === x.name));
-  const gems = { [app.cleanName(p.name)]: [{ claim: 'Leads the room in snaps, weeks 1-7.', mechanism: null, quote: null,
-    source_date: '2026-08-31', permalink: 'https://www.reddit.com/r/x/comments/1/_/c/', source_type: 'commenter', status: null }] };
-  const chk = app.prePickCheck(st, D(players, gems), S12, RULES, p.name);
-  const item = chk.items.find(i => /Reddit gem/.test(i.t));
-  assert.equal(item.t, 'Reddit gem, 2026-08-31 (commenter): Leads the room in snaps, weeks 1-7.');
-  const html = app.renderCheckHtml(chk);
-  assert.match(html, /source ↗/);
-  assert.doesNotMatch(html, /\bnull\b|undefined/);
-  const card = app.decisionCard(st, D(players, gems), S12, RULES);
-  const prompt = app.buildCardPrompt(card, { gems: { [p.name]: gems[app.cleanName(p.name)] } });
-  if (card.rows.some(r => r.name === p.name)) {
-    assert.match(prompt, /Leads the room in snaps/);
-    assert.doesNotMatch(prompt, /\bnull\b|undefined/);
+  const card = app.decisionCard(stateAt(players, 29), D(players), S12, RULES);
+  const name = card.menu[0].name;
+  const gem = { k: 'gem', t: 'Leads the room in snaps, weeks 1-7.', src: 'Reddit', date: '2026-08-31' };
+  const role = { k: 'role', t: '2025: 60% of snaps.', src: 'nflverse', date: '2026-01' };
+  const briefs = { [name]: { facts: [gem, role], cmp: {}, missing: [] } };
+  assert.equal(app.briefFact({ facts: [gem] }), null);
+  for (const out of [app.renderCardHtml(card, { briefs }), app.buildCardPrompt(card, { briefs })]) {
+    assert.doesNotMatch(out, /Leads the room|gem/i);
+    assert.match(out, /60% of snaps/);
   }
 });
 

@@ -5,7 +5,7 @@
 - Variance decomposition: how much of a given kicker-week is "which
   kicker you own" vs pure noise?
 - The hot-start test: the top scorer through weeks 1-2 each year — was
-  he drafted in the Sumfun League, and how did he do rest-of-season?
+  he drafted in the owner's league, and how did he do rest-of-season?
 """
 
 import polars as pl
@@ -45,7 +45,7 @@ def variance():
 
 
 def hot_start():
-    print("\n== Top kicker through weeks 1-2: drafted in Sumfun? rest-of-season? ==")
+    print("\n== Top kicker through weeks 1-2: drafted in this league? rest-of-season? ==")
     rows = []
     for y in SEASONS:
         early = season_totals(y, weeks=(1, 2)).filter(pl.col("position") == "K")
@@ -60,7 +60,7 @@ def hot_start():
         })
     print(pl.DataFrame(rows))
 
-    print("\n== Eventual season K1: was he drafted in Sumfun? ==")
+    print("\n== Eventual season K1: was he drafted in this league? ==")
     rows = []
     for y in SEASONS:
         k1 = (season_totals(y).filter(pl.col("position") == "K", pl.col("pos_rank") == 1)

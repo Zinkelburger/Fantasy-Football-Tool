@@ -1,8 +1,9 @@
-// Score the decision card's opponent model ("gone by #N" / "lasts to #N")
-// on the owner's real 2026 draft: at every pick N, from the on-the-clock
-// team's view, compare each card row's prediction with whether he was
-// actually taken before that team's next pick. Prints the confusion counts
-// for the ESPN-only model and the FFC/ESPN blend.
+// Score the pick simulation (predictDraft) on the 2026 draft: at every pick N,
+// from the on-the-clock team's view, simulate to that team's next pick and
+// compare "gone" or "still there" for each card row with what happened.
+// Prints the confusion counts for the ESPN-only order and the FFC/ESPN blend.
+// The simulation fills the preview before your pick and the Draft Board; the
+// chance a player is gone comes from pGone instead (research/draft_scarcity).
 //   node webapp/score_opponent_model.cjs
 const path = require('path'); const fs = require('fs');
 const R = path.join(__dirname, '..');
@@ -25,11 +26,19 @@ function score(src, onlySlot) {
     const card = app.decisionCard({ picks, mine }, { players, gems: {}, format: 'STD', rankSources: {} }, { teams: 12, rounds: 16, slot, scoring: 'STD' }, rules);
     if (card.problem || !card.onClock) continue;
     c.turns++;
+    const taken = new Set(picks.map(p => p.name));
+    const counts = Array.from({ length: 12 }, () => ({}));
+    picks.forEach((p, i) => { const t = counts[app.snakeTeamForPick(i + 1, 12) - 1]; t[p.pos] = (t[p.pos] || 0) + 1; });
+    const price = p => (typeof p.price === 'number' && p.price > 0 ? p.price : app.UNPRICED_AT);
+    const rank = app.botRankFn(src, price);
+    const pool = players.filter(p => !taken.has(p.name))
+      .sort((a, b) => rank(a) - rank(b) || price(a) - price(b) || (a.name < b.name ? -1 : 1));
+    const simGone = new Set(app.predictDraft(pool, counts, N + 1, follow - 1, 12, 16, rules.card.bots.algo).map(x => x.name));
     const between = new Set(names.slice(N, follow - 1).map(p => p.name));
     for (const r of card.rows) {
-      if (r.placeholder || r.name === names[N - 1].name || r.lasts.last) continue;
+      if (r.placeholder || r.name === names[N - 1].name) continue;
       const actuallyGone = between.has(r.name);
-      if (r.lasts.gone) actuallyGone ? c.goneRight++ : c.goneWrong++;
+      if (simGone.has(r.name)) actuallyGone ? c.goneRight++ : c.goneWrong++;
       else actuallyGone ? c.lastWrong++ : c.lastRight++;
     }
   }

@@ -49,11 +49,11 @@ backup to someone I already drafted — the handcuff worth a late pick
   you have to learn said less than the highlight does.
 - The Pos column header tooltip advertises the hover.
 - **Two more ways to find him**, because a green row 150 ranks down is
-  off screen during a draft: the Your Team panel lists each running
-  back's backup under him with his availability, and a green **Backups**
-  chip appears in the position filter bar (only once you roster a
-  running back who has a backup on the board) that shows just those
-  players. The Ask AI slate also names him — "backs up your own X".
+  off screen during a draft: my lineup above the board lists each running
+  back's backup beside him with his rank or "gone", and a **Backups** chip
+  appears in the position filter bar (only once you roster a running back who
+  has a backup on the board) that shows just those players. The list says
+  "backs up <surname>" when he is on it, and Ask AI is told the same.
 
 ## Verify against
 - `webapp/app.js` — `depthInfo()`, `depthMaps()`, `handcuffOf()`, `myHandcuffs()`,

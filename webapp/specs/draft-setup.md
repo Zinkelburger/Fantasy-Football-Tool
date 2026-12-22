@@ -14,7 +14,7 @@ slot.
 
 ## Steps
 1. Start a new draft (or open the tool fresh): a **Draft setup** card sits
-   above the board.
+   above both panels.
 2. Read it and click **Looks right**, or **Edit in Settings**.
 3. Settings → Draft: League size, Rounds, Your draft slot, Scoring.
 
@@ -34,8 +34,8 @@ slot.
   normal mode (not only Debug). The slot list follows the league size
   chosen in the same form. Save stays disabled until something changes.
 - The default is **16 rounds**.
-- **Card gates, visible and one click each.** The setup card (and Settings →
-  Draft, any time) lists every gate in `data/draft_rules.json` with an
+- **The rules, one click each**, are in Settings → Draft, not on the setup
+  card, with the board's source, dates and data hash. It lists every gate in `data/draft_rules.json` with an
   On/Off button, its statement and its evidence — the 2026-11-30 backtest
   verdict, `research/draft_card_backtest/VERDICT.md`, with its numbers.
   As shipped: `fill_starting_slots`, `roster_caps`, `unranked_not_first`
@@ -45,12 +45,12 @@ slot.
   plain board order in the noisy, sharp and league-order rooms) and claims no
   gain: the three shipped gates ship because a complete lineup needs them or
   under the preregistered safety clause, every gate "cannot be told from
-  zero". Above the list the card shows the rules file's `verdictSummary`:
+  zero". Above the list is the rules file's `verdictSummary`:
   "Inside the simulator, no draft rule could be told apart from taking the
   next player on your board (resolution about 0.15–0.3 wins a season;
   nothing survives adjustment for testing 23 comparisons)." A click switches a gate for this browser
   (`ffda.ruleOverrides`); the rules file is never edited, the row says
-  "your switch (file: off)", the card footer lists your switches, and the
+  "your switch (file: off)", the source line lists your switches, and the
   change is written to the draft log (`rule_switch`).
 - When the pick count passes teams x rounds, the header says
   "Pick 182 · beyond 180 — check rounds" and an alert above the board
@@ -61,7 +61,7 @@ slot.
   total.
 - The Draft Board outlook with no next pick names the real cause (rounds,
   slot, or your last pick made) instead of "Set your draft slot first".
-- The round guide and the draft grid cover the configured rounds.
+- The draft grid covers the configured rounds.
 - Clicking a grid column header asks before changing the slot.
 
 - The **Lineup** row is read from the league file (`leagueLineup()`); a
@@ -82,4 +82,4 @@ slot.
   `DEFAULT_SETTINGS.numRounds`, counter in `renderTable()`
 - `webapp/index.html` — `#draft-alerts`, Settings → Draft fieldset
 - `webapp/test_ui_guards.cjs`, `webapp/test_decision_card.cjs` ("your switches lay over the rules file…"),
-  `tests/e2e.cjs` ("…a rounds mismatch names its fix", "the setup card shows every gate…")
+  `tests/e2e.cjs` ("…a rounds mismatch names its fix", "Settings shows every rule…")

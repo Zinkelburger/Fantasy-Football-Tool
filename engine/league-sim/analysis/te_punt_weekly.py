@@ -2,7 +2,7 @@
 
 If you skip TE in the draft and shop the wire instead: who is the best
 waiver TE you could actually identify after week 1, week 2, ... (the
-undrafted-in-Sumfun TE with the most points so far — i.e. the guy at
+undrafted-in-this-league TE with the most points so far — i.e. the guy at
 the top of the waiver sort), and what did he score rest-of-season?
 
 And on the other side of the ledger: for every TE the league actually

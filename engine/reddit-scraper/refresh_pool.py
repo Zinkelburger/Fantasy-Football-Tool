@@ -24,7 +24,8 @@ person rather than a script.
 
 Before writing, the pool is checked against the resolver's invariants
 (resolve_names.pool_invariant_violations); any violation prints the problems
-and exits 2 without writing.
+and exits 2 without writing. Last, the list of other NFL players
+(wordlist/nfl_names.txt.gz) is rebuilt for this pool by make_nfl_names.py.
 """
 
 import argparse
@@ -73,6 +74,14 @@ def refuse_if_unsafe(rows):
         if len(problems) > 40:
             print(f"  ... and {len(problems) - 40} more", file=sys.stderr)
         raise SystemExit(2)
+
+
+def refresh_nfl_names():
+    """Rebuild the list of other NFL players for the pool as it now stands
+    (make_nfl_names.py), whether or not a team changed. It exits non-zero,
+    leaving the old list and its warning, when nflverse cannot be read."""
+    import make_nfl_names
+    make_nfl_names.main([])
 
 
 def main(argv=None):
@@ -152,7 +161,8 @@ def main(argv=None):
         print("\n--dry-run: nothing written.")
         return
     if not (changed or filled):
-        print("\nnothing to write.")
+        print("\nno team to correct.")
+        refresh_nfl_names()
         return
     refuse_if_unsafe(rows)
     with POOL.open("w", encoding="utf-8", newline="") as fh:
@@ -162,6 +172,7 @@ def main(argv=None):
     print(f"\nwrote {POOL.name}: {len(changed)} corrected, {len(filled)} filled.")
     print("Delete corpus/index_cache.json so the ranking re-resolves with the "
           "new teams.")
+    refresh_nfl_names()
 
 
 if __name__ == "__main__":

@@ -40,7 +40,7 @@ def season_totals(year: int, weeks: tuple[int, int] = (1, FANTASY_WEEKS)) -> pl.
 
 
 def league_drafted(year: int) -> set[str]:
-    """Normalized names actually drafted in the Sumfun League."""
+    """Normalized names actually drafted in the owner's league."""
     picks = pl.read_parquet(ROOT / "data" / "espn" / "picks.parquet")
     return {norm_name(p) for p in
             picks.filter(pl.col("year") == year).get_column("player").to_list()}

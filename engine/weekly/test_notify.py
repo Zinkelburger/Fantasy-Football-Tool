@@ -50,13 +50,19 @@ class Topic(unittest.TestCase):
     def test_guessable_word_is_refused_even_when_long_and_varied(self):
         base = "Q7k2LmZp9xR4tYw8NbVc3HsJd6Ga1E"
         self.assertIsNone(notify.topic_problem(base + "xyzw"))
-        for word in ("fantasy", "football", "lineup", "alerts", "sumfun", "topic"):
+        for word in ("fantasy", "football", "lineup", "alerts", "topic"):
             with self.subTest(word=word):
                 t = base + word
                 self.assertGreaterEqual(len(t), notify.MIN_TOPIC_LEN)
                 self.assertEqual(notify.topic_problem(t), "NTFY_TOPIC contains a guessable word")
                 self.assertEqual(notify.topic_problem(base[:10] + word.upper() + base[10:]),
                                  "NTFY_TOPIC contains a guessable word")
+
+    def test_private_blocked_words_come_from_the_env_file(self):
+        topic = "Q7k2LmZp9xR4tYw8NbVc3HsJd6Ga1E" + "MyLeague"
+        self.assertIsNone(notify._ntfy_target({"NTFY_TOPIC": topic})[1])
+        self.assertEqual(notify._ntfy_target({"NTFY_TOPIC": topic, "NTFY_BLOCKED_WORDS": "other, myleague"}),
+                         (None, "NTFY_TOPIC contains a guessable word"))
 
     def test_http_server_refused(self):
         target, why = notify._ntfy_target({"NTFY_TOPIC": GOOD, "NTFY_SERVER": "http://ntfy.sh"})

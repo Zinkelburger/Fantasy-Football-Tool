@@ -1,0 +1,33 @@
+{
+ "season": 2026,
+ "reports": [
+  {
+   "player": "Josh Jacobs",
+   "date": "2026-08-30",
+   "status": "exempt",
+   "src": "NFL.com",
+   "url": "https://www.nfl.com/news/nfl-places-packers-rb-josh-jacobs-commissioner-exempt-list"
+  },
+  {
+   "player": "Christian Kirk",
+   "date": "2026-08-30",
+   "status": "ir",
+   "src": "NBC Sports",
+   "url": "https://www.nbcsports.com/fantasy/football/player-news/2026-08-30/christian-kirk-calf-starts-the-season-on-ir"
+  },
+  {
+   "player": "Jerome Ford",
+   "date": "2026-08-23",
+   "status": "settlement",
+   "src": "CBS Sports",
+   "url": "https://www.cbssports.com/fantasy/football/news/jerome-ford-let-go-with-injury-settlement/"
+  },
+  {
+   "player": "Trey Benson",
+   "date": "2026-08-25",
+   "status": "ir",
+   "src": "RotoWire",
+   "url": "https://www.rotowire.com/football/headlines/trey-benson-injury-reverts-to-ir-634818"
+  }
+ ]
+}

@@ -11,8 +11,8 @@ reconstruction.
 
 ## Steps
 1. Draft as usual; nothing to turn on.
-2. Click **Export draft log** in the footer (also Settings → My data, and an
-   offer above the board when the draft completes).
+2. Click **Export draft log** in Settings → My data, or in the offer that
+   appears when the draft completes.
 3. Optional: start `local_server.py --save-draft-logs` and use **Save log
    to repo**.
 4. `node webapp/read_draft_log.cjs <file>.jsonl` prints the per-pick audit;
@@ -36,8 +36,8 @@ reconstruction.
   `turn` (one per judged turn of mine: pick, who I took, the card's top,
   card hash, rules version, whether the card was the one shown or rebuilt);
   `divergence`; `settings_change` (from → to); `guard` and `guard_answer`;
-  `reset`, `restore`; `rule_switch` (a gate you switched on the setup card
-  or in Settings → Draft: id, new state, the file's state; `draft_start`
+  `reset`, `restore`; `rule_switch` (a rule you switched
+  in Settings → Draft: id, new state, the file's state; `draft_start`
   also carries your switches as `ruleOverrides`); `draft_end`.
 - Export downloads `ffda-draft-log-<season>-<date>.jsonl`. Starting a new
   draft (or Reset draft state) starts a new log id; old events stay in the

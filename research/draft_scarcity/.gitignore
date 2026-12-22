@@ -1,0 +1,6 @@
+# raw simulation lines, regenerate with run_policy.py
+results/
+results_pilot/
+results_extra/
+__pycache__/
+*.log

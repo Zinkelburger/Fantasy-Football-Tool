@@ -60,6 +60,10 @@ Checks and thresholds (the reason for each is in its function):
   T1  board teams: none in range from an undated carried value  FAIL; conflicts WARN
   T2  notes written about a player's previous team              WARN
   B1  bundle hash and inputs match the files on disk            FAIL
+  B2  the bundle has this season's player briefs, dated within
+      48 h before the draft                                    FAIL otherwise
+  B3  no club's transaction page failed or is partial, and each of the 150 cheapest
+      players has a brief                                      WARN names them
   N1  duplicate / substring-ambiguous names for the matcher     FAIL dup, WARN substr
   K1  K and D/ST on the board or declared absent                FAIL otherwise
   A1  Ask AI answers one tiny prompt through local_server       FAIL with the CLI's
@@ -108,6 +112,8 @@ FFC_END_MAX_DAYS = 3
 FFC_MIN_DRAFTS = 500
 NOTES_FAIL_DAYS = 14             # only a bundle that still carries notes is aged
 ROSTER_WARN_DAYS, ROSTER_FAIL_DAYS = 7, 30
+BRIEFS_MAX_HOURS = 48
+BRIEFS_CHEAPEST = 150
 COVER_WARN, COVER_FAIL = 0.05, 0.20
 
 PASS, WARN, FAIL, UNKNOWN, SKIP = "PASS", "WARN", "FAIL", "UNKNOWN", "SKIP"
@@ -619,6 +625,41 @@ def check_bundle(rep, root, team_asof):
     return data
 
 
+def check_briefs(rep, bundle, fmt, draft_at, season):
+    """Why: on 2026-09-06 the card listed players already on injured reserve
+    or the exempt list and said nothing. The briefs carry that, so missing or
+    old briefs mean silence, not health. An as-of day counts from its start."""
+    briefs = (bundle or {}).get("briefs")
+    if not briefs:
+        rep.add("B2", "player briefs", FAIL, f"no player briefs for {season} in the bundle: run "
+                "engine/player_briefs.py, then webapp/build_data.py. Until then no card warns about "
+                "injured reserve, PUP or the exempt list")
+        return
+    asof = briefs.get("asof") or ""
+    hours = (draft_at - parse_dt(asof)).total_seconds() / 3600 if asof else None
+    bad = ([f"for season {briefs.get('season')}, not {season}"] if briefs.get("season") != season else [])
+    if hours is None or hours > BRIEFS_MAX_HOURS:
+        bad.append(f"as of {asof or 'no date'}, "
+                   + (f"{hours:.0f} h before the draft" if asof else "age unknown") + f" (limit {BRIEFS_MAX_HOURS} h)")
+    elif asof[:10] > f"{draft_at:%Y-%m-%d}":
+        bad.append(f"as of {asof}, after the draft")
+    by = briefs.get("byName") or {}
+    rep.add("B2", "player briefs", FAIL if bad else PASS,
+            ("; ".join(bad) + ": run engine/player_briefs.py and rebuild the bundle") if bad else
+            f"{len(by)} players as of {asof}, {sum(bool(b.get('out')) for b in by.values())} on a list")
+    club = (briefs.get("sources") or {}).get("club") or {}
+    failed, partial = club.get("failed") or [], club.get("partial") or []
+    players = [p for p in ((bundle.get("formats") or {}).get(fmt) or []) if p.get("price")]
+    cheap = sorted(players, key=lambda p: (p["price"], p["name"]))[:BRIEFS_CHEAPEST]
+    without = [p["name"] for p in cheap if p["name"] not in by]
+    gaps = ([f"transaction page failed for {', '.join(failed)}: check those players' injury lists by hand"] if failed else []) \
+        + ([f"transaction page without the cut to 53 for {', '.join(partial)}: check them too"] if partial else []) \
+        + ([f"no brief for {len(without)} of the {len(cheap)} cheapest players: {', '.join(without[:8])}"
+            + (" ..." if len(without) > 8 else "")] if without else [])
+    rep.add("B3", "brief gaps", WARN if gaps else PASS,
+            "; ".join(gaps) or f"every club page read; all {len(cheap)} cheapest players have one")
+
+
 def check_names(rep, bundle, fmt):
     """The app's fuzzy matcher takes the FIRST exact, then substring hit."""
     players = ((bundle or {}).get("formats") or {}).get(fmt) or []
@@ -765,11 +806,12 @@ def run(args):
                    parse_dt(sources.get("fetched_at")), draft_at, now)
     check_teams(rep, res["formats"], fmt, teams, rounds)
     check_note_moves(rep, res["formats"], res["notes"], fmt)
+    check_briefs(rep, bundle, fmt, draft_at, season)
     check_names(rep, bundle, fmt)
     check_kdst(rep, bundle, fmt)
     check_ai(rep, args)
     order = ["S1", "D1", "L1", "L2", "L3", "L4", "L5", "L6", "L7", "F1", "F6", "F2", "F3",
-             "F4", "F5", "P1", "P2", "T1", "T2", "B1", "N1", "K1", "A1"]
+             "F4", "F5", "P1", "P2", "T1", "T2", "B1", "B2", "B3", "N1", "K1", "A1"]
     rep.rows.sort(key=lambda r: order.index(r["id"]) if r["id"] in order else 99)
     for w in res.get("warnings", []):
         rep.notes.append(f"WARNING: {w}")

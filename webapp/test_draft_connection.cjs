@@ -5,18 +5,18 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const path = require('node:path');
-const { buildCardPrompt } = require('./app.js');
+const { buildCardPrompt, decisionCard } = require('./app.js');
 const extension = path.join(__dirname, '../chrome-extension');
 
 test('draft request carries season, league and evidence limitations', () => {
-  // Ask AI now comments on the decision card (buildCardPrompt); the card
+  // The prompt is built from the card's menu and position table; the card
   // carries the league shape, the prompt the season and the evidence caveats.
-  const card = { pick: 1, round: 1, onClock: true, follow: 24, top: 'A', topWhy: 'highest card score',
-    settings: { teams: 12, rounds: 16, slot: 1, scoring: 'PPR' }, runs: [],
-    rows: [{ n: 1, name: 'A', pos: 'RB', team: 'DET', boardRank: '1', vs: 'value 0 picks', lasts: { gone: true, at: 24 },
-      waitPts: 10, label: null, backup: null, teamChange: null, warnings: [], gates: [], reason: 'r' }] };
+  const card = decisionCard({ picks: [], mine: [] }, { format: 'PPR', players: [
+    { name: 'A', pos: 'RB', team: 'DET', rank: '1', rankNum: 1, price: 1.5, priceSrc: 'board', espn: '1' },
+    { name: 'B', pos: 'WR', team: 'CIN', rank: '2', rankNum: 2, price: 2.5, priceSrc: 'board', espn: '2' }] },
+  { teams: 12, rounds: 16, slot: 1, scoring: 'PPR' }, { rules: [] });
   const prompt = buildCardPrompt(card, { season: 2026, custom: 'Be brief', notes: { A: 'notes' } });
-  for (const text of ['pick 1 ', '2026 fantasy', 'PPR', '12 teams', 'following pick is 24', 'notes',
+  for (const text of ['pick 1 ', '2026 fantasy', 'PPR', '12 teams', 'at #1, then not until #24', 'fitted on one 12-team standard league, not yours', 'notes',
     'not verified facts', 'The user adds: Be brief']) {
     assert.ok(prompt.includes(text), text);
   }

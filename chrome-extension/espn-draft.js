@@ -23,7 +23,7 @@ function debounce(fn, wait) {
 // UNVERIFIED: no saved ESPN draft-room markup exists in this repo. Everything
 // beyond the ticker names and the `.myTeam` cell names is read from candidate
 // selectors and text patterns that have never been checked against ESPN's real
-// room — confirm in an August mock draft with ffdaSnapshot(). Each reader logs
+// room — confirm in an August mock draft (ffda-capture.js). Each reader logs
 // once ('[ffda:espn] …') which selector or pattern matched, and sends nothing
 // for an item it could not read: a missing field is null, never a guess.
 // ---------------------------------------------------------------------------
@@ -576,35 +576,17 @@ function initializeEspnDraft() {
     console.log('ESPN draft assistant initialized');
 }
 
-// Draft-room snapshot for building test fixtures (2026-11-30). The page
-// cannot warn before a pick it never saw checked: nothing saved shows where
-// ESPN's room keeps the player you have open or queued, so this scraper
-// reads only the pick ticker, your roster cells and (unverified) the clock.
-// The snapshot is also how the v1.6.0 selectors above get confirmed. In a MOCK draft, run
-// ffdaSnapshot() from the console (switch the console context to this
-// extension) with a player open and one queued: it downloads the room's
-// markup without scripts so the selectors can be written and tested.
-// The file can contain league and team names — keep it out of the repo
-// unless you strip them.
+// Draft-room snapshot: ffda-capture.js, loaded after this file, provides
+// ffdaSnapshot() with every name replaced. In a MOCK draft, run
+//   document.dispatchEvent(new Event('ffda-snapshot'))
+// with a player open and one queued: the page cannot warn before a pick it
+// never saw checked, because nothing saved shows where ESPN's room keeps that
+// player, and the v1.6.0 selectors above are unconfirmed too.
+// This older helper keeps the names; only its test still uses it.
 function ffdaSnapshotHtml(root) {
   const clone = root.cloneNode(true);
   for (const el of clone.querySelectorAll('script, noscript, iframe, link[rel="preload"]')) el.remove();
   return '<!doctype html>\n' + clone.outerHTML;
 }
-if (typeof window !== 'undefined') {
-  window.ffdaSnapshot = function () {
-    const html = ffdaSnapshotHtml(document.documentElement);
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-    a.download = `espn-draft-room-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '')}.html`;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    console.log(`[ffda:espn] snapshot saved (${Math.round(html.length / 1024)} KB): ` +
-      `${document.querySelectorAll('.pick__message-information').length} ticker items, ` +
-      `${document.querySelectorAll('.draft-board-grid-pick-cell').length} board cells`);
-  };
-}
-
 // Auto-initialize when script loads
 initializeEspnDraft();

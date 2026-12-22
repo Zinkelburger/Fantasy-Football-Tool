@@ -43,7 +43,7 @@ TOPIC_CHARS = re.compile(r"^[A-Za-z0-9_-]+$")
 # Words people reach for; a topic containing one is guessable whatever its length.
 # Five letters or more, so a random 43-character token almost never trips it.
 GUESSABLE = ("fantasy", "football", "ffweekly", "ff-weekly", "ff_weekly", "lineup", "alert",
-             "notify", "sumfun", "password", "changeme", "example", "topic")
+             "notify", "password", "changeme", "example", "topic")
 PUBLIC_FOOTER = "Details: local journal or a Claude session (not sent over ntfy)."
 
 
@@ -95,9 +95,12 @@ def _pattern(topic: str) -> str | None:
     return None
 
 
-def topic_problem(topic: str | None, logins: set[str] | None = None) -> str | None:
+def topic_problem(topic: str | None, logins: set[str] | None = None,
+                  private_words: str = "") -> str | None:
     """Why this ntfy topic must not be used, or None when it is acceptable.
-    `logins` defaults to this machine's login name(s)."""
+    `logins` defaults to this machine's login name(s). `private_words` is a
+    comma-separated list (NTFY_BLOCKED_WORDS in .env) of words that would be
+    guessable here but do not belong in a public repo, such as a league name."""
     if not topic:
         return "NTFY_TOPIC is not set in engine/weekly/.env"
     if len(topic) < MIN_TOPIC_LEN:
@@ -107,7 +110,8 @@ def topic_problem(topic: str | None, logins: set[str] | None = None) -> str | No
     if len(set(topic)) < MIN_DISTINCT_CHARS:
         return "NTFY_TOPIC does not look random (too few distinct characters)"
     low = topic.lower()
-    if any(w in low for w in GUESSABLE):
+    private = [w.strip().lower() for w in private_words.split(",") if w.strip()]
+    if any(w in low for w in (*GUESSABLE, *private)):
         return "NTFY_TOPIC contains a guessable word"
     if any(name in low for name in (login_names() if logins is None else logins)):
         return "NTFY_TOPIC contains the login name"
@@ -141,7 +145,7 @@ def _ntfy_target(env: dict | None = None) -> tuple[tuple[str, str] | None, str |
     topic = env.get("NTFY_TOPIC")
     if not topic:
         return None, None                      # not configured: silent, not an error
-    why = topic_problem(topic)
+    why = topic_problem(topic, private_words=env.get("NTFY_BLOCKED_WORDS", ""))
     if why:
         return None, why
     server = (env.get("NTFY_SERVER") or "https://ntfy.sh").rstrip("/")

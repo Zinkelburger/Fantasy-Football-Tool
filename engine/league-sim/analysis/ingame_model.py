@@ -1,219 +1,306 @@
-"""Fit the in-game "remaining fantasy points" model and export it for the site.
+"""Fit the live win-probability model and export it for the browser.
 
-Downloads nflverse play-by-play, attributes fantasy points per play with
-a game clock attached, then fits the three things the live tracker needs:
+For one player with s seconds left in his game:
 
-  1. the decay rate a, in  remaining = a * projection * fraction_of_game_left
-  2. sigma(position, clock), the spread of that estimate
-  3. the correlation between a QB and his own pass-catchers
+  mean   = pregame mean x share of a game's points still to come at s, moved by
+           the real game's score margin (a team that trails throws)
+  draw   = the empirical spread of players whose expected points left were the
+           same: zeros, skew and long tail included, not a bell curve
+  D/ST   = change from the score shown now, looked up by clock and points
+           allowed, because that score starts high and falls
+  links  = measured correlation for every pair of positions, teammates and
+           opponents, applied to the draws
 
-Writes engine/league-sim/data/market/ingame_params.json, which
-site/build_site.py bundles for the browser.
+Every number in data/market/ingame_params.json comes out of this script.
+Finding 35 has the write-up; research/live-win-prob/ has the test.
 
-Findings write-up: findings/35-in-game-model.md
-
-Usage:
-    python analysis/ingame_model.py --fetch     # download pbp first
-    python analysis/ingame_model.py             # fit + export
+    nice .venv-league-sim/bin/python engine/league-sim/analysis/ingame_model.py --fetch
+    python3 site/build_site.py          # copies the parameters to site/data/ingame.json
 """
-
-import argparse
 import json
-import urllib.request
+import sys
 from pathlib import Path
 
 import numpy as np
 import polars as pl
 
-ROOT = Path(__file__).resolve().parent.parent
-PBP = ROOT / "data" / "pbp"
-OUT = ROOT / "data" / "market" / "ingame_params.json"
+ROOT = Path(__file__).resolve().parents[3]
+LWP = ROOT / "research" / "live-win-prob"
+sys.path.insert(0, str(LWP))
+import means                                                # noqa: E402
 
-SEASONS = [2021, 2022, 2023, 2024, 2025]
+OUT = ROOT / "engine" / "league-sim" / "data" / "market" / "ingame_params.json"
 FIT_YEARS = [2021, 2022, 2023, 2024]
-POS = ["QB", "RB", "WR", "TE"]
-CHECKS = list(range(0, 3601, 300))
-PPR = 0.5   # half-PPR is the worldwide median; the shape barely moves with format
-
-PBP_URL = ("https://github.com/nflverse/nflverse-data/releases/download/pbp/"
-           "play_by_play_{year}.parquet")
-
-
-# --------------------------------------------------------------- fetch
-def fetch() -> None:
-    PBP.mkdir(parents=True, exist_ok=True)
-    for y in SEASONS:
-        dest = PBP / f"play_by_play_{y}.parquet"
-        if dest.exists():
-            print(f"{y}: cached")
-            continue
-        print(f"{y}: downloading ...", flush=True)
-        urllib.request.urlretrieve(PBP_URL.format(year=y), dest)
-        print(f"{y}: {dest.stat().st_size / 1e6:.0f} MB")
+POS = ["QB", "RB", "WR", "TE", "K", "DST"]
+OFF = POS[:5]
+FMTS = ["stdw", "std", "half", "ppr"]
+SEC = np.arange(3600, -1, -300)              # checkpoint i has SEC[i] seconds left
+Z = np.array([-2.5, -2, -1.5, -1.2, -.9, -.6, -.3, 0, .3, .6, .9, 1.2, 1.5, 1.8, 2.1, 2.5, 3.0])
+MU = np.array([.15, .4, .8, 1.5, 2.5, 4, 6, 8.5, 12, 16.5])        # expected points left
+BANDS = np.array([0, 6, 13, 17, 21, 27, 34])                      # opponent points now, upper edges
+K_GRID = [.15, .25, .4, .6, .9, 1.4, 2, 3, 5, 8, 15, 40, 1e6]
+ALL = dict(live=True, shape=True, corr=True, dst=True, margin=False, spread=1.0)
 
 
-# ------------------------------------------------------- attribution
-def attribute(df: pl.DataFrame) -> pl.DataFrame:
-    """One row per (player, play) carrying the points that play gave them."""
-    zero = ["passing_yards", "receiving_yards", "rushing_yards", "pass_touchdown",
-            "rush_touchdown", "complete_pass", "interception", "fumble_lost"]
-    df = df.with_columns([pl.col(c).fill_null(0) for c in zero])
-    base = ["game_id", "season", "week", "posteam", "game_seconds_remaining",
-            "score_differential", "spread_line", "total_line", "home_team"]
-
-    parts = [
-        df.filter(pl.col("passer_player_id").is_not_null()).select(
-            *base, pl.col("passer_player_id").alias("player_id"),
-            (pl.col("passing_yards") * 0.04 + pl.col("pass_touchdown") * 4
-             + pl.col("interception") * -2).alias("pts")),
-        df.filter(pl.col("rusher_player_id").is_not_null()).select(
-            *base, pl.col("rusher_player_id").alias("player_id"),
-            (pl.col("rushing_yards") * 0.1 + pl.col("rush_touchdown") * 6).alias("pts")),
-        df.filter(pl.col("receiver_player_id").is_not_null()).select(
-            *base, pl.col("receiver_player_id").alias("player_id"),
-            (pl.col("receiving_yards") * 0.1 + pl.col("pass_touchdown") * 6
-             + pl.col("complete_pass") * PPR).alias("pts")),
-        df.filter((pl.col("fumble_lost") == 1)
-                  & pl.col("fumbled_1_player_id").is_not_null()).select(
-            *base, pl.col("fumbled_1_player_id").alias("player_id"),
-            pl.lit(-2.0).alias("pts")),
-    ]
-    return (pl.concat(parts, how="vertical_relaxed")
-            .filter(pl.col("game_seconds_remaining").is_not_null()))
+def phi(z):
+    import math
+    return np.array([0.5 * (1 + math.erf(v / math.sqrt(2))) for v in np.atleast_1d(z)])
 
 
-def build_panel() -> pl.DataFrame:
-    frames = []
-    for y in SEASONS:
-        raw = pl.read_parquet(PBP / f"play_by_play_{y}.parquet")
-        frames.append(attribute(raw.filter(pl.col("season_type") == "REG")))
-    plays = pl.concat(frames)
-
-    pos = pl.concat([pl.read_parquet(ROOT / f"data/weekly_{y}.parquet")
-                     .select("player_id", "position").unique() for y in SEASONS]
-                    ).unique(subset=["player_id"])
-
-    pg = (plays.group_by("season", "week", "game_id", "player_id")
-          .agg(pl.col("pts").sum().alias("total"),
-               pl.col("posteam").drop_nulls().first().alias("team"))
-          .join(pos, on="player_id", how="left")
-          .filter(pl.col("position").is_in(POS))
-          .sort("season", "week"))
-
-    # leak-free stand-in for "the projection a manager had": EWMA of prior games
-    pg = pg.with_columns(
-        pl.col("total").shift(1).ewm_mean(alpha=0.35, ignore_nulls=True)
-        .over(["player_id", "season"]).alias("proj"),
-        pl.col("total").shift(1).cum_count().over(["player_id", "season"]).alias("n_prior"))
-
-    snaps = []
-    for sec in CHECKS:
-        cum = (plays.filter(pl.col("game_seconds_remaining") >= sec)
-               .group_by("game_id", "player_id").agg(pl.col("pts").sum().alias("so_far")))
-        s = (pg.join(cum, on=["game_id", "player_id"], how="left")
-             .with_columns(pl.col("so_far").fill_null(0.0), pl.lit(sec).alias("sec_left")))
-        snaps.append(s.with_columns((pl.col("total") - pl.col("so_far")).alias("remaining")))
-
-    panel = pl.concat(snaps).with_columns((pl.col("sec_left") / 3600).alias("frac_left"))
-    return panel.filter(pl.col("proj").is_not_null() & (pl.col("n_prior") >= 3))
+PZ = phi(Z)
+_g = np.linspace(-4, 4, 4001)
+_w = np.exp(-_g ** 2 / 2)
+_w /= _w.sum()
+_nodes = np.array([np.interp(_g, Z, np.eye(len(Z))[j]) @ _w for j in range(len(Z))])   # mean of a node curve
 
 
-# ------------------------------------------------------------- fitting
-def fit(panel: pl.DataFrame) -> dict:
-    train = panel.filter(pl.col("season").is_in(FIT_YEARS))
-    params = {"decay": {}, "sigma": {}, "sigma_var_fn": {}, "clock_curve": {},
-              "correlation": {}, "shrink": 0.87,
-              "_meta": {"seasons": SEASONS, "fit_years": FIT_YEARS,
-                        "scoring": "half-PPR decimal", "checkpoints": CHECKS}}
+def stack(p, col):
+    return np.array(p[col].to_list(), dtype=float)
 
-    resid_frames = []
-    for pos in POS:
-        d = train.filter(pl.col("position") == pos)
-        x = (d.get_column("proj") * d.get_column("frac_left")).to_numpy()
-        y = d.get_column("remaining").to_numpy()
-        a = float(x @ y / (x @ x))
-        params["decay"][pos] = round(a, 4)
 
-        full = panel.filter(pl.col("position") == pos)
-        xf = (full.get_column("proj") * full.get_column("frac_left")).to_numpy()
-        resid_frames.append(full.with_columns(
-            pl.Series("pred", a * xf),
-            pl.Series("resid", full.get_column("remaining").to_numpy() - a * xf)))
+def arrays(p, fmt, m0):
+    """Plain arrays for a slice of the panel."""
+    s = stack(p, f"s_{fmt}")
+    opp = np.array([o if o is not None else [0.0] * 14 for o in p["opp_sc"].to_list()], dtype=float)
+    return dict(s=s, fin=s[:, 13], opp=opp, pos=p["pos"].to_numpy(), m0=m0,
+                game=p["game_id"].to_numpy(), team=p["team"].to_numpy(),
+                lead=stack(p, "lead") if "lead" in p.columns else np.zeros((len(p), 14)),
+                rk=p["rk"].fill_null(999).to_numpy())
 
-    res = pl.concat(resid_frames)
-    tr = res.filter(pl.col("season").is_in(FIT_YEARS))
 
-    for pos in POS:
-        by_clock = {}
-        for sec in CHECKS[1:]:
-            f = tr.filter((pl.col("position") == pos) & (pl.col("sec_left") == sec))
-            if len(f) < 100:
+def usable(a):
+    lim = np.array([means.MAXRK[x] for x in a["pos"]])
+    return a["rk"] <= lim
+
+
+# ----------------------------------------------------------------- fitting
+def fit_format(a, flags):
+    """a: arrays for the fitting seasons, already limited to ranked players."""
+    out = dict(k={}, scale={}, mu={}, q={}, sd={}, margin={})
+    # share of a game's points still to come, all offensive positions together
+    off = np.isin(a["pos"], POS[:4])
+    left = (a["fin"][off, None] - a["s"][off, :13]).sum(0) / a["fin"][off].sum()
+    left[0] = 1.0
+    out["left"] = left.tolist()
+    for pos in OFF:
+        i = a["pos"] == pos
+        s, fin, m0 = a["s"][i, :12], a["fin"][i, None], a["m0"][i, None]
+        s = np.where(np.arange(12) == 0, 0, s)
+        y, G = fin - s, left[None, :12]
+        best = None
+        for k in (K_GRID if flags["live"] else [1e6]):
+            x = G * (k * m0 + s) / (k + 1 - G)
+            c = float((x * y).sum() / (x * x).sum())
+            e = float(((y - c * x) ** 2).mean())
+            if best is None or e < best[0] - 1e-9:
+                best = (e, k, c)
+        _, k, c = best
+        out["k"][pos], out["scale"][pos] = k, c
+        mu = np.maximum(c * G * (k * m0 + s) / (k + 1 - G), 0.02)
+        if flags["margin"]:
+            L = a["lead"][i, :12] * G / 10
+            g = float((L * (y - mu)).sum() / (L * L).sum())
+            out["margin"][pos] = g
+            mu = np.maximum(mu + g * L, 0.02)
+        mf, yf = mu.ravel(), y.ravel()
+        edges = np.concatenate([[0], np.sqrt(MU[1:] * MU[:-1]), [1e9]])
+        nodes, q, sd = [], [], []
+        for j, M in enumerate(MU):
+            r = (mf >= edges[j]) & (mf < edges[j + 1])
+            if r.sum() < 400:
+                if q:
+                    break
                 continue
-            by_clock[str(sec)] = round(float(f.get_column("resid").std(ddof=1)), 3)
-        params["sigma"][pos] = by_clock
+            nodes.append(float(M))
+            v = yf[r] * M / mf[r]
+            c_ = np.quantile(v, PZ)
+            c_[-1] = np.quantile(v, 0.9985)
+            c_ = c_ - 0.0
+            mean = c_ @ _nodes
+            q.append((c_ * (M / mean)).round(3).tolist())
+            sd.append(float(np.sqrt(((yf[r] - mf[r]) ** 2).mean())))
+        out["mu"][pos], out["q"][pos], out["sd"][pos] = nodes, q, sd
+    # D/ST
+    i = a["pos"] == "DST"
+    s, fin, m0, opp = a["s"][i], a["fin"][i], a["m0"][i], a["opp"][i]
+    mbar = float(m0.mean())
+    b0 = float(((m0 - mbar) * (fin - fin.mean())).sum() / ((m0 - mbar) ** 2).sum())
+    res = fin - fin.mean() - b0 * (m0 - mbar)
+    pre = np.quantile(res, PZ)
+    pre -= pre @ _nodes
+    D = dict(mbar=mbar, slope=b0, mean=float(fin.mean()), pre=pre.round(3).tolist(), sd=float(res.std()), cell=[])
+    band = np.searchsorted(BANDS, opp)
+    for t in range(1, 13):
+        row = []
+        g = left[t]
+        dy = fin - s[:, t] - b0 * g * (m0 - mbar)
+        for b in range(8):
+            lo, hi = b, b
+            r = band[:, t] == b
+            while r.sum() < 60 and (lo > 0 or hi < 7):        # thin cell: borrow the next band
+                lo, hi = max(0, lo - 1), min(7, hi + 1)
+                r = (band[:, t] >= lo) & (band[:, t] <= hi)
+            v = dy[r]
+            row.append(np.quantile(v, PZ).round(3).tolist())
+        D["cell"].append(row)
+    out["dst"] = D
+    # overtime: points in the extra period as a share of a normal game
+    ot = off & (np.abs(a["fin"] - a["s"][:, 12]) > 0)
+    games = np.isin(a["game"], np.unique(a["game"][ot]))
+    r = off & games
+    out["ot"] = float((a["fin"][r] - a["s"][r, 12]).sum() / a["m0"][r].sum())
+    out["corr"] = correlations(a, out, flags) if flags["corr"] else {}
+    return out
 
-        # Var(remaining) = c0 + c1*pred + c2*pred^2, fit at kickoff
-        f = tr.filter((pl.col("position") == pos) & (pl.col("sec_left") == 3600))
-        pr = f.get_column("pred").to_numpy()
-        r2 = f.get_column("resid").to_numpy() ** 2
-        X = np.column_stack([np.ones_like(pr), pr, pr ** 2])
-        beta, *_ = np.linalg.lstsq(X, r2, rcond=None)
-        params["sigma_var_fn"][pos] = [round(float(b), 5) for b in beta]
 
-    # clock curve: share of a game's fantasy points scored by each checkpoint
-    pooled = tr.group_by("sec_left").agg(pl.col("so_far").mean().alias("sf"),
-                                         pl.col("total").mean().alias("t")).sort("sec_left")
-    params["clock_curve"] = {str(r["sec_left"]): round(r["sf"] / r["t"], 4)
-                             for r in pooled.iter_rows(named=True)}
+def state(a, t, par, flags):
+    """Mean of points left (None for D/ST) at checkpoint index t (array per player)."""
+    n = len(a["m0"])
+    idx = np.arange(n)
+    G = np.array(par["left"] + [0.0])[t]
+    s = np.where(t == 0, 0.0, a["s"][idx, t])
+    mu = np.zeros(n)
+    for pos in OFF:
+        i = a["pos"] == pos
+        k = par.get("k", {}).get(pos, 1e6)
+        rate = (k * a["m0"][i] + s[i]) / (k + 1 - G[i]) if k < 1e6 else a["m0"][i]
+        mu[i] = par["scale"][pos] * G[i] * rate
+        if flags["margin"]:
+            mu[i] += par["margin"][pos] * a["lead"][idx, t][i] * G[i] / 10
+    mu = np.where(t >= 12, 0.0, np.maximum(mu, 0.02))
+    return s, mu, G
 
-    # QB <-> own pass-catcher, and opposing-QB shootout
-    k = res.filter(pl.col("sec_left") == 3600).select(
-        "game_id", "player_id", "team", "position", "resid")
-    pr = k.join(k, on="game_id", suffix="_b").filter(
-        pl.col("player_id") != pl.col("player_id_b"))
 
-    def rho(df):
-        if len(df) < 200:
-            return None
-        return round(float(np.corrcoef(df.get_column("resid").to_numpy(),
-                                       df.get_column("resid_b").to_numpy())[0, 1]), 4)
+def curve(mu, nodes, table):
+    """Node values for each expected-points-left, linear between table rows."""
+    T = np.vstack([np.zeros(len(Z)), np.array(table)])
+    M = np.concatenate([[0], nodes])
+    j = np.clip(np.searchsorted(M, mu, side="right") - 1, 0, len(M) - 2)
+    w = (mu - M[j]) / (M[j + 1] - M[j])
+    c = (1 - np.minimum(w, 1))[:, None] * T[j] + np.minimum(w, 1)[:, None] * T[j + 1]
+    return c * np.maximum(1, mu / M[-1])[:, None]
 
-    same = pr.filter(pl.col("team") == pl.col("team_b"))
-    opp = pr.filter(pl.col("team") != pl.col("team_b"))
-    params["correlation"] = {
-        "qb_wr_same_team": rho(same.filter((pl.col("position") == "QB")
-                                           & (pl.col("position_b") == "WR"))),
-        "qb_te_same_team": rho(same.filter((pl.col("position") == "QB")
-                                           & (pl.col("position_b") == "TE"))),
-        "qb_rb_same_team": rho(same.filter((pl.col("position") == "QB")
-                                           & (pl.col("position_b") == "RB"))),
-        "wr_wr_same_team": rho(same.filter((pl.col("position") == "WR")
-                                           & (pl.col("position_b") == "WR"))),
-        "qb_qb_opposing": rho(opp.filter((pl.col("position") == "QB")
-                                         & (pl.col("position_b") == "QB"))),
-        "wr_wr_opposing": rho(opp.filter((pl.col("position") == "WR")
-                                         & (pl.col("position_b") == "WR"))),
-    }
-    return params
+
+def curves(a, t, par, flags):
+    """(score now, node curve of points still to come) for every player."""
+    s, mu, G = state(a, t, par, flags)
+    c = np.zeros((len(mu), len(Z)))
+    for pos in OFF:
+        i = np.flatnonzero((a["pos"] == pos) & (t < 12))
+        if not len(i):
+            continue
+        if flags["shape"]:
+            c[i] = curve(mu[i], par["mu"][pos], par["q"][pos])
+        else:
+            sd = np.interp(mu[i], np.concatenate([[0], par["mu"][pos]]), np.concatenate([[0], par["sd"][pos]]))
+            c[i] = mu[i][:, None] + sd[:, None] * Z
+    D = par["dst"]
+    for n in np.flatnonzero((a["pos"] == "DST") & (t < 12)):
+        dm = D["slope"] * (a["m0"][n] - D["mbar"])
+        if t[n] == 0 or not flags["dst"]:
+            g = 1.0 if t[n] == 0 else G[n]
+            base = np.array(D["pre"]) if flags["shape"] else D["sd"] * Z
+            c[n] = g * (D["mean"] + dm) + np.sqrt(g) * base
+        else:
+            b = int(np.searchsorted(BANDS, a["opp"][n, t[n]]))
+            c[n] = np.array(D["cell"][t[n] - 1][b]) + G[n] * dm
+            if not flags["shape"]:
+                m = c[n] @ _nodes
+                c[n] = m + Z * np.sqrt(((np.interp(_g, Z, c[n]) - m) ** 2) @ _w)
+    if flags["spread"] != 1.0:
+        m = (c @ _nodes)[:, None]
+        c = m + flags["spread"] * (c - m)
+    return s, c
+
+
+def correlations(a, par, flags):
+    """Pair correlations of the normal scores behind the draws, at kickoff."""
+    t = np.zeros(len(a["m0"]), int)
+    _, c = curves(a, t, par, {**flags, "margin": False, "spread": 1.0})
+    y = a["fin"]
+    rng = np.random.default_rng(1)
+    z = np.zeros(len(y))
+    for n in range(len(y)):         # invert the curve; ties spread at random across their range
+        cc = c[n] + np.arange(len(Z)) * 1e-9
+        lo, hi = np.interp([y[n] - .02, y[n] + .02], cc, Z)
+        z[n] = lo + (hi - lo) * rng.random()
+    out = {}
+    df = pl.DataFrame(dict(game=a["game"], team=a["team"], pos=a["pos"], z=z, i=np.arange(len(z))))
+    j = df.join(df, on="game", suffix="b").filter(pl.col("i") != pl.col("ib"))
+    for x in range(6):
+        for y_ in range(x, 6):
+            for same in (True, False):
+                f = j.filter((pl.col("pos") == POS[x]) & (pl.col("posb") == POS[y_])
+                             & ((pl.col("team") == pl.col("teamb")) == same))
+                if len(f) < 200:
+                    continue
+                r = float(np.corrcoef(f["z"].to_numpy(), f["zb"].to_numpy())[0, 1])
+                if abs(r) > 2.5 / np.sqrt(len(f) / (2 if x == y_ else 1)):       # keep what is clear of zero
+                    out[f"{POS[x]}-{POS[y_]}-{'own' if same else 'opp'}"] = round(r, 3)
+    return out
+
+
+def corr_matrix(pos, team, game, table):
+    n = len(pos)
+    R = np.eye(n)
+    order = {p: i for i, p in enumerate(POS)}
+    for i in range(n):
+        for j in range(i + 1, n):
+            if game[i] == game[j]:
+                x, y = sorted((pos[i], pos[j]), key=order.get)
+                R[i, j] = R[j, i] = table.get(f"{x}-{y}-{'own' if team[i] == team[j] else 'opp'}", 0.0)
+    return R
+
+
+def load_panel():
+    p = pl.read_parquet(LWP / "cache" / "panel.parquet")
+    own = p.filter(pl.col("pos") == "DST").select("game_id", pl.col("opp").alias("team"), pl.col("opp_sc").alias("mine"),
+                                                  pl.col("team").alias("x"))
+    p = p.join(own.select("game_id", "team", "mine"), on=["game_id", "team"], how="left")
+    p = p.join(own.select("game_id", pl.col("x").alias("team"), pl.col("mine").alias("theirs")), on=["game_id", "team"], how="left")
+    lead = np.array(p["mine"].to_list(), float) - np.array(p["theirs"].to_list(), float)
+    return p.with_columns(pl.Series("lead", lead)).drop("mine", "theirs")
+
+
+def fit(p, years, fmt, flags=ALL, opt="full"):
+    tr = p.filter(pl.col("season").is_in(years))
+    mp = means.fit(tr, fmt, opt)
+    a = arrays(tr, fmt, means.predict(tr, mp, fmt, opt))
+    u = usable(a)
+    a = {k: v[u] for k, v in a.items()}
+    return mp, fit_format(a, flags)
+
+
+def rounded(x, n=4):
+    if isinstance(x, float):
+        return round(x, n)
+    if isinstance(x, dict):
+        return {k: rounded(v, n) for k, v in x.items()}
+    if isinstance(x, list):
+        return [rounded(v, n) for v in x]
+    return x
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--fetch", action="store_true", help="download play-by-play first")
-    args = ap.parse_args()
-
-    if args.fetch:
-        fetch()
-    if not (PBP / f"play_by_play_{SEASONS[0]}.parquet").exists():
-        raise SystemExit("no play-by-play cached — rerun with --fetch")
-
-    panel = build_panel()
-    print(f"panel: {len(panel):,} player-game-checkpoints")
-    params = fit(panel)
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(params, indent=2))
-    print(f"wrote {OUT}")
-    print(json.dumps({k: params[k] for k in ("decay", "correlation", "shrink")}, indent=2))
+    if "--fetch" in sys.argv[1:]:
+        import prep
+        prep.main(["--fetch"])
+    p = load_panel()
+    res = json.loads((LWP / "choice.json").read_text())
+    flags = {**ALL, **res["flags"]}
+    out = dict(version=2, z=Z.tolist(), zw=_nodes.round(6).tolist(), sec=SEC.tolist(), bands=BANDS.tolist(), formats={},
+               means={}, display=res["display"],
+               _meta=dict(fit_seasons=FIT_YEARS, test_seasons=[2025, 2026], parts=flags,
+                          script="engine/league-sim/analysis/ingame_model.py", finding=35))
+    for f in FMTS:
+        mp, par = fit(p, FIT_YEARS, f, flags)
+        par.pop("sd")
+        if not flags["live"]:
+            par.pop("k")                         # points so far did not help: see finding 35
+        out["formats"][f] = rounded(par)
+        out["means"][f] = {q: dict(unranked=round(v["unranked"], 2)) for q, v in mp.items()}
+    OUT.write_text(json.dumps(out, separators=(",", ":")) + "\n")
+    print(f"wrote {OUT} ({OUT.stat().st_size / 1000:.0f} KB)")
 
 
 if __name__ == "__main__":

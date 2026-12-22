@@ -1,0 +1,59 @@
+{
+ "pass_yds": {
+  "a": 33088.2,
+  "b": -2.335,
+  "player_seasons": 235,
+  "test_player_seasons": 70,
+  "typical_sd": 72.8,
+  "mean_minus_median_2017_2023": {
+   "actual": 0.33,
+   "model": 7.93
+  },
+  "mean_minus_median_2024_2025": {
+   "actual": -2.31,
+   "model": 8.7
+  }
+ },
+ "rush_yds": {
+  "a": 10.886,
+  "b": -0.856,
+  "player_seasons": 710,
+  "test_player_seasons": 201,
+  "typical_sd": 23.9,
+  "mean_minus_median_2017_2023": {
+   "actual": 4.96,
+   "model": 5.5
+  },
+  "mean_minus_median_2024_2025": {
+   "actual": 3.93,
+   "model": 5.53
+  }
+ },
+ "reception_yds": {
+  "a": 10.829,
+  "b": -0.839,
+  "player_seasons": 1825,
+  "test_player_seasons": 496,
+  "typical_sd": 22.1,
+  "mean_minus_median_2017_2023": {
+   "actual": 4.66,
+   "model": 5.65
+  },
+  "mean_minus_median_2024_2025": {
+   "actual": 4.55,
+   "model": 5.64
+  }
+ },
+ "receptions": {
+  "variance_over_mean": 1.226,
+  "player_seasons": 1804
+ },
+ "pass_tds": {
+  "variance_over_mean": 0.834,
+  "player_seasons": 233
+ },
+ "pass_interceptions": {
+  "variance_over_mean": 1.083,
+  "player_seasons": 229
+ }
+}

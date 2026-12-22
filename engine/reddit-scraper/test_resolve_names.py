@@ -691,8 +691,10 @@ class RefreshScriptsFailLoudly(unittest.TestCase):
         target = next(r for r in rows if r["Player"] == "George Pickens")
         # Sleeper spells Jacksonville JAX; the pool must get JAC and JAC's bye.
         live = {"1": {"full_name": "George Pickens", "position": target["POS"][:2], "team": "JAX"}}
-        with patch.object(F, "POOL", self.pool), patch.object(F, "fetch", return_value=live):
+        with patch.object(F, "POOL", self.pool), patch.object(F, "fetch", return_value=live), \
+                patch.object(F, "refresh_nfl_names") as names:
             F.main([])
+        names.assert_called_once()                   # the list of other players follows the pool
         after = {r["Player"]: r for r in csv.DictReader(self.pool.open(encoding="utf-8"))}
         self.assertEqual(after["George Pickens"]["Team"], "JAC")
         jac_bye = next(r["Bye"] for r in after.values() if r["Team"] == "JAC" and r["Bye"])

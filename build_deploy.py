@@ -41,7 +41,7 @@ PUBLIC = ROOT / "public"
 # it. build_deploy checks for that below rather than trusting this list.
 SITE_FILES = ["index.html", "app.js", "style.css", "copy.js", "sleeper.js",
               "espn.js", "provider.js", "live.js", "league.js"]
-WEBAPP_FILES = ["index.html", "app.js", "style.css"]
+WEBAPP_FILES = ["index.html", "app.js", "draft-sources.js", "style.css"]
 
 HEADERS = """\
 /*

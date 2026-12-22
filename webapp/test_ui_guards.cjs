@@ -159,3 +159,21 @@ test('extension silence counts only during an active draft, after a minute', () 
   assert.equal(app.formatAgo(75000), '1m 15s');
   assert.equal(app.formatAgo(42000), '42s');
 });
+
+test('a followed draft of another size than your settings is said, with both sizes', () => {
+  const info = { via: 'api', site: 'sleeper', teams: 14, rounds: 16, format: 'snake' };
+  const r = app.setupMismatch(info, { numTeams: 12, numRounds: 16 });
+  assert.match(r.text, /has 14 teams and 16 rounds; this tool is set to 12 and 16/);
+  assert.equal(app.setupMismatch(info, { numTeams: 14, numRounds: 16 }), null);
+  assert.equal(app.setupMismatch(undefined, { numTeams: 12, numRounds: 16 }), null);
+  assert.equal(app.setupMismatch(Object.assign({}, info, { via: 'paste' }), { numTeams: 12, numRounds: 16 }), null, 'a paste is read with your own settings');
+});
+
+test('a backup with the payloads that carry no names can be read back', () => {
+  const extState = { picked_players: { site: 'sleeper', players: ['A B'], authoritative: true }, draft_info: { via: 'api', teams: 12 },
+    draft_clock: { site: 'espn', pick: 3 }, draft_source: { site: 'sleeper', draftId: '1' } };
+  const backup = { app: 'ff-draft-tool', version: 1, extState };
+  assert.equal(app.validDraftBackup(backup), true);
+  assert.equal(app.validDraftBackup(Object.assign({}, backup, { extState: { picked_players: { site: 'espn' } } })), false, 'picks without a list of names');
+  assert.equal(app.validDraftBackup(Object.assign({}, backup, { extState: { draft_info: 'x' } })), false);
+});

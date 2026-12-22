@@ -21,6 +21,7 @@ SUITES = [
     ("webapp", "test_*.py"),
     ("engine", "test_update_ranks.py"),
     ("engine", "test_draft_*.py"),
+    ("engine", "test_player_briefs.py"),                    # the rebuild of the 2026 file skips without the feed cache
     ("site", "test_build_site.py"),
     ("engine/league-sim/analysis", "test_*.py"),            # position_room, year_rollover
     ("engine/league-sim/findings", "test_*.py"),            # confidence labels
@@ -30,6 +31,7 @@ SUITES = [
     ("engine/reddit-scraper", "test_gems.py"),
     ("engine/reddit-scraper", "test_research.py"),
     ("engine/reddit-scraper", "test_resolve_names.py"),
+    ("engine/reddit-scraper", "test_real_names.py"),        # corpus and ranking checks skip without the local files
     ("engine/youtube", "test_*.py"),
     ("research/draft_card_backtest", "test_backtest.py"),   # ~35 s; the full backtest is run_all.sh, not here
     ("research/opportunity-score", "test_advanced_evaluation.py"),

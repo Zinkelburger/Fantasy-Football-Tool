@@ -1,0 +1,64 @@
+{
+ "drafted_player_seasons": 2058,
+ "seasons": 12,
+ "players_a_season": 171.5,
+ "no_stat_line_counted_as_zero": 45,
+ "points_sd_after_adp": {
+  "QB": 82.4,
+  "RB": 61.2,
+  "TE": 37.9,
+  "WR": 47.4
+ },
+ "stand_in_partial_r": {
+  "mean": 0.056,
+  "by_season": [
+   0.182,
+   -0.078,
+   0.001,
+   0.181,
+   -0.011,
+   0.038,
+   -0.034,
+   0.061,
+   0.152,
+   0.183,
+   0.018,
+   -0.024
+  ],
+  "season_sd_beyond_sampling": 0.044
+ },
+ "seasons_needed_80pct_power": {
+  "r=0.05, 40 players a season": 99,
+  "r=0.05, 80 players a season": 49,
+  "r=0.05, 120 players a season": 34,
+  "r=0.10, 40 players a season": 25,
+  "r=0.10, 80 players a season": 13,
+  "r=0.10, 120 players a season": 9,
+  "r=0.15, 40 players a season": 11,
+  "r=0.15, 80 players a season": 6,
+  "r=0.15, 120 players a season": 4,
+  "r=0.20, 40 players a season": 6,
+  "r=0.20, 80 players a season": 3,
+  "r=0.20, 120 players a season": 3
+ },
+ "pair_win_rate_at_r": {
+  "0.05": 0.516,
+  "0.10": 0.532,
+  "0.15": 0.548,
+  "0.20": 0.564
+ },
+ "detectable_r": {
+  "1 seasons x 40": 0.459,
+  "1 seasons x 80": 0.334,
+  "1 seasons x 120": 0.282,
+  "2 seasons x 40": 0.337,
+  "2 seasons x 80": 0.241,
+  "2 seasons x 120": 0.202,
+  "3 seasons x 40": 0.279,
+  "3 seasons x 80": 0.198,
+  "3 seasons x 120": 0.166,
+  "5 seasons x 40": 0.218,
+  "5 seasons x 80": 0.154,
+  "5 seasons x 120": 0.129
+ }
+}

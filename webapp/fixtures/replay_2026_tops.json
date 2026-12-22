@@ -13,7 +13,7 @@
    "took": "Christian McCaffrey",
    "tookCardRank": 1,
    "warningsOnTook": [],
-   "cardHash": "0b5e11ecb6cc41d2"
+   "cardHash": "92236d262db8f46f"
   },
   {
    "pick": 14,
@@ -22,7 +22,7 @@
    "took": "De'Von Achane",
    "tookCardRank": 1,
    "warningsOnTook": [],
-   "cardHash": "3d0aaf36b667a524"
+   "cardHash": "dc223520fca9e5c0"
   },
   {
    "pick": 35,
@@ -31,7 +31,7 @@
    "took": "Zay Flowers",
    "tookCardRank": 1,
    "warningsOnTook": [],
-   "cardHash": "557fcde7e0cb312e"
+   "cardHash": "a38afa0b6327438b"
   },
   {
    "pick": 38,
@@ -42,7 +42,7 @@
    "warningsOnTook": [
     "bye week 8, same as your starter Christian McCaffrey (RB) (byes from the board)"
    ],
-   "cardHash": "24d5599128c5eb2d"
+   "cardHash": "b92aa23be26f619a"
   },
   {
    "pick": 59,
@@ -51,7 +51,7 @@
    "took": "Jameson Williams",
    "tookCardRank": 1,
    "warningsOnTook": [],
-   "cardHash": "aee2cf4cec758da5"
+   "cardHash": "9570f4ac53109ea1"
   },
   {
    "pick": 62,
@@ -60,7 +60,7 @@
    "took": "Parker Washington",
    "tookCardRank": null,
    "warningsOnTook": [],
-   "cardHash": "ddeaacae306fbb93"
+   "cardHash": "ba61b6dcc7ce4eef"
   },
   {
    "pick": 83,
@@ -69,7 +69,7 @@
    "took": "Dak Prescott",
    "tookCardRank": 1,
    "warningsOnTook": [],
-   "cardHash": "cd9932ee399be143"
+   "cardHash": "110b334c415d9119"
   },
   {
    "pick": 86,
@@ -78,7 +78,7 @@
    "took": "Chris Godwin",
    "tookCardRank": 5,
    "warningsOnTook": [],
-   "cardHash": "fefe30d747b00019"
+   "cardHash": "7f5e70739ef73b84"
   },
   {
    "pick": 107,
@@ -87,7 +87,7 @@
    "took": "Dallas Goedert",
    "tookCardRank": null,
    "warningsOnTook": [],
-   "cardHash": "090775796d2475dc"
+   "cardHash": "b9dbb1a1b9109b8c"
   },
   {
    "pick": 110,
@@ -96,7 +96,7 @@
    "took": "Stefon Diggs",
    "tookCardRank": null,
    "warningsOnTook": [],
-   "cardHash": "f14760a7a90f585b"
+   "cardHash": "e6e7aa5d378d3686"
   },
   {
    "pick": 131,
@@ -110,7 +110,7 @@
     "team changed: the FFC board says LAC; ffc_ppr 2026-09-06 says NYG",
     "bye week 8, same as your starters Christian McCaffrey (RB), Cam Skattebo (RB) (byes from the board)"
    ],
-   "cardHash": "3228444bbedc3e51"
+   "cardHash": "d3990f4b4ffe491c"
   },
   {
    "pick": 134,
@@ -119,7 +119,7 @@
    "took": "Rashid Shaheed",
    "tookCardRank": 7,
    "warningsOnTook": [],
-   "cardHash": "5b7c22fe55bd24b1"
+   "cardHash": "998cc3980869de6a"
   },
   {
    "pick": 155,
@@ -130,7 +130,7 @@
    "warningsOnTook": [
     "bye week 13, same as your starter Zay Flowers (WR) (byes from the board)"
    ],
-   "cardHash": "bf3f858e6d913274"
+   "cardHash": "464bf51944315e43"
   },
   {
    "pick": 158,
@@ -139,7 +139,7 @@
    "took": "Denzel Boston",
    "tookCardRank": 8,
    "warningsOnTook": [],
-   "cardHash": "bf3ec6c108d2eda5"
+   "cardHash": "9d3f8e2b6c891e84"
   },
   {
    "pick": 179,
@@ -148,7 +148,7 @@
    "took": "Raiders D/ST",
    "tookCardRank": 1,
    "warningsOnTook": [],
-   "cardHash": "4432cc5c8669e490"
+   "cardHash": "830fc533aeab40bd"
   },
   {
    "pick": 182,
@@ -157,7 +157,7 @@
    "took": "Trey Smack",
    "tookCardRank": 1,
    "warningsOnTook": [],
-   "cardHash": "291248e401e678c3"
+   "cardHash": "f010198884870d7d"
   }
  ],
  "followTheCard": [
@@ -166,112 +166,112 @@
    "took": "Christian McCaffrey",
    "pos": "RB",
    "why": "first on your board",
-   "open": "Open starting slots: QB, RB ×2, WR ×2, TE, flex, D/ST, K — 16 picks left, 9 must be QB/RB/WR/TE/flex/DST/K"
+   "open": "Open starting spots: QB, RB ×2, WR ×2, TE, flex, D/ST, K · 16 picks left"
   },
   {
    "pick": 14,
    "took": "De'Von Achane",
    "pos": "RB",
    "why": "first on your board",
-   "open": "Open starting slots: QB, RB, WR ×2, TE, flex, D/ST, K — 15 picks left, 8 must be QB/RB/WR/TE/flex/DST/K"
+   "open": "Open starting spots: QB, RB, WR ×2, TE, flex, D/ST, K · 15 picks left"
   },
   {
    "pick": 35,
    "took": "Zay Flowers",
    "pos": "WR",
    "why": "first on your board",
-   "open": "Open starting slots: QB, WR ×2, TE, flex, D/ST, K — 14 picks left, 7 must be QB/WR/TE/flex/DST/K"
+   "open": "Open starting spots: QB, WR ×2, TE, flex, D/ST, K · 14 picks left"
   },
   {
    "pick": 38,
    "took": "Jameson Williams",
    "pos": "WR",
    "why": "first on your board",
-   "open": "Open starting slots: QB, WR, TE, flex, D/ST, K — 13 picks left, 6 must be QB/WR/TE/flex/DST/K"
+   "open": "Open starting spots: QB, WR, TE, flex, D/ST, K · 13 picks left"
   },
   {
    "pick": 59,
    "took": "Cam Skattebo",
    "pos": "RB",
    "why": "first on your board",
-   "open": "Open starting slots: QB, TE, flex, D/ST, K — 12 picks left, 5 must be QB/TE/flex/DST/K"
+   "open": "Open starting spots: QB, TE, flex, D/ST, K · 12 picks left"
   },
   {
    "pick": 62,
    "took": "DJ Moore",
    "pos": "WR",
    "why": "first on your board",
-   "open": "Open starting slots: QB, TE, D/ST, K — 11 picks left, 4 must be QB/TE/DST/K"
+   "open": "Open starting spots: QB, TE, D/ST, K · 11 picks left"
   },
   {
    "pick": 83,
    "took": "Dak Prescott",
    "pos": "QB",
    "why": "first on your board",
-   "open": "Open starting slots: QB, TE, D/ST, K — 10 picks left, 4 must be QB/TE/DST/K"
+   "open": "Open starting spots: QB, TE, D/ST, K · 10 picks left"
   },
   {
    "pick": 86,
    "took": "Matthew Stafford",
    "pos": "QB",
    "why": "first on your board",
-   "open": "Open starting slots: TE, D/ST, K — 9 picks left, 3 must be TE/DST/K"
+   "open": "Open starting spots: TE, D/ST, K · 9 picks left"
   },
   {
    "pick": 107,
    "took": "Chris Godwin",
    "pos": "WR",
    "why": "first on your board",
-   "open": "Open starting slots: TE, D/ST, K — 8 picks left, 3 must be TE/DST/K"
+   "open": "Open starting spots: TE, D/ST, K · 8 picks left"
   },
   {
    "pick": 110,
    "took": "Jakobi Meyers",
    "pos": "WR",
    "why": "first on your board that may go first; above him: Purdy (QB cap of 2 reached), Gadsden (no FFC ADP)",
-   "open": "Open starting slots: TE, D/ST, K — 7 picks left, 3 must be TE/DST/K"
+   "open": "Open starting spots: TE, D/ST, K · 7 picks left"
   },
   {
    "pick": 131,
    "took": "Josh Downs",
    "pos": "WR",
    "why": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP)",
-   "open": "Open starting slots: TE, D/ST, K — 6 picks left, 3 must be TE/DST/K"
+   "open": "Open starting spots: TE, D/ST, K · 6 picks left"
   },
   {
    "pick": 134,
    "took": "Dallas Goedert",
    "pos": "TE",
    "why": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP), Goff (QB cap of 2 reached) and 3 more",
-   "open": "Open starting slots: TE, D/ST, K — 5 picks left, 3 must be TE/DST/K"
+   "open": "Open starting spots: TE, D/ST, K · 5 picks left"
   },
   {
    "pick": 155,
    "took": "Hunter Henry",
    "pos": "TE",
    "why": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP), Schultz (no FFC ADP) and 3 more",
-   "open": "Open starting slots: D/ST, K — 4 picks left, 2 must be DST/K"
+   "open": "Open starting spots: D/ST, K · 4 picks left"
   },
   {
    "pick": 158,
    "took": "Braelon Allen",
    "pos": "RB",
    "why": "first on your board that may go first; above him: Gadsden (no FFC ADP), Conner (no FFC ADP), Schultz (no FFC ADP) and 6 more",
-   "open": "Open starting slots: D/ST, K — 3 picks left, 2 must be DST/K"
+   "open": "Open starting spots: D/ST, K · 3 picks left"
   },
   {
    "pick": 179,
    "took": "Card D/ST",
    "pos": "DST",
    "why": "forced: 2 picks left for D/ST + K",
-   "open": "Open starting slots: D/ST, K — 2 picks left, 2 must be DST/K"
+   "open": "Open starting spots: D/ST, K · 2 picks left"
   },
   {
    "pick": 182,
    "took": "Card Kicker",
    "pos": "K",
    "why": "forced: 1 pick left for K",
-   "open": "Open starting slots: K — 1 pick left, 1 must be K"
+   "open": "Open starting spots: K · 1 pick left"
   }
  ]
 }

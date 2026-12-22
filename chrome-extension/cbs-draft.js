@@ -1,12 +1,12 @@
 // CBS Sports Fantasy draft room scraper.
 //
-// UNVERIFIED SELECTORS — and the most speculative of the three new sites:
+// UNVERIFIED SELECTORS — and the most speculative of the new sites:
 // CBS league sites live on per-league subdomains and the draft room markup
 // has not been inspected. Candidates below lean on CBS's historical
 // `.playerLink` / player-name classes plus the generic fallback in
 // draft-common.js. Before draft day, run a CBS mock draft and check the
-// console for "[ffda:cbs]" lines; if nothing matches, run window.ffdaDiag()
-// and use its output to extend the lists.
+// console for "[ffda:cbs]" lines; if nothing matches, capture the
+// room (ffda-capture.js) and extend the lists from it.
 
 (function () {
   'use strict';

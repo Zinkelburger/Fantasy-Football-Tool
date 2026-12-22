@@ -19,6 +19,8 @@ that clears the board for my next draft and keeps the last one somewhere.
 - Confirming archives the draft under a dated key and starts clean exactly
   as in stale-draft-guard, then shows the Draft setup card.
 - Ratings, edited notes, imported ranks and settings are kept.
+- A Sleeper draft being followed is let go, so a reload does not bring its
+  picks back.
 - **Recoverable.** The archive (`ffda.archive.<timestamp>`) holds the picks,
   extension state, ticker order, Sleeper log, positions set by hand,
   divergences, the logged-pick list and the draft-log id; the log's events

@@ -128,6 +128,43 @@ class BuildDataTests(unittest.TestCase):
         self.put("data/ranks/SOURCES.json", json.dumps(
             {"fetched_at": fetched, "season": season, "formats": {}}))
 
+    def briefs(self, season=2026, **kw):
+        d = {"schema": "player-briefs/1", "season": season, "asof": f"{season}-09-05", "sources": {}, "byName": {
+            "Najee Harris": {"line": "On injured reserve (Aug 30).", "out": True, "cmp": {}, "facts": [
+                {"k": "role", "t": "2025: 5%", "src": "nflverse", "date": "2026-01"},
+                {"k": "status", "t": "on injured reserve", "src": "club log", "date": f"{season}-08-30", "url": "https://club.example"}]},
+            "Tyler Warren": {"line": "Listed TE1.", "cmp": {}, "facts": []}}}
+        d.update(kw)
+        return json.dumps(d)
+
+    def test_briefs_are_bundled_and_only_a_status_fact_sets_injury(self):
+        make_root(self.root)
+        self.put("data/briefs/briefs_2026.json", self.briefs())
+        _, data = build(self.root)
+        self.assertEqual(data["briefs"], json.loads(self.briefs()))
+        for fmt in ("STD", "PPR"):
+            self.assertEqual(self.player(data, "Najee Harris", fmt)["injury"],
+                             {"status": "on injured reserve", "src": "club log", "asof": "2026-08-30"})
+        self.assertNotIn("injury", self.player(data, "Tyler Warren"))
+        self.assertNotIn("injury", self.player(data, "Cam Skattebo"))
+        entry = next(f for f in data["manifest"]["files"] if f["path"] == "data/briefs/briefs_2026.json")
+        self.assertEqual(entry["asof"], "2026-09-05")
+
+    def test_missing_briefs_warn_and_another_seasons_are_never_used(self):
+        make_root(self.root)
+        self.put("data/briefs/briefs_2025.json", self.briefs(2025))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            _, data = bd.build_bundle(self.root, quiet=True)
+        self.assertIsNone(data["briefs"])
+        self.assertIn("WARNING: no player briefs for 2026", out.getvalue())
+        self.assertFalse(any("injury" in p for p in data["formats"]["STD"]))
+        self.assertFalse(any("briefs" in f["path"] for f in data["manifest"]["files"]))
+        for wrong in (self.briefs(2025), self.briefs(schema="player-briefs/2")):
+            self.put("data/briefs/briefs_2026.json", wrong)
+            with self.assertRaisesRegex(SystemExit, "need player-briefs/1 for 2026"):
+                build(self.root)
+
     def test_no_buy_fade_marks_in_the_bundle_even_with_a_marks_file(self):
         make_root(self.root, MARKS)
         _, data = build(self.root)

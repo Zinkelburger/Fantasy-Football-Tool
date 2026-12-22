@@ -595,13 +595,23 @@ It's an ESPN league id
 chance to win
 
 # matchup.prob.caveat
-Accurate to about 4 percentage points, and least reliable when it is
-most confident.
+Expected points: {source}, {built}.
+
+# matchup.no-means
+No expected points for week {week}, so no percentage.
 
 # matchup.note
-Week {week}. {n} of your starters {have} not kicked off yet. We
-simulated the rest of the week {sims} times. In 80% of those runs your
-final margin landed between {lo} and {hi} points.
+Week {week}. {n} of your starters {have} not kicked off yet. 80% of the
+time the final margin lands between {lo} and {hi} points.
+
+# matchup.need
+{name} is the last one playing. More than {n} more points wins it for that side.
+
+# matchup.swap
+Starting {in} over {out} would make it {p}.
+
+# matchup.unranked
+Not ranked this week, counted as an average unranked player: {names}.
 
 # matchup.dead
 Counted as zero from here: {names}.

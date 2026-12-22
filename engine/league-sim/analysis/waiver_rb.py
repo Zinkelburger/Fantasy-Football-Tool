@@ -1,7 +1,7 @@
 """Can you actually get a startable RB without drafting him?
 
 Four answers, same data as the TE version:
-1. The realistic wire RB week by week (undrafted-in-Sumfun, top of the
+1. The realistic wire RB week by week (undrafted-in-this-league, top of the
    waiver sort by points-so-far) and his rest-of-season line.
 2. What share of weekly STARTABLE slots (RB top-24, TE top-12) were
    held by players nobody in the family league drafted.

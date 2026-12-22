@@ -68,7 +68,15 @@ class PreflightTests(unittest.TestCase):
                  "**Tyler Warren** (IND, TE, bye 11) — board rank 80 · as of 2026-09-04\n")
         self.put(os.path.join(MKT, "roster_2026.parquet"), "x")
         self.put("data/draft_league.json", json.dumps(lg or league()))
+        self.put_briefs()
         self.rebuild()
+
+    def put_briefs(self, asof="2026-09-05", failed=(), partial=(), without=()):
+        names = [r.split(",")[1] for r in BOARD.splitlines()[1:]]
+        by = {n: {"line": "x", "facts": [], "cmp": {}} for n in names if n not in without}
+        self.put("data/briefs/briefs_2026.json", json.dumps({
+            "schema": "player-briefs/1", "season": 2026, "asof": asof,
+            "sources": {"club": {"failed": list(failed), "partial": list(partial)}}, "byName": by}))
 
     def rebuild(self):
         with contextlib.redirect_stdout(io.StringIO()):
@@ -215,6 +223,35 @@ class PreflightTests(unittest.TestCase):
         self.assertEqual((code, rows["P2"]["status"]), (1, "FAIL"))
         self.assertIn("need >= 12 x 16 x 1.25 = 240", rows["P2"]["detail"])
         self.assertIn("60 board rows have no price", rows["P2"]["detail"])
+
+    # --- B2/B3: player briefs
+    def test_missing_briefs_fail_and_last_seasons_do_not_count(self):
+        os.rename(os.path.join(self.root, "data/briefs/briefs_2026.json"),
+                  os.path.join(self.root, "data/briefs/briefs_2025.json"))
+        self.rebuild()
+        code, rows, _ = self.run_pf()
+        self.assertEqual((code, rows["B2"]["status"]), (1, "FAIL"))
+        self.assertIn("no player briefs for 2026", rows["B2"]["detail"])
+        self.assertNotIn("B3", rows)
+
+    def test_briefs_older_than_48_hours_at_the_draft_fail(self):
+        for asof, want in (("2026-09-06", "PASS"), ("2026-09-05", "PASS"), ("2026-09-04", "FAIL"), ("2026-09-07", "FAIL")):
+            self.put_briefs(asof)
+            self.rebuild()
+            code, rows, _ = self.run_pf()
+            self.assertEqual((code, rows["B2"]["status"]), (int(want == "FAIL"), want), rows["B2"]["detail"])
+            self.assertIn(asof, rows["B2"]["detail"])
+
+    def test_failed_club_pages_and_players_without_a_brief_warn(self):
+        _, rows, _ = self.run_pf()
+        self.assertEqual(rows["B3"]["status"], "PASS")
+        self.put_briefs(failed=["DAL"], partial=["SF"], without=["Player 7", "Player 200"])
+        self.rebuild()
+        code, rows, _ = self.run_pf()
+        self.assertEqual((code, rows["B3"]["status"]), (0, "WARN"))
+        self.assertIn("transaction page failed for DAL", rows["B3"]["detail"])
+        self.assertIn("without the cut to 53 for SF", rows["B3"]["detail"])
+        self.assertIn("no brief for 1 of the 150 cheapest players: Player 7", rows["B3"]["detail"])
 
     # --- C: recheck near draft time
     def run_recheck(self, path):
@@ -499,6 +536,17 @@ class DraftDataScriptTests(unittest.TestCase):
             "webapp/build_data.py --team-asof 2026-09-10",
             "engine/draft_preflight.py --no-write-league --allow-unknown --team-asof 2026-09-10"])
         self.assertFalse(any("findings_marks" in c for c in calls))
+
+    def test_a_full_run_builds_the_briefs_from_the_new_board_before_the_bundle(self):
+        code, calls = self.run_sh()
+        self.assertEqual(code, 0)
+        self.assertEqual(calls, [
+            "engine/update_ranks.py", "engine/draft_preflight.py --league-only", "analysis/position_room.py",
+            "engine/player_briefs.py news", "engine/player_briefs.py", "webapp/build_data.py",
+            "engine/draft_preflight.py --no-write-league"])
+        os.remove(self.log)
+        code, calls = self.run_sh(fail="player_briefs.py")
+        self.assertEqual((code, calls[-1]), (3, "engine/player_briefs.py news"))   # no bundle on old briefs
 
     def test_failed_espn_read_stops_the_script(self):
         code, calls = self.run_sh("--offline", fail="--league-only")

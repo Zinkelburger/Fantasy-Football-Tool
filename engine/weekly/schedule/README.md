@@ -169,7 +169,8 @@ must mean "did not run"):
     `-` and `_`;
   - has fewer than 12 distinct characters;
   - contains a guessable word (fantasy, football, lineup, alert, notify,
-    sumfun, password, topic, ...) or this machine's login name;
+    password, topic, ...), a word listed in `NTFY_BLOCKED_WORDS` in the same
+    `.env` (put your league's name there), or this machine's login name;
   - is patterned: a repeated unit (`abcabc...`), 5 identical or 5 sequential
     characters (`aaaaa`, `12345`, `vwxyz`, `54321`), 6 keys of a keyboard row
     in either direction (`qwerty`, `asdfgh`, `hgfdsa`, `123456`), or a short

@@ -120,7 +120,7 @@ Allen, Hopkins in the last three seasons.
   valley. Either the effect concentrates at the band edges or n=14 is
   too small to see it. Both readings mean fragile.
 
-For the Jackels: Amari Cooper '24 (age 30) sat in the worst cell of
+For our own drafts: Amari Cooper '24 (age 30) sat in the worst cell of
 every specification that shows an effect, so he was flag-worthy.
 Tyreek '25 (age 31) sat in the bucket we now decline to characterize —
 "he was just unlucky" reads as well as anything else. (This paragraph

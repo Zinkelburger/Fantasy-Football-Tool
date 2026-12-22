@@ -1,173 +1,117 @@
 ---
 id: decision-card
-title: See the rule-based decision card whenever I'm on the clock
+title: See my options, and what will be left later, at every pick
 status: implemented
 ---
 
-**As a user, I want** the tool's own answer on screen the moment I'm on the
-clock — my board in order, the gates that decide who may go first, and plain
-facts about each player with their source — with no AI and no verdicts, so
-the same draft state always gives the same answer and nothing on it is a
-judgement I have to take on trust.
+**As a user, I want** one screen that shows a few players at every position
+and how much of each position will be left at my next picks, so I can choose
+without hunting through tabs. The tool does not choose for me.
 
 ## Steps
-1. Be on the clock (the pick counter says "★ You on the clock").
-2. Read the card at the top of the right panel; press **C** to focus it and
-   **1**–**9** to check a row; **Hide** / **Show card** folds it.
-3. Off the clock, open **Show preview** for the card at my next pick.
-
-## What the card is (and is not)
-The card is **board order plus gates**. Board order is the FFC ADP of the
-format (then name). Gates only decide who may be first; a held-back player
-stays on the card with the reason in grey. **As shipped (rules 2026-11-30.4,
-following the corrected, preregistered backtest verdict,
-`research/draft_card_backtest/VERDICT.md`) only three gates are on:**
-`fill_starting_slots` (K and D/ST last) because a complete lineup needs it,
-and `roster_caps` and `unranked_not_first` under the safety clause — none for
-a measured gain. Inside the simulator no draft rule could be told apart from
-taking the next player on your board (resolution about 0.15–0.3 wins a
-season; nothing survives adjustment for 23 comparisons). Every strategy gate
-is off; each stays a switch the owner can turn on in one click (see
-draft-setup), with its evidence and figures shown.
-
-What that means, measured on the 2026 replay and on random states
-(`webapp/test_card_fill.cjs`):
-- Following the card from pick 1 in the owner's slot 11, the first QB comes
-  at pick 83 (round 7) and the first TE at 134 (round 12); across the 12
-  slots of the real 2026 draft the first QB came between picks 42 and 94
-  and the first TE between 65 and 157.
-- With the backup gates off, board order takes a second QB or TE when he
-  is next on the board (pick 86 in that run; on the owner's real roster the
-  card's top was a backup QB at six turns, 86-155); `roster_caps` stops
-  each at 2.
-- From every feasible state (open starting slots no more than picks left)
-  it fills every starting slot by the last pick and never takes a second K
-  or D/ST or passes a roster cap the roster was under.
-- When the board has nobody left at a forced open position the top is a
-  generic row ("Any TE — take any TE from the draft room"), like K and
-  D/ST; outside the forced picks an empty board gives no recommendation. There are **no score terms and no
-Buy/Fade marks** (removed 2026-11-30, owner decision; the 2026 grading found
-buys beat their neighbours 42% of the time and fades fell short 42%,
-season review §4).
+1. Look at the right panel. It is the same on the clock and between turns.
+2. Click a player, or press **C** and use the arrows, to open his tab.
+3. **Hide** folds the lists for this pick; they open again at the next one.
 
 ## Expected
-- **Always there on my turn**, open, at the top of the right panel, whatever
-  tab is active and whether or not "Simulate to my pick" is on; it gets the
-  pink "your turn" rule. Off the clock it is a one-line "Next pick preview —
-  pick N" that opens on request (remembered). On a phone the player view
-  carries a one-line summary (pick, the top three) with **Full card**; the
-  full card heads the Note view.
-- **Pure and deterministic.** `decisionCard(state, data, settings, rules)`
-  takes the pick log (draft order), my roster, the league shape and the
-  bundled rules, and returns a plain object; `renderCardHtml()` draws it.
-  No wall clock, no randomness, no storage; ties break price, then name, so
-  input order never matters. Opponents are simulated with the ranking and
-  style fixed in the rules file (ESPN ADP rank, need-aware), never the Draft
-  Board toolbar; the footer and the Next-pick column's tooltip name them.
-  `card.bots.rankSource: "blend"` (the FFC/ESPN average, ESPN alone where
-  FFC has no price; research/adp-source found it predicts this league's
-  picks best) is available, but scored on the 2026 draft
-  (`webapp/score_opponent_model.cjs`, 180 turns, 1,995 card rows) its
-  "gone by / lasts to" calls were wrong on 28.3% of rows against 21.9% for
-  ESPN alone (15 owner turns: 24.3% against 15.3%), so ESPN stays. One
-  draft is weak evidence.
-- **Order:** the top is the first available player on the whole board that
-  every enabled gate allows (not only the first on the slate). The head
-  says "Order: your board (FFC std ADP), then name." and, when any card row
-  has no FFC ADP, how many rows are placed by which fallback price ("2 rows
-  have no FFC ADP and are placed by Sleeper (2), as each row says"), so the
-  card never mixes price sources silently. Late in a 16-round draft, when
-  nobody with an FFC ADP passes the gates, the first fallback-priced player
-  goes first and the card says so.
-- **Rows:** the top recommendation first, then the first 3 RB, 3 WR, 2 QB
-  and 2 TE on the board — regardless of roster need — plus the direct
-  backups of my running backs. Each row: position chip, team, board rank (or
-  "no ADP" — a fallback price is never shown as a rank), value or reach
-  against this pick in picks (and rounds past one turn), "gone by #N" /
-  "lasts to #N" from the simulation, the cost of waiting at his position in
-  pts (only on the first one left there), a stable / upside / balanced role
-  label, "fills open TE", "backs up your X" / his own backup, and a reason
-  line built from those facts.
-- **Facts on a row** (amber, one line, never a reorder), each stating the
-  fact and its source and never a verdict word:
-  - "no FFC ADP · priced Sleeper 190 (round 16)" (or "no price from FFC,
-    Sleeper, ESPN or another format");
-  - "reach of 59 picks (4.9 rounds) against his Sleeper price 190" past
-    `reach_warn` picks;
-  - "team changed: the FFC board says LAC; note 2026-09-04 says NYG", or
-    "team sources disagree: …";
-  - "bye week 8, same as your starters Christian McCaffrey (RB), Cam
-    Skattebo (RB) (byes from the board)" (`bye_clash_warn`; starters = the
-    lineup my roster would field by price);
-  - "injury designation: Questionable (club injury report, 2027-09-03)"
-    when the bundle carries one (`p.injury`; the 2026 bundle has none).
-- **Gates** are separate switches in `data/draft_rules.json`, each a named
-  pure function with an `evidence` line shown as the gate's tooltip and in
-  the footer: `fill_starting_slots` (`gateFillStartingSlots`),
-  `no_backup_qb_first` (`gateNoBackupQb`), `no_backup_te_first`
-  (`gateNoBackupTe`), `no_qb_before_round` (`gateNoQbBeforeRound`),
-  `qb_by_round` (`gateQbByRound`), `te_by_round` (`gateTeByRound`, off),
-  `unranked_not_first` (`gateUnrankedNotFirst`), `roster_caps`
-  (`gateRosterCaps`), `te_rounds_held_before_price`
-  (`gateTeHeldBeforePrice`, off). The card is correct for any combination:
-  `webapp/test_card_gates.cjs` checks it against an independent reference
-  for all 128 combinations of the seven lineup switches. Schema-1 ids
-  (`second_qb_te_not_top`, `starting_slots_forced`, `open_slot_deadline`,
-  `unranked_not_top`, `te_dead_zone_gate`) are still read
-  (`normalizeRules()`).
-- **Open starting slots are counted on the card**, from the league's lineup
-  (flex = RB/WR beyond their own starters): "Open starting slots: TE, D/ST,
-  K — 6 picks left, 3 must be TE/DST/K". A player of unknown position (an
-  off-board name the feed gave no position for) fills nothing and is named:
-  "(position unknown, not counted: Trey Smack)".
-- **Starting slots are forced** (`fill_starting_slots`): once my picks left
-  equal my open starting slots, the top is the first on the board at an open
-  QB/RB/WR/flex/TE slot (gates apply within them; if all are gated the row
-  says "overridden"), K and D/ST last as generic rows (any kicker; the D/ST
-  facing the lowest week-1 opponent implied total, finding 27 — this board
-  has no D/ST list). Before that point K and D/ST never appear. If nobody
-  is left on the board at a forced field position, the top is "Any <pos>".
-- **QB deadline** (`qb_by_round`, off as shipped; leans positive in all
-  three backtest rooms, intervals cross zero): when switched on, from round
-  6 with no QB the first QB on the board goes first ("no QB yet in round 6
-  — gate qb_by_round: have your QB by round 6").
-- **Position runs** as context chips ("5 QBs in the last 12 picks"), never a
-  filter. **The card's next 15 overall** with a short reason each, folded.
-- **Footer:** board source and dates, the bundle's content hash (short),
-  teams/rounds/slot/scoring, the bot assumption, the rules version, and each
-  gate and display rule with on/off and its evidence.
-- Selecting a card row (click, or 1-9 inside the card) shows the pre-pick
-  check (see pre-pick-check) and opens his note.
-- The rules live in `data/draft_rules.json` (bundled as `FF_DATA.rules`);
-  the round guide is generated from the same file (see round-guide).
-- Stable/upside comes only from the position room (rank, gap to the man
-  ahead/behind, this year's rookie pick) and last season's games (`gPrev`; the label names the bundle's `prevSeason`) (`labels` in the
-  rules file). It describes the role's shape; it is not a forecast.
+- **Headline**: "You pick at #59 and #62, then not until #83." Between turns:
+  "You pick in 6 picks, at #59 and #62, then not until #83." Two picks count
+  as a pair when fewer than half a round of opponents pick between them
+  (`pickGroup()`). The tooltip says where the pick number came from ("from
+  the draft room" / "counted from the feed (not confirmed by the room)") and
+  how it knows whose pick it is.
+- **Open spots**: "Open starting spots: QB, TE, D/ST, K · 9 picks left". A
+  player of unknown position fills nothing and is named. Once picks left
+  equal open spots it adds "Every pick left has to fill one of these." and
+  what to do about D/ST (the lowest week 1 opponent implied total, finding
+  27) and K (any). K and D/ST are not on this board and appear nowhere else.
+- **Position table**: four rows, always RB, WR, QB, TE.
+  - *Have*: players on my roster at the position.
+  - *Next up*: the first one left on my board who can play, his ADP, and the chance he is
+    gone by my next picks.
+  - *Likely still there at #83*: the first player on my board whose own chance
+    of still being there is at least even, or "no one likely". This differs
+    from `likely_left` in `research/draft_scarcity`, which names the first
+    player for whom "he, or someone ahead of him, is there" is an even bet: in
+    25 of 60 cells of the 2026 draft that player was himself more likely gone
+    than not. `left_vectors.json` holds both.
+  - *Left now → by #83*: how many of the top group are left now and about how
+    many then. The top group is as many as the league can start at the
+    position (12 teams: 12 QB, 30 RB, 30 WR, 12 TE by ADP). When it is empty
+    the next group is counted. RB also counts lead backs, the first back by
+    ADP on each NFL team.
+  - Each line of that cell is shaded by itself: one colour, darker for a
+    larger share of that line's own group expected to go. The numbers and the
+    line's tooltip say the same. A group with "none left" is all gone and
+    gets the darkest shade.
+  - A player who is out is not counted here, like one with no ADP: he is never
+    next up or likely there, and the next man moves up a group. The tooltip
+    names him: "Not counted: Josh Jacobs, out."
+- **The later pick** is my first pick with at least half a round of opponents
+  before it. For a pair at 59 and 62 that is 83, not 62. When the two
+  differ, both chances are shown ("15% by #62, 80% by #83").
+- **Chances** come from the average of FFC and ESPN ADP and how far this
+  league's past drafts strayed from it (`pGone()`; evidence, wording and
+  limits in `research/draft_scarcity/SPEC.md`). Rounded to 5. The tooltip
+  gives the error on past drafts, and in any league but a 12-team standard
+  one says the chances were not fitted on it. Players without an FFC ADP
+  show "—" and are left out of the counts.
+- **The list**: 3 RB, 3 WR, 2 QB and 2 TE (`card.slate` in the rules file) in
+  board order. No row is marked first, my roster never removes a position,
+  and nothing in the position table changes the order.
+  - Each row: position, player, team, board rank, stable or upside (blank
+    when neither), what he would be for me (starts, flex, depth, backup, or
+    "backs up Skattebo"), the chance he is gone, and one line from his brief:
+    his availability first, then the newest dated report, then last season's
+    role. Reddit gems are only in his tab.
+  - Shown without a click when true: "no FFC ADP · priced Sleeper 190 (round
+    16)", "reach of 59 picks (4.9 rounds) against his Sleeper price 190",
+    a team change, and a bye shared with one of my starters.
+  - **It holds still through a pair.** Players taken since the first of the
+    two picks stay in place, crossed out, with the pick; the next man on the
+    board is added below them.
+  - **Between turns** it lists the first players with at least an even chance
+    of reaching me.
+- **Players who are out** (`p.injury`) keep their place on the board and share
+  one line at the end of their position: "Out: Jacobs, on the commissioner's
+  exempt list, Aug 30", or just the names when there are several ("Out:
+  Conner, Benson"). Each name opens his tab, and its tooltip has his status,
+  source and date. They do not use up a place in the list. The board, my
+  lineup and his tab flag him too.
+- **"status not checked"** follows the name of a player whose injury status
+  had no source that could be read, or who has no brief. When the copy has no
+  briefs at all, one line under the list says so instead. No mark does not
+  mean healthy: practice reports and questionable tags are not covered.
+- **Width**: at 1280 px and up the list has the panel's full width until a tab
+  has something in it; then the tabs sit beside it.
+- **Below 860 px** the lists are always open: there is no Hide button there.
+- **Missing picks**: "Up to 2 more may be gone: 2 picks the feed did not show."
+- **Lineups**: 8 to 16 teams, PPR and two-TE lineups go through the same
+  counts. Superflex, a flex that takes a TE, two flexes and IDP are not
+  supported: the setup screen blocks them, and if I go on anyway the headline
+  says which spots the counts leave out.
+- **Pure and deterministic.** `cardEngine()` takes the pick log, my roster,
+  the league shape and the rules and returns a plain object; no clock, no
+  randomness. Brief wording is not part of it, so an edited brief does not
+  change the card's hash. Without briefs (`FF_DATA.briefs` null) the line is
+  simply absent.
+- **Keepers** on later picks count under Have and fill the lineup. Their picks
+  are not my turns, and nobody else picks there.
 
-## Since the 2026-11-30 verification
-- **Order is your board**: imported ranks first, else the FFC ADP, else the
-  fallback price its row names — the same order the board table shows.
-- **The true pick number**: when the extension reads the room's pick number
-  (on-the-clock header or ticker numbers), the card is for that pick; picks
-  the feed never named count as unknown, and the head says "N picks the
-  feed did not show — players listed may already be gone". The head always
-  says where the number came from ("from the draft room" / "counted from the
-  feed (not confirmed by the room)") and how it knows whose pick it is (the
-  league's pick list, the straight snake, or the room's "you're on the
-  clock").
-- **Traded picks**: with `pick_owners` in the league file the card uses it
-  for every "is it my pick"; without it, the straight snake, said on the card.
-- **A full position**: a top whose position's starting slots are filled
-  carries "your QB slot is filled (1 on your roster); he is next on your board".
-- **Unknown positions**: a forced K or D/ST says "you may already have one:
-  set the position of X" while any of your picks has an unknown position.
-- **Empty board** before the forced picks: no top, and the card says why.
-- Keys **1**–**9** in the card run the check and open the note.
+## What the rules still do
+The card object also carries an order the screen does not show: board order
+plus the gates in `data/draft_rules.json`, with the player it would put first
+(`card.top`). It is written to the draft log and compared with my pick (see
+divergence-banner), and it decides when K and D/ST are forced. The gates,
+switches and evidence are in Settings → Draft (see draft-setup).
+`webapp/test_card_gates.cjs` checks all 128 combinations of the seven lineup
+switches against an independent reference; `test_card_fill.cjs` checks that
+following it always fills the lineup.
 
 ## Verify against
-- `webapp/app.js` — `cardEngine()`, `decisionCard()`, `renderCardHtml()`,
-  `playerGates()`, the `gate*()` functions, `normalizeRules()`,
-  `projectedStarters()`, `roleLabel()`, `renderCard()`, `renderCardMini()`
-- `data/draft_rules.json`, `webapp/build_data.py` (`RULES_REL`)
-- `webapp/test_decision_card.cjs`, `webapp/test_card_gates.cjs`,
-  `webapp/test_replay_2026.cjs`, `webapp/test_card_fill.cjs`, `tests/e2e.cjs`
+- `webapp/app.js`: `horizons()`, `pGone()`, `scarcityFacts()`, `tierLeft()`,
+  `pickGroup()`, `menuPlayers()`, `cardEngine()`, `renderCardHtml()`,
+  `renderLeftHtml()`, `renderMenuHtml()`, `renderCard()`
+- `webapp/test_whats_left.cjs` (the research vectors, the 16 turns of the 2026
+  draft, pairs, wording), `test_decision_card.cjs`, `test_replay_2026.cjs`,
+  `tests/e2e.cjs`

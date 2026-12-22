@@ -32,7 +32,7 @@ function main(argv) {
       // Logs from before 2026-11-30 carry `conflicts` (marks); newer ones `warnings` (facts).
       const facts = r.warnings || r.conflicts || [];
       if (facts.length) console.log(`      ${r.warnings ? 'Facts' : 'Conflicts'}: ${facts.join(' · ')}`);
-      console.log(`      ${r.reason}`);
+      if (r.reason) console.log(`      ${r.reason}`);
     }
     return 0;
   }

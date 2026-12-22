@@ -1,0 +1,1818 @@
+[
+ {
+  "pick": 11,
+  "F": 14,
+  "H": 35,
+  "took": "Christian McCaffrey",
+  "card": "Christian McCaffrey",
+  "QB": {
+   "now": "Josh Allen",
+   "adp": 28.0,
+   "gone_H": 0.88,
+   "gone_F": 0.05,
+   "then": "Drake Maye",
+   "then_adp": 46.5,
+   "after": "Joe Burrow"
+  },
+  "RB": {
+   "now": "Christian McCaffrey",
+   "adp": 6.8,
+   "gone_H": 0.99,
+   "gone_F": 0.82,
+   "then": "Breece Hall",
+   "then_adp": 31.0,
+   "after": "Christian McCaffrey"
+  },
+  "WR": {
+   "now": "CeeDee Lamb",
+   "adp": 13.2,
+   "gone_H": 0.99,
+   "gone_F": 0.51,
+   "then": "Chris Olave",
+   "then_adp": 25.5,
+   "after": "Zay Flowers"
+  },
+  "TE": {
+   "now": "Brock Bowers",
+   "adp": 46.7,
+   "gone_H": 0.36,
+   "gone_F": 0.01,
+   "then": "Brock Bowers",
+   "then_adp": 46.7,
+   "after": "Colston Loveland"
+  },
+  "mine_drop": {
+   "QB": 26.1,
+   "RB": 49.0,
+   "WR": 18.5,
+   "TE": 3.2
+  },
+  "drop": {
+   "QB": 26.1,
+   "RB": 49.5,
+   "WR": 18.5,
+   "TE": 3.2
+  },
+  "mine2_drop": {
+   "QB": 26.1,
+   "RB": 49.5,
+   "WR": 18.5,
+   "TE": 3.2
+  },
+  "c": "RB Christian McCaffrey",
+  "c2": "RB Christian McCaffrey",
+  "grade": {
+   "QB": [
+    12,
+    10.6,
+    10
+   ],
+   "RB": [
+    25,
+    12.3,
+    16
+   ],
+   "WR": [
+    25,
+    12.2,
+    16
+   ],
+   "TE": [
+    12,
+    11.1,
+    10
+   ]
+  },
+  "tier2": {
+   "QB": [
+    12,
+    11.9,
+    12
+   ],
+   "RB": [
+    24,
+    23.7,
+    24
+   ],
+   "WR": [
+    24,
+    23.4,
+    24
+   ],
+   "TE": [
+    7,
+    7.0,
+    7
+   ]
+  },
+  "lead": [
+   27,
+   14.3,
+   18
+  ],
+  "roster": {
+   "QB": 0,
+   "RB": 0,
+   "WR": 0,
+   "TE": 0
+  }
+ },
+ {
+  "pick": 14,
+  "F": 35,
+  "H": 35,
+  "took": "De'Von Achane",
+  "card": "De'Von Achane",
+  "QB": {
+   "now": "Josh Allen",
+   "adp": 28.0,
+   "gone_H": 0.87,
+   "gone_F": 0.87,
+   "then": "Drake Maye",
+   "then_adp": 46.5,
+   "after": "Joe Burrow"
+  },
+  "RB": {
+   "now": "De'Von Achane",
+   "adp": 11.4,
+   "gone_H": 0.99,
+   "gone_F": 0.99,
+   "then": "Breece Hall",
+   "then_adp": 31.0,
+   "after": "De'Von Achane"
+  },
+  "WR": {
+   "now": "CeeDee Lamb",
+   "adp": 13.2,
+   "gone_H": 0.99,
+   "gone_F": 0.99,
+   "then": "Chris Olave",
+   "then_adp": 25.5,
+   "after": "Zay Flowers"
+  },
+  "TE": {
+   "now": "Brock Bowers",
+   "adp": 46.7,
+   "gone_H": 0.36,
+   "gone_F": 0.36,
+   "then": "Brock Bowers",
+   "then_adp": 46.7,
+   "after": "Colston Loveland"
+  },
+  "mine_drop": {
+   "QB": 25.6,
+   "RB": 29.2,
+   "WR": 17.9,
+   "TE": 3.1
+  },
+  "drop": {
+   "QB": 25.6,
+   "RB": 29.2,
+   "WR": 17.9,
+   "TE": 3.1
+  },
+  "mine2_drop": {
+   "QB": 25.6,
+   "RB": 29.2,
+   "WR": 18.0,
+   "TE": 3.1
+  },
+  "c": "RB De'Von Achane",
+  "c2": "RB De'Von Achane",
+  "grade": {
+   "QB": [
+    12,
+    10.6,
+    10
+   ],
+   "RB": [
+    22,
+    12.3,
+    15
+   ],
+   "WR": [
+    25,
+    12.3,
+    16
+   ],
+   "TE": [
+    12,
+    11.2,
+    10
+   ]
+  },
+  "tier2": {
+   "QB": [
+    12,
+    11.9,
+    12
+   ],
+   "RB": [
+    24,
+    23.7,
+    24
+   ],
+   "WR": [
+    24,
+    23.4,
+    24
+   ],
+   "TE": [
+    7,
+    7.0,
+    7
+   ]
+  },
+  "lead": [
+   24,
+   14.3,
+   17
+  ],
+  "roster": {
+   "QB": 0,
+   "RB": 1,
+   "WR": 0,
+   "TE": 0
+  }
+ },
+ {
+  "pick": 35,
+  "F": 38,
+  "H": 59,
+  "took": "Zay Flowers",
+  "card": "Zay Flowers",
+  "QB": {
+   "now": "Joe Burrow",
+   "adp": 53.9,
+   "gone_H": 0.46,
+   "gone_F": 0.04,
+   "then": "Joe Burrow",
+   "then_adp": 53.9,
+   "after": "Joe Burrow"
+  },
+  "RB": {
+   "now": "Cam Skattebo",
+   "adp": 35.5,
+   "gone_H": 0.95,
+   "gone_F": 0.24,
+   "then": "Quinshon Judkins",
+   "then_adp": 47.8,
+   "after": "Cam Skattebo"
+  },
+  "WR": {
+   "now": "Zay Flowers",
+   "adp": 23.9,
+   "gone_H": 0.99,
+   "gone_F": 0.39,
+   "then": "Ladd McConkey",
+   "then_adp": 43.8,
+   "after": "Zay Flowers"
+  },
+  "TE": {
+   "now": "Colston Loveland",
+   "adp": 67.8,
+   "gone_H": 0.46,
+   "gone_F": 0.04,
+   "then": "Colston Loveland",
+   "then_adp": 67.8,
+   "after": "Tyler Warren"
+  },
+  "mine_drop": {
+   "QB": 5.4,
+   "RB": 6.7,
+   "WR": 13.9,
+   "TE": 3.2
+  },
+  "drop": {
+   "QB": 5.4,
+   "RB": 6.8,
+   "WR": 14.0,
+   "TE": 3.2
+  },
+  "mine2_drop": {
+   "QB": 5.4,
+   "RB": 6.8,
+   "WR": 14.1,
+   "TE": 3.2
+  },
+  "c": "WR Zay Flowers",
+  "c2": "WR Zay Flowers",
+  "grade": {
+   "QB": [
+    10,
+    7.7,
+    7
+   ],
+   "RB": [
+    14,
+    5.7,
+    5
+   ],
+   "WR": [
+    16,
+    3.9,
+    7
+   ],
+   "TE": [
+    10,
+    8.8,
+    9
+   ]
+  },
+  "tier2": {
+   "QB": [
+    12,
+    11.8,
+    12
+   ],
+   "RB": [
+    24,
+    22.8,
+    24
+   ],
+   "WR": [
+    24,
+    20.7,
+    24
+   ],
+   "TE": [
+    7,
+    6.9,
+    7
+   ]
+  },
+  "lead": [
+   16,
+   7.9,
+   8
+  ],
+  "roster": {
+   "QB": 0,
+   "RB": 2,
+   "WR": 0,
+   "TE": 0
+  }
+ },
+ {
+  "pick": 38,
+  "F": 59,
+  "H": 59,
+  "took": "Cam Skattebo",
+  "card": "Jameson Williams",
+  "QB": {
+   "now": "Joe Burrow",
+   "adp": 53.9,
+   "gone_H": 0.44,
+   "gone_F": 0.44,
+   "then": "Joe Burrow",
+   "then_adp": 53.9,
+   "after": "Joe Burrow"
+  },
+  "RB": {
+   "now": "Cam Skattebo",
+   "adp": 35.5,
+   "gone_H": 0.94,
+   "gone_F": 0.94,
+   "then": "Quinshon Judkins",
+   "then_adp": 47.8,
+   "after": "Cam Skattebo"
+  },
+  "WR": {
+   "now": "Jameson Williams",
+   "adp": 31.6,
+   "gone_H": 0.83,
+   "gone_F": 0.83,
+   "then": "Ladd McConkey",
+   "then_adp": 43.8,
+   "after": "Jameson Williams"
+  },
+  "TE": {
+   "now": "Colston Loveland",
+   "adp": 67.8,
+   "gone_H": 0.44,
+   "gone_F": 0.44,
+   "then": "Colston Loveland",
+   "then_adp": 67.8,
+   "after": "Tyler Warren"
+  },
+  "mine_drop": {
+   "QB": 6.6,
+   "RB": 6.2,
+   "WR": 5.5,
+   "TE": 3.0
+  },
+  "drop": {
+   "QB": 6.6,
+   "RB": 6.2,
+   "WR": 5.5,
+   "TE": 3.0
+  },
+  "mine2_drop": {
+   "QB": 6.6,
+   "RB": 6.2,
+   "WR": 5.5,
+   "TE": 3.0
+  },
+  "c": "RB Cam Skattebo",
+  "c2": "RB Cam Skattebo",
+  "grade": {
+   "QB": [
+    9,
+    7.5,
+    7
+   ],
+   "RB": [
+    14,
+    5.9,
+    5
+   ],
+   "WR": [
+    14,
+    4.1,
+    6
+   ],
+   "TE": [
+    10,
+    8.9,
+    9
+   ]
+  },
+  "tier2": {
+   "QB": [
+    12,
+    11.8,
+    12
+   ],
+   "RB": [
+    24,
+    22.8,
+    24
+   ],
+   "WR": [
+    24,
+    20.8,
+    24
+   ],
+   "TE": [
+    7,
+    6.9,
+    7
+   ]
+  },
+  "lead": [
+   16,
+   8.1,
+   8
+  ],
+  "roster": {
+   "QB": 0,
+   "RB": 2,
+   "WR": 1,
+   "TE": 0
+  }
+ },
+ {
+  "pick": 59,
+  "F": 62,
+  "H": 83,
+  "took": "Jameson Williams",
+  "card": "Jameson Williams",
+  "QB": {
+   "now": "Joe Burrow",
+   "adp": 53.9,
+   "gone_H": 0.86,
+   "gone_F": 0.14,
+   "then": "Matthew Stafford",
+   "then_adp": 73.8,
+   "after": "Dak Prescott"
+  },
+  "RB": {
+   "now": "Josh Jacobs",
+   "adp": 54.1,
+   "gone_H": 0.8,
+   "gone_F": 0.16,
+   "then": "Tony Pollard",
+   "then_adp": 67.9,
+   "after": "Chuba Hubbard"
+  },
+  "WR": {
+   "now": "Jameson Williams",
+   "adp": 31.6,
+   "gone_H": 0.99,
+   "gone_F": 0.41,
+   "then": "Alec Pierce",
+   "then_adp": 56.6,
+   "after": "Jameson Williams"
+  },
+  "TE": {
+   "now": "Tyler Warren",
+   "adp": 79.8,
+   "gone_H": 0.63,
+   "gone_F": 0.08,
+   "then": "Tucker Kraft",
+   "then_adp": 89.0,
+   "after": "Tucker Kraft"
+  },
+  "mine_drop": {
+   "QB": 14.4,
+   "RB": 3.3,
+   "WR": 15.7,
+   "TE": 2.5
+  },
+  "drop": {
+   "QB": 14.4,
+   "RB": 5.1,
+   "WR": 15.7,
+   "TE": 2.5
+  },
+  "mine2_drop": {
+   "QB": 14.4,
+   "RB": 2.5,
+   "WR": 15.7,
+   "TE": 2.5
+  },
+  "c": "WR Jameson Williams",
+  "c2": "WR Jameson Williams",
+  "grade": {
+   "QB": [
+    7,
+    4.4,
+    6
+   ],
+   "RB": [
+    4,
+    1.4,
+    0
+   ],
+   "WR": [
+    6,
+    1.0,
+    1
+   ],
+   "TE": [
+    9,
+    6.8,
+    5
+   ]
+  },
+  "tier2": {
+   "QB": [
+    12,
+    11.2,
+    11
+   ],
+   "RB": [
+    24,
+    20.3,
+    22
+   ],
+   "WR": [
+    24,
+    15.6,
+    19
+   ],
+   "TE": [
+    7,
+    6.7,
+    7
+   ]
+  },
+  "lead": [
+   7,
+   3.6,
+   3
+  ],
+  "roster": {
+   "QB": 0,
+   "RB": 3,
+   "WR": 1,
+   "TE": 0
+  }
+ },
+ {
+  "pick": 62,
+  "F": 83,
+  "H": 83,
+  "took": "Parker Washington",
+  "card": "DJ Moore",
+  "QB": {
+   "now": "Joe Burrow",
+   "adp": 53.9,
+   "gone_H": 0.84,
+   "gone_F": 0.84,
+   "then": "Dak Prescott",
+   "then_adp": 66.1,
+   "after": "Dak Prescott"
+  },
+  "RB": {
+   "now": "Josh Jacobs",
+   "adp": 54.1,
+   "gone_H": 0.77,
+   "gone_F": 0.77,
+   "then": "Tony Pollard",
+   "then_adp": 67.9,
+   "after": "Chuba Hubbard"
+  },
+  "WR": {
+   "now": "DJ Moore",
+   "adp": 49.2,
+   "gone_H": 0.94,
+   "gone_F": 0.94,
+   "then": "Alec Pierce",
+   "then_adp": 56.6,
+   "after": "Parker Washington"
+  },
+  "TE": {
+   "now": "Tyler Warren",
+   "adp": 79.8,
+   "gone_H": 0.6,
+   "gone_F": 0.6,
+   "then": "Tucker Kraft",
+   "then_adp": 89.0,
+   "after": "Tucker Kraft"
+  },
+  "mine_drop": {
+   "QB": 13.6,
+   "RB": 3.1,
+   "WR": 2.6,
+   "TE": 2.3
+  },
+  "drop": {
+   "QB": 13.6,
+   "RB": 4.8,
+   "WR": 4.0,
+   "TE": 2.3
+  },
+  "mine2_drop": {
+   "QB": 13.6,
+   "RB": 2.3,
+   "WR": 2.6,
+   "TE": 2.3
+  },
+  "c": "QB Joe Burrow",
+  "c2": "QB Joe Burrow",
+  "grade": {
+   "QB": [
+    7,
+    4.6,
+    6
+   ],
+   "RB": [
+    4,
+    1.5,
+    0
+   ],
+   "WR": [
+    4,
+    0.9,
+    0
+   ],
+   "TE": [
+    9,
+    6.9,
+    5
+   ]
+  },
+  "tier2": {
+   "QB": [
+    12,
+    11.3,
+    11
+   ],
+   "RB": [
+    23,
+    19.9,
+    22
+   ],
+   "WR": [
+    24,
+    16.0,
+    19
+   ],
+   "TE": [
+    7,
+    6.7,
+    7
+   ]
+  },
+  "lead": [
+   7,
+   3.7,
+   3
+  ],
+  "roster": {
+   "QB": 0,
+   "RB": 3,
+   "WR": 2,
+   "TE": 0
+  }
+ },
+ {
+  "pick": 83,
+  "F": 86,
+  "H": 107,
+  "took": "Dak Prescott",
+  "card": "Dak Prescott",
+  "QB": {
+   "now": "Dak Prescott",
+   "adp": 66.1,
+   "gone_H": 0.87,
+   "gone_F": 0.16,
+   "then": "Brock Purdy",
+   "then_adp": 82.7,
+   "after": "Dak Prescott"
+  },
+  "RB": {
+   "now": "Chuba Hubbard",
+   "adp": 80.5,
+   "gone_H": 0.67,
+   "gone_F": 0.13,
+   "then": "Jacory Croskey-Merritt",
+   "then_adp": 88.3,
+   "after": "Aaron Jones"
+  },
+  "WR": {
+   "now": "Michael Wilson",
+   "adp": 75.6,
+   "gone_H": 0.74,
+   "gone_F": 0.15,
+   "then": "Quentin Johnston",
+   "then_adp": 77.8,
+   "after": "Chris Godwin"
+  },
+  "TE": {
+   "now": "Tucker Kraft",
+   "adp": 89.0,
+   "gone_H": 0.5,
+   "gone_F": 0.06,
+   "then": "George Kittle",
+   "then_adp": 96.8,
+   "after": "Dallas Goedert"
+  },
+  "mine_drop": {
+   "QB": 10.2,
+   "RB": 0.4,
+   "WR": 0.2,
+   "TE": 3.1
+  },
+  "drop": {
+   "QB": 10.2,
+   "RB": 1.8,
+   "WR": 0.9,
+   "TE": 3.1
+  },
+  "mine2_drop": {
+   "QB": 10.2,
+   "RB": 0.5,
+   "WR": 0.2,
+   "TE": 3.1
+  },
+  "c": "QB Dak Prescott",
+  "c2": "QB Dak Prescott",
+  "grade": {
+   "QB": [
+    6,
+    2.9,
+    4
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    5,
+    3.3,
+    3
+   ]
+  },
+  "tier2": {
+   "QB": [
+    11,
+    9.5,
+    11
+   ],
+   "RB": [
+    22,
+    15.9,
+    13
+   ],
+   "WR": [
+    18,
+    9.7,
+    12
+   ],
+   "TE": [
+    7,
+    6.2,
+    7
+   ]
+  },
+  "lead": [
+   3,
+   1.5,
+   0
+  ],
+  "roster": {
+   "QB": 0,
+   "RB": 3,
+   "WR": 3,
+   "TE": 0
+  }
+ },
+ {
+  "pick": 86,
+  "F": 107,
+  "H": 107,
+  "took": "Chris Godwin",
+  "card": "Matthew Stafford",
+  "QB": {
+   "now": "Matthew Stafford",
+   "adp": 73.8,
+   "gone_H": 0.57,
+   "gone_F": 0.57,
+   "then": "Brock Purdy",
+   "then_adp": 82.7,
+   "after": "Matthew Stafford"
+  },
+  "RB": {
+   "now": "Chuba Hubbard",
+   "adp": 80.5,
+   "gone_H": 0.65,
+   "gone_F": 0.65,
+   "then": "Jonathon Brooks",
+   "then_adp": 89.1,
+   "after": "Aaron Jones"
+  },
+  "WR": {
+   "now": "Michael Wilson",
+   "adp": 75.6,
+   "gone_H": 0.71,
+   "gone_F": 0.71,
+   "then": "Quentin Johnston",
+   "then_adp": 77.8,
+   "after": "Chris Godwin"
+  },
+  "TE": {
+   "now": "Tucker Kraft",
+   "adp": 89.0,
+   "gone_H": 0.47,
+   "gone_F": 0.47,
+   "then": "Tucker Kraft",
+   "then_adp": 89.0,
+   "after": "Dallas Goedert"
+  },
+  "mine_drop": {
+   "QB": 0.9,
+   "RB": 0.6,
+   "WR": 0.2,
+   "TE": 2.7
+  },
+  "drop": {
+   "QB": 5.4,
+   "RB": 2.4,
+   "WR": 0.8,
+   "TE": 2.7
+  },
+  "mine2_drop": {
+   "QB": 0.9,
+   "RB": 0.7,
+   "WR": 0.2,
+   "TE": 2.7
+  },
+  "c": "QB Matthew Stafford",
+  "c2": "QB Matthew Stafford",
+  "grade": {
+   "QB": [
+    5,
+    2.9,
+    3
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    5,
+    3.5,
+    3
+   ]
+  },
+  "tier2": {
+   "QB": [
+    11,
+    9.6,
+    11
+   ],
+   "RB": [
+    20,
+    15.0,
+    13
+   ],
+   "WR": [
+    18,
+    10.2,
+    12
+   ],
+   "TE": [
+    7,
+    6.3,
+    7
+   ]
+  },
+  "lead": [
+   1,
+   0.4,
+   0
+  ],
+  "roster": {
+   "QB": 1,
+   "RB": 3,
+   "WR": 3,
+   "TE": 0
+  }
+ },
+ {
+  "pick": 107,
+  "F": 110,
+  "H": 131,
+  "took": "Dallas Goedert",
+  "card": "Matthew Stafford",
+  "QB": {
+   "now": "Matthew Stafford",
+   "adp": 73.8,
+   "gone_H": 0.82,
+   "gone_F": 0.15,
+   "then": "Jared Goff",
+   "then_adp": 103.3,
+   "after": "Matthew Stafford"
+  },
+  "RB": {
+   "now": "Aaron Jones",
+   "adp": 114.1,
+   "gone_H": 0.62,
+   "gone_F": 0.12,
+   "then": "Zach Charbonnet",
+   "then_adp": 133.0,
+   "after": "Isiah Pacheco"
+  },
+  "WR": {
+   "now": "Jayden Reed",
+   "adp": 86.3,
+   "gone_H": 0.62,
+   "gone_F": 0.12,
+   "then": "Jakobi Meyers",
+   "then_adp": 90.7,
+   "after": "Stefon Diggs"
+  },
+  "TE": {
+   "now": "Dallas Goedert",
+   "adp": 108.1,
+   "gone_H": 0.52,
+   "gone_F": 0.07,
+   "then": "Mark Andrews",
+   "then_adp": 125.8,
+   "after": "Dallas Goedert"
+  },
+  "mine_drop": {
+   "QB": 2.2,
+   "RB": 0.1,
+   "WR": 0.1,
+   "TE": 2.8
+  },
+  "drop": {
+   "QB": 12.7,
+   "RB": 2.4,
+   "WR": 1.2,
+   "TE": 2.8
+  },
+  "mine2_drop": {
+   "QB": 2.2,
+   "RB": 0.4,
+   "WR": 0.1,
+   "TE": 2.8
+  },
+  "c": "QB Matthew Stafford",
+  "c2": "QB Matthew Stafford",
+  "grade": {
+   "QB": [
+    3,
+    1.2,
+    2
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    3,
+    2.0,
+    2
+   ]
+  },
+  "tier2": {
+   "QB": [
+    11,
+    8.3,
+    10
+   ],
+   "RB": [
+    13,
+    9.1,
+    5
+   ],
+   "WR": [
+    11,
+    4.7,
+    4
+   ],
+   "TE": [
+    7,
+    5.5,
+    6
+   ]
+  },
+  "lead": [
+   0,
+   0,
+   0
+  ],
+  "roster": {
+   "QB": 1,
+   "RB": 3,
+   "WR": 4,
+   "TE": 0
+  }
+ },
+ {
+  "pick": 110,
+  "F": 131,
+  "H": 131,
+  "took": "Stefon Diggs",
+  "card": "Matthew Stafford",
+  "QB": {
+   "now": "Matthew Stafford",
+   "adp": 73.8,
+   "gone_H": 0.78,
+   "gone_F": 0.78,
+   "then": "Brock Purdy",
+   "then_adp": 82.7,
+   "after": "Matthew Stafford"
+  },
+  "RB": {
+   "now": "Zach Charbonnet",
+   "adp": 133.0,
+   "gone_H": 0.32,
+   "gone_F": 0.32,
+   "then": "Zach Charbonnet",
+   "then_adp": 133.0,
+   "after": "Isiah Pacheco"
+  },
+  "WR": {
+   "now": "Jakobi Meyers",
+   "adp": 90.7,
+   "gone_H": 0.69,
+   "gone_F": 0.69,
+   "then": "Deebo Samuel",
+   "then_adp": 95.7,
+   "after": "Stefon Diggs"
+  },
+  "TE": {
+   "now": "Mark Andrews",
+   "adp": 125.8,
+   "gone_H": 0.26,
+   "gone_F": 0.26,
+   "then": "Mark Andrews",
+   "then_adp": 125.8,
+   "after": "Hunter Henry"
+  },
+  "mine_drop": {
+   "QB": 2.0,
+   "RB": 0.0,
+   "WR": 0.1,
+   "TE": 0.1
+  },
+  "drop": {
+   "QB": 11.5,
+   "RB": 0.2,
+   "WR": 1.0,
+   "TE": 0.6
+  },
+  "mine2_drop": {
+   "QB": 2.0,
+   "RB": 0.0,
+   "WR": 0.1,
+   "TE": 0.1
+  },
+  "c": "QB Matthew Stafford",
+  "c2": "QB Matthew Stafford",
+  "grade": {
+   "QB": [
+    3,
+    1.3,
+    2
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    2,
+    1.6,
+    1
+   ]
+  },
+  "tier2": {
+   "QB": [
+    11,
+    8.5,
+    10
+   ],
+   "RB": [
+    12,
+    9.0,
+    5
+   ],
+   "WR": [
+    10,
+    4.7,
+    4
+   ],
+   "TE": [
+    7,
+    5.6,
+    6
+   ]
+  },
+  "lead": [
+   0,
+   0,
+   0
+  ],
+  "roster": {
+   "QB": 1,
+   "RB": 3,
+   "WR": 4,
+   "TE": 1
+  }
+ },
+ {
+  "pick": 131,
+  "F": 134,
+  "H": 155,
+  "took": "Najee Harris",
+  "card": "Matthew Stafford",
+  "QB": {
+   "now": "Matthew Stafford",
+   "adp": 73.8,
+   "gone_H": 0.93,
+   "gone_F": 0.21,
+   "then": "Jared Goff",
+   "then_adp": 103.3,
+   "after": "Jared Goff"
+  },
+  "RB": {
+   "now": "Isiah Pacheco",
+   "adp": 142.0,
+   "gone_H": 0.43,
+   "gone_F": 0.07,
+   "then": "Isiah Pacheco",
+   "then_adp": 142.0,
+   "after": "Braelon Allen"
+  },
+  "WR": {
+   "now": "Josh Downs",
+   "adp": 100.8,
+   "gone_H": 0.73,
+   "gone_F": 0.17,
+   "then": "Rashid Shaheed",
+   "then_adp": 107.3,
+   "after": "Rashid Shaheed"
+  },
+  "TE": {
+   "now": "Hunter Henry",
+   "adp": 132.6,
+   "gone_H": 0.29,
+   "gone_F": 0.04,
+   "then": "Hunter Henry",
+   "then_adp": 132.6,
+   "after": "Hunter Henry"
+  },
+  "mine_drop": {
+   "QB": 3.7,
+   "RB": 0.0,
+   "WR": 0.0,
+   "TE": 0.2
+  },
+  "drop": {
+   "QB": 21.5,
+   "RB": 0.3,
+   "WR": 1.7,
+   "TE": 0.8
+  },
+  "mine2_drop": {
+   "QB": 3.7,
+   "RB": 0.0,
+   "WR": 0.0,
+   "TE": 0.2
+  },
+  "c": "QB Matthew Stafford",
+  "c2": "QB Matthew Stafford",
+  "grade": {
+   "QB": [
+    2,
+    0.6,
+    1
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    1,
+    0.7,
+    1
+   ]
+  },
+  "tier2": {
+   "QB": [
+    10,
+    6.7,
+    7
+   ],
+   "RB": [
+    5,
+    3.2,
+    3
+   ],
+   "WR": [
+    3,
+    0.9,
+    1
+   ],
+   "TE": [
+    6,
+    4.1,
+    3
+   ]
+  },
+  "lead": [
+   0,
+   0,
+   0
+  ],
+  "roster": {
+   "QB": 1,
+   "RB": 3,
+   "WR": 5,
+   "TE": 1
+  }
+ },
+ {
+  "pick": 134,
+  "F": 155,
+  "H": 155,
+  "took": "Rashid Shaheed",
+  "card": "Matthew Stafford",
+  "QB": {
+   "now": "Matthew Stafford",
+   "adp": 73.8,
+   "gone_H": 0.9,
+   "gone_F": 0.9,
+   "then": "Jared Goff",
+   "then_adp": 103.3,
+   "after": "Jared Goff"
+  },
+  "RB": {
+   "now": "Isiah Pacheco",
+   "adp": 142.0,
+   "gone_H": 0.4,
+   "gone_F": 0.4,
+   "then": "Isiah Pacheco",
+   "then_adp": 142.0,
+   "after": "Braelon Allen"
+  },
+  "WR": {
+   "now": "Wan'Dale Robinson",
+   "adp": 105.7,
+   "gone_H": 0.79,
+   "gone_F": 0.79,
+   "then": "Rashid Shaheed",
+   "then_adp": 107.3,
+   "after": "Rashid Shaheed"
+  },
+  "TE": {
+   "now": "Hunter Henry",
+   "adp": 132.6,
+   "gone_H": 0.27,
+   "gone_F": 0.27,
+   "then": "Hunter Henry",
+   "then_adp": 132.6,
+   "after": "Hunter Henry"
+  },
+  "mine_drop": {
+   "QB": 3.4,
+   "RB": 0.0,
+   "WR": 0.0,
+   "TE": 0.2
+  },
+  "drop": {
+   "QB": 20.1,
+   "RB": 0.2,
+   "WR": 1.4,
+   "TE": 0.9
+  },
+  "mine2_drop": {
+   "QB": 3.4,
+   "RB": 0.0,
+   "WR": 0.0,
+   "TE": 0.2
+  },
+  "c": "QB Matthew Stafford",
+  "c2": "QB Matthew Stafford",
+  "grade": {
+   "QB": [
+    2,
+    0.6,
+    1
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    1,
+    0.7,
+    1
+   ]
+  },
+  "tier2": {
+   "QB": [
+    10,
+    6.9,
+    7
+   ],
+   "RB": [
+    5,
+    3.3,
+    3
+   ],
+   "WR": [
+    2,
+    0.7,
+    1
+   ],
+   "TE": [
+    5,
+    3.6,
+    3
+   ]
+  },
+  "lead": [
+   0,
+   0,
+   0
+  ],
+  "roster": {
+   "QB": 1,
+   "RB": 4,
+   "WR": 5,
+   "TE": 1
+  }
+ },
+ {
+  "pick": 155,
+  "F": 158,
+  "H": 179,
+  "took": "Tre Tucker",
+  "card": "Jared Goff",
+  "QB": {
+   "now": "Jared Goff",
+   "adp": 103.3,
+   "gone_H": 0.66,
+   "gone_F": 0.11,
+   "then": "Baker Mayfield",
+   "then_adp": 137.9,
+   "after": "Baker Mayfield"
+  },
+  "RB": {
+   "now": "Braelon Allen",
+   "adp": 143.5,
+   "gone_H": 0.63,
+   "gone_F": 0.13,
+   "then": "Tyrone Tracy",
+   "then_adp": 149.9,
+   "after": "Tyrone Tracy"
+  },
+  "WR": {
+   "now": "Jerry Jeudy",
+   "adp": 124.8,
+   "gone_H": 0.53,
+   "gone_F": 0.1,
+   "then": "Tre Tucker",
+   "then_adp": 125.5,
+   "after": "Jerry Jeudy"
+  },
+  "TE": {
+   "now": "Hunter Henry",
+   "adp": 132.6,
+   "gone_H": 0.42,
+   "gone_F": 0.06,
+   "then": "Hunter Henry",
+   "then_adp": 132.6,
+   "after": "Juwan Johnson"
+  },
+  "mine_drop": {
+   "QB": 1.9,
+   "RB": 0.0,
+   "WR": 0.0,
+   "TE": 0.5
+  },
+  "drop": {
+   "QB": 11.4,
+   "RB": 1.4,
+   "WR": 0.4,
+   "TE": 2.4
+  },
+  "mine2_drop": {
+   "QB": 1.9,
+   "RB": 0.1,
+   "WR": 0.0,
+   "TE": 0.5
+  },
+  "c": "QB Jared Goff",
+  "c2": "QB Jared Goff",
+  "grade": {
+   "QB": [
+    1,
+    0.3,
+    0
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    1,
+    0.6,
+    0
+   ]
+  },
+  "tier2": {
+   "QB": [
+    7,
+    4.7,
+    7
+   ],
+   "RB": [
+    3,
+    1.5,
+    2
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    3,
+    2.1,
+    3
+   ]
+  },
+  "lead": [
+   0,
+   0,
+   0
+  ],
+  "roster": {
+   "QB": 1,
+   "RB": 4,
+   "WR": 6,
+   "TE": 1
+  }
+ },
+ {
+  "pick": 158,
+  "F": 179,
+  "H": 179,
+  "took": "Denzel Boston",
+  "card": "Hunter Henry",
+  "QB": {
+   "now": "Baker Mayfield",
+   "adp": 137.9,
+   "gone_H": 0.39,
+   "gone_F": 0.39,
+   "then": "Baker Mayfield",
+   "then_adp": 137.9,
+   "after": "Baker Mayfield"
+  },
+  "RB": {
+   "now": "Braelon Allen",
+   "adp": 143.5,
+   "gone_H": 0.59,
+   "gone_F": 0.59,
+   "then": "Tyrone Tracy",
+   "then_adp": 149.9,
+   "after": "Tyrone Tracy"
+  },
+  "WR": {
+   "now": "Jerry Jeudy",
+   "adp": 124.8,
+   "gone_H": 0.49,
+   "gone_F": 0.49,
+   "then": "Jerry Jeudy",
+   "then_adp": 124.8,
+   "after": "Jerry Jeudy"
+  },
+  "TE": {
+   "now": "Hunter Henry",
+   "adp": 132.6,
+   "gone_H": 0.38,
+   "gone_F": 0.38,
+   "then": "Hunter Henry",
+   "then_adp": 132.6,
+   "after": "Juwan Johnson"
+  },
+  "mine_drop": {
+   "QB": 0.1,
+   "RB": 0.0,
+   "WR": 0.0,
+   "TE": 0.4
+  },
+  "drop": {
+   "QB": 0.8,
+   "RB": 1.2,
+   "WR": 0.9,
+   "TE": 2.2
+  },
+  "mine2_drop": {
+   "QB": 0.1,
+   "RB": 0.1,
+   "WR": 0.0,
+   "TE": 0.5
+  },
+  "c": "TE Hunter Henry",
+  "c2": "TE Hunter Henry",
+  "grade": {
+   "QB": [
+    0,
+    0,
+    0
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    1,
+    0.6,
+    0
+   ]
+  },
+  "tier2": {
+   "QB": [
+    7,
+    4.9,
+    7
+   ],
+   "RB": [
+    3,
+    1.6,
+    2
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    3,
+    2.2,
+    3
+   ]
+  },
+  "lead": [
+   0,
+   0,
+   0
+  ],
+  "roster": {
+   "QB": 1,
+   "RB": 4,
+   "WR": 7,
+   "TE": 1
+  }
+ },
+ {
+  "pick": 179,
+  "F": 182,
+  "H": 182,
+  "took": "Raiders D/ST",
+  "card": "D/ST",
+  "QB": {
+   "now": "Baker Mayfield",
+   "adp": 137.9,
+   "gone_H": 0.08,
+   "gone_F": 0.08,
+   "then": "Baker Mayfield",
+   "then_adp": 137.9,
+   "after": "Baker Mayfield"
+  },
+  "RB": {
+   "now": "Tyrone Tracy",
+   "adp": 149.9,
+   "gone_H": 0.16,
+   "gone_F": 0.16,
+   "then": "Tyrone Tracy",
+   "then_adp": 149.9,
+   "after": "Tyrone Tracy"
+  },
+  "WR": {
+   "now": "Jerry Jeudy",
+   "adp": 124.8,
+   "gone_H": 0.14,
+   "gone_F": 0.14,
+   "then": "Jerry Jeudy",
+   "then_adp": 124.8,
+   "after": "Jerry Jeudy"
+  },
+  "TE": {
+   "now": "Juwan Johnson",
+   "adp": 155.2,
+   "gone_H": 0.06,
+   "gone_F": 0.06,
+   "then": "Juwan Johnson",
+   "then_adp": 155.2,
+   "after": "Juwan Johnson"
+  },
+  "c": "-",
+  "c2": "-",
+  "grade": {
+   "QB": [
+    0,
+    0,
+    0
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    0,
+    0,
+    0
+   ]
+  },
+  "tier2": {
+   "QB": [
+    7,
+    6.6,
+    7
+   ],
+   "RB": [
+    2,
+    1.8,
+    2
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    3,
+    2.8,
+    3
+   ]
+  },
+  "lead": [
+   0,
+   0,
+   0
+  ],
+  "roster": {
+   "QB": 1,
+   "RB": 4,
+   "WR": 8,
+   "TE": 1
+  }
+ },
+ {
+  "pick": 182,
+  "F": null,
+  "H": null,
+  "took": "Trey Smack",
+  "card": "Kicker",
+  "c": "-",
+  "c2": "-",
+  "grade": {
+   "QB": [
+    0,
+    0,
+    0
+   ],
+   "RB": [
+    0,
+    0,
+    0
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    0,
+    0,
+    0
+   ]
+  },
+  "tier2": {
+   "QB": [
+    7,
+    7.0,
+    7
+   ],
+   "RB": [
+    2,
+    2.0,
+    2
+   ],
+   "WR": [
+    0,
+    0,
+    0
+   ],
+   "TE": [
+    3,
+    3.0,
+    3
+   ]
+  },
+  "lead": [
+   0,
+   0,
+   0
+  ],
+  "roster": {
+   "QB": 1,
+   "RB": 4,
+   "WR": 8,
+   "TE": 1
+  }
+ }
+]

@@ -15,8 +15,7 @@ need or jargon I have to guess at.
 
 ## Expected
 - A table sorted by overall rank with columns: Rank, Player, Team, Pos,
-  **one** site-rank column, a truncated note preview, and the marker button.
-  (No Bye column — byes show on the My Team panel, where they matter.)
+  **one** site-rank column and the rating button. (Byes are in my lineup.)
 - The Pos column includes NFL-team depth: **WR2** = that team's 2nd-ranked
   WR (bundled ranks, so imported ranks don't reshuffle other teams' depth).
 - The site-rank column auto-matches where the draft is happening: ESPN by
@@ -35,36 +34,34 @@ need or jargon I have to guess at.
 - A player with no board rank shows **"no ADP"** in the Rank column
   (tooltip: "Outside the 15-round ADP sample — no mock-draft price"), never
   a bare "—"; the team panel and the suggestion say the same instead of
-  "#—" (`rankLabel()` / `rankHtml()`).
+  "#—" (`rankLabel()`).
 - Why a row is tinted is written on it: "backs up your McCaffrey" (green
   handcuff row) and "predicted gone ~#78" (orange row) as small text tags
   under the name. Both tints stay visible when the row is selected;
   selection shows as accent lines above and below.
-- The table fits its panel: the note preview takes the leftover width and
-  truncates, and below ~540px of panel width (1280-wide windows at the
-  default split) the note column is dropped so Rank through Rating fit
-  without sideways scrolling. The pink "your next pick" banner wraps
-  instead of being cut off.
+- The table fits its panel beside the list at half a laptop screen (about
+  380px): names wrap and the site-rank delta goes, so Rating stays on screen.
 - Sort headers are focusable; Enter or Space sorts, and `aria-sort` marks
   the active one.
-- A count line shows how many players are shown / available / picked.
+- "Show drafted (58)" counts the drafted board players.
 - Picked players are struck through and dimmed (hidden by default).
 - Players on my team are marked with a ★.
-- A pink "Your next pick" line shows where my pick lands (see draft-board);
+- A pink "Your pick 59, 14 away" line shows where my pick lands (not on the
+  clock; see draft-board);
   orange rows are players predicted gone by then after "Simulate to my pick".
 - A row with no board ADP keeps "no ADP" in the Rank column and adds a tag
   "no ADP · priced Sleeper 190 (round 16)" (the bundle's fallback price, in
   words); a player whose team changed since the board CSV gets "team
-  changed: was LAC". Clicking a row while on the clock also shows the
-  pre-pick check (see pre-pick-check).
+  changed: was LAC"; a player who is out gets "Out: on injured reserve, Sep 1".
+  Clicking a row opens his tab with the facts at this pick (see pre-pick-check).
 - The data-generated stamp lives in the ? help dialog, so I can tell if my
-  rankings are stale; the line above the board names the ADP sample and
-  its end date and explains "no ADP".
+  rankings are stale; a line above the board appears only when the ADP sample
+  is more than a week old or missing. Its source is in Settings → Draft.
 - Search filters as you type, debounced 120ms so a fast typist isn't held
   up by a full board rebuild per keystroke.
 
 ## Verify against
 - `webapp/app.js` — `renderTable()`, `rankLabel()`, `rowTags()`, `siteColumns()`,
   `draftSite()`
-- `webapp/style.css` — `td.note-cell`, `@container (max-width: 540px)`
+- `webapp/style.css` — `@container (max-width: 460px)`
 - `webapp/index.html` — `#player-table` header tooltips

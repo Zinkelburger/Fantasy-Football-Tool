@@ -97,7 +97,7 @@ const PROJ = {
 const LIVE = {
   "1": 18.2, "2": 5.4, "3": 2.1, "4": 11.8, "5": 6.2, "6": 14.9, "7": 0,
   "8": 0, "9": 3.0,
-  "11": 15.1, "12": 12.6, "13": 8.8, "14": 0, "15": 0, "16": 0, "17": 9.3,
+  "11": 15.1, "12": 12.6, "13": 8.8, "14": 0, "15": 0, "16": 0, "17": 0,
   "18": 0, "19": 2.0,
 };
 
@@ -118,8 +118,8 @@ const TEAMS = [
     starters: rest(9, "d"), matchupId: 2, w: 1, l: 5, t: 0, pf: 634.7, pa: 780.9 },
 ];
 
-/* games: final / in progress / not started, plus MIN on bye */
-const G = (id, state, period, clock) => ({ id, state, period, clock });
+/* games: final / in progress / overtime / not started, plus MIN on bye */
+const G = (id, state, period, clock) => ({ id, state, period, clock, points: {} });
 const GAMES = {
   byTeam: {
     BUF: G("g1","post",4,"0:00"), CIN: G("g1","post",4,"0:00"),
@@ -137,6 +137,23 @@ const GAMES = {
   bye: new Set(["MIN"]),
   trustworthy: true,
 };
+
+/* one game object per NFL game, with its score: the model reads both */
+const SCORES = { g1: [31, 20], g2: [17, 24], g3: [10, 14], g5: [24, 13], g7: [16, 9], g11: [13, 3] };
+{
+  const byId = {};
+  for (const [team, g] of Object.entries(GAMES.byTeam)) {
+    const one = byId[g.id] = byId[g.id] || g;
+    one.points[team] = (SCORES[g.id] || [0, 0])[Object.keys(one.points).length];
+    GAMES.byTeam[team] = one;
+  }
+}
+
+/* The expected-points file, faked from the fixture's own numbers. */
+const MEANS = { source: "made-up numbers for this demo", built: "today", players: {} };
+for (const id in PROJ) {
+  MEANS.players[Live._model.keyOf(PLAYERS[id])] = { std: PROJ[id] };
+}
 
 const POOL = Object.keys(PLAYERS).map(id => {
   const owner = TEAMS.find(t => t.players.includes(id));
@@ -172,6 +189,7 @@ const CTX = {
 Provider.load = async () => CTX;
 Live.feeds.league = async () => CTX;
 Live.feeds.games = async () => GAMES;
+Live.feeds.means = async () => MEANS;
 
 /* ---- drive the real renderers ------------------------------------ */
 async function show(tab) {

@@ -26,6 +26,19 @@ picks disappear from my board automatically.
   the room sharing nobody with the saved roster, a Sleeper snapshot with
   far fewer picks, or an extension replay stamped more than a day ago
   that would add picks.
+- **A Sleeper link or a pasted list replaces the log outright**, so it never
+  does so silently over another draft (`sourceConflict()`). It asks unless the
+  list is the same Sleeper draft, has every saved pick in its place, or is a
+  paste correcting up to half of an earlier paste. "Keep the saved draft"
+  leaves the list out and stops following; "Start a new draft" archives the
+  saved one and uses the list.
+- **Following stops** when the draft completes, and on New draft, Reset,
+  Restore and Import, so a reload cannot bring the old picks back. The
+  extension does not take up a draft that was stopped or refused
+  (`ffda.sourceDeclined`), even while its room is open; following its link
+  again does.
+- **A followed draft of another size** than my settings raises an alert with
+  both sizes and one button to match it (`setupMismatch()`).
 - **One feed core, tested hostile.** Every payload goes through the pure
   functions `feedProblemFor` → `feedApply` → `feedSync` (and `feedCard` /
   `feedCardShown` for the card on the clock), the same ones the replays in
@@ -108,7 +121,8 @@ picks disappear from my board automatically.
   them (`roster_players.positions`).
 
 ## Verify against
-- `webapp/app.js` — `message` listener, `feedProblemFor()`, `feedApply()`,
+- `webapp/app.js` — `message` listener, `sourceConflict()`, `followSleeper()`,
+  `stopFollowing()`, `setupMismatch()`, `feedProblemFor()`, `feedApply()`,
   `feedDerive()`, `feedSync()`, `mergePickOrder()`, `mergeSleeperPicks()`,
   `derivePickLog()`, `myRosterNames()`, `attributeMine()`, `feedPos()`,
   `feedGaps()`, `applyExtMessage()`, `renderExtStatus()`, `extSilenceMs()`,

@@ -66,8 +66,13 @@ jobs:
           code=0
           python engine/reddit-scraper/grade_gems.py || code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
+      # The check rewrites the tracked site/data/*.json. The deploy builds them
+      # again itself, so put them back: left modified, they make every
+      # `git pull --rebase` below refuse to run (six lost builds, Dec 2-19).
       - name: Check the site still builds from it
-        run: python3 site/build_site.py
+        run: |
+          python3 site/build_site.py
+          git checkout -- site/data
       - name: Commit if anything moved
         run: |
           git config user.name "weekly-bot"

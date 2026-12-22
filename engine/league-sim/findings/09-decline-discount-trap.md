@@ -55,7 +55,7 @@ Survivorship memory makes the archetype *feel* +EV. Everyone remembers
 Higgins '24; nobody remembers Golladay '21. It is the single
 worst-performing discount type tested.
 
-Jackels relevance: Amari Cooper '24 and Tyreek '25 sat next to this
+Relevance to our own drafts: Amari Cooper '24 and Tyreek '25 sat next to this
 profile. Tyreek is a boundary case — his 2024 was bad by his own
 standards, not a sub-WR35 collapse. The rule: buy a mid-round discount
 that comes from *team narrative* (08), not one that comes from the

@@ -1,4 +1,4 @@
-"""Round-by-round retrospective of Methuen Jackels' real 2025 draft.
+"""Round-by-round retrospective of the owner's real 2025 draft.
 
 At each of the user's 16 picks, reconstruct the actual board (everyone
 already taken is gone), then show:
@@ -20,7 +20,7 @@ from common import ROOT, league_drafted, season_totals
 from simfl.data import norm_name
 
 YEAR = 2025
-TEAM = 1  # Methuen Jackels
+TEAM = 1  # the owner's team id
 
 FITS = json.loads((ROOT / "data" / "pick_value_fits.json").read_text())[str(YEAR)]
 

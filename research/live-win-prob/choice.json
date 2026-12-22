@@ -1,0 +1,124 @@
+{
+ "flags": {
+  "live": false,
+  "shape": true,
+  "corr": true,
+  "dst": true,
+  "margin": true,
+  "spread": 1.0
+ },
+ "display": [
+  0.01,
+  0.99
+ ],
+ "log": [
+  {
+   "part": "base",
+   "log_loss": 0.44597,
+   "by_season": [
+    0.45952,
+    0.43627,
+    0.43764,
+    0.44996
+   ],
+   "slope": 0.961,
+   "kept": true
+  },
+  {
+   "part": "live points",
+   "log_loss": 0.44605,
+   "by_season": [
+    0.45979,
+    0.4357,
+    0.43793,
+    0.45029
+   ],
+   "slope": 0.948,
+   "kept": false
+  },
+  {
+   "part": "empirical shape",
+   "log_loss": 0.44449,
+   "by_season": [
+    0.45569,
+    0.43567,
+    0.43686,
+    0.44952
+   ],
+   "slope": 1.002,
+   "kept": true
+  },
+  {
+   "part": "correlations",
+   "log_loss": 0.44429,
+   "by_season": [
+    0.45567,
+    0.43545,
+    0.4366,
+    0.44919
+   ],
+   "slope": 1.002,
+   "kept": true
+  },
+  {
+   "part": "falling D/ST",
+   "log_loss": 0.44343,
+   "by_season": [
+    0.45579,
+    0.43423,
+    0.43545,
+    0.44788
+   ],
+   "slope": 1.016,
+   "kept": true
+  },
+  {
+   "part": "score margin",
+   "log_loss": 0.44203,
+   "by_season": [
+    0.45362,
+    0.4327,
+    0.43442,
+    0.44716
+   ],
+   "slope": 1.031,
+   "kept": true
+  },
+  {
+   "part": "spread 1.05",
+   "log_loss": 0.44247,
+   "by_season": [
+    0.45371,
+    0.43354,
+    0.4351,
+    0.44732
+   ],
+   "slope": 1.084,
+   "kept": false
+  },
+  {
+   "part": "spread 1.10",
+   "log_loss": 0.44334,
+   "by_season": [
+    0.45421,
+    0.43471,
+    0.43621,
+    0.44798
+   ],
+   "slope": 1.14,
+   "kept": false
+  },
+  {
+   "part": "spread 0.95",
+   "log_loss": 0.442,
+   "by_season": [
+    0.45391,
+    0.43228,
+    0.43417,
+    0.44742
+   ],
+   "slope": 0.977,
+   "kept": false
+  }
+ ]
+}

@@ -11,16 +11,14 @@ app's `d`/Space (now: open the rating picker).
 ## Steps
 1. Click any row (or press ↑/↓) to select it — highlighted with an accent bar.
 2. **D** or **Space** → open the five-step rating picker on the selected
-   player; **1**–**5** rate the selected player straight away (outside the
-   card), on the row that is selected now — when a feed pick hides the
+   player; **1**–**5** rate the selected player straight away, on the row that is selected now — when a feed pick hides the
    selected player, the selection moves to the row in his place first.
 3. **P** → toggle picked. **T** → toggle on/off my team (both work even with
    Manual mode off). **Enter** → open the note; **Ctrl+Enter** → open it in
    an additional tab; **E** → open the note and start editing it.
-4. **Q** → Ask AI. **A** / **B** → jump to the AI Output / Draft Board tab.
-   **C** → focus the decision card (opens the preview off the clock); with
-   focus in the card, **1**–**9** check that card row and open his note (outside the card they
-   still rate the selected board row).
+4. **Q** → Ask AI. **A** / **B** → jump to the AI / Draft Board tab.
+   **C** → go to the list of options; ↑/↓ move through it and his tab follows,
+   **Enter** opens him.
    **/** → focus search (on the clock, typing checks the first available
    match at once — see pre-pick-check). **R** → refresh. **?** → help dialog.
 5. **X** → close the active note tab (same as clicking its ×).

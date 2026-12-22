@@ -14,7 +14,8 @@ starts clean.
 
 ## Expected
 - Clears: picked players, my team, target markers, un-pick overrides, and the
-  extension's stored draft data (a clear message is sent to the bridge).
+  extension's stored draft data (a clear message is sent to the bridge). Stops
+  following a Sleeper draft.
 - Does NOT clear: API key, model, prompts, scoring format.
 - Asks for confirmation before wiping, and always archives first (picks
   or not: the archive keeps your ratings, note edits, imported ranks, gate

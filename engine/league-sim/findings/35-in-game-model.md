@@ -1,271 +1,166 @@
-# 35 — Live win probability: the clock is the whole model, and everyone's number is too confident
+# 35 — Live win probability: calibrated on two held-out seasons, no shrink needed
 
-**Confidence: High** for the scoring-curve and correlation
-measurements — 5 seasons, 259,009 player-plays, 242,177
-player-game-checkpoints. **Medium** for the calibration result — it
-rests on synthetic matchups built from real weeks, not on real league
-rosters.
+**Confidence: High** that the number is calibrated on realistic synthetic
+matchups (1,800 matchups, 30 held-out weeks, 2025 and 2026). **Medium** for real
+leagues: one league, 286 matchups. Rebuilt 2026-12-21; the first version's
+conclusion ("every simulation is overconfident, shrink it 13%") was wrong about
+the cause and is corrected below.
 
-- Fantasy points accrue **almost exactly linearly with the game
-  clock**. Quarter shares are 21.6 / 28.6 / 22.6 / 27.1 percent, and
-  the entire deviation from flat is the two two-minute drills.
-- So `remaining = 0.92 x projection x fraction of game left` is a
-  genuinely good live model. Fitting anything on top of it — game
-  script, live production, Vegas totals — buys **1–2%**.
-- Same-team receivers are **uncorrelated** (r = 0.00). The only real
-  in-game link is QB to his own pass-catchers (r = 0.28).
-- Every published win-probability number, ours included, is
-  **overconfident at the extremes**: matchups called 85% win about 78%
-  of the time. Three separate fixes failed to remove it. A flat 0.87
-  shrink toward 50% does.
+- Held out, matchups called 85 to 90% were won **88.0%** of the time. The old page
+  said 87.6% and they won 90.0%; without its shrink, 87.5% and 85.6%.
+- Calibration slope **1.02** (95% interval 0.94 to 1.12). 1 is honest, below 1 is
+  overconfident. The old model was 0.84 unshrunk and 1.25 with the shrink.
+- It beats the old page clearly and a plain normal curve narrowly, mostly while
+  games are being played. Before kickoff all of them are equal.
+- On the real league it cannot be told apart from the plain normal curve.
 
-## Question
+## The test
 
-We want live in-game matchup tracking. Two things have to be true for
-that to be worth building: you can predict remaining points from
-partway through a game, and the win probability you print is honest.
-So: how do fantasy points accumulate across a game, what predicts the
-rest of them, and is the resulting probability calibrated?
+Rules were written first: `research/live-win-prob/PREREGISTRATION.md`. Fit on
+2021-2024, parts chosen by leaving one of those seasons out, 2025 and 2026 scored
+once. Scores at each clock reading are rebuilt from play-by-play under whole-point
+standard scoring with K and steep D/ST tiers, and match ESPN's official score for
+more than 99% of 5,143 real starters. Intervals resample whole weeks.
 
-## Setup
+Log loss, lower is better. "Normal" is what most sites describe: projection times
+share of game left, a bell curve, independent players. It and the old page get the
+same pregame numbers as the new model.
 
-- nflverse play-by-play, 2021–2025 regular season, fantasy points
-  attributed per play to passer / rusher / receiver / fumbler at
-  half-PPR decimal scoring (`analysis/ingame_model.py`).
-- Attribution spot-checked against known games: J.Allen's 2024 week 14
-  scores 51.9 and J.Chase's week 10 scores 49.9 — both exact.
-- Panel of 242,177 (player, game, checkpoint) rows, checkpoints every
-  300 game-seconds.
-- The stand-in for "the projection a manager had" is a **leak-free
-  trailing EWMA** (alpha 0.35) of that player's prior games this
-  season, requiring 3 prior games. Not a season average — that would
-  be hindsight.
-- Fit on 2021–2024, scored out-of-sample on 2025.
-
-## Result 1 — the clock curve
-
-Share of all fantasy points scored in each 5-minute block:
-
-| block | share | | block | share |
-|---|---|---|---|---|
-| Q1 15–10 | 6.80% | | Q3 15–10 | 7.21% |
-| Q1 10–5 | 7.49% | | Q3 10–5 | 7.43% |
-| Q1 5–0 | 7.21% | | Q3 5–0 | 7.81% |
-| Q2 15–10 | 8.12% | | Q4 15–10 | 8.51% |
-| Q2 10–5 | 7.57% | | Q4 10–5 | 8.19% |
-| **Q2 5–0** | **12.74%** | | **Q4 5–0** | **10.93%** |
-
-An even split would be 8.33%. Ten of the twelve blocks sit between 6.8
-and 8.5 percent. The two exceptions are the two-minute drills.
-
-By quarter: **Q1 21.6%, Q2 28.6%, Q3 22.6%, Q4 27.1%.**
-
-The curves are the same for every position — QB, RB, WR and TE are
-within 1.5 percentage points of each other at every checkpoint. One
-universal clock curve serves all four.
-
-**This kills the "you can't predict until the fourth quarter"
-intuition.** Q4 holds 27% of the scoring, barely above a flat 25%.
-Half the points are gone by halftime, and the model is usable from
-kickoff.
-
-## Result 2 — nothing beats the clock
-
-Out-of-sample RMSE on 2025, predicting a player's remaining points:
-
-| moment | pos | clock only | + fitted rate | + game script | + live production | + Vegas total |
+| stage | n | score only | old page | normal | **new** | new minus normal (95%) |
 |---|---|---|---|---|---|---|
-| kickoff | QB | 8.661 | 8.245 | 8.245 | 8.246 | **8.144** |
-| | RB | 7.165 | 6.956 | 6.956 | 6.961 | **6.939** |
-| | WR | 5.961 | 5.754 | 5.754 | 5.753 | **5.752** |
-| | TE | 5.260 | 5.073 | 5.073 | 5.073 | **5.062** |
-| halftime | QB | 6.084 | 5.917 | 5.879 | 5.878 | **5.856** |
-| | RB | 4.822 | 4.739 | 4.732 | **4.626** | **4.617** |
-| | WR | 4.010 | 3.910 | 3.905 | 3.905 | **3.905** |
-| | TE | 3.767 | 3.692 | 3.684 | 3.677 | **3.672** |
-| start of Q4 | QB | 4.536 | 4.461 | 4.445 | 4.445 | **4.443** |
-| | RB | 3.412 | 3.363 | 3.361 | **3.316** | **3.315** |
+| all stages | 18,849 | 0.4605 | 0.4492 | 0.4370 | **0.4333** | −0.0037 (−0.0055, −0.0019) |
+| before kickoff | 1,800 | 0.6931 | 0.6689 | 0.6675 | 0.6680 | +0.0005 (−0.0006, 0.0016) |
+| after Thursday | 1,800 | 0.6547 | 0.6287 | 0.6259 | 0.6261 | +0.0002 (−0.0009, 0.0015) |
+| Sunday early, half | 1,800 | 0.5728 | 0.5551 | 0.5532 | **0.5478** | −0.0054 (−0.0099, −0.0012) |
+| after Sunday early | 1,799 | 0.4551 | 0.4208 | 0.4087 | 0.4080 | −0.0007 (−0.0029, 0.0015) |
+| Sunday late, half | 1,799 | 0.3763 | 0.3607 | 0.3471 | **0.3382** | −0.0089 (−0.0153, −0.0023) |
+| after Sunday late | 1,721 | 0.2935 | 0.2817 | 0.2546 | 0.2537 | −0.0009 (−0.0052, 0.0030) |
+| after Sunday night | 1,365 | 0.2247 | 0.2312 | 0.1974 | 0.1962 | −0.0011 (−0.0057, 0.0037) |
+| Monday, half | 1,365 | 0.1584 | 0.1878 | 0.1466 | **0.1343** | −0.0123 (−0.0199, −0.0048) |
+| all games 25% played | 1,800 | 0.6238 | 0.6062 | 0.6049 | 0.6035 | −0.0015 (−0.0063, 0.0035) |
+| all games 50% played | 1,800 | 0.5042 | 0.4973 | 0.4950 | **0.4890** | −0.0060 (−0.0117, −0.0004) |
+| all games 75% played | 1,800 | 0.3718 | 0.3791 | 0.3697 | **0.3640** | −0.0057 (−0.0105, −0.0006) |
 
-Fitting the rate coefficient is worth ~4%. Everything after it is
-worth ~1% combined. The one exception with any life in it is **live
-production for running backs** (halftime 4.739 → 4.626, 2.4%) — an RB
-who is getting carries is revealing his workload, which the pregame
-number didn't know.
+A coin flip is 0.6931. Brier over all stages: new 0.1434, normal 0.1445, old page
+0.1456, score only 0.1538. Against the old page the pooled gain is −0.0159
+(−0.0185, −0.0130).
 
-The fitted rate is **below 1.0 at every position** — QB 0.966, RB
-0.914, WR 0.916, TE 0.921 — so a player's rest-of-game is slightly
-*worse* than a flat clock split of his projection. Blowout benchings,
-in-game injuries and garbage time all push the same way.
+**Reliability**, favourite's side, all stages:
 
-## Result 3 — the correlation structure is nearly empty
-
-Residual correlation between players in the same game, at kickoff:
-
-| pair | r | n |
-|---|---|---|
-| QB ↔ own WR | **+0.277** | 7,650 |
-| QB ↔ own TE | **+0.219** | 3,752 |
-| QB ↔ own RB | +0.054 | 4,832 |
-| WR ↔ own WR | **+0.002** | 21,034 |
-| RB ↔ own RB | +0.003 | 6,802 |
-| WR ↔ own TE | −0.007 | 13,235 |
-| QB ↔ opposing QB | +0.123 | 2,160 |
-| WR ↔ opposing WR | +0.035 | 27,034 |
-
-Two teammates catching passes from the same quarterback are
-**uncorrelated**. The shared lift from a good offensive day and the
-competition for the same targets cancel almost perfectly.
-
-That rules out the obvious implementation. A shared team factor would
-force WR↔WR to equal QB↔WR, and it doesn't. The structure the data
-implies is causal: a quarterback's day is *built out of* his
-receivers' days. Draw the pass-catchers independently, then build the
-QB from them. Two correlation terms, not a covariance matrix.
-
-## Result 4 — it's overconfident, and the obvious fixes don't work
-
-Building 4,000 synthetic 9-player matchups per checkpoint out of real
-2025 weeks and simulating each 2,000 times:
-
-| simulation | Brier (halftime) | mean calibration error |
-|---|---|---|
-| normal draw, constant sigma | 0.1330 | 3.5% |
-| zero-inflated skewed marginals | 0.1333 | — |
-| + QB-stack correlation | 0.1406 | — |
-| + sigma scaled to projection | 0.1412 | 3.2% |
-
-**All four land in the same place.** Three plausible fixes, each
-motivated by a real measured feature of the data, none moves the
-needle:
-
-1. **Zero-inflation doesn't survive aggregation.** Individually the
-   marginals are badly non-normal — a TE scores nothing in the second
-   half 33% of the time, skew runs +0.76 to +2.15, kurtosis up to 9.9.
-   But a lineup is nine of them added together, and the central limit
-   theorem eats the shape. Fixing the marginals changed the Brier score
-   in the fourth decimal.
-2. **Correlation is real but too small to matter.** Only the QB link
-   is non-zero, and a lineup holds one quarterback.
-3. **Heteroskedasticity is real** — RB residual sd runs 3.96 at a
-   1.7-point projection and 8.08 at 15.6 — and modelling it improved
-   calibration error from 3.5% to 3.2%. Real, and nearly worthless.
-
-What survives is a clean, monotone bias in one direction:
-
-| predicted | actual | gap |
-|---|---|---|
-| 3.1% | 6.8% | +3.7 |
-| 14.8% | 19.1% | +4.3 |
-| 44.9% | 49.5% | +4.6 |
-| 65.0% | 63.7% | −1.4 |
-| 74.9% | 68.2% | −6.6 |
-| 85.1% | 81.2% | −3.9 |
-| 96.6% | 93.0% | −3.6 |
-
-The middle of the range is close to honest; the tails are pushed out.
-Because the bias is monotone, the fix is a one-parameter shrink:
-
-    p_reported = 0.5 + 0.87 x (p_simulated − 0.5)
-
-The 0.87 is the mean of the per-decile ratios above. **That single
-constant is worth more than all three structural fixes combined.**
-
-## What to build
-
-```
-remaining_i   = decay[pos] x projection_i x (seconds_left / 3600)
-sigma_i       = sqrt(c0 + c1*pred_i + c2*pred_i^2)   evaluated at the
-                KICKOFF projection, then scaled down the measured
-                sigma-by-clock table for that position
-draw          = normal; pass-catchers independent of each other, the QB
-                built out of his own pass-catchers (0.277 WR / 0.219 TE
-                / 0.054 RB) plus 0.123 on a factor shared with the
-                opposing QB
-win prob      = P(my total > their total) over 10k draws, then shrunk 0.87
-```
-
-Parameters exported to `data/market/ingame_params.json` by
-`analysis/ingame_model.py`. It is a few hundred lines of arithmetic and
-runs in the browser in well under a second.
-
-### Three ways the first implementation got this wrong
-
-Each was a plausible reading of the block above. Each moved the
-printed number.
-
-1. **Scaling sigma by the clock twice.** `sigma_var_fn` is fit at
-   `sec_left == 3600` only — it maps a full game's projection to a full
-   game's spread. Feeding it the already-clock-scaled mean *and then*
-   multiplying by `sqrt(fraction left)` made a halftime matchup about
-   17% too narrow, and the start of Q4 about 40% too narrow. The clock
-   scaling belongs to the measured `sigma[pos][sec]` table, not to a
-   square root: for a running back at halftime the table says 0.665
-   where `sqrt(0.5)` says 0.707.
-2. **Putting the receivers on a shared team factor.** It is the obvious
-   way to write the draw, and result 3 above is the reason it's wrong —
-   it forces WR↔WR to equal QB↔WR, and WR↔WR is 0.00. Loading the *QB*
-   with weight r on each of his own pass-catchers' independent shocks
-   reproduces every measured pair exactly (verified by simulation:
-   0.265 / 0.210 / −0.002 / 0.118 against measured 0.277 / 0.219 /
-   0.002 / 0.123).
-3. **Giving unscorable players a stand-in projection.** A starter on a
-   bye had no projection and no game on the scoreboard, and a fallback
-   of "a typical week at his position" plus "assume the game hasn't
-   kicked off" handed him about nine points that could never arrive.
-   The rule that works: no projection means no points, and say so on
-   the screen.
-
-### K and D/ST
-
-The four positions above are the four this study covers, and the live
-page starts nine players. `analysis/kdst_sigma.py` fills the other two
-rather than leaving the browser on an invented flat sigma of 6:
-
-| | decay | sigma at kickoff | how |
+| called | new: won | old page: won | old, no shrink: won |
 |---|---|---|---|
-| K | 0.960 | 4.99 | play-by-play, same method as above (n=21,554) |
-| D/ST | 0.799 | 5.86 | full-game fit on weekly D/ST points (n=1,790) |
+| 60-65% | 62.4% | 62.0% | 60.8% |
+| 70-75% | 74.2% | 74.9% | 71.6% |
+| 80-85% | 84.2% | 85.6% | 78.1% |
+| 85-90% | 88.0% | 90.0% | 85.6% |
+| 90-95% | 92.3% | 97.9% (never says more than 93.5%) | 89.2% |
+| 95-100% | 98.9% (called 99.0%) | | 97.6% (called 99.1%) |
 
-D/ST **borrows its clock shape** from the offensive positions. That is
-an assumption, not a measurement: a defense's biggest scoring
-component is the points-allowed tier, which is only knowable when the
-game ends, so "remaining D/ST points at halftime" isn't well defined
-the way "remaining rushing points" is. The borrowing is recorded in
-the `_meta.kdst` block of the params file so it can't be mistaken for
-a fit.
+**Real league**, 286 matchups over 48 weeks of 2024 to 2026, actual lineups and
+official results; 2024 scored with parameters that never saw 2024. New 0.4284,
+normal 0.4264, old page 0.4418, score only 0.4601. New minus normal is +0.0020
+(−0.0036, 0.0094): no difference this sample can show. New minus old page is
+−0.0134 (−0.0199, −0.0057). Slope 0.98 (0.83, 1.13). Called 80-85%: won 81.8%.
+Called 85-90%: won 87.0%.
 
-That D/ST decay of 0.799 is much the lowest of the six, which is
-finding 27's premise showing up from a different direction: defensive
-scoring regresses hard, so a defense's recent form buys you less than
-any other position's does.
+For scale, nflverse's own NFL game win probability over the same weeks has slope
+1.00 before kickoff, 0.90 at half and 0.86 with a quarter left (479 games, each
+interval includes 1).
 
-The headline for the UI: **this number is good to about ±4 percentage
-points, and it is at its worst when it is most confident.** Nobody
-else says that, and saying it is the differentiator.
+## Why the old number was overconfident
 
-## Caveats
+Three causes. None is "simulation is always too sure".
 
-- The projection stand-in is a trailing EWMA, not a real projection
-  list. A better projection would lower every RMSE in result 2 and
-  probably shrink the overconfidence, since some of that bias is the
-  projection being worse in the tails than its own residual implies.
-  **The ceiling here is set by projection quality, not by simulation
-  machinery** — which is where the engineering effort should go.
-- Matchups are synthetic: 18 players drawn at random from a week, so
-  the lineups aren't position-legal and can be unrealistically shaped.
-  The direction of every result is robust across all arms, but the
-  absolute Brier scores would move on real rosters.
-- Half-PPR decimal scoring throughout. The clock curve is a share and
-  is close to format-invariant; the sigma table is not, and should be
-  refit per format before it's used for a standard or full-PPR league.
-- **The site currently ships the half-PPR table to every league,
-  including standard ones.** Known and unmeasured. The reception term
-  is the only difference and it is the low-variance part of a
-  receiver's day, so the error should be small and in the direction of
-  slightly too wide for standard. Refit per format when there's a
-  reason to.
-- 2025 is a single out-of-sample season.
-- In-game injuries are invisible here. A player who leaves in the first
-  quarter looks like a catastrophic projection miss. Real live tracking
-  should read the injury feed and zero those players out rather than
-  asking the model to absorb them.
+1. **A recent average was taken at face value.** The old test multiplied a trailing
+   average by a constant. A point of recent average is worth 0.6 points next game
+   for a running back, 0.4 to 0.5 for QB, WR and TE, 0.13 for a D/ST and 0.03 for
+   a kicker. Taking the full gap makes one lineup look far better than it is.
+   Before kickoff, matchups it called 84% were won 67% (192 matchups), slope 0.31.
+   With rank-based expected points the same old code has a pregame slope of 1.06.
+2. **D/ST points that never came.** A D/ST starts at 10 (or 5) for a shutout and
+   falls. The old model added points on top: it expected 5.8 too many at 25% played
+   and 3.5 too many at half. Removing D/ST from both lineups moves its in-game
+   slope from 0.73 to 0.83.
+3. **In-game spread too narrow.** At half it allowed a starting back 4.6 points of
+   error when the real figure is 5.3; QB 5.7 against 6.1; K 3.0 against 3.3.
+
+The 0.87 shrink hid all three at once. With the causes fixed, a shrink makes the
+leave-one-season-out log loss worse in all four fitting seasons (+0.016 at 0.87).
+
+## The model
+
+    points left = expected points x share of a game's scoring still to come
+                  + a score-margin term
+    draw        = the measured spread of players with that many points left
+    D/ST        = change from the score showing, by clock and points allowed
+    links       = 21 measured pair correlations inside one NFL game
+    win prob    = share of 10,000 draws won, ties half
+
+What each part was worth, leave one season out, 2021-2024, in the registered order:
+
+| part | log loss change | seasons better | kept |
+|---|---|---|---|
+| player's own points so far | +0.0001 | 1 of 4 | no |
+| measured shape instead of a normal | −0.0015 | 4 | yes |
+| same-game correlations | −0.0002 | 4 | yes |
+| D/ST that can fall | −0.0009 | 3 | yes |
+| real game's score margin | −0.0014 | 4 | yes |
+| 5% extra spread | +0.0004 | 0 | no |
+
+- **Score margin**: a QB trailing by 10 at half scores about 1.2 more the rest of
+  the way than one in a tie, a WR 0.5, a TE 0.4. Backs do not move.
+- **Correlations** (kickoff): QB with own WR 0.32, own TE 0.22; QB with the other
+  QB 0.17; D/ST with the opposing QB **−0.49**, opposing RB −0.25; the two D/STs
+  −0.22. WR with own WR is not distinguishable from zero.
+- **Points come steadily.** Each five minutes holds 5 to 9% of a game's points; the
+  last five before half hold 12.9% and the last five of the game about 11%.
+- In-game injury and benching are in the measured spread (it includes players who
+  left). A player ruled out is set to zero as soon as the league feed says so.
+- Overtime adds about 11% of a normal game's points.
+
+## Expected points before kickoff
+
+ESPN projections are not used. Held-out error (RMSE, whole-point standard) on
+startable players, 2021-2024: consensus rank alone 6.368, own recent points alone
+6.511, rank plus own points 6.360, **rank plus own points plus implied total
+6.337**. The best is used on this machine. The ranks are not ours to republish, so
+the public file uses own points plus implied total (6.453). Run through the same
+test, that version scores 0.4345 with slope 0.97 (0.89, 1.06): nearly as good.
+
+`research/live-win-prob/means_file.py` writes the week's file and names its source,
+which the page prints. It has a slot for market props; no source is wired in and
+nothing about props has been tested. No file for the week means no percentage.
+
+Other scoring formats on the same test: standard decimal slope 1.03, half PPR 1.02,
+full PPR 1.01, every interval including 1.
+
+## Limits
+
+- Most of the certainty comes from points already scored. Before kickoff nobody's
+  number is much better than a coin flip: 0.668 against 0.693.
+- 30 test weeks. A slope anywhere from 0.94 to 1.12 fits the data.
+- Synthetic lineups are dealt from consensus ranks and leave out players who never
+  took a snap. A real pregame number does not know who will be scratched.
+- The fit is per checkpoint (every five minutes) and joined with straight lines.
+- Running backs still have slightly more spread early in games (6.8) than the model
+  allows (6.3).
+- D/ST tiers come in two versions: the steep one (10 to −10) with whole-point
+  standard, ESPN's default with everything else. Other tables are approximated.
+- The D/ST part assumes the live feed credits the shutout bonus from kickoff, as
+  ESPN's scoring describes. Not yet watched in a live game.
+- The page never prints more than 99%. In the test, calls of 99% or more were won
+  99.8% (99.7 to 100.0).
+- firstdown.studio's terms forbid collecting its numbers, so there is no comparison
+  with it here.
+
+## Reproduce
+
+    nice .venv-league-sim/bin/python research/live-win-prob/prep.py --fetch
+    nice .venv-league-sim/bin/python research/live-win-prob/evaluate.py choose
+    nice .venv-league-sim/bin/python research/live-win-prob/evaluate.py test
+    nice .venv-league-sim/bin/python research/live-win-prob/checks.py why
+    nice .venv-league-sim/bin/python engine/league-sim/analysis/ingame_model.py
+
+Numbers: `research/live-win-prob/results.json`. The league part needs ESPN cookies
+and stays in a gitignored cache. `analysis/kdst_sigma.py` belongs to the old model
+and is no longer used.

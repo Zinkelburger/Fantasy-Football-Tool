@@ -14,14 +14,16 @@ engine/draft_preflight.py can cite exactly which data was on screen.
 Season: FF_DATA.season is the board's season (data/ranks/SOURCES.json
 `season`, else the year of its fetched_at). Every season-named input
 (position_room_<season>*.csv, roster_<season>.parquet, depth_<season>.csv,
-last season's opportunity_<season-1>.csv, data/gems/gems_<season>.jsonl)
-is looked up from it, never from a year in this file; a missing file falls
-back to the newest earlier one with a WARNING line (gems never fall back).
+last season's opportunity_<season-1>.csv, data/gems/gems_<season>.jsonl,
+data/briefs/briefs_<season>.json) is looked up from it, never from a year in
+this file; a missing file falls back to the newest earlier one with a WARNING
+line (gems and briefs never fall back).
 
 Top level, besides the boards: league (data/draft_league.json verbatim,
 including keepers, pick_owners, lineup, starters and flex when present),
 rules, notes, gems (this season's data/gems/gems_<season>.jsonl, or null;
-see load_gems), checks, manifest, build. There are no Buy/Fade marks:
+see load_gems), briefs (this season's data/briefs/briefs_<season>.json
+verbatim, or null; see load_briefs), checks, manifest, build. There are no Buy/Fade marks:
 they were removed from the product.
 
 NOTES ARE RETIRED (owner decision, 2026-11-30: no verdict language; every
@@ -42,6 +44,8 @@ full contract):
   teamSrc / teamAsof                  where that team came from, and when
   teamBoard                           the CSV's own Team, only when it lost
   teamConflict                        other in-window claims, only if any
+  injury {status, src, asof}          only when his brief says he is on a list
+      (injured reserve, PUP, exempt...): the brief's status fact, dated
 
     python3 webapp/build_data.py [--team-asof YYYY-MM-DD|none] [--check]
 """
@@ -87,6 +91,9 @@ ROOK_PICK_MAX = 100      # a 7th-rounder is not competition; don't mention him
 
 # Reddit gems (one JSON object per line), current season only.
 GEMS_TEMPLATE = os.path.join("data", "gems", "gems_{season}.jsonl")
+# Player briefs (engine/player_briefs.py), this season's only.
+BRIEFS_TEMPLATE = os.path.join("data", "briefs", "briefs_{season}.json")
+BRIEFS_SCHEMA = "player-briefs/1"
 # No "quote": the committed log carries quote null (the Reddit tools keep
 # quotes in a gitignored local sidecar, corpus/gem_quotes_<season>.jsonl,
 # which this builder never reads), and the page shows claim, date and link
@@ -97,8 +104,7 @@ GEM_FIELDS = ("claim", "mechanism", "source_date", "permalink",
 NOTE_ASOF = re.compile(r"as of\s+(\d{4}-\d{2}-\d{2})")
 
 LEAGUE_REL = os.path.join("data", "draft_league.json")
-# The draft tool's one rule set: the decision card and the round guide are
-# both generated from it (bundled as FF_DATA.rules, verbatim).
+# The decision card's rules (bundled as FF_DATA.rules, verbatim).
 RULES_REL = os.path.join("data", "draft_rules.json")
 
 ABSENT_POSITIONS = {
@@ -306,6 +312,31 @@ def load_gems(root, season, log=print):
             "dropped": dropped, "malformed": malformed, "byName": by_name}
 
 
+def load_briefs(root, season):
+    """FF_DATA.briefs: this season's player briefs, or None with a WARNING
+    when there is no file. Never another season's: a file that says so, or
+    has another schema, stops the build."""
+    path = os.path.join(root, BRIEFS_TEMPLATE.format(season=season))
+    if not season or not os.path.exists(path):
+        print(f"WARNING: no player briefs for {season} (run engine/player_briefs.py)")
+        return None
+    with open(path, encoding="utf-8") as f:
+        d = json.load(f)
+    if d.get("schema") != BRIEFS_SCHEMA or d.get("season") != season:
+        sys.exit(f"ERROR: {path} is {d.get('schema')} for {d.get('season')}, "
+                 f"need {BRIEFS_SCHEMA} for {season}")
+    return d
+
+
+def brief_injury(briefs, name):
+    """{"status", "src", "asof"} for a player his brief puts on a list, else None."""
+    b = ((briefs or {}).get("byName") or {}).get(name)
+    if not b or not b.get("out"):
+        return None
+    st = next(f for f in b["facts"] if f["k"] == "status")
+    return {"status": st["t"], "src": st["src"], "asof": st["date"]}
+
+
 # ------------------------------------------------------------- provenance
 def git_asof(root, rel):
     """Commit time of a tracked, unmodified file, else its mtime, with the
@@ -426,6 +457,7 @@ def build_bundle(root=REPO, team_asof=None, quiet=False):
         print(f"WARNING: {w}")
     board_sha = {fmt: db.sha256_file(os.path.join(ranks_dir, fname))
                  for fmt, fname in FORMATS.items()}
+    briefs = load_briefs(root, season)
 
     team_log = {"cutoff": cutoff, "changed": [], "conflicts": 0, "carried": 0,
                 "depthUsed": resolved["depth_used"]}
@@ -451,6 +483,9 @@ def build_bundle(root=REPO, team_asof=None, quiet=False):
                 team_log["conflicts"] += 1
             if res["team_src"] == "carried":
                 team_log["carried"] += 1
+            injury = brief_injury(briefs, (row["Player"] or "").strip())
+            if injury:
+                out["injury"] = injury
             return out
         return extra
 
@@ -479,6 +514,12 @@ def build_bundle(root=REPO, team_asof=None, quiet=False):
         + ("" if gems is None else f" — {gems['count']} kept, {gems['dropped']} dropped, "
                                    f"{gems['malformed']} malformed lines skipped"))
 
+    if briefs is not None:
+        names = {p["name"] for p in formats["STD"]}
+        log(f"briefs: {len(briefs['byName'])} players as of {briefs['asof']}, "
+            f"{sum(bool(p.get('injury')) for p in formats['STD'])} on a list; "
+            f"{len(set(briefs['byName']) - names)} not on this board")
+
     rank_asof = (fetched_at or "").replace("+00:00", "Z") or None
     files = [manifest_entry(root, os.path.join("data", "ranks", f), rank_asof,
                             "SOURCES.json fetched_at")
@@ -500,6 +541,9 @@ def build_bundle(root=REPO, team_asof=None, quiet=False):
     if gems is not None:
         files.append(manifest_entry(root, GEMS_TEMPLATE.format(season=season), None,
                                     f"Reddit gems for season {season}"))
+    if briefs is not None:
+        files.append(manifest_entry(root, BRIEFS_TEMPLATE.format(season=season), briefs["asof"],
+                                    "the briefs' own as-of day"))
     if league is not None:
         files.append(manifest_entry(root, LEAGUE_REL, None,
                                     f"ESPN league settings for the {league.get('draft_date')} draft"))
@@ -524,6 +568,7 @@ def build_bundle(root=REPO, team_asof=None, quiet=False):
         "notesPrevSeason": nc["prevSeason"],
         "notesUndated": nc["undated"],
         "gems": gems,
+        "briefs": briefs,
         "league": league,
         "rules": rules,
         "positions": {"board": list(db.SKILL), "absent": ABSENT_POSITIONS},

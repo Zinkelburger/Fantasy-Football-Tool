@@ -31,11 +31,11 @@ actually manage rankings.
 - The downloaded CSV re-numbers Rank 1..N in board order so the
   download → reorder → import round-trip needs no manual renumbering.
 
-- **The decision card follows your board.** Imported ranks reorder the
-  board and the card the same way: the card's order is your board's order
+- **Your options follow your board.** Imported ranks reorder the
+  board and the list the same way: within a position the list keeps your board's order
   (`boardPlayers()` passes each player's place as `boardOrder`). A player
   you did not rank keeps his board price; one without an FFC ADP sits at
-  his fallback price on both, and the card's head says so.
+  his fallback price on both, and his row says so.
 
 ## Verify against
 - `webapp/app.js` — `parseRankingsText()`, `buildRankingsCsv()`,

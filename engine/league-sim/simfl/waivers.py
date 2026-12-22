@@ -3,7 +3,7 @@
 After each week's games every team may submit ranked claims (add, drop).
 Claims resolve in priority order; a successful claim sends that team to
 the back of the line for the rest of that run. The order itself is
-supplied by season.py per LeagueConfig.waiver_mode: the Sumfun default
+supplied by season.py per LeagueConfig.waiver_mode: the owner's league default
 "reverse_standings" rebuilds it worst-record-first every week (ESPN
 waiverOrderReset=True), so contenders are structurally last in line for
 the breakout claims; "rolling" persists one order across weeks. After

@@ -21,16 +21,9 @@
           <path d="M10 21v-6h4v6"/>
         </svg>
       </a>
-      <h1>FOSS Football Draft Tool</h1>
+      <h1>Draft Tool</h1>
     </div>
     <div class="header-controls">
-      <label class="fmt-label">Scoring
-        <select id="scoring-format">
-          <option value="STD">STD</option>
-          <option value="0.5PPR">0.5 PPR</option>
-          <option value="PPR">PPR</option>
-        </select>
-      </label>
       <span id="pick-counter" aria-live="polite" title="Number of players picked so far">Pick: 0</span>
       <span id="ext-status" class="ext-off" role="status" title="Chrome extension draft sync">Extension: not detected</span>
       <button id="btn-ask" title="Ask the AI for draft advice (Q)">Ask AI</button>
@@ -41,40 +34,34 @@
     </div>
   </header>
 
+  <!-- Above both panes, so a problem shows in every view. -->
+  <div id="draft-alerts" hidden></div>
+
   <main>
     <section id="left-panel">
+      <div id="team-panel" aria-label="Your team by lineup slot">
+        <div id="team-list"></div>
+      </div>
       <div id="filter-bar">
         <div id="pos-filters"></div>
-        <input type="search" id="search-box" placeholder="/ to check a player…"
-          title="Search by player or NFL team — press / to jump here. On the clock the first available match is checked at once, no click.">
-        <label class="chk"><input type="checkbox" id="show-picked"> Show picked</label>
-        <label class="chk" title="Research context: last season's usage line in the hover on a name and in his note, and the round guide line. Plain numbers, no verdicts. Uncheck for a clean board — your own ratings and notes stay."><input type="checkbox" id="show-model-marks" checked> Research context</label>
-        <span id="player-count"></span>
+        <input type="search" id="search-box" placeholder="/ find" aria-label="Find a player or team"
+          title="Player or NFL team (/). On the clock the first available match opens at once.">
+        <label class="chk"><input type="checkbox" id="show-picked"> Show drafted&nbsp;(<span id="player-count">0</span>)</label>
       </div>
-      <div id="draft-alerts" hidden></div>
-      <!-- Phone only: the card's answer in the player view (the full card is
-           at the top of the Note view). -->
-      <div id="dc-mini" hidden></div>
       <div id="rank-data-stamp" role="status"></div>
-      <div id="round-guide" hidden>
-        <span id="round-guide-text"></span>
-        <button id="btn-round-guide"
-          title="What the card's switched-on gates do in each round">all rounds</button>
-      </div>
       <div id="table-wrap">
         <table id="player-table">
           <thead>
             <tr>
               <th id="th-rank" class="sortable"
                 title="Overall rank — the board order. Blue numbers are your own imported ranks. Click to sort by this (the default).">Rank</th>
-              <th title="Click a row to open the player's note">Player</th>
+              <th title="Click a row for his facts and note">Player</th>
               <th class="team-col" title="NFL team">Team</th>
-              <th title="Position and NFL-team depth — WR2 = that team's 2nd-ranked WR. Hover a cell for the full depth chart with ranks. Blue ⛓ = this player backs up someone on your roster (their handcuff).">Pos</th>
+              <th title="Position and NFL-team depth — WR2 = that team's 2nd-ranked WR. Hover a cell for the full depth chart with ranks.">Pos</th>
               <th id="th-espn" class="sortable"
                 title="ESPN's own ranking. (+n) = ESPN is n spots higher on them than board rank (goes earlier there); (−n) = lower (may fall to you). Click to sort by ESPN.">ESPN</th>
               <th id="th-sleeper" class="sortable"
                 title="Sleeper's own ranking. (+n) = Sleeper is n spots higher on them than board rank (goes earlier there); (−n) = lower (may fall to you). Click to sort by Sleeper.">Sleeper</th>
-              <th class="note-col" title="Analysis note preview — click the row for the full note (✎ = you edited it)">Note</th>
               <th class="actions-col" id="th-actions"></th>
             </tr>
           </thead>
@@ -86,13 +73,11 @@
     <div id="panel-divider" title="Drag to resize — double-click to reset"></div>
 
     <section id="right-panel">
-      <!-- The decision card: rule-based, no AI. Open on your turn, a
-           collapsible next-pick preview otherwise (app.js renderCard). -->
-      <section id="decision-card" tabindex="-1" aria-labelledby="dc-title" hidden>
-        <button type="button" id="dc-toggle" aria-expanded="true" aria-controls="dc-body"
-          title="Show or hide the card's rows (C focuses the card)">Hide</button>
+      <!-- What is left and who is next at each position (app.js renderCard).
+           The same view on the clock and between your turns. -->
+      <section id="decision-card" tabindex="-1" aria-label="Your options at this pick" hidden>
+        <button type="button" id="dc-toggle" aria-expanded="true" aria-controls="dc-body">Hide</button>
         <div id="dc-body"></div>
-        <div id="dc-check-box" aria-live="polite"></div>
       </section>
       <div id="tabbed-panel">
         <div id="tab-bar">
@@ -100,10 +85,7 @@
           <span id="ai-status"></span>
         </div>
         <div id="ai-output" class="md-body" role="tabpanel" aria-busy="false">
-          <p class="muted">Click <b>Ask AI</b> (or press Q) for an AI's commentary on the
-          decision card above — on the card's players only, with any disagreement said out loud.
-          Choose Claude Code, OpenAI or Ollama in Settings (&#9881;) — or press <b>?</b> for
-          help and a guided tour of the whole app.</p>
+          <p class="muted">Ask AI (Q) gives a stable or upside read on the listed players.</p>
         </div>
         <div id="board-view" role="tabpanel" hidden>
           <div id="board-toolbar">
@@ -122,7 +104,7 @@
             </span>
             <span id="bot-config-wrap">
               <button id="btn-bot-config" type="button" aria-expanded="false"
-                title="What the simulated opponents draft from. This is the single biggest assumption behind the pick suggestion — if the ranking is off, so is everything below it.">&#9881; <span id="bot-config-label"></span></button>
+                title="What the simulated opponents draft from. ">&#9881; <span id="bot-config-label"></span></button>
               <span id="bot-config" hidden>
                 <label title="Which rankings the simulated opponents draft from. Site ADP (auto) = the draft site's own column — ESPN or Sleeper, whichever the draft is on. My board rank = your rank column, including any edits.">Bots follow
                   <select id="board-bot-ranks">
@@ -145,13 +127,13 @@
               </span>
             </span>
             <button id="btn-predict"
-              title="Fills the grid with the simulated picks between now and your turn, and keeps re-simulating as picks land. The answer itself is the decision card.">Simulate to my pick</button>
+              title="Fills the grid with the simulated picks between now and your turn, and keeps re-simulating as picks land.">Simulate to my pick</button>
             <button id="btn-clear-predict" hidden
               title="Drop the simulation and just follow the live draft">Return to live</button>
             <button id="btn-new-draft-board" type="button"
               title="Archive this draft and start a new one — asks first">New draft</button>
           </div>
-          <div id="board-outlook"></div>
+          <div id="board-outlook" hidden></div>
           <div id="board-grid-wrap"><div id="board-grid"></div></div>
         </div>
         <div id="note-view" role="tabpanel" hidden>
@@ -159,7 +141,7 @@
             <span id="note-meta" class="muted"></span>
             <button id="btn-edit-note" title="Edit this note — saved in this browser only (E)">Edit</button>
           </div>
-          <p id="note-room" class="muted" hidden></p>
+          <div id="note-check"></div>
           <div id="note-findings" hidden></div>
           <div id="note-body" class="md-body"></div>
           <div id="note-editor" hidden>
@@ -175,36 +157,23 @@
           </div>
         </div>
       </div>
-      <div id="team-panel">
-        <div class="panel-head">
-          <span class="panel-head-left">
-            <button id="btn-team-collapse" aria-label="Collapse Your Team" title="Collapse Your Team">&raquo;</button>
-            <span>Your Team</span>
-          </span>
-          <span id="team-count"></span>
-        </div>
-        <div id="team-needs" hidden></div>
-        <div id="team-list"><p class="muted">No players on your team yet</p></div>
-      </div>
     </section>
   </main>
 
   <footer>
     <span id="status-bar" role="status">Ready</span>
     <span class="footer-right">
-      <button type="button" id="btn-export-log" title="Download this draft's log (every pick, every card shown, every check and AI answer) as a .jsonl file">Export draft log</button>
-      <button type="button" id="btn-save-log" hidden title="Save the draft log under data/draft_logs/ in the repo (local server started with --save-draft-logs)">Save log to repo</button>
       <span id="footer-hint" class="muted" title="Keyboard shortcuts, column glossary, guided tour">Press <b>?</b> for help</span>
     </span>
   </footer>
 
-  <!-- Phone layout. The player list, the panel and Your Team can't share a
-       phone screen, so one shows at a time and this bar swaps between them.
-       Hidden entirely above the phone breakpoint. -->
+  <!-- Narrow windows show one view at a time; this bar swaps between them.
+       Hidden above the breakpoint. -->
   <nav id="mobile-nav" aria-label="Switch view">
+    <button type="button" data-mview="pick">Pick</button>
     <button type="button" data-mview="players">Players</button>
-    <button type="button" data-mview="board">Board</button>
-    <button type="button" data-mview="note">Note</button>
+    <button type="button" data-mview="note">Player</button>
+    <button type="button" data-mview="board">Draft Board</button>
     <button type="button" data-mview="team">Team</button>
   </nav>
 
@@ -218,7 +187,7 @@
     <div class="guard-body">
       <ul id="block-list"></ul>
       <p class="muted">Refresh on draft morning: <code>engine/draft_data.sh</code> (new prices, this year's league file),
-        then reload. The card below would be computed from the data as it is.</p>
+        then reload. The lists would be computed from the data as it is.</p>
       <div class="btn-row guard-actions">
         <button type="button" id="btn-block-ack">Use it anyway — I know it is out of date</button>
       </div>
@@ -269,7 +238,7 @@
       <h3>Keyboard</h3>
       <table class="help-keys">
         <tr><td><kbd>↑</kbd> <kbd>↓</kbd></td><td>move the selected row</td>
-            <td><kbd>Enter</kbd></td><td>open the selected player's note</td></tr>
+            <td><kbd>Enter</kbd></td><td>open the selected player</td></tr>
         <tr><td><kbd>1</kbd>–<kbd>5</kbd></td><td>rate the selected player</td>
             <td><kbd>Ctrl+Enter</kbd> / <kbd>Ctrl</kbd>+click</td><td>open the note in an extra tab</td></tr>
         <tr><td><kbd>P</kbd></td><td>mark picked / undo</td>
@@ -277,11 +246,11 @@
         <tr><td><kbd>T</kbd></td><td>add to / remove from your team</td>
             <td><kbd>X</kbd></td><td>close the active note tab</td></tr>
         <tr><td><kbd>Q</kbd></td><td>ask the AI</td>
-            <td><kbd>A</kbd> / <kbd>B</kbd></td><td>jump to AI Output / Draft Board tab</td></tr>
+            <td><kbd>A</kbd> / <kbd>B</kbd></td><td>jump to the AI / Draft Board tab</td></tr>
         <tr><td><kbd>/</kbd></td><td>jump to search</td>
             <td><kbd>R</kbd></td><td>refresh the board</td></tr>
-        <tr><td><kbd>C</kbd></td><td>focus the decision card (opens the preview)</td>
-            <td><kbd>1</kbd>–<kbd>9</kbd> in the card</td><td>check that card row before you pick</td></tr>
+        <tr><td><kbd>C</kbd></td><td>go to your options; arrows move, Enter opens</td>
+            <td></td><td></td></tr>
         <tr><td><kbd>Esc</kbd></td><td>cancel an edit · close the note tab · end the tour</td>
             <td><kbd>?</kbd></td><td>this help</td></tr>
         <tr><td colspan="4" class="muted">Keys are ignored while you're typing in any box —
@@ -306,45 +275,29 @@
           shows next to his name so the board reads at a glance during the draft. It's only a note
           to yourself; it doesn't draft anyone.</dd>
         <dt>★</dt><dd>On your team. &nbsp; <b>✎</b> — a note you edited.</dd>
-        <dt>Decision card</dt><dd>Rule-based (no AI), at the top of the right panel: your board in
-          order (FFC ADP), with gates that decide only who may go first, and the best few at RB, WR,
-          QB and TE. Each row: board rank or the fallback price and its source, value (+) or reach
-          (−) against this pick, whether the fixed opponent simulation expects him to last to your
-          next pick, the cost of waiting, a stable/upside role label, and plain facts with their
-          source (no FFC ADP, reach against his price, team changed, bye shared with a starter, an
-          injury designation). There are no research marks or verdicts. The gates and their evidence live in
-          <code>data/draft_rules.json</code>; the footer lists them.</dd>
-        <dt>Check strip</dt><dd>On the clock, press <b>/</b> and type a few letters: the first
-          available match is checked at once, no click. Clicking any player (board or card row) or
-          moving with ↑/↓ does the same. It lists his price and its source, reach or value, team
-          change, bye clash, whether he lasts to your next pick, roster slots, depth chart, this
-          season's Reddit gems and where he sits on the card. Advice only. The tool cannot see who
-          you have open or queued in the draft room, so it cannot warn before a pick you never
-          checked here.</dd>
+        <dt>Have / Next up / Likely / Left now</dt><dd>The small table over your options, one row per position:
+          how many you have; the next player on your board and the chance he is gone by your next picks;
+          the first player likely to be there at the later one; and how many of the top group by ADP are
+          left now and then (as many as the league can start at the position). Lead backs are the first
+          back by ADP on each NFL team. A darker cell means a larger share is expected to go. The
+          chances come from ADP and how far this league's past drafts strayed from it.</dd>
+        <dt>Your options</dt><dd>3 RB, 3 WR, 2 QB and 2 TE in board order, with no first choice. Your roster
+          never changes the list; it is shown as "For you": starts, flex, depth or backup. When your
+          picks come in a close pair the list stays put for both, and drafted players are crossed out.
+          Before your turn it lists players with at least an even chance of reaching you.</dd>
+        <dt>Stable / upside</dt><dd>Stable: clearly first on his team's depth chart by price, with 12 or more
+          games last season. Upside: a rookie, or close behind the man ahead of him. Otherwise blank.</dd>
+        <dt>Player tab</dt><dd>His facts at this pick, what is known about him with dates and sources, and his
+          note. On the clock, <b>/</b> and a few letters open the first available match at once. The tool
+          cannot see who you have open in the draft room.</dd>
         <dt>Orange rows</dt><dd>After "Simulate to my pick" on the Draft Board: players the simulation
           expects to be gone before your next turn.</dd>
-        <dt>Cost of waiting</dt><dd>On the card and the Draft Board outlook: what passing on a position
-          now costs you, in season points a pick at that slot has historically returned (2020-25
-          pick-value curves, not a projection for the player), if you wait until your following pick. Points rather than
-          rank spots, because a 30-spot slide at tight end is worth far less than a 16-spot slide at
-          running back.</dd>
       </dl>
       <p class="hint">Picked / +Team buttons are hidden by default — during a live draft the
         extension handles picks automatically. Turn on <b>Manual mode</b> in Settings (&#9881;)
         → Debug to draft by hand. You can also drag the divider between the board and this
         panel to resize them (double-click it to reset).</p>
       <p id="help-data-stamp" class="muted"></p>
-    </div>
-  </dialog>
-
-  <dialog id="guide-dialog" aria-labelledby="guide-title">
-    <div class="dialog-head">
-      <span id="guide-title">The draft, round by round</span>
-      <button class="dialog-close" data-close="guide-dialog" aria-label="Close round guide">&times;</button>
-    </div>
-    <div id="guide-scroll">
-      <p class="muted" id="guide-intro"></p>
-      <div id="guide-body"></div>
     </div>
   </dialog>
 
@@ -413,6 +366,20 @@
         <p class="hint">Rounds decides when the draft ends: set it to your league's real number
         (the default is 16). The slot fills in from your first pick if left on auto. The lineup
         is fixed at 1 QB, 2 RB, 2 WR, 1 TE, one RB/WR flex, K and D/ST.</p>
+        <label>Sleeper draft link
+          <input type="url" id="source-link" placeholder="https://sleeper.com/draft/nfl/…"></label>
+        <div class="btn-row">
+          <button type="button" id="btn-source-follow">Follow this draft</button>
+          <button type="button" id="btn-source-stop">Stop</button>
+        </div>
+        <p class="hint">Reads the picks from Sleeper's public site every 10 seconds. No login and no
+        extension needed. Picks can show up to half a minute late.</p>
+        <label>Any other site: paste the picks so far
+          <textarea id="source-paste" rows="3" placeholder="1.01 Bijan Robinson RB ATL"></textarea></label>
+        <div class="btn-row"><button type="button" id="btn-paste-picks">Read the pasted picks</button></div>
+        <p class="hint">One pick per line. Paste the whole list again, or only the new picks.</p>
+        <p id="source-status" role="status">Not following a draft.</p>
+        <ul id="source-notes" class="hint"></ul>
         <label>Site rank column
           <select id="set-rank-source">
             <option value="auto">Auto — match the site my draft is on (ESPN until detected)</option>
@@ -424,9 +391,9 @@
         <div class="btn-row">
           <button type="button" id="btn-new-draft">Start a new draft&hellip;</button>
         </div>
-        <div id="settings-gates"></div>
         <p class="hint">Archives the current picks, roster and last AI ranking under a dated key
         in this browser and starts clean. Ratings, edited notes and imported ranks stay.</p>
+        <div id="settings-gates"></div>
       </fieldset>
       <fieldset data-stab="data">
         <legend>Rankings &amp; your data</legend>
@@ -441,9 +408,10 @@
         never touched; you can always revert.</p>
         <div class="btn-row">
           <button type="button" id="btn-export-log-settings">Export draft log (.jsonl)</button>
+          <button type="button" id="btn-save-log" hidden title="Save the draft log under data/draft_logs/ in the repo (local server started with --save-draft-logs)">Save log to repo</button>
         </div>
-        <p class="hint">The draft log records every pick, every decision card shown on your turn,
-        every pre-pick check, every AI answer and every setting change, in this browser
+        <p class="hint">The draft log records every pick, every list shown on your turn,
+        every player check, every AI answer and every setting change, in this browser
         (IndexedDB). <code>node webapp/read_draft_log.cjs file.jsonl</code> prints the per-pick audit.</p>
         <div class="btn-row">
           <button type="button" id="btn-export-backup">Export my data</button>
@@ -486,6 +454,7 @@
   </dialog>
 
   <script src="data/players-data.js"></script>
+  <script src="draft-sources.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

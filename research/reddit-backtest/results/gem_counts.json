@@ -1,0 +1,14 @@
+{
+ "read": 1500,
+ "logged": 254,
+ "dropped": {
+  "unknown id": 2,
+  "no position": 2
+ },
+ "status": {
+  "right": 106,
+  "wrong": 112,
+  "void": 23,
+  "ungradable": 13
+ }
+}

@@ -292,8 +292,11 @@ ireland england canada australia
 # "Week 4 Fast Facts for All 32 Teams", "Hall of Famers", "Likely to suit up".
 TITLE_ENGLISH = frozenset("""
 all likely case young will long little new strong golden green price
-worthy gray grey page best
+worthy gray grey page best sharp lock ford
 """.split())
+
+# Surnames that are words only when written lowercase ("first downs").
+LOWERCASE_ENGLISH = frozenset({"downs"})
 
 # Hand-curated first names: the bare given names redditors actually use for
 # one specific player. Replaces the 2026 rule that made EVERY first name in
@@ -621,6 +624,48 @@ def load_dict_words(path=None):
 _load_dict_words = load_dict_words      # old private name
 DICT_WORDS = load_dict_words()
 _DICT_WORDS = DICT_WORDS
+
+
+NFL_NAMES_FILE = pathlib.Path(__file__).resolve().parent / "wordlist" / "nfl_names.txt.gz"
+NFL_NAMES_META = NFL_NAMES_FILE.with_name("nfl_names.meta.json")      # season it was built for
+
+
+def load_nfl_names(path=NFL_NAMES_FILE):
+    """Full names of NFL players past and present who are not in the pool
+    (make_nfl_names.py; gzip, one "first last" per line): "Jake Andrews
+    makes the roster" is not Mark Andrews. The pool always wins. A missing
+    file is an error: names would resolve differently without it."""
+    import gzip
+    with gzip.open(path, "rt", encoding="utf-8") as fh:
+        return frozenset(w.strip() for w in fh if w.strip())
+
+
+NFL_NAMES = load_nfl_names()
+
+
+def _one_edit(a, b):
+    """True when a and b differ by one letter added, dropped, changed or by
+    two neighbours swapped."""
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    i = 0
+    while i < min(len(a), len(b)) and a[i] == b[i]:
+        i += 1
+    return (a[i + 1:] == b[i + 1:] or a[i:] == b[i + 1:] or a[i + 1:] == b[i:]
+            or (a[i:i + 2] == b[i:i + 2][::-1] and a[i + 2:] == b[i + 2:]))
+
+
+def misspelled_first_name(first, last, aliases):
+    """[player] when `first last` is one pool player's full name with one
+    letter wrong in the first name ("Emmanuel Wilson", "Devante Adams"), else
+    []. The surname must be exact, the first letter right, the name five
+    letters or more and nobody else's."""
+    if len(first) < 5 or f"{first} {last}" in NFL_NAMES:
+        return []
+    hits = [p for p in aliases.get(last) or () if len(_tok(p.player_name)) == 2 and _tok(p.player_name)[-1] == last
+            and len(_tok(p.player_name)[0]) >= 5 and _tok(p.player_name)[0][0] == first[0]
+            and _one_edit(first, _tok(p.player_name)[0])]
+    return hits if len(hits) == 1 else []
 
 
 NON_PLAYERS_FILE = "non_players.json"
@@ -1272,7 +1317,14 @@ def scan(text, aliases, alias_keys, thread_title="", max_ngram=4, fuzzy=True,
                 if not key:
                     continue
                 cands = aliases.get(key)
-                if n > 1 and not cands and (key in NON_PLAYER_NAMES or key in CITY_PHRASES):
+                # Two capitalized words with nothing between them ("Coleman, Bell"
+                # is a list, not Coleman Bell).
+                pair = (n == 2 and not cands and normed[i] and normed[i + 1] and not after_sep[i + 1]
+                        and words[i][:1].isupper() and words[i][-1:] not in ",.;:!?)/")
+                if pair and key not in NON_PLAYER_NAMES:
+                    cands = misspelled_first_name(normed[i], normed[i + 1], aliases)
+                if n > 1 and not cands and (key in NON_PLAYER_NAMES or key in CITY_PHRASES
+                                            or (pair and key in NFL_NAMES)):
                     # "Andy Reid", "Marvin Harrison Sr.", "Green Bay": consume
                     # the whole span so no shorter n-gram inside it can match.
                     # The pool always wins: this branch is reached only when
@@ -1320,6 +1372,8 @@ def scan(text, aliases, alias_keys, thread_title="", max_ngram=4, fuzzy=True,
                     # Two-letter aliases are initialisms — JJ, QJ — and are
                     # written in caps. Lowercased, "I'd" folds to "id".
                     gated = "two-letter alias not written in caps"
+                elif cands and n == 1 and title_mode and key in LOWERCASE_ENGLISH and words[i][:1].islower():
+                    gated = "title: common English word, written lowercase"      # "cut downs"
                 elif cands and n == 1 and title_mode:
                     gated = _title_reject(key, cands, first_names, registry_surnames)
                 if gated and gated != _TITLE_REGISTRY and not keep_rejected:
@@ -1505,14 +1559,18 @@ def clock_season(today=None):
     return today.year if today.month >= 3 else today.year - 1
 
 
-def pool_status(season=None, meta=None, sources=None, today=None):
+def pool_status(season=None, meta=None, sources=None, today=None, names_meta=None):
     """Where the pool stands against the season, from three sources:
 
         pool_season     combined_with_depth.meta.json (what build_pool.py built)
         sources_season  data/ranks/SOURCES.json (what the draft side serves)
         clock_season    the calendar (clock_season(); what gems.py logs under)
 
-    Returns {"pool_season", "sources_season", "clock_season",
+    and names_season (wordlist/nfl_names.meta.json): the pool season the list
+    of other NFL players was built for. Another season than the pool's is a
+    warning naming make_nfl_names.py.
+
+    Returns {"pool_season", "sources_season", "clock_season", "names_season",
     "current_season", "source", "built_at", "stale", "mismatch", "warning",
     "message"}. current_season is the SOURCES.json season (or `season`), the
     one the pool writers check: stale means the pool was not built for it, and
@@ -1538,8 +1596,13 @@ def pool_status(season=None, meta=None, sources=None, today=None):
            "stale": False, "mismatch": False, "warning": False, "message": ""}
     out["stale"] = src is None or ps is None or ps != src
     out["mismatch"] = None in (ps, src) or len({ps, src, clk}) > 1
-    out["warning"] = out["stale"] or out["mismatch"]
-    if not out["warning"]:
+    out["names_season"] = ns = read_pool_meta(names_meta or NFL_NAMES_META).get("season")
+    names_msg = "" if ns == ps and ns is not None else (
+        f"NFL NAME LIST: built for {ns or 'an unrecorded season'}, the pool for {ps}; new players' "
+        f"names may be read as pool players until make_nfl_names.py is run.")
+    out["warning"] = out["stale"] or out["mismatch"] or bool(names_msg)
+    if not (out["stale"] or out["mismatch"]):
+        out["message"] = names_msg
         return out
     pool_txt = (f"pool built for {ps} from {m.get('source')}" if ps is not None
                 else f"pool season unrecorded (no {POOL_META.name})")
@@ -1554,7 +1617,7 @@ def pool_status(season=None, meta=None, sources=None, today=None):
     if src is not None and src < clk:
         parts.append(f"SOURCES.json lags the clock: normal from March until the {clk} "
                      f"ranks are fetched (update_ranks.py).")
-    out["message"] = " ".join(parts)
+    out["message"] = " ".join(parts + ([names_msg] if names_msg else []))
     return out
 
 

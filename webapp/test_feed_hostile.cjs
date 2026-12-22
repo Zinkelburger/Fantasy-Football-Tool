@@ -60,7 +60,7 @@ test('item 1: one missed pick — the room\'s pick number puts the card on the c
   assert.ok(d.unknownPicks > 0);
   assert.deepEqual(d.countGap, { room: 34, feed: d.entries.length }, 'the gap is known before his own pick');
   assert.equal(c.unknownPicks, d.unknownPicks);
-  assert.match(app.renderCardHtml(c), /pick[s]? the feed did not show — players listed may already be gone/);
+  assert.match(app.renderCardHtml(c), new RegExp(`Up to ${c.unknownPicks} more may be gone: ${c.unknownPicks} picks? the feed did not show`));
   assert.match(app.renderCardHtml(c), /Pick number: from the draft room/);
 });
 
@@ -296,8 +296,13 @@ test('item 13: opponents\' unknown-position picks count toward no position', () 
   const picks = Array.from({ length: 12 }, (_, i) => ({ name: `Off ${i}`, pos: 'UNK' })).concat(names.slice(0, 22).map(n => {
     const m = app.fuzzyMatchPlayer(n, players); return { name: m, pos: players.find(p => p.name === m).pos };
   }));
-  const c = app.decisionCard({ picks, mine: [] }, { players, gems: {}, format: 'STD', rankSources: {} }, { teams: 12, rounds: 16, slot: 11, scoring: 'STD' }, RULES);
-  assert.ok(!c.runs.some(r => /UNK/.test(r.text)), JSON.stringify(c.runs));
+  const card = list => app.decisionCard({ picks: list, mine: [] }, { players, format: 'STD', rankSources: {} }, { teams: 12, rounds: 16, slot: 11, scoring: 'STD' }, RULES);
+  const c = card(picks);
+  assert.deepEqual(c.have, { RB: 0, WR: 0, QB: 0, TE: 0 });
+  // An opponent's pick of unknown position changes nothing a kicker would not.
+  const asK = card(picks.map(p => (p.pos === 'UNK' ? { name: p.name, pos: 'K' } : p)));
+  assert.deepEqual(c.left, asK.left);
+  assert.deepEqual(c.menu, asK.menu);
 });
 
 test('item 13: the late "no FFC ADP" relaxation, and a forced slot whose options are all gated, still give a top', () => {
@@ -340,5 +345,5 @@ test('item 13: a name you un-picked (Sleeper or roster) is left out of the log; 
   const mineP = players.find(p => p.pos === 'WR' && p.priceSrc === 'board');
   const c = app.decisionCard({ picks: [], mine: [{ name: mineP.name, pos: mineP.pos }] }, { players, gems: {}, format: 'STD', rankSources: {} },
     { teams: 12, rounds: 16, slot: 1, scoring: 'STD' }, RULES);
-  assert.ok(!c.rows.some(r => r.name === mineP.name) && !c.next.some(r => r.name === mineP.name));
+  assert.ok(!c.rows.some(r => r.name === mineP.name) && !c.menu.some(r => r.name === mineP.name));
 });

@@ -21,8 +21,8 @@ MODEL = HERE / "model"                         # fitted coefficients (committed)
 DATA.mkdir(parents=True, exist_ok=True)
 CACHE.mkdir(parents=True, exist_ok=True)
 
-# The three scoring formats the public site publishes. The family league
-# (ESPN "Sumfun League") is standard, whole-point; ESPN projections come
+# The three scoring formats the public site publishes. The owner's
+# ESPN league is standard, whole-point; ESPN projections come
 # back in league scoring already, so the league-specific tools use those
 # directly and only the opportunity model needs to know the format.
 FORMATS = {"std": 0.0, "half": 0.5, "ppr": 1.0}

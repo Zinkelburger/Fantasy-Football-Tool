@@ -15,3 +15,12 @@ level 9 with mtime 0. 462,390 words.
 Why vendored: the resolver's behaviour depended on whether the host had a
 system dictionary. Without one, fuzzy matching, the sentence-start rule and
 the title rule all changed silently. The resolver now reads only this file.
+
+nfl_names.txt.gz — full names of NFL players, past and present, who are not in
+the pool (resolve_names.load_nfl_names), so "Jake Andrews" is not Mark Andrews.
+
+Source:   nflverse-data release "players", players.csv (URL, sha256 and build
+          time in nfl_names.meta.json).
+Licence:  CC BY 4.0 (nflverse-data).
+Transform: make_nfl_names.py: two-word names, lowercased, suffix dropped, pool
+players removed; one per line; gzip level 9 with mtime 0. Names only.

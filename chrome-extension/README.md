@@ -7,26 +7,37 @@ if running). Works on Chrome, Edge, Brave, Opera, and Firefox.
 | Site | Status |
 |---|---|
 | ESPN | ticker names + your board cells verified in live drafts; pick numbers, positions, ids and the draft clock (v1.6.0) unverified |
-| Sleeper | verified in live drafts |
-| Yahoo | selectors unverified — run a mock first |
-| NFL.com | selectors unverified — run a mock first |
-| CBS | selectors unverified — run a mock first |
+| Sleeper | verified in live drafts; also tells the app which draft is open, so it can read Sleeper's public API |
+| Yahoo | **untested**: selectors are guesses, never run in a real draft room |
+| CBS | **untested**: selectors are guesses, never run in a real draft room |
 
-If a scraper finds nothing during a mock, run `window.ffdaDiag()` in the
-draft-room console and use its output to fix the candidate selectors in
-`<site>-draft.js` (see `draft-common.js`).
+NFL.com was removed: its season-long game ended before the 2026 season.
+Every other site is covered by pasting its pick list into the app; see
+`docs/SITE-SUPPORT.md` for each site and why.
+
+## Capturing a draft room
+
+Works on ESPN, Sleeper, Yahoo and CBS. In the draft page's own console:
+
+```js
+document.dispatchEvent(new Event('ffda-snapshot'))  // downloads the room's markup
+document.dispatchEvent(new Event('ffda-diag'))      // prints panels that look like pick lists
+```
+
+One snapshot from a mock draft gives both the selectors for
+`<site>-draft.js` and a test page. Every word that is not a position, an NFL
+team or a draft-room word is replaced, the same way each time, so players,
+managers, teams and leagues are all hidden; so are ids of 5 or more digits.
+Look through the file before committing it all the same.
 
 ESPN: the scraper reads only the pick ticker (`.pick__message-information`)
 and your own board cells (`.draft-board-grid-pick-cell.myTeam`). It cannot
 see the player you have open or queued, so the draft tool cannot warn before
-a pick you never checked there. To change that for 2027, run
-`ffdaSnapshot()` in a **mock** draft's console (console context: this
-extension) with a player open and one queued; it downloads the room's markup
-without scripts, from which the selectors and a test fixture can be built.
-The file can contain league and team names: strip them before committing.
-The ticker's length was never measured either; the snapshot shows it.
+a pick you never checked there. To change that for 2027, capture a **mock**
+draft (above) with a player open and one queued. The ticker's length was
+never measured either; the snapshot shows it.
 
-### ESPN room reading (v1.6.0) — UNVERIFIED, confirm in an August mock draft with `ffdaSnapshot()`
+### ESPN room reading (v1.6.0) — UNVERIFIED, confirm in an August mock draft (capture it, above)
 
 Counting ticker names leaves the app a pick behind after any missed pick
 (a burst longer than the ticker, a sleeping tab, opening the tool late), so
@@ -115,8 +126,9 @@ draft page).
 - `manifest.json` — cross-browser master manifest (MV3)
 - `content.js` — storage relay + localhost POST + ESPN auth plumbing
 - `espn-draft.js`, `sleeper-draft.js` — verified scrapers (self-contained)
-- `draft-common.js` — candidate-selector engine + `ffdaDiag()` for the new sites
-- `yahoo-draft.js`, `nfl-draft.js`, `cbs-draft.js` — unverified scrapers
+- `draft-common.js` — candidate-selector engine for Yahoo and CBS; marks what it sends `untested`
+- `yahoo-draft.js`, `cbs-draft.js` — untested scrapers
+- `ffda-capture.js` — the capture above, names replaced
 - `bridge.js` — relays extension storage into the web app page
   (`all_frames: true` so it works inside foss.football's Draft Tool iframe),
   stores the user's prep (`ffda_prep`, below), and relays the site's ESPN

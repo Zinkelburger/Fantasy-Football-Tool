@@ -27,38 +27,40 @@ re-reads the draft order, slot, teams, rounds and date from ESPN and fails
 if any changed since the morning. Fix every FAIL before the draft. Offline:
 `engine/draft_data.sh --offline --no-espn --allow-unknown --no-ai`.
 
-## On the clock: the decision card
+## On the clock: what is left, and your options
 
-The answer is the **decision card** at the top of the right panel: rule-based,
-no AI, the same for the same draft state. It is **board order plus gates**:
-your board in FFC ADP order, with gates that decide only who may go first.
-There are no score terms and **no Buy/Fade marks** (removed 2026-11-30). On
-your turn it opens by itself — the top recommendation and the first few at
-RB, WR, QB and TE, each with its board rank (or "no ADP · priced Sleeper 190
-(round 16)"), value or reach against this pick, whether the fixed opponent
-simulation expects him to last to your next pick, the cost of waiting
-(historical pick value on the 2020-25 curves, information only), a
-stable/upside role label, and plain **facts with their source** in amber:
-no FFC ADP and the fallback price used, reach in picks against that price,
-team changed since the board was built, bye week shared with a starter, an
-injury designation when the bundle has one. Gates (each its own switch in
-`data/draft_rules.json`, with an evidence line from the 2026-11-30 backtest
-verdict, `research/draft_card_backtest/VERDICT.md`): on as shipped — fill
-every starting slot (K and D/ST last; a complete lineup needs it, no measured
-gain), roster caps and nobody without an FFC ADP first (safety clause); off —
-no backup QB first, no backup TE first, no QB before round 4, QB by round 6,
-TE by round 10, the TE price gate. Inside the simulator no draft rule could be
-told apart from taking the next player on your board (resolution about
-0.15–0.3 wins a season). The setup card and Settings → Draft list every gate with its evidence
-and a one-click On/Off for this browser. On the clock, press **/** and type a few
-letters for a pre-pick check of any player, no click (the extension cannot
-see who you have open or queued in ESPN's room, so the tool cannot warn
-before a pick you never checked). If the pick the feed puts on your roster
-differs from the card's #1 a neutral note says so. Specs:
-`specs/decision-card.md`, `pre-pick-check.md`, `divergence-banner.md`.
+The top of the right panel is the same view on your turn and between turns:
+rules only, no AI, the same for the same draft state. It has two tables.
+
+- **What is left**, one row each for RB, WR, QB and TE: how many you have, who
+  is next up and the chance he is gone, who is likely still there at your later
+  pick, and how many of the top group are left now and by then. Each line of the
+  last cell is shaded by the share of that group expected to go; the numbers say
+  the same. Players who are out are not counted.
+  Definitions and their backtest: `research/draft_scarcity/SPEC.md`.
+- **Your options**, ten players: 2 QB, 3 RB, 3 WR and 2 TE in your board's
+  order, with no first choice. Each row has his board rank, a stable or upside
+  label, what he would be on your roster, the chance he is gone, and one dated
+  line. A player who is out is listed last at his position, with his status and
+  date, and does not use up a place. With two picks close together the list stays put and taken
+  players are struck out.
+
+Your roster is printed beside the list and never filters it. When every pick left
+has to fill an open starting spot, the headline says so. There are no Buy/Fade marks and no points. Chances were fitted on one 12-team standard
+league; other leagues see that in the tooltip. Kickers, defenses and superflex
+spots are not in the tables.
+
+Click any row, or press **/** and type a few letters, for one player's facts at
+this pick. Specs: `specs/decision-card.md`, `pre-pick-check.md`,
+`divergence-banner.md`.
+
+Underneath, `cardEngine()` still puts the board in order through the gates in
+`data/draft_rules.json`. That order feeds the draft log and the forced K and
+D/ST picks; it is not shown as advice. Settings → Draft lists each rule with
+its evidence and an On/Off for this browser.
 
 **Rules** live in one file, `data/draft_rules.json` (bundled as
-`FF_DATA.rules`); the round guide is generated from it too. Each rule has an
+`FF_DATA.rules`). Each rule has an
 id, a kind (gate or display), a statement, an `evidence` line, params and an
 `enabled` flag. To flip one: edit the flag, bump `version`, run
 `.venv-league-sim/bin/python webapp/build_data.py` (offline, no rank
@@ -68,8 +70,8 @@ and review the snapshot diff in `webapp/fixtures/replay_2026_tops.json`.
 reference for every combination of the seven lineup switches.
 
 **Draft log:** every pick, card shown on your turn, judged turn, check, AI
-answer and setting change goes to IndexedDB. **Export draft log** (footer)
-downloads it as `.jsonl`; `node webapp/read_draft_log.cjs <file>` prints the
+answer and setting change goes to IndexedDB. **Export draft log**
+(Settings → My data) downloads it as `.jsonl`; `node webapp/read_draft_log.cjs <file>` prints the
 per-pick audit. `local_server.py --save-draft-logs` adds a "Save log to repo"
 button writing `data/draft_logs/<season>/` (off by default — that path is
 not gitignored). New draft, Reset and Restore all archive the draft first
@@ -77,11 +79,11 @@ not gitignored). New draft, Reset and Restore all archive the draft first
 
 **Since the 2026-11-30 verification:** the pick number comes from the
 draft room when the extension (1.6.0) can read it (on-the-clock header or
-ticker numbers) and the card says whether it is "from the draft room" or
-"counted"; when the room and the feed disagree a red alert says how many
-picks are unknown and the card warns that listed players may be gone. Whose
+ticker numbers) and the tooltip on the pick line says whether it is "from the
+draft room" or "counted"; when the room and the feed disagree a red alert says how many
+picks are unknown and the list warns that listed players may be gone. Whose
 pick it is comes from the league file's `pick_owners` (traded picks) or the
-straight snake, said on the card, with the room's "you're on the clock" laid
+straight snake, said in the same tooltip, with the room's "you're on the clock" laid
 over it. Room undos are removed from the log; names compare under one
 spelling (accents, periods, apostrophes, hyphens, suffixes) and a name that
 matches no board player is listed with candidates to confirm. A board or
@@ -92,8 +94,8 @@ retired: the bundle carries none, so only notes you write show.
 
 **Reddit gems:** `build_data.py` bundles this season's
 `data/gems/gems_<season>.jsonl` (never another season's file); a player's
-gems (claim, date, link) show in his note pane, in the pre-pick check and in
-the Ask AI prompt. Notes dated in a previous season are dropped from the
+gems (claim, date, link) show in his tab only: a blind backtest found them no
+better than chance. Notes dated in a previous season are dropped from the
 bundle.
 
 ## Local ESPN draft with Claude Code (no API key)
@@ -109,9 +111,9 @@ serves the bundled dashboard locally; foss.football does not need to be online.
 Python's standard library is sufficient. Claude Code must be installed and signed
 in with your subscription (`claude auth login`). The server prints login readiness.
 On a fresh local dashboard, Claude Code is selected automatically; otherwise choose
-**Settings → AI → Use Claude Code**. **Ask AI** (Q) sends the decision card (its
-players, prices, facts, reasons, this season's notes and gems) to `claude-sonnet-5-5`
-for commentary on those players only; a second press with the exact same prompt
+**Settings → AI → Use Claude Code**. **Ask AI** (Q) sends the list, the position table,
+the briefs and your own notes to `claude-sonnet-5-5`
+for a stable or upside read on those players only; a second press with the exact same prompt
 returns the cached answer, labelled with the pick it was built at, and
 **Regenerate** asks again explicitly.
 
@@ -183,7 +185,7 @@ your live ESPN room or your installed extension; use a mock draft for that.
 Run `python3 engine/update_ranks.py` then `python3 webapp/build_data.py` from
 this repository's root, and reload the dashboard. Rank follows current FFC
 12-team mock ADP for the selected scoring format; hover it for the average
-pick. The sample date is displayed above the board. "no ADP" means that player
+pick. The sample date is in Help, and above the board when it is stale. "no ADP" means that player
 is outside the fresh sample; the bundle's fallback price (Sleeper, ESPN, another
 format) shows as a tag, never in the Rank column. ESPN is overall ADP order, not standard-only or
 the draft room's default order. Imported ranks still take precedence; use
@@ -223,14 +225,14 @@ Whichever you choose, the resulting origin must be listed in the extension's
 
 ## Features (parity with the desktop app, plus some)
 
-- Ranked player board for STD / 0.5 PPR / PPR (switcher in the header), with
+- Ranked player board for STD / 0.5 PPR / PPR (Settings → Draft), with
   tooltips on every column and **one** site-rank column that auto-matches
   where your draft is (ESPN by default, Sleeper when detected — Settings can
   pin it). Pos shows NFL-team depth (WR2 = that team's 2nd WR), site ranks
   show a quiet delta vs board rank (**11 (−4)** = that site is 4 spots lower
   on him, may fall to you), and clicking Rank/ESPN/Sleeper sorts the view
-- Position filters, search (on the clock it checks the first match), per-player analysis notes — **one click on a row
-  opens the note** as a tab next to AI Output (Ctrl+click for an extra tab,
+- Position filters, search (on the clock it opens the first match), a tab per player — **one click on a row
+  opens his facts and note** next to AI (Ctrl+click for an extra tab,
   × to close, Obsidian-style)
 - **Draft Board tab** (B): Sleeper-style snake grid, picks colored by
   position, past picks greyed, your next pick pink — on the main board too, a
@@ -239,9 +241,7 @@ Whichever you choose, the resulting origin must be listed in the extension's
   when a team is deep in the draft with none of a position. **Simulate to my
   pick** deterministically simulates just the picks between now and your
   turn — opponents draft by their own site's rankings, adjusted for team
-  needs (no AI) — tints predicted-gone players orange on the board and shows
-  best available now vs at your pick per position with the cost of waiting.
-  The pick itself is the decision card's job (above). Every
+  needs (no AI) — tints predicted-gone players orange on the board. Every
   name shows both your board rank and the ranking the bots draft from, and
   a toolbar button states which ranking that is ("Bots: ESPN ADP") and
   opens the controls to change it. It
@@ -252,12 +252,9 @@ Whichever you choose, the resulting origin must be listed in the extension's
   panel (double-click resets); **tabbed Settings** (AI | Prompts | Draft |
   My data | Debug, plus View all) with a Debug tab holding Manual mode and
   Reset draft state — Manual mode also adds a header Reset button
-- **Your Team as a depth chart**: QB1/RB1/RB2… chips, team/bye/rank columns,
-  a "Still need" line for unfilled starters (bold red when it's getting
-  urgent), each running back's handcuff listed under him with whether he's
-  still available (a **Backups** filter chip on the board shows just those),
-  collapsible position groups,
-  click a player for their note, » collapses the whole panel
+- **Your lineup by starting spot**: who fills it, his bye, and for each running
+  back the one behind him on the depth chart and whether he is still available
+  (a **Backups** chip on the board shows just those); click a name for his tab
 - Cycle ✅/❌ target markers anywhere; **Manual mode** (Settings) reveals
   Picked/+Team buttons for extension-less drafting — in a live draft the
   extension does all of that automatically
@@ -272,14 +269,14 @@ Whichever you choose, the resulting origin must be listed in the extension's
   (optionally numbered) list of names. Stored as a localStorage overlay per
   scoring format; revert anytime.
 - **Editable notes**: Edit button in the note tab (or press E); edits overlay the
-  bundled notes (✎ in the table), feed the AI prompt, and can be downloaded
+  bundled notes (✎ by his name), feed the AI prompt, and can be downloaded
   as markdown to merge back into `go/analysis/`
 - **Export/Import my data**: one JSON file with markers, picks, team, rank
   overrides, note edits, and prompts — move your prep between browsers
   (API key never included)
-- **Ask AI** (Q): commentary on the decision card — the card's rows and the
-  notes and gems of its players, with the model told to stay on those players
-  and to say "I disagree with the card:" rather than re-rank silently. Cached
+- **Ask AI** (Q): a stable or upside read on each listed player, across all
+  positions, from the facts on screen. It may not add players or name the
+  position with the fewest left as the pick. Cached
   by the exact prompt, model and draft ("cached — built at pick N … from this
   exact prompt"); New draft never reuses an old answer; the Ranking carries
   forward to the next state only. Each answer is stamped with its pick, the model that
@@ -287,7 +284,7 @@ Whichever you choose, the resulting origin must be listed in the extension's
   since, struck through. OpenAI keeps its fallback chain (`gpt-5-nano →
   gpt-5-mini → gpt-4o-mini`, or your own model from Settings)
 - Live draft sync from the Chrome extension — ESPN and Sleeper (verified),
-  plus Yahoo, NFL.com and CBS (scrapers shipped but **selectors unverified**;
+  plus Yahoo and CBS (scrapers shipped but **selectors unverified**;
   run a mock draft there first, see below)
 
 Every user-facing action is written down as a checkable spec in `specs/` —
@@ -297,7 +294,7 @@ agree.
 
 ## Chrome extension sync
 
-1. The extension's content scripts on the ESPN/Sleeper/Yahoo/NFL.com/CBS draft page scrape
+1. The extension's content scripts on the ESPN/Sleeper/Yahoo/CBS draft page scrape
    picked/roster players and write them to `chrome.storage.local`
    (`chrome-extension/content.js`). Scrapes are debounced and identical
    payloads are skipped, so a ticking draft clock doesn't cause a write storm.
@@ -360,15 +357,13 @@ page console:
   team" container matched and the roster fills with other people's players,
   find the real container in DevTools and add its selector to
   `MY_ROSTER_CONTAINERS` in `chrome-extension/espn-draft.js`.
-- **Yahoo / NFL.com / CBS**: these scrapers were written *without* access to
-  a live draft room, so their selectors are educated guesses over a generic
-  fallback — a mock draft is **required**, not just recommended. Watch the
-  console for `[ffda:yahoo]` / `[ffda:nfl]` / `[ffda:cbs]` lines saying which
-  selector matched. If nothing matches (or wrong names come through), run
-  `window.ffdaDiag()` in the draft-room console and paste its output into a
-  Claude session (or a GitHub issue) — it dumps every panel that smells like
-  a pick list so the candidate selectors in `chrome-extension/<site>-draft.js`
-  can be fixed in minutes.
+- **Yahoo / CBS**: untested. The selectors are guesses, so a mock draft is
+  **required**. Watch the console for `[ffda:yahoo]` / `[ffda:cbs]`. If nothing
+  matches or names are wrong, run
+  `document.dispatchEvent(new Event('ffda-snapshot'))` in the page console and
+  give the downloaded file (names replaced; check it first) to a Claude
+  session. For any other site, paste its pick list in Settings, Draft
+  (`docs/SITE-SUPPORT.md`).
 
 ## API key & privacy
 
@@ -394,5 +389,5 @@ Re-run it (and redeploy) whenever the CSVs or notes change.
 ## Resetting between drafts
 
 Use **Start a new draft** (it archives first). Settings (⚙) → Debug → **Reset
-draft state** remains for testing: it clears picked players, your team, target
-markers and the extension's stored draft data without archiving.
+draft state** remains for testing: it also clears your ratings. It archives first
+too. Both stop following a Sleeper draft.

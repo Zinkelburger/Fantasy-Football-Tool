@@ -4,7 +4,7 @@
 // The candidate lists below are best guesses layered over the generic
 // fallback in draft-common.js. Before draft day, run a Yahoo mock draft,
 // open the console, and check for "[ffda:yahoo]" lines. If nothing matches,
-// run window.ffdaDiag() and use its output to extend the candidate lists.
+// capture the room (ffda-capture.js) and extend the candidate lists from it.
 
 (function () {
   'use strict';

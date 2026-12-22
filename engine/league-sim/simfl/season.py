@@ -118,7 +118,7 @@ def play_season(pool: list[PlayerSeason], teams: list[Team], league: LeagueConfi
     free_agents = {p.pid: p for p in pool if p.pid not in rostered}
     # Initial priority is reverse draft order (ESPN). In rolling mode
     # this list persists and run_waivers cycles it; in reverse_standings
-    # mode (the Sumfun setting) it is rebuilt worst-first every week,
+    # mode (the owner's league setting) it is rebuilt worst-first every week,
     # with reverse draft order as the standing tiebreak.
     rolling = list(reversed(teams))
     tiebreak = {t.idx: i for i, t in enumerate(rolling)}

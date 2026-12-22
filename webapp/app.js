@@ -99,43 +99,6 @@ function nameCandidates(inputName, allPlayers, n = 3) {
   }).filter(x => x.sameLast || x.score <= 3).sort((a, b) => a.score - b.score || (a.name < b.name ? -1 : 1)).slice(0, n).map(x => x.name);
 }
 
-// Port of players.go loadTruncatedNote: short summary for the table row.
-function truncateNote(content) {
-  if (!content) return 'No note';
-  const lines = content.split('\n');
-
-  let analysisStarted = false;
-  const analysisLines = [];
-  for (const line of lines) {
-    if (line.trim().startsWith('# Analysis')) { analysisStarted = true; continue; }
-    if (analysisStarted && line.trim() !== '') analysisLines.push(line);
-  }
-
-  let text = '';
-  if (analysisLines.length > 0) {
-    text = analysisLines.join(' ');
-  } else {
-    for (let i = lines.length - 1; i >= 0; i--) {
-      const line = lines[i].trim();
-      if (line !== '' && !line.startsWith('#')) { text = line; break; }
-    }
-  }
-  if (!text) return 'No content';
-
-  text = text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/- /g, '').trim();
-  // Every bundled note ends on a "Draft take:" line — the label would eat
-  // the whole preview, so show only what the take actually says.
-  text = text.replace(/^Draft take:\s*/i, '');
-  if (text.length <= 40) return text;
-
-  const words = text.split(/\s+/);
-  let truncated = '';
-  for (const word of words) {
-    if (truncated.length + word.length + 1 > 37) break;
-    truncated += (truncated ? ' ' : '') + word;
-  }
-  return truncated + '...';
-}
 
 // The final "Ranking" list of an answer, as plain names-with-clauses, so the
 // next question can carry it forward. Takes the last numbered block in the
@@ -300,53 +263,10 @@ const BADLY_NEEDED_BY_ROUND = { QB: 10, RB: 4, WR: 4, TE: 12 };
 // the bundled board but can arrive from the extension's pick feed.
 const BOARD_POS_ORDER = ['RB', 'WR', 'QB', 'TE', 'DST', 'K'];
 
-/* ---------- pick value: what a draft slot is worth, in points ---------- */
-// E[season points] = a + b * ln(draft slot), fit per position on 2020-2025
-// ADP vs actual standard-scoring season points. These are the "pooled" rows of
-// engine/league-sim/data/pick_value_fits.json (built by
-// engine/league-sim/analysis/fit_pick_value.py) — the same curves the
-// league-sim's pick_value drafter wins with.
-//
-// This curve is the whole reason the suggestion can't be made on rank spots:
-// spots are not a unit of football. From pick 1, dropping 30 spots at TE costs
-// ~29 points; dropping 16 spots at RB costs ~107. Counting spots says take the
-// tight end, which is how the old version arrived at Trey McBride at 1.01.
-//
-// Standard scoring. In a PPR league the WR and TE curves sit higher than this,
-// so treat the RB lean as, if anything, slightly overstated there.
-const PICK_VALUE_FITS = {
-  QB: [539.94, -72.38],
-  RB: [250.48, -37.89],
-  WR: [230.61, -32.35],
-  TE: [214.20, -30.58],
-  K: [336.93, -42.55],
-};
-// Slot at which a position counts as picked clean (nobody left worth having),
-// and the floor the curve is evaluated at for unranked players.
-const PICK_VALUE_EXHAUSTED = 250;
-// A player who doesn't fill a starting slot only scores through the flex or an
-// injury, so his wait cost is worth less than the same points at a slot you
-// have to fill. Ported from simfl PickValue.BENCH_WEIGHT.
-const BENCH_WEIGHT = 0.45;
+// The price a player with no price from any source is treated as having.
+const UNPRICED_AT = 250;
 // One flex on top of the fixed starters, RB/WR in this league (simfl config).
 const FLEX_POSITIONS = ['RB', 'WR'];
-
-// What a position is worth to a roster if you take it at board slot `slot`.
-function expectedPoints(pos, slot) {
-  const fit = PICK_VALUE_FITS[pos];
-  if (!fit) return 0;
-  const x = Math.min(Math.max(slot || PICK_VALUE_EXHAUSTED, 1), PICK_VALUE_EXHAUSTED);
-  return fit[0] + fit[1] * Math.log(x);
-}
-
-// The cost of waiting one turn at a position: the best player there now (board
-// slot `nowSlot`) minus the best one still there at your following pick
-// (`laterSlot`, null when the position empties out). Both run through the same
-// curve, so the answer is in projected season points — which is what makes QB,
-// RB, WR and TE comparable at all.
-function waitCost(pos, nowSlot, laterSlot) {
-  return Math.max(0, expectedPoints(pos, nowSlot) - expectedPoints(pos, laterSlot));
-}
 
 /* ---------- snake draft math (1-based picks, teams 1..T) ---------- */
 function snakeTeamForPick(pick, teams) {
@@ -359,6 +279,7 @@ function snakeTeamForPick(pick, teams) {
 // (data/draft_league.json `pick_owners` mapped to slots, the room's own
 // "you're on the clock"), else the straight snake. owners[n-1] = slot 1..T,
 // or 0 for a pick known to be someone else's.
+const KEPT_PICK = -1;    // in an owners list: a later pick already spent on a keeper, so nobody's turn
 function teamForPick(n, teams, owners) {
   if (owners && n >= 1 && n <= owners.length && owners[n - 1] != null) return owners[n - 1];
   return snakeTeamForPick(n, teams);
@@ -385,18 +306,6 @@ function pickOwners(league, teams, rounds) {
     }
   }
   return { owners: null, source: 'straight snake from the round-1 order (no traded picks known)' };
-}
-
-// A position you only ever start one of is finished once you have one: a
-// second QB or TE cannot crack the lineup, so it should never be the pick the
-// panel recommends, however steep its points-per-slot curve looks. Depth at a
-// flex position is a different thing — injuries and byes churn RB/WR all year,
-// so those stay eligible even once the flex is nominally full. Read off the
-// league shape rather than hardcoded, so superflex or a 2-TE lineup still
-// recommends the second one. Applies to YOUR suggestion only: the bots keep
-// drafting backups late, because real managers do.
-function backupOnly(pos, have) {
-  return have >= (STARTER_SLOTS[pos] || 0) && !FLEX_POSITIONS.includes(pos);
 }
 
 // The shared draft-sense rule: would a team with `have` players at `pos`
@@ -431,6 +340,7 @@ function predictDraft(available, teamCounts, startPick, endPick, teams, rounds, 
   const out = [];
   for (let n = startPick; n <= endPick && avail.length; n++) {
     const team = teamForPick(n, teams, owners);
+    if (team === KEPT_PICK) continue;
     // A pick known to be someone else's but not whose (0): a team with no
     // known roster.
     const c = team >= 1 && team <= teams ? (counts[team - 1] || (counts[team - 1] = {})) : {};
@@ -455,6 +365,179 @@ function predictDraft(available, teamCounts, startPick, endPick, teams, rounds, 
     out.push({ pick: n, round, team, name: p.name, pos: p.pos, nfl: p.nfl });
   }
   return out;
+}
+
+/* ---------- what is left at each position ----------
+   Ported from research/draft_scarcity/reference.cjs; SPEC.md there gives the
+   wording and the evidence, fixtures/left_vectors.json pins the numbers.
+   Facts beside the list, never an order. */
+const LEFT_POSITIONS = ['RB', 'WR', 'QB', 'TE'];         // the order they are shown in
+const GONE_SPREAD = { c: 2.0, d: 0.25 };                 // how far picks stray from ADP
+const GONE_RECAL = { a: -0.561, b: 0.922, rbwr: 0.941 }; // fitted on the league's 2020 and 2022-25 drafts
+
+// F = my next pick after pick N, H = my first later pick with at least half a
+// round of opponents before it (F when there is none). owner(n) -> slot.
+function horizons(N, slot, T, rounds, owner = n => snakeTeamForPick(n, T)) {
+  let F = null, kF = 0, H = null, kH = 0, k = 0;
+  for (let n = N + 1; n <= T * rounds; n++) {
+    if (owner(n) !== slot) { k++; continue; }
+    if (F === null) { F = n; kF = k; }
+    if (k >= T / 2) { H = n; kH = k; break; }
+  }
+  if (H === null) { H = F; kH = kF; }
+  return { F, kF, H, kH };
+}
+
+// Normal upper tail: a series for the body, a continued fraction for the tail.
+function upperTail(z) {
+  if (z < 0) return 1 - upperTail(-z);
+  if (z < 3) {
+    let term = z, sum = z;
+    for (let i = 1; i < 200; i++) { term *= z * z / (2 * i + 1); sum += term; if (term < 1e-17 * sum) break; }
+    return 0.5 - sum * Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
+  }
+  let f = 0;
+  for (let i = 120; i > 0; i--) f = i / (z + f);
+  return Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI) / (z + f);
+}
+
+function pGoneRaw(price, N, end) {
+  const sd = Math.max(0.5, GONE_SPREAD.c + GONE_SPREAD.d * Math.min(price, UNPRICED_AT));
+  const there = n => upperTail((n - 0.5 - price) / sd);
+  const now = there(N);
+  return now < 1e-300 ? 1 : Math.min(1, Math.max(0, 1 - there(end) / now));
+}
+
+// The chance a player still there at pick N is gone by pick `end`.
+function pGone(pos, price, N, end) {
+  if (end <= N + 1) return 0;
+  const p = Math.min(0.995, Math.max(0.005, pGoneRaw(price, N, end)));
+  const z = GONE_RECAL.a + GONE_RECAL.b * Math.log(p / (1 - p)) + (pos === 'RB' || pos === 'WR' ? GONE_RECAL.rbwr : 0);
+  return 1 / (1 + Math.exp(-z));
+}
+
+// "15% by #86, 65% by #107", or "about 65% by #107" when one pick is all
+// there is to say. left = {pick, next, later} (scarcityFacts).
+function goneText(row, left) {
+  if (row.goneLater === null || row.goneLater === undefined) return '';
+  return left.pair && left.next > left.pick + 1
+    ? `${pctShort(row.goneNext)} by #${left.next}, ${pctShort(row.goneLater)} by #${left.later}`
+    : `${pctText(row.goneLater)} by #${left.later}`;
+}
+
+// The first player whose own chance of still being there is at least even, or
+// null. Not research/draft_scarcity's rule: that one names the first player
+// for whom "he, or someone ahead of him, is there" is an even bet, and in 25
+// of 60 cells of the 2026 draft he was himself more likely gone than not.
+function likelyLeft(rows, N, end, pos) {
+  const r = rows.find(x => pGone(pos, x.room, N, end) <= 0.5);
+  return r ? r.name : null;
+}
+
+// How many players at each position count as the top tier: teams x starters,
+// plus each flex slot's share (split between its RB and WR; all to QB if a QB
+// may fill it).
+function starterGrade(T, starters, flexSlots) {
+  const g = { QB: 0, RB: 0, WR: 0, TE: 0 };
+  for (const p of Object.keys(g)) g[p] = T * (starters[p] || 0);
+  for (const f of flexSlots) {
+    const rbwr = f.filter(p => p === 'RB' || p === 'WR');
+    const to = f.includes('QB') ? ['QB'] : rbwr.length ? rbwr : f;
+    for (const p of to) g[p] += T / to.length;
+  }
+  for (const p of Object.keys(g)) g[p] = Math.round(g[p]);
+  return g;
+}
+
+// players: everyone with a board ADP, {name, pos, team, board, room, order?}.
+// `board` (ADP) sets tiers and lead backs; `order` (your ranks) who is next up.
+function scarcityFacts(players, taken, N, slot, { T, rounds, starters, flexSlots, owner }) {
+  const h = horizons(N, slot, T, rounds, owner);
+  const by = key => (a, b) => key(a) - key(b) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+  const grade = starterGrade(T, starters, flexSlots);
+  const out = { pick: N, next: h.F, later: h.H, pair: h.F !== null && h.F !== h.H, positions: {} };
+  for (const pos of ['QB', 'RB', 'WR', 'TE']) {
+    const all = players.filter(p => p.pos === pos).sort(by(p => p.board));
+    const tier2Size = grade[pos] + T * (starters[pos] || 0);
+    const top = new Set(all.slice(0, grade[pos]).map(p => p.name));
+    const second = new Set(all.slice(grade[pos], tier2Size).map(p => p.name));
+    const teams = new Set(), lead = new Set();
+    if (pos === 'RB') for (const p of all) if (p.team && !teams.has(p.team)) { teams.add(p.team); lead.add(p.name); }
+    const left = all.filter(p => !taken.has(p.name)).sort(by(p => (p.order === undefined ? p.board : p.order)));
+    const count = set => {
+      const those = left.filter(p => set.has(p.name));
+      return { now: those.length, later: h.H === null ? null : those.reduce((n, p) => n + 1 - pGone(pos, p.room, N, h.H), 0) };
+    };
+    const best = left[0] || null;
+    out.positions[pos] = {
+      best: best && best.name, bestAdp: best && best.board,
+      goneByNext: best && h.F !== null ? pGone(pos, best.room, N, h.F) : null,
+      goneByLater: best && h.H !== null ? pGone(pos, best.room, N, h.H) : null,
+      likelyLater: h.H === null ? null : likelyLeft(left, N, h.H, pos),
+      gradeSize: grade[pos], grade: count(top), tier2Size, tier2: count(second), lead: pos === 'RB' ? count(lead) : null,
+    };
+  }
+  return out;
+}
+
+// Words for a chance: nearest 5, never a decimal.
+function pctText(p) {
+  const n = 5 * Math.round(p * 20);
+  return n >= 95 ? '95% or more' : n <= 5 ? '5% or less' : `about ${n}%`;
+}
+// The same in a table cell: 55%, 95%+, ≤5%.
+function pctShort(p) {
+  const n = 5 * Math.round(p * 20);
+  return n >= 95 ? '95%+' : n <= 5 ? '≤5%' : `${n}%`;
+}
+
+const TIER_WORD = { QB: 'quarterbacks', RB: 'backs', WR: 'receivers', TE: 'tight ends' };
+// One position's counts in words, a line each: the top tier (and the next one
+// once it is empty), then lead backs. share = how much of that line's own
+// group is expected to go by the later pick.
+function tierLeft(pos, f, later) {
+  const about = c => (!c.now ? 'none left' : later === null ? String(c.now) : `${c.now} → about ${Math.round(c.later)}`);
+  const skipped = (f.notCounted || []).length ? ` Not counted: ${f.notCounted.map(n => `${n}, out`).join('; ')}.` : '';
+  const line = (label, c, what) => {
+    const share = !c.now ? 1 : later === null ? 0 : 1 - c.later / c.now;   // none left: all of it has gone
+    return { label, count: about(c), share, title: what + (!c.now ? ' All of them have gone, the darkest shade.' : later === null ? '' :
+      ` About ${5 * Math.round(share * 20)}% of them are expected to be gone by #${later}; the darker the line, the larger that share.`) + skipped };
+  };
+  const tier = (label, c) => line(label, c, `${c.now || 'None'} of the ${label} ${TIER_WORD[pos]} by ADP ${c.now === 1 ? 'is' : 'are'} left.`);
+  const lines = [tier(`top ${f.gradeSize}`, f.grade)];
+  if (!f.grade.now && f.tier2.now) lines.push(tier(`${f.gradeSize + 1}-${f.tier2Size}`, f.tier2));
+  if (f.lead && f.lead.now) {
+    lines.push(line('lead backs', f.lead, `${f.lead.now} lead back${f.lead.now === 1 ? ' is' : 's are'} left: the first back by ADP on each NFL team.`));
+  }
+  return lines;
+}
+
+/* ---------- lineup ---------- */
+// Your players in the league's starting slots, cheapest first, and the bench.
+function lineupRows(players, starters, flexSlots, price) {
+  const left = players.slice().sort((a, b) => price(a) - price(b) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+  const take = ok => { const i = left.findIndex(ok); return i < 0 ? null : left.splice(i, 1)[0]; };
+  const rows = [];
+  const fill = (slot, n, ok) => { for (let i = 0; i < (n || 0); i++) rows.push({ slot, player: take(ok) }); };
+  for (const pos of ['QB', 'RB', 'WR', 'TE']) fill(pos, starters[pos], p => p.pos === pos);
+  fill('FLEX', flexSlots, p => FLEX_POSITIONS.includes(p.pos));
+  for (const pos of ['DST', 'K']) fill(pos, starters[pos], p => p.pos === pos);
+  return { rows, bench: left };
+}
+
+// A followed draft of another size than your settings: what differs, or null.
+function setupMismatch(info, settings) {
+  if (!info || info.via !== 'api' || info.format === 'auction') return null;
+  if (info.teams === settings.numTeams && info.rounds === settings.numRounds) return null;
+  return { teams: info.teams, rounds: info.rounds,
+    text: `The draft you follow has ${info.teams} teams and ${info.rounds} rounds; this tool is set to ${settings.numTeams} and ${settings.numRounds}, ` +
+      'so its turns, chances and counts are wrong.' };
+}
+
+// Everything a source has to say about its picks: what this tool does not
+// support, what looks wrong, and the pasted lines it could not read.
+function sourceNotes({ unsupported = [], problems = [], unread = [] }) {
+  return [...unsupported, ...problems, ...unread.map(u => `Line ${u.line}: ${u.why} (${u.text})`)];
 }
 
 function escapeHtml(s) {
@@ -590,6 +673,12 @@ function guardText(r, picks, when, now) {
     why: 'Picks, your roster and the last AI ranking move to a dated archive — nothing is deleted. ' +
       'Your ratings, edited notes, imported ranks and settings stay.' };
   }
+  if (r.reason === 'otherSource') {
+    const list = r.via === 'paste' ? 'The pasted list' : `The ${r.site === 'sleeper' ? 'Sleeper' : r.site} draft you follow`;
+    return { title: `${list} is not the saved draft (${when}, ${n}). Which one do you want?`,
+      why: `It has ${r.incoming} pick${r.incoming === 1 ? '' : 's'} and would replace or move ${r.lost} of the saved ones. ` +
+        'Keeping the saved draft leaves that list out. Starting a new draft archives the saved one and uses the list.' };
+  }
   const title = `Saved draft from ${when}, ${n} — continue it or start a new draft?`;
   const why = {
     unknown: 'It was saved before this tool recorded draft dates, so it could be an old draft.',
@@ -646,7 +735,7 @@ function leagueLineup(league) {
   for (const k of Object.keys(st)) if (!LINEUP_SUPPORTED.includes(k) && n(k)) parts.push(`${n(k)} ${k}`);
   if (starters.K) parts.push('K');
   if (starters.DST) parts.push('D/ST');
-  return { starters, flex: n('RB/WR'), text: parts.join(', ') + ' (from the league file)', unsupported, assumed: false };
+  return { starters, flex: n('RB/WR'), text: parts.join(', ') + ` (from ${league.source || 'the league file'})`, unsupported, assumed: false };
 }
 
 // What must stop the draft room until you answer it: a board or league
@@ -664,7 +753,7 @@ function blockingProblems({ season, league, now }) {
     out.push({ id: 'past-draft', text: `The league file is for a draft that already happened (${String(league.draft_date).slice(0, 10)}): its slot, order and settings may not be this year's.` });
   }
   const lu = leagueLineup(league);
-  if (lu.unsupported.length) out.push({ id: 'lineup', text: `The league's lineup has ${lu.unsupported.join(', ')}, which the decision card does not draft for; its picks would be wrong for this league.` });
+  if (lu.unsupported.length) out.push({ id: 'lineup', text: `The league's lineup has ${lu.unsupported.join(', ')}, which this tool does not support: its counts and open spots would be wrong for this league.` });
   return out;
 }
 
@@ -672,7 +761,7 @@ function setupRows(s, dataDate, loadedFormat, league, blocked = false) {
   // A league file from another season or a past draft is shown, never
   // offered as values to apply.
   const L = league && !blocked ? league : null;
-  const src = L ? `ESPN league settings${L.draft_date ? ` for the ${String(L.draft_date).slice(0, 10)} draft` : ''}` : null;
+  const src = L ? `${L.source || 'ESPN league settings'}${L.draft_date ? ` for the ${String(L.draft_date).slice(0, 10)} draft` : ''}` : null;
   const scoring = L && L.scoring_format ? ({ std: 'STD', half: '0.5PPR', ppr: 'PPR' }[L.scoring_format] || L.scoring_format) : null;
   const meta = (key, have, want, fix) => (L && want !== null && want !== undefined
     ? { league: String(want), src, mismatch: String(have) !== String(want), key, fix } : undefined);
@@ -717,7 +806,8 @@ function validDraftBackup(b) {
   if (!optional('toDraft', v => record(v, x => ['love', 'yes', 'no', 'hate'].includes(x)))) return false;
   if (!optional('noteOverrides', v => record(v, x => typeof x === 'string'))) return false;
   if (!optional('rankOverrides', v => record(v, ranks => record(ranks, x => Number.isFinite(x) && x > 0)))) return false;
-  if (!optional('extState', v => record(v, payload => object(payload) && strings(payload.players)))) return false;
+  const lists = ['picked_players', 'roster_players', 'available_players'];    // the other payloads carry no names
+  if (!optional('extState', v => record(v, object) && lists.every(k => v[k] === undefined || strings(v[k].players)))) return false;
   if (!optional('settings', object)) return false;
   const s = b.settings || {};
   for (const key of ['apiKey', 'model', 'ollamaEndpoint', 'ollamaModel', 'systemPrompt', 'userPrompt']) {
@@ -795,18 +885,17 @@ function renderMarkdown(md) {
    The on-the-clock answer, from rules only — no LLM, no wall clock, no
    randomness, no storage, no DOM. decisionCard(state, data, settings, rules)
    returns a plain object; renderCardHtml() draws it and nothing else. The
-   rules come from data/draft_rules.json (bundled as FF_DATA.rules), the same
-   file the round guide is generated from, so the two cannot disagree.
+   rules come from data/draft_rules.json (bundled as FF_DATA.rules).
 
    state:    { picks: [{name, pos}] in draft order (index = overall - 1),
                mine:  [{name, pos}] your roster (order ignored) }
-   data:     { players: board rows of the loaded format, gems: {cleanName: [gem]},
+   data:     { players: board rows of the loaded format,
                contentHash, rankSources, generatedAt, format }
    settings: { teams, rounds, slot, scoring }
    Ties are broken score, then price, then name, so the input order of
    `players` never changes the answer. */
 
-const CARD_SCHEMA = 'ffda-card/1';
+const CARD_SCHEMA = 'ffda-card/2';
 const SHA256_K = [
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
   0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
@@ -937,6 +1026,7 @@ function priceSourceOf(p) {
   if (p.priceSrc) return p.priceSrc;
   return p.rankNum < 9999 ? 'board' : 'none';
 }
+const r3 = x => (x === null || x === undefined ? null : Math.round(x * 1000) / 1000);
 const priceNum = x => String(r1(x)).replace(/\.0$/, '');
 // "no ADP · priced Sleeper 190 (round 16)" — the only way a fallback price
 // is ever shown; it never goes in the Rank column.
@@ -954,31 +1044,6 @@ function priceSourceWords(p) {
   return src === 'board' ? `FFC ADP ${priceNum(p.price)}` : `${PRICE_SRC_LABEL[src] || src} price ${priceNum(p.price)}`;
 }
 
-// The round guide, from the rules file: lines tied to a disabled rule are
-// dropped, and {rule.param.index} tokens are filled from that rule.
-function fillRuleTokens(text, R) {
-  return String(text).replace(/\{([a-z_]+)\.([A-Za-z]+)(?:\.(\d+))?\}/g, (m, id, key, idx) => {
-    const v = ruleParam(R, id, key, undefined);
-    if (v === undefined) return m;
-    return String(idx !== undefined && Array.isArray(v) ? v[Number(idx)] : v);
-  });
-}
-function guideBands(rules, numRounds) {
-  const R = rulesIndex(rules);
-  const g = (rules && rules.guide) || { bands: [] };
-  const bands = (g.bands || []).map((b, i, all) => {
-    const lines = (b.lines || []).filter(l => !l.rule || ruleOn(R, l.rule));
-    const notes = [...new Set(lines.map(l => l.rule && R.byId[l.rule] && R.byId[l.rule].guideNote).filter(Boolean))];
-    return {
-      from: b.from,
-      to: i === all.length - 1 ? Math.max(b.from, numRounds || b.to) : Math.min(b.to, numRounds || b.to),
-      text: [...lines.map(l => fillRuleTokens(l.text, R)), ...notes].join(' '),
-      links: b.links || [],
-    };
-  }).filter(b => b.from <= (numRounds || 99) && b.text);
-  return { intro: g.intro || '', bands, bench: g.bench || null };
-}
-
 // Stable / upside, read off fields the bundle actually has: the position
 // room (rank, gaps, rookie pick) and last season's games (gPrev, season
 // `prevSeason` from the bundle). Labels the role's shape
@@ -986,7 +1051,7 @@ function guideBands(rules, numRounds) {
 function roleLabel(p, labels, prevSeason = null) {
   if (!labels || !labels.enabled) return null;
   const rm = p.room;
-  if (!rm) return null;
+  if (!rm || rm.ahead === p.name || rm.behind === p.name) return null;   // a room that lists him twice says nothing
   const up = labels.upside || {};
   const st = labels.stable || {};
   const why = [];
@@ -1073,11 +1138,8 @@ function gateTeByRound(R, open, round) {
 function deadlinePositions(R, open, round) {
   return [gateQbByRound(R, open, round) ? 'QB' : null, gateTeByRound(R, open, round) ? 'TE' : null].filter(Boolean);
 }
-// The starters a roster would field today, by price within position, plus
-// the flex from the RB/WR left over: [{name, pos, bye}]. Used only for the
-// bye-clash fact.
-// The opponents' preference order for the card's "gone by / lasts to"
-// simulation. 'blend': the average of the FFC ADP and the ESPN ADP rank
+// The opponents' preference order for the preview's simulation of the
+// picks before yours, and (as 'blend') for the chance a player is gone. 'blend': the average of the FFC ADP and the ESPN ADP rank
 // where both exist, ESPN alone where FFC has no price, else the board's
 // fallback price (research/adp-source: the FFC/ESPN average predicts this
 // league's picks better than either alone). 'espn': ESPN rank. 'sleeper':
@@ -1097,14 +1159,72 @@ function botRankFn(source, eff) {
   }
   return p => num(p.espn);
 }
+// The starters a roster would field today (for the bye-clash fact).
 function projectedStarters(mine, byName, starters, flexSlots, eff) {
-  const rows = mine.map(m => byName.get(m.name)).filter(Boolean).sort((a, b) => eff(a) - eff(b) || (a.name < b.name ? -1 : 1));
+  const board = mine.map(m => byName.get(m.name)).filter(Boolean);
+  return lineupRows(board, starters, flexSlots, eff).rows.map(r => r.player).filter(Boolean);
+}
+
+// Your picks from pick N on that come close together (fewer than half a round
+// of opponents between them), and the pick after them:
+// {start, picks: [59, 62], then: 83}. start is the first pick of the group N
+// belongs to, so the list of players can hold still through both picks.
+function pickGroup(N, slot, T, rounds, owner = n => snakeTeamForPick(n, T)) {
+  const own = [];
+  for (let n = 1; n <= T * rounds; n++) if (owner(n) === slot) own.push(n);
+  const near = i => i > 0 && own[i] - own[i - 1] - 1 < T / 2;
+  const at = own.indexOf(N);
+  let from = at;
+  while (near(from)) from--;
+  let to = at;
+  while (near(to + 1) && to + 1 < own.length) to++;
+  return { start: own[from], picks: own.slice(at, to + 1), then: own[to + 1] || null };
+}
+
+// "You pick at #59 and #62, then not until #83."
+function turnText(turn, made) {
+  const at = turn.picks.map(n => '#' + n).join(' and ');
+  const away = turn.picks[0] - made - 1;
+  return `You pick ${away ? `in ${away} pick${away === 1 ? '' : 's'}, ` : ''}at ${at}` +
+    (turn.then ? `, then not until #${turn.then}.` : `, your last pick${turn.picks.length === 1 ? '' : 's'}.`);
+}
+
+/* Who is on the menu: a fixed number at each position, in board order, never
+   filtered by your roster. From the first pick of a group (pickGroup) to its
+   last the list holds still: a player taken while he was on it stays, struck
+   out, and the next man on the board is added below. Before your turn it
+   lists the first players with at least an even chance of reaching you. A
+   player who is out does not use up a place, so there are always `quota`
+   players you could start; he is listed after them.
+     ordered   board players in board order
+     takenAt   Map(name -> overall pick), Infinity for a player kept or
+               rostered with no pick of his own
+     goneBy    p -> his chance of being gone by your next pick, or null */
+function menuPlayers(ordered, { quotas, takenAt, made, start, goneBy }) {
+  const live = made + 1 >= start;
   const out = [];
-  const used = new Set();
-  for (const pos of ['QB', 'RB', 'WR', 'TE']) {
-    rows.filter(p => p.pos === pos).slice(0, starters[pos] || 0).forEach(p => { out.push(p); used.add(p.name); });
+  for (const pos of LEFT_POSITIONS) {
+    const quota = quotas[pos] || 0;
+    const seen = [];   // when each player ahead of him was taken (Infinity: still there)
+    const sitting = [];
+    let open = 0;
+    for (const p of ordered) {
+      if (open >= quota) break;
+      if (p.pos !== pos) continue;
+      const at = takenAt.get(p.name);
+      if (at === undefined) {
+        if (!live && goneBy(p) > 0.5) continue;
+        if (!p.injury) { open++; seen.push(Infinity); }
+      } else {
+        if (!live || at < start || at === Infinity) continue;
+        const onList = seen.filter(t => t > at).length < quota;
+        if (!p.injury) seen.push(at);
+        if (!onList) continue;
+      }
+      (p.injury ? sitting : out).push(p);
+    }
+    out.push(...sitting);
   }
-  rows.filter(p => FLEX_POSITIONS.includes(p.pos) && !used.has(p.name)).slice(0, flexSlots).forEach(p => out.push(p));
   return out;
 }
 
@@ -1119,7 +1239,7 @@ function cardEngine(state, data, settings, rules) {
   const total = teams * rounds;
   const starters = Object.assign({}, STARTER_SLOTS, settings.starters || {});
   const flexSlots = settings.flex === undefined ? 1 : settings.flex;
-  const unpriced = C.unpricedAt || PICK_VALUE_EXHAUSTED;
+  const unpriced = C.unpricedAt || UNPRICED_AT;
   const eff = p => (typeof p.price === 'number' && p.price > 0 ? p.price : unpriced);
   // The owner's board order: his imported ranks where he has them, else the
   // board's FFC ADP, then the fallback price — the same order the board
@@ -1129,14 +1249,13 @@ function cardEngine(state, data, settings, rules) {
   const byPrice = (a, b) => orderKey(a) - orderKey(b) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
   const players = (data.players || []).slice().sort(byPrice);
   const byName = new Map(players.map(p => [p.name, p]));
-  const gemsMap = data.gems || {};
 
   // A pick's position comes from the board or the feed; anything else is
   // 'UNK', which never fills a slot or counts toward a position.
   const picks = (state.picks || []).map(x => ({ name: x.name, pos: normPos(x.pos || 'UNK') }));
   const mine = (state.mine || []).map(x => ({ name: x.name, pos: normPos(x.pos || 'UNK') }))
     .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  const taken = new Set([...picks.map(x => x.name), ...mine.map(x => x.name)]);
+  const taken = new Set([...picks.map(x => x.name), ...mine.map(x => x.name), ...(state.kept || [])]);
   // Picks the draft room says were made but the feed never named: they
   // count toward the pick number, and any listed player may be one of them.
   const unknownPicks = Math.max(0, state.unknownPicks | 0);
@@ -1176,26 +1295,36 @@ function cardEngine(state, data, settings, rules) {
   const pre = onClock ? [] : predictDraft(botOrder(avail), counts, made + 1, N - 1, teams, rounds, bots.algo, owners);
   const preNames = new Set(pre.map(x => x.name));
   const atPick = avail.filter(p => !preNames.has(p.name));
-  const countsAfter = counts.map(c => Object.assign({}, c));
-  for (const x of pre) if (x.team >= 1) countsAfter[x.team - 1][x.pos] = (countsAfter[x.team - 1][x.pos] || 0) + 1;
-  const post = followIn ? predictDraft(botOrder(atPick), countsAfter, N + 1, follow - 1, teams, rounds, bots.algo, owners) : [];
-  const goneAt = new Map(post.map(x => [x.name, x.pick]));
 
-  const flexBodies = FLEX_POSITIONS.reduce((n, pos) => n + (myCounts[pos] || 0), 0);
-  const flexOpen = flexBodies < FLEX_POSITIONS.reduce((n, pos) => n + (starters[pos] || 0), 0) + flexSlots;
-  const benchPos = pos => !((myCounts[pos] || 0) < (starters[pos] || 0) || (flexOpen && FLEX_POSITIONS.includes(pos)));
-  const openSlots = (C.openSlotPositions || ['QB', 'RB', 'WR', 'TE', 'FLEX'])
-    .filter(pos => (pos === 'FLEX' ? flexOpen : (myCounts[pos] || 0) < (starters[pos] || 0)));
-
-  // Wait cost per position, as information only: the curve value lost if
-  // you pass at a position to your following pick.
-  const waits = {};
-  for (const pos of ['QB', 'RB', 'WR', 'TE']) {
-    const A = atPick.find(p => p.pos === pos);
-    if (!A) continue;
-    const B = atPick.find(p => p.pos === pos && !goneAt.has(p.name));
-    waits[pos] = { a: A.name, b: B ? B.name : null, pts: r1(waitCost(pos, eff(A), B ? eff(B) : null)), bench: benchPos(pos) };
+  // What is left at each position, from the pick now on the clock: on your
+  // turn that is your pick, while you wait it runs to your next one.
+  const now = made + 1;
+  const owner = n => teamForPick(n, teams, owners);
+  const roomPrice = botRankFn('blend', eff);
+  const hasAdp = p => priceSourceOf(p) === 'board' && LEFT_POSITIONS.includes(p.pos);
+  // Like a player with no ADP, one who is out is on nobody's counts.
+  const left = scarcityFacts(players.filter(p => hasAdp(p) && !p.injury).map(p => ({ name: p.name, pos: p.pos, team: p.team, board: eff(p), room: roomPrice(p), order: orderKey(p) })),
+    taken, now, slot, { T: teams, rounds, starters, flexSlots: Array.from({ length: flexSlots }, () => FLEX_POSITIONS), owner });
+  for (const [pos, f] of Object.entries(left.positions)) {
+    f.notCounted = avail.filter(p => p.pos === pos && p.injury && hasAdp(p)).map(p => p.name);
   }
+  const chance = (p, end) => (hasAdp(p) && end !== null ? pGone(p.pos, roomPrice(p), now, end) : null);
+  const turn = pickGroup(N, slot, teams, rounds, owner);
+
+  // Open starting slots, as the league configures them (flex = RB/WR bodies
+  // beyond their own starters). A player of unknown position fills nothing.
+  const tail = ruleParam(R, 'fill_starting_slots', 'tail', C.kdstOrder || ['DST', 'K']);
+  const open = {};
+  for (const pos of ['QB', 'RB', 'WR', 'TE', ...tail]) {
+    const n = (starters[pos] || 0) - (myCounts[pos] || 0);
+    if (n > 0) open[pos] = n;
+  }
+  const flexExtra = FLEX_POSITIONS.reduce((n, pos) => n + Math.max(0, (myCounts[pos] || 0) - (starters[pos] || 0)), 0);
+  if (flexSlots - flexExtra > 0) open.FLEX = flexSlots - flexExtra;
+  const openTotal = Object.values(open).reduce((a, b) => a + b, 0);
+  const openSlots = (C.openSlotPositions || ['QB', 'RB', 'WR', 'TE', 'FLEX']).filter(pos => open[pos]);
+  // What he would be on your roster today.
+  const fitOf = pos => (open[pos] ? 'starts' : FLEX_POSITIONS.includes(pos) ? (open.FLEX ? 'flex' : 'depth') : 'backup');
 
   // Depth charts by price on the resolved team (an unranked back takes his
   // place behind the priced ones instead of tying at 9999).
@@ -1235,10 +1364,7 @@ function cardEngine(state, data, settings, rules) {
     const src = priceSourceOf(p);
     const fallback = src !== 'board';
     const v = Math.round(N - price);
-    const wait = waits[p.pos];
-    const isA = Boolean(wait && wait.a === p.name);
     const cuff = cuffOf.get(p.name) || null;
-    const backupPos = (myCounts[p.pos] || 0) >= (starters[p.pos] || 0) && !FLEX_POSITIONS.includes(p.pos);
     const gates = playerGates(gctx, p);
     // Warnings: plain facts about this pick, each naming its source.
     const warnings = [];
@@ -1260,15 +1386,8 @@ function cardEngine(state, data, settings, rules) {
     if (p.injury && p.injury.status) {
       warnings.push(`injury designation: ${p.injury.status}${p.injury.src ? ` (${p.injury.src}${p.injury.asof ? ', ' + p.injury.asof : ''})` : ''}`);
     }
-    const lasts = !followIn ? { last: true } : goneAt.has(p.name)
-      ? { gone: true, at: follow, simPick: goneAt.get(p.name) } : { gone: false, at: follow };
     const vs = v >= 0 ? `value ${v} pick${v === 1 ? '' : 's'}`
       : `reach ${-v} pick${v === -1 ? '' : 's'}` + (-v >= teams ? ` (${r1(-v / teams)} rounds)` : '');
-    const reason = [vs + (against && fallback ? ` against his ${against}` : ''),
-      isA && !backupPos ? (wait.pts >= 1 ? `waiting costs ${wait.pts} pts at ${p.pos}${wait.bench ? ' (bench)' : ''}` : `nothing lost waiting at ${p.pos}`) : null,
-      lasts.last ? 'your last pick' : lasts.gone ? `likely gone by #${follow}` : `likely lasts to #${follow}`,
-      role(p),
-      cuff ? `backs up your ${surname(cuff)}` : null].filter(Boolean).join('; ');
     const myBackup = p.pos === 'RB' ? (() => { const r = roomOf(p); return r[r.indexOf(p) + 1] || null; })() : null;
     const row = {
       name: p.name, pos: p.pos, team: p.team, bye: p.bye || null,
@@ -1276,11 +1395,10 @@ function cardEngine(state, data, settings, rules) {
       price: typeof p.price === 'number' ? r1(p.price) : null, priceSrc: src, orderKey: orderKey(p),
       fallback, priceText: fallback ? priceWords(p, teams) : `#${p.rank} · FFC ADP ${r1(price)}`,
       valuePicks: v, vs, reach,
-      lasts, waitPts: isA && !backupPos ? wait.pts : null, waitBench: isA && !backupPos ? wait.bench : null,
-      label: roleLabel(p, R.labels, data.prevSeason || null), backup: cuff ? `backs up your ${cuff}` : null,
+      label: roleLabel(p, R.labels, data.prevSeason || null), backup: cuff ? `backs up your ${cuff}` : null, depth: role(p),
       hisBackup: myBackup ? { name: myBackup.name, state: taken.has(myBackup.name)
         ? (mine.some(m => m.name === myBackup.name) ? 'yours' : 'gone') : 'available' } : null,
-      teamChange, gates: gates.map(g => g.text), gateIds: gates.map(g => g.id), warnings, reason,
+      teamChange, gates: gates.map(g => g.text), gateIds: gates.map(g => g.id), warnings, injury: p.injury || null, sameBye: clash.map(q => q.name),
     };
     memo.set(p.name, row);
     return row;
@@ -1306,39 +1424,29 @@ function cardEngine(state, data, settings, rules) {
   }
   let rows = [...chosen.values()].sort(order);
 
-  // Open starting slots, as the league configures them (flex = RB/WR bodies
-  // beyond their own starters). A player of unknown position fills nothing.
-  const tail = ruleParam(R, 'fill_starting_slots', 'tail', C.kdstOrder || ['DST', 'K']);
-  const open = {};
-  for (const pos of ['QB', 'RB', 'WR', 'TE', ...tail]) {
-    const n = (starters[pos] || 0) - (myCounts[pos] || 0);
-    if (n > 0) open[pos] = n;
-  }
-  const flexExtra = FLEX_POSITIONS.reduce((n, pos) => n + Math.max(0, (myCounts[pos] || 0) - (starters[pos] || 0)), 0);
-  if (flexSlots - flexExtra > 0) open.FLEX = flexSlots - flexExtra;
-  const openTotal = Object.values(open).reduce((a, b) => a + b, 0);
   const fieldOpen = ['QB', 'RB', 'WR', 'TE', 'FLEX'].filter(pos => open[pos]);
   const tailOpen = tail.filter(pos => open[pos]);
   const posWord = pos => (pos === 'DST' ? 'D/ST' : pos === 'FLEX' ? 'flex' : pos);
   const openList = [...fieldOpen, ...tailOpen];
   const openInfo = openTotal ? {
     positions: Object.fromEntries(openList.map(pos => [pos, open[pos]])), total: openTotal, picksLeft: myLeft,
-    text: `Open starting slots: ${openList.map(pos => posWord(pos) + (open[pos] > 1 ? ` ×${open[pos]}` : '')).join(', ')} — ` +
-      `${myLeft} pick${myLeft === 1 ? '' : 's'} left, ${openTotal} must be ${openList.map(pos => (pos === 'FLEX' ? 'flex' : pos)).join('/')}` +
-      (unknownMine.length ? ` (position unknown, not counted: ${unknownMine.join(', ')})` : ''),
+    text: `Open starting spots: ${openList.map(pos => posWord(pos) + (open[pos] > 1 ? ` ×${open[pos]}` : '')).join(', ')}` +
+      (unknownMine.length ? ` (position unknown, not counted: ${unknownMine.join(', ')})` : '') +
+      ` · ${myLeft} pick${myLeft === 1 ? '' : 's'} left`,
   } : null;
   const fillable = r => !r.placeholder && (open[r.pos] > 0 || (open.FLEX > 0 && FLEX_POSITIONS.includes(r.pos)));
-  const fills = new Map();
+  // The best option at every open spot is always among the rows.
+  const fills = new Set();
   for (const pos of ['QB', 'RB', 'WR', 'TE']) {
     if (!open[pos]) continue;
     const best = allRows.find(r => r.pos === pos);
-    if (best) fills.set(best.name, pos);
+    if (best) fills.add(best.name);
   }
   if (open.FLEX && !open.RB && !open.WR) {
     const best = allRows.find(r => FLEX_POSITIONS.includes(r.pos));
-    if (best && !fills.has(best.name)) fills.set(best.name, 'flex');
+    if (best && !fills.has(best.name)) fills.add(best.name);
   }
-  for (const name of fills.keys()) if (!chosen.has(name)) rows.push(allRows.find(r => r.name === name));
+  for (const name of fills) if (!chosen.has(name)) rows.push(allRows.find(r => r.name === name));
   rows.sort(order);
 
   const forcedOn = gateFillStartingSlots(R, openTotal, myLeft);
@@ -1346,7 +1454,7 @@ function cardEngine(state, data, settings, rules) {
   const kdRows = forcedOn ? tailOpen.map(pos => ({
     name: pos === 'DST' ? 'D/ST' : 'Kicker', pos, placeholder: true, team: null, bye: null, boardRank: null,
     price: null, priceSrc: 'none', fallback: false, priceText: 'not on this board', valuePicks: null, vs: '',
-    reach: false, lasts: { last: myLeft === 1 }, waitPts: null, waitBench: null, label: null,
+    reach: false, label: null,
     backup: null, hisBackup: null, teamChange: null, gates: [], gateIds: [], warnings: [],
     reason: `forced: ${myLeft} pick${myLeft === 1 ? '' : 's'} left for ${openList.map(posWord).join(' + ')} — ` +
       (pos === 'DST' ? 'take the defense facing the lowest week-1 opponent implied total; the board carries no D/ST list, check the weekly tool\'s saved lines'
@@ -1376,7 +1484,7 @@ function cardEngine(state, data, settings, rules) {
       const pos = fieldOpen[0];
       top = { name: `Any ${posWord(pos)}`, pos, placeholder: true, team: null, bye: null, boardRank: null,
         price: null, priceSrc: 'none', fallback: false, priceText: 'none left on this board', valuePicks: null, vs: '',
-        reach: false, lasts: { last: myLeft === 1 }, waitPts: null, waitBench: null, label: null,
+        reach: false, label: null,
         backup: null, hisBackup: null, teamChange: null, gates: [], gateIds: [], warnings: [],
         reason: `forced: ${myLeft} pick${myLeft === 1 ? '' : 's'} left for ${openList.map(posWord).join(' + ')} — nobody at ${posWord(pos)} is left on this board; take any ${posWord(pos)} from the draft room` };
       kdRows.unshift(top);
@@ -1437,7 +1545,7 @@ function cardEngine(state, data, settings, rules) {
   }
   if (top && !top.placeholder) rows = [top, ...kdRows, ...rows.filter(r => r.name !== top.name)];
   else rows = [...kdRows, ...rows];
-  rows = rows.map((r, i) => Object.assign({}, r, { n: i + 1, fills: fills.get(r.name) || null }));
+  rows = rows.map((r, i) => Object.assign({}, r, { n: i + 1 }));
   if (top && !top.placeholder && rows[0].gates.length) {
     const why = forcedOn || deadlines.length ? `the open ${posWord(open[top.pos] ? top.pos : 'FLEX')} slot must be filled`
       : rows[0].gateIds.every(id => id === 'unranked_not_first') ? 'nobody left passes the gates with an FFC ADP'
@@ -1445,20 +1553,23 @@ function cardEngine(state, data, settings, rules) {
     rows[0] = Object.assign({}, rows[0], { gates: rows[0].gates.map(g => `overridden — ${why}: ${g}`) });
   }
 
-  const next = allRows.filter(r => r.pos in quotas).slice(0, C.nextCount || 15).map((r, i) => ({
-    n: i + 1, name: r.name, pos: r.pos, team: r.team,
-    why: [r.vs, role(byName.get(r.name)), r.gates[0], r.warnings[0]].filter(Boolean).join('; '),
-  }));
-
-  const win = (C.run && C.run.window) || 12;
-  const runMin = (C.run && C.run.min) || 3;
-  const recent = picks.slice(-win);
-  const runCounts = {};
-  for (const x of recent) if (x.pos !== 'UNK') runCounts[x.pos] = (runCounts[x.pos] || 0) + 1;
-  const runs = Object.keys(runCounts).filter(pos => runCounts[pos] >= runMin)
-    .sort((a, b) => runCounts[b] - runCounts[a] || (POSITION_ORDER[a] || 9) - (POSITION_ORDER[b] || 9))
-    .map(pos => ({ pos, n: runCounts[pos], window: recent.length,
-      text: `${runCounts[pos]} ${pos === 'DST' ? 'D/STs' : pos + 's'} in the last ${recent.length} picks` }));
+  // The menu you see: player rows in board order, with no first choice.
+  const takenAt = new Map([...taken].map(name => [name, Infinity]));
+  picks.forEach((x, i) => takenAt.set(x.name, i + 1));
+  const mineNames = new Set(mine.map(m => m.name));
+  const menu = menuPlayers(players, { quotas, takenAt, made, start: turn.start, goneBy: p => chance(p, N) }).map(p => {
+    const r = rowFor(p);
+    const at = takenAt.get(p.name);
+    return { name: r.name, pos: r.pos, team: r.team, bye: r.bye, boardRank: r.boardRank, priceText: r.priceText,
+      label: r.label, injury: r.injury, fit: fitOf(r.pos), backup: cuffOf.get(p.name) || null, depth: r.depth,
+      goneNext: at === undefined ? r3(chance(p, left.next)) : null, goneLater: at === undefined ? r3(chance(p, left.later)) : null,
+      sameBye: r.sameBye, facts: r.warnings.filter(w => !/^(injury designation|bye week)/.test(w)),
+      taken: at === undefined ? null : { pick: at, mine: mineNames.has(p.name) } };
+  });
+  for (const f of Object.values(left.positions)) {
+    for (const k of ['goneByNext', 'goneByLater']) f[k] = r3(f[k]);
+    for (const c of [f.grade, f.tier2, f.lead]) if (c) c.later = r3(c.later);
+  }
 
   const fallbackOnCard = rows.filter(r => r.fallback && !r.placeholder);
   const srcCount = {};
@@ -1475,8 +1586,10 @@ function cardEngine(state, data, settings, rules) {
     unknownPicks, pickMath: settings.pickMath || (owners ? 'pick list' : 'straight snake'), pickSource: settings.pickSource || 'counted',
     follow: followIn ? follow : null, myLeft, forced, openSlots: openInfo, order: orderText,
     top: top ? top.name : null, topWhy,
-    rows, next, runs, waits,
-    sim: { before: pre.map(x => x.name), gone: post.map(x => x.name) },
+    turn, menu, left, have: Object.fromEntries(LEFT_POSITIONS.map(pos => [pos, myCounts[pos] || 0])),
+    // Chances were fitted on one 12-team standard league.
+    fittedHere: teams === 12 && (data.format || settings.scoring || 'STD') === 'STD',
+    rows, sim: { before: pre.map(x => x.name) },
     roster: Object.keys(myCounts).sort((a, b) => (POSITION_ORDER[a] || 9) - (POSITION_ORDER[b] || 9))
       .map(pos => `${pos} ${myCounts[pos]}`).join(', ') + (unknownMine.length ? `${Object.keys(myCounts).length ? ', ' : ''}position unknown ${unknownMine.length}` : ''),
     footer: {
@@ -1487,7 +1600,6 @@ function cardEngine(state, data, settings, rules) {
       botsShort: { espn: 'ESPN ADP rank', sleeper: 'Sleeper rank', price: 'the board price', blend: 'the FFC/ESPN average' }[bots.rankSource] || String(bots.rankSource),
       bots: `${{ espn: 'ESPN overall ADP', sleeper: 'Sleeper rank', price: 'board price',
         blend: 'the average of FFC ADP and ESPN ADP rank (ESPN alone where FFC has no price)' }[bots.rankSource] || bots.rankSource} order, ${bots.algo === 'ba' ? 'best available' : 'need-aware'} (fixed by the rules file)`,
-      points: 'Wait pts = standard season points a pick at that slot has returned on its position\'s 2020-25 pick-value curve — information, never the order',
       rules: (R.raw.version || 'none') + (R.raw.overrides && R.raw.overrides.length
         ? ` + your switches (${R.raw.overrides.map(o => `${o.id} ${o.enabled ? 'on' : 'off'}`).join(', ')})` : ''),
       enabled: ruleList.filter(r => r.enabled).map(r => r.id),
@@ -1509,11 +1621,13 @@ function cardEngine(state, data, settings, rules) {
     if (gone) items.push({ k: 'warn', t: 'Already drafted.' });
     for (const w of row.warnings) items.push({ k: 'warn', t: w });
     const against = priceSourceWords(p);
-    if (row.valuePicks >= 0) items.push({ k: 'ok', t: `${row.vs} vs this pick (${against || 'no price'})` });
-    else if (!row.reach) items.push({ k: 'info', t: `${row.vs.replace(/^reach/, 'reach of')} vs this pick (${against || 'no price'})` });
-    if (row.lasts.last) items.push({ k: 'info', t: 'This is your last pick.' });
-    else if (row.lasts.gone) items.push({ k: 'info', t: `Likely gone by your next pick (#${row.lasts.at}; the opponent simulation takes him at #${row.lasts.simPick}).` });
-    else items.push({ k: 'info', t: `Likely lasts to your next pick (#${row.lasts.at}) in the opponent simulation.` });
+    if (against && !row.reach) {
+      const off = Math.abs(row.valuePicks);
+      items.push({ k: 'info', t: `Pick ${N} is ${off ? `${off} pick${off === 1 ? '' : 's'} ${row.valuePicks > 0 ? 'after' : 'before'}` : 'level with'} his ${against}.` });
+    }
+    const away = gone ? '' : goneText({ goneNext: chance(p, left.next), goneLater: chance(p, left.later) }, left);
+    if (away) items.push({ k: 'info', t: `Chance he is gone: ${away}.` });
+    items.push({ k: 'info', t: `Depth chart by price: ${row.depth}.` });
     const after = (myCounts[p.pos] || 0) + 1;
     const capN = (ruleParam(R, 'roster_caps', 'caps', ROSTER_CAPS) || {})[p.pos] || ROSTER_CAPS[p.pos] || 6;
     const startsN = starters[p.pos] || 0;
@@ -1524,18 +1638,10 @@ function cardEngine(state, data, settings, rules) {
     if (sameBye.length) items.push({ k: 'info', t: `Bye ${p.bye}, the same week as your bench ${sameBye.join(', ')}.` });
     if (row.backup) items.push({ k: 'info', t: `He ${row.backup} (depth chart by price on the board).` });
     if (row.hisBackup) items.push({ k: 'info', t: `His backup on the board: ${row.hisBackup.name} (${row.hisBackup.state}).` });
-    if (fillable(row)) items.push({ k: 'ok', t: `Fills an open starting slot (${open[p.pos] ? posWord(p.pos) : 'flex'}).` });
-    if (openInfo) items.push({ k: 'info', t: `${openInfo.text}.` });
+    if (fillable(row)) items.push({ k: 'ok', t: `Fills an open starting spot (${open[p.pos] ? posWord(p.pos) : 'flex'}).` });
     const at = rows.findIndex(r => r.name === name);
     const ahead = atPick.filter(q => q !== p && byPrice(q, p) < 0).length;
-    if (at === 0) items.push({ k: 'ok', t: 'The card\'s top recommendation.' });
-    else if (at > 0) items.push({ k: 'info', t: `Card #${at + 1} of ${rows.length}; ${ahead} available player${ahead === 1 ? ' is' : 's are'} ahead of him on your board.` });
-    else items.push({ k: 'info', t: `Not on the card — ${ahead} available player${ahead === 1 ? ' is' : 's are'} ahead of him on your board.` });
-    for (const g of row.gates) items.push({ k: 'info', t: `Card rule: ${g}.` });
-    for (const gm of gemsMap[cleanName(p.name)] || []) {
-      items.push({ k: 'info', t: `Reddit gem, ${gm.source_date || 'undated'}${gm.source_type ? ` (${gm.source_type})` : ''}: ${gm.claim}` +
-        (gm.status ? ` [${gm.status}]` : ''), href: gm.permalink || null });
-    }
+    items.push({ k: 'info', t: `${ahead} available player${ahead === 1 ? ' is' : 's are'} ahead of him on your board.` });
     return { name: p.name, pos: p.pos, team: p.team, pick: N, onClock, cardRank: at >= 0 ? at + 1 : null,
       clean: !items.some(i => i.k === 'warn'), items };
   }
@@ -1567,87 +1673,248 @@ function divergenceFor(card, took, tookPos, check) {
 }
 
 /* ---------- card HTML (pure: same card + ui -> same bytes) ---------- */
-function renderCardHtml(card, ui = {}) {
-  const e = s => escapeHtml(String(s == null ? '' : s));
-  if (!card || card.problem) {
-    return `<p class="dc-empty muted">${card && card.problem === 'done' ? 'Your last pick has been made.' :
-      'Set your draft slot (Settings → Draft) to see the decision card.'}</p>`;
-  }
-  const head = card.onClock
-    ? `Pick ${card.pick} (round ${card.round}) — you're on the clock`
-    : `Next pick preview — pick ${card.pick} (round ${card.round}), ${card.pick - card.made - 1} picks away`;
-  const runs = card.runs.map(r => `<span class="dc-run">${e(r.text)}</span>`).join('');
-  const evidence = new Map((card.footer.gates || []).map(g => [g.id, g.evidence]));
-  const lasts = r => r.placeholder ? '' : r.lasts.last ? 'last pick' : r.lasts.gone
-    ? `<span class="dc-gone">gone by #${r.lasts.at}</span>` : `lasts to #${r.lasts.at}`;
-  const chips = r => [
-    r.label ? `<span class="dc-label dc-${e(r.label.kind)}" title="${e(r.label.why)}">${e(r.label.kind)}</span>` : '',
-    r.fills ? `<span class="rtag tag-fills">fills open ${e(r.fills)}</span>` : '',
-    r.backup ? `<span class="rtag tag-cuff">${e(r.backup)}</span>` : '',
-    r.hisBackup ? `<span class="dc-sub">his backup ${e(surname(r.hisBackup.name))} (${e(r.hisBackup.state)})</span>` : '',
-  ].join('');
-  const gateHtml = r => r.gates.map((g, i) => `<span title="${e(evidence.get(r.gateIds[i]) || '')}">${e(g)}</span>`).join(' · ');
-  const rowHtml = r => `<tr data-name="${e(r.name)}" class="${r.n === 1 ? 'dc-top' : ''}${ui.selected === r.name ? ' dc-sel' : ''}${r.placeholder ? ' dc-forced' : ''}">` +
-    `<td class="dc-n">${r.n}</td>` +
-    `<td class="dc-player"><div class="dc-line"><span class="pos-chip pos-${e(r.pos)}">${e(r.pos)}</span> ` +
-    `<b class="dc-name">${e(r.name)}</b>${r.team ? ` <span class="muted">${e(r.team)}</span>` : ''}${chips(r)}</div>` +
-    (r.warnings.length ? `<div class="dc-warn">${e(r.warnings.join(' · '))}</div>` : '') +
-    (r.gates.length ? `<div class="dc-gate muted">${gateHtml(r)}</div>` : '') +
-    `<div class="dc-why muted">${e(r.reason)}</div></td>` +
-    `<td class="dc-num">${r.placeholder ? '—' : r.boardRank ? '#' + e(r.boardRank) : '<span class="no-adp">no ADP</span>'}</td>` +
-    `<td class="dc-num${r.reach ? ' dc-reach' : ''}">${e(r.vs.replace(/ picks?/, ''))}</td>` +
-    `<td class="dc-num">${lasts(r)}</td>` +
-    `<td class="dc-num">${r.waitPts === null ? '—' : r.waitPts}</td></tr>`;
-  const table = '<table class="dc-table"><thead><tr><th>#</th><th>Player · why</th>' +
-    '<th title="Board rank (FFC ADP order); no ADP = placed by the fallback price its row names">Rank</th>' +
-    '<th title="Value (+) or reach (−) of his price against this pick, in picks">vs pick</th>' +
-    `<th title="What the fixed opponent simulation says about your next pick${card.follow ? ' (#' + card.follow + ')' : ''}: opponents draft by ${e(card.footer.botsShort || 'ESPN ADP')}, need-aware; how often this was wrong on the 2026 draft is in data/draft_rules.json (card.bots.note)">Next pick</th>` +
-    '<th title="Cost of waiting at his position, in pts on the 2020-25 pick-value curves (only on the first one left there); information, never the order">Wait</th>' +
-    `</tr></thead><tbody>${card.rows.map(rowHtml).join('')}</tbody></table>`;
-  const next = `<details class="dc-next"${ui.nextOpen ? ' open' : ''}><summary>The card's next ${card.next.length} overall</summary><ol>` +
-    card.next.map(x => `<li><b>${e(x.name)}</b> <span class="muted">${e(x.pos)} · ${e(x.why)}</span></li>`).join('') + '</ol></details>';
-  const f = card.footer;
-  const gateList = (f.gates || []).map(g => `<li><b>${e(g.id)}</b> ${g.on ? 'on' : 'off'} — ${e(g.evidence)}</li>`).join('');
-  const foot = `<details class="dc-foot"${ui.footOpen ? ' open' : ''}><summary class="muted">Board ${e(f.board)} · data ${e(f.contentHash || '—')} · ` +
-    `${card.settings.teams} teams, ${card.settings.rounds} rounds, slot ${card.settings.slot}, ${e(card.settings.scoring)} · rules ${e(f.rules)}</summary>` +
-    `<p class="muted">Bots: ${e(f.bots)}. ${e(f.points)}. Board fetched ${e(f.boardAsof || 'unknown')}.</p>` +
-    `<ul class="muted dc-rules">${gateList}</ul></details>`;
-  return `<div class="dc-head"><b id="dc-title">${e(head)}</b>` +
-    (card.top ? ` <span class="dc-topline">Card: <b>${e(card.top)}</b> — ${e(card.topWhy)}</span>` : '') +
-    (card.order ? `<span class="dc-order">${e(card.order)}</span>` : '') +
-    (card.openSlots ? `<span class="dc-open${card.forced.length ? ' dc-open-forced' : ''}">${e(card.openSlots.text)}</span>` : '') +
-    (card.unknownPicks ? `<span class="dc-unknown" role="alert">${card.unknownPicks} pick${card.unknownPicks === 1 ? '' : 's'} the feed did not show — ` +
-      'players listed may already be gone; check the draft room</span>' : '') +
-    `<span class="dc-pickmath muted">Pick number: ${card.pickSource === 'room' ? 'from the draft room' : 'counted from the feed (not confirmed by the room)'}` +
-    ` · whose pick: ${e(card.pickMath || 'straight snake')}</span>` +
-    (runs ? `<span class="dc-runs">${runs}</span>` : '') + '</div>' +
-    `<div class="dc-scroll">${table}${next}${foot}</div>`;
+const htmlOf = s => escapeHtml(String(s == null ? '' : s));
+
+// The one dated line from his brief that goes on the menu: his availability
+// first (the only news that held up in a backtest), then a report, then last
+// season's role. Reddit gems did no better than chance, so they are only in
+// his tab.
+function briefFact(brief) {
+  if (!brief) return null;
+  const facts = brief.facts || [];
+  const reports = facts.filter(f => f.k === 'report').sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+  return facts.find(f => f.k === 'status') || reports[0] || facts.find(f => f.k === 'role') || facts.find(f => f.k === 'changed') || null;
+}
+// What the status check covers, for the prompt and the player tab.
+function statusScope(asof) {
+  return (asof ? `Checked as of ${asof} against club transaction pages, a few reviewed news reports and, when read that day, the league's rosters.` :
+    'Not checked for anyone.') + ' It covers injured reserve, PUP, non-football injury, exempt, suspended, waived injured and released. ' +
+    'It does not cover practice reports, questionable tags or minor injuries. No status line does not mean healthy.';
+}
+// No source for his availability: say so, so silence never reads as healthy.
+function statusUnchecked(injury, brief) {
+  return !injury && (!brief || (brief.missing || []).includes('status'));
+}
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// "2026-09-01" -> "Sep 1"; a month alone ("2026-01") says nothing useful here.
+function shortDate(d) {
+  const m = /^\d{4}-(\d\d)-(\d\d)/.exec(d || '');
+  return m ? `${MONTHS[m[1] - 1]} ${Number(m[2])}` : '';
+}
+// "Out: on the commissioner's exempt list, Sep 1", or '' for everyone else.
+function injuryText(injury) {
+  if (!injury || !injury.status) return '';
+  const day = shortDate(injury.asof);
+  return `Out: ${injury.status}${day ? `, ${day}` : ''}`;
+}
+function injuryTitle(injury) {
+  return `${injury.status}${injury.src ? ` (${injury.src}${injury.asof ? `, ${injury.asof}` : ''})` : ''}`;
 }
 
-function renderCheckHtml(check) {
-  const e = s => escapeHtml(String(s == null ? '' : s));
-  if (!check) return '';
-  const item = i => `<li class="ck-${e(i.k)}">${e(i.t)}` +
-    (i.href && /^https:\/\//.test(i.href) ? ` <a href="${e(i.href)}" target="_blank" rel="noopener">source ↗</a>` : '') + '</li>';
-  return `<div class="dc-check ${check.clean ? 'dc-clean' : 'dc-warned'}" role="status">` +
-    `<b>Check: ${e(check.name)}${check.pos ? ` (${e(check.pos)} ${e(check.team || '')})` : ''} at pick ${check.pick}</b>` +
-    `<ul>${check.items.map(item).join('')}</ul>` +
-    '<span class="muted dc-check-note">Advice only — make the pick in your draft room.</span>' +
-    '<button type="button" class="dc-check-x" aria-label="Close the check">×</button></div>';
+const FIT_WORDS = {
+  starts: ['starts', 'Fills an open starting spot'],
+  flex: ['flex', 'Your starters at his position are set; he would fill the flex'],
+  depth: ['depth', 'Your starters and flex are set; he would be on the bench'],
+  backup: ['backup', 'You have your starter here; he would be on the bench'],
+};
+
+// Where the chances come from, for tooltips.
+function chanceSource(card) {
+  return 'Chance from where he goes on average (FFC and ESPN) and how far this league\'s drafts of 2020 and 2022-25 strayed from it. ' +
+    'Of players it called about 35% to go, 33% went in those drafts and 49% in 2026.' +
+    (card.fittedHere ? '' : ' These chances were fitted on one 12-team standard league, not yours.');
+}
+
+/* What a brief means at this pick: how he compares with the others at his
+   position on the menu, and how he sits with your roster. At most two facts,
+   no verdicts. From research/player-briefs/brief_context.cjs. */
+const BRIEF_MAX = 2, BRIEF_GAP = 0.03;   // a lead under three points is not a difference
+const wholePct = x => `${Math.round(100 * x)}%`;
+const briefLast = n => n.replace(/\s+(?:Jr\.?|Sr\.?|II|III|IV|V)$/, '').split(' ').slice(1).join(' ') || n;
+const BRIEF_METRICS = {
+  RB: [['car', 'share of carries'], ['gl', 'share of carries inside the 5'], ['tgt', 'share of targets']],
+  WR: [['tgt', 'target share'], ['snap', 'snap share']],
+  TE: [['tgt', 'target share'], ['snap', 'snap share']],
+  QB: [],
+};
+
+function briefContext(name, cardNames, rosterNames, board, briefs) {
+  const me = board[name], b = briefs[name];
+  if (!me || !b) return [];
+  const out = [];
+  const peers = cardNames.filter(n => n !== name && board[n] && board[n].pos === me.pos && briefs[n]);
+  const up = peers.filter(n => !briefs[n].out);
+  // 1. Availability against the others here: the one difference that decides.
+  if (b.out && up.length) out.push(`${briefLast(up[0])} is available at ${me.pos} on this card and he is not`);
+  // 2. The first 2025 number on which he leads or trails every healthy peer.
+  if (!b.out && b.cmp.games >= 4) {
+    for (const [k, label] of BRIEF_METRICS[me.pos] || []) {
+      const rated = up.filter(n => briefs[n].cmp[k] !== undefined && briefs[n].cmp.games >= 4);
+      if (rated.length < 2 || b.cmp[k] === undefined) continue;
+      const vals = rated.map(n => briefs[n].cmp[k]);
+      const hi = Math.max(...vals), lo = Math.min(...vals);
+      if (b.cmp[k] - hi >= BRIEF_GAP) { out.push(`Highest 2025 ${label} of the ${rated.length + 1} ${me.pos}s here with one (${wholePct(b.cmp[k])}, next ${wholePct(hi)})`); break; }
+      if (lo - b.cmp[k] >= BRIEF_GAP) { out.push(`Lowest 2025 ${label} of the ${rated.length + 1} ${me.pos}s here with one (${wholePct(b.cmp[k])}, next ${wholePct(lo)})`); break; }
+    }
+  }
+  // 3. Same offence as someone already on the roster (a shared job or a stack).
+  const mates = rosterNames.filter(n => board[n] && me.team && me.team !== 'FA' && board[n].team === me.team);
+  if (mates.length) out.push(`Same offence as your ${mates.map(n => `${briefLast(n)} (${board[n].pos})`).join(' and ')}`);
+  // 4. A teammate at his position is also on this card.
+  const twin = peers.find(n => board[n].team === me.team);
+  if (twin) out.push(`${briefLast(twin)} from the same ${me.pos} room is on this card too`);
+  return out.slice(0, BRIEF_MAX);
+}
+
+/* The position table: four fixed rows of facts beside the menu. It never
+   orders or picks anything. */
+function renderLeftHtml(card) {
+  const e = htmlOf;
+  const L = card.left;
+  const later = L.later;
+  const row = pos => {
+    const f = L.positions[pos];
+    const have = `<td class="dc-num">${card.have[pos]}</td>`;
+    const head = `<th scope="row"><span class="pos-chip pos-${pos}">${pos}</span></th>`;
+    if (!f.best) return `<tr>${head}${have}<td colspan="3" class="muted">no one with an ADP left</td></tr>`;
+    const gone = later === null ? '' : goneText({ goneNext: f.goneByNext, goneLater: f.goneByLater }, L);
+    const lines = tierLeft(pos, f, later).map(t =>
+      `<div${t.share > 0 ? ` style="--share:${t.share.toFixed(2)}"` : ''} title="${e(t.title)}">${e(t.label)}: ${e(t.count)}</div>`).join('');
+    return `<tr>${head}${have}` +
+      `<td><b>${e(f.best)}</b> <span class="muted">${priceNum(f.bestAdp)}</span>` +
+      (gone ? `<div class="dc-gone" title="${e(chanceSource(card))}">gone: ${e(gone)}</div>` : '') + '</td>' +
+      (later === null ? '' : `<td>${f.likelyLater ? e(f.likelyLater) : '<span class="muted">no one likely</span>'}</td>`) +
+      `<td class="dc-left">${lines}</td></tr>`;
+  };
+  return '<table class="dc-left-table"><thead><tr><th></th><th title="On your roster now">Have</th>' +
+    '<th title="The next one on your board who can play, his ADP, and the chance he is gone">Next up</th>' +
+    (later === null ? '' : `<th title="The first player on your board whose own chance of still being there is at least even">Likely still there at #${later}</th>`) +
+    `<th title="Players left in the top group by ADP: as many as the league can start at the position. Players who are out are not counted.">Left now${later === null ? '' : ` → by #${later}`}</th>` +
+    `</tr></thead><tbody>${LEFT_POSITIONS.map(row).join('')}</tbody></table>`;
+}
+
+/* The menu: ten players, one line of facts each, no first choice. */
+function renderMenuHtml(card, ui = {}) {
+  const e = htmlOf;
+  const L = card.left;
+  const briefs = ui.briefs || {};
+  const haveBriefs = Object.keys(briefs).length > 0;
+  // The picks a chance is given for: both when others pick in between.
+  const ends = L.later === null ? [] : L.pair && L.next > L.pick + 1
+    ? [['goneNext', L.next], ['goneLater', L.later]] : [['goneLater', L.later]];
+  const lines = r => {
+    const fact = briefFact(briefs[r.name]);
+    // What changed is dated by its source, not by the day it happened.
+    const day = fact && fact.k !== 'changed' ? shortDate(fact.date) : '';
+    return (r.facts.length ? `<div class="dc-fact">${e(r.facts.join(' · '))}</div>` : '') +
+      (fact ? `<div class="dc-brief" title="${e(fact.t)} (${e(fact.src)}${fact.date ? ', ' + e(fact.date) : ''})">${day ? `${e(day)}: ` : ''}${e(fact.t)}</div>` : '');
+  };
+  const row = (r, first) => {
+    const cls = [first ? 'dc-first' : '', r.taken ? 'dc-taken' : '', ui.selected === r.name ? 'dc-sel' : ''].filter(Boolean).join(' ');
+    const head = `<tr data-name="${e(r.name)}"${cls ? ` class="${cls}"` : ''} tabindex="-1">` +
+      `<td>${first ? `<span class="pos-chip pos-${e(r.pos)}">${e(r.pos)}</span>` : `<span class="sr-only">${e(r.pos)}</span>`}</td>` +
+      `<td class="dc-player"><b class="dc-name">${e(r.name)}</b> <span class="muted">${e(r.team || '')}${!r.taken && r.sameBye.length ? `, bye ${e(r.bye)} same as ${e(r.sameBye.map(surname).join(', '))}` : ''}</span>`;
+    const unknown = !r.injury && haveBriefs && statusUnchecked(r.injury, briefs[r.name]) ? ' <span class="muted dc-unchecked">status not checked</span>' : '';
+    if (r.taken) return `${head}</td><td colspan="${3 + ends.length}" class="muted">${r.taken.mine ? 'yours' : 'taken'}, #${r.taken.pick}</td></tr>`;
+    const label = r.label && r.label.kind !== 'balanced' ? r.label : null;
+    const [fit, why] = r.backup ? [`backs up ${surname(r.backup)}`, `Next behind your ${r.backup} on the depth chart, by price`] : FIT_WORDS[r.fit];
+    return `${head}${unknown}${lines(r)}</td><td class="dc-num dc-rank">${r.boardRank ? e(r.boardRank) : '—'}</td>` +
+      `<td${label ? ` title="${e(label.why)}"` : ''}>${label ? e(label.kind) : ''}</td><td title="${e(why)}">${e(fit)}</td>` +
+      ends.map(([k], i) => `<td class="dc-num${i < ends.length - 1 ? ' dc-soon' : ''}">${r[k] === null ? '—' : pctShort(r[k])}</td>`).join('') + '</tr>';
+  };
+  // Those who are out share one line at the end of their block.
+  const outRow = (outs, first) => {
+    const pos = outs[0].pos;
+    const name = r => `<button type="button" class="dc-outname${ui.selected === r.name ? ' dc-sel' : ''}" data-name="${e(r.name)}" ` +
+      `title="${e(`${r.name}: ${injuryTitle(r.injury)}${r.taken ? `; taken, #${r.taken.pick}` : ''}`)}">${r.taken ? `<s>${e(surname(r.name))}</s>` : e(surname(r.name))}</button>`;
+    return `<tr class="dc-outs${first ? ' dc-first' : ''}"><td>${first ? `<span class="pos-chip pos-${e(pos)}">${e(pos)}</span>` : ''}</td>` +
+      `<td colspan="${4 + ends.length}"><span class="dc-out">Out:</span> ${outs.map(name).join(', ')}` +
+      `${outs.length === 1 ? `<span class="dc-out">, ${e(injuryText(outs[0].injury).replace(/^Out: /, ''))}</span>` : ''}</td></tr>`;
+  };
+  const body = LEFT_POSITIONS.map(pos => {
+    const at = card.menu.filter(r => r.pos === pos);
+    const playing = at.filter(r => !r.injury), outs = at.filter(r => r.injury);
+    return playing.map((r, i) => row(r, i === 0)).join('') + (outs.length ? outRow(outs, !playing.length) : '');
+  }).join('');
+  return '<table class="dc-table"><thead><tr><th></th><th>Player</th><th class="dc-num dc-rank" title="Rank on your board">Rank</th>' +
+    '<th title="Read off the depth chart by price and last season\'s games. Blank when it is neither.">Role</th>' +
+    '<th title="What he would be on your roster today">For you</th>' +
+    ends.map(([, n], i) => `<th class="dc-num${i < ends.length - 1 ? ' dc-soon' : ''}" title="${e(chanceSource(card))}">Gone by&nbsp;#${n}</th>`).join('') +
+    `</tr></thead><tbody>${body}</tbody></table>` +
+    (haveBriefs ? '' : '<p class="dc-nobriefs muted">Injury status not checked for anyone: there are no player briefs in this copy.</p>');
+}
+
+// Kickers and defenses are not on this board, so the card only says what to do.
+const TAIL_ADVICE = {
+  K: 'K: any kicker.',
+  DST: 'D/ST: the defense whose week 1 opponent has the lowest implied total.',
+};
+function openSpotsHtml(card) {
+  const o = card.openSlots;
+  if (!o) return '';
+  const e = htmlOf;
+  if (!card.forced.length) return `<div class="dc-open">${e(o.text)}</div>`;
+  const tail = card.forced.map(pos => TAIL_ADVICE[pos]).filter(Boolean).join(' ');
+  return `<div class="dc-open dc-open-forced">${e(o.text)}. Every pick left has to fill one of these.${tail ? ' ' + e(tail) : ''}</div>`;
+}
+
+function renderCardHtml(card, ui = {}) {
+  const e = htmlOf;
+  if (!card || card.problem) {
+    return `<p class="dc-empty muted">${card && card.problem === 'done' ? 'Your last pick has been made.' :
+      'Set your draft slot (Settings → Draft) to see your options at each pick.'}</p>`;
+  }
+  const source = `Pick number: ${card.pickSource === 'room' ? 'from the draft room' : 'counted from the feed (not confirmed by the room)'}` +
+    ` · whose pick: ${card.pickMath || 'straight snake'}`;
+  const n = card.unknownPicks;
+  return `<div class="dc-head"><b id="dc-title" title="${e(source)}">${e(turnText(card.turn, card.made))}</b>` +
+    (n ? ` <span class="dc-unknown" role="alert">Up to ${n} more may be gone: ${n} pick${n === 1 ? '' : 's'} the feed did not show.</span>` : '') +
+    (ui.unsupported ? `<div class="dc-unknown">These counts and spots leave out ${e(ui.unsupported)}, which this tool does not support.</div>` : '') +
+    openSpotsHtml(card) + '</div>' +
+    `<div class="dc-scroll">${renderLeftHtml(card)}${renderMenuHtml(card, ui)}</div>`;
+}
+
+/* One player's facts at this pick, for the player tab: the check, then what
+   his brief says and how he compares with the others on the menu. */
+function renderCheckHtml(check, { brief = null, context = [], unchecked = false } = {}) {
+  const e = htmlOf;
+  const link = url => (url && /^https:\/\//.test(url) ? ` <a href="${e(url)}" target="_blank" rel="noopener">source ↗</a>` : '');
+  const briefItems = (unchecked ? '<li class="ck-unchecked">Injury status not checked.</li>' : '') + (brief ? [
+    ...brief.facts.map(f => `<li>${e(f.t)} <span class="muted">${e(f.src)}${f.date ? ', ' + e(f.date) : ''}</span>${link(f.url)}</li>`),
+    brief.question ? `<li><i>${e(brief.question)}</i></li>` : ''].join('') : '');
+  return (check ? `<div class="pc-check"><h4>At pick ${check.pick}</h4><ul>` +
+    check.items.map(i => `<li class="ck-${e(i.k)}">${e(i.t)}</li>`).join('') +
+    context.map(t => `<li>${e(t)}.</li>`).join('') + '</ul></div>' : '') +
+    (briefItems ? `<div class="pc-brief"><h4>What is known</h4><ul>${briefItems}</ul></div>` : '');
 }
 
 /* ---------- Ask AI as commentary on the card (pure parts) ---------- */
-function cardPromptRows(card) {
-  return card.rows.map(r => {
-    if (r.placeholder) return `${r.n}. ${r.name} (${r.pos}) — ${r.reason}`;
-    return `${r.n}. ${r.name} (${r.pos}, ${r.team}) — ${r.boardRank ? 'board #' + r.boardRank : r.priceText}; ${r.vs}; ` +
-      `${r.lasts.last ? 'last pick' : r.lasts.gone ? `likely gone by #${r.lasts.at}` : `likely lasts to #${r.lasts.at}`}` +
-      (r.waitPts !== null ? `; waiting costs ${r.waitPts} pts at ${r.pos}` : '') +
-      (r.label ? `; role shape: ${r.label.kind} (${r.label.why})` : '') +
-      (r.fills ? `; fills your open ${r.fills} slot` : '') +
-      (r.backup ? `; ${r.backup}` : '') +
-      (r.warnings.length ? `; facts to weigh: ${r.warnings.join(' · ')}` : '') +
-      (r.gates.length ? `; card rule: ${r.gates.join(' · ')}` : '') + `. Reason: ${r.reason}.`;
+// The menu and the position table in plain lines, each fact with its source.
+function cardPromptRows(card, briefs = {}) {
+  return card.menu.filter(r => !r.taken).map(r => {
+    const gone = goneText(r, card.left);
+    const brief = briefs[r.name];
+    const parts = [r.boardRank ? `board #${r.boardRank}, ${r.priceText.split(' · ')[1]}` : r.priceText,
+      r.injury ? `OUT: ${injuryTitle(r.injury)}` : statusUnchecked(r.injury, brief) ? 'injury status not checked' : null,
+      r.label && !r.injury ? `role shape: ${r.label.kind} (${r.label.why})` : null,
+      `depth chart by price: ${r.depth}`,
+      `on this roster: ${r.backup ? `backs up ${r.backup}` : FIT_WORDS[r.fit][0]}`,
+      gone ? `chance he is gone: ${gone}` : null, ...r.facts,
+      r.sameBye.length ? `bye ${r.bye}, same week as ${r.sameBye.join(', ')} on this roster` : null].filter(Boolean);
+    return `- ${r.name} (${r.pos}, ${r.team}): ${parts.join('; ')}.` +
+      (brief ? '\n' + brief.facts.filter(f => f.k !== 'gem').map(f => `    ${f.t} [${f.src}${f.date ? ', ' + f.date : ''}]`).join('\n') : '');
+  }).join('\n');
+}
+function leftPromptRows(card) {
+  const L = card.left;
+  return LEFT_POSITIONS.map(pos => {
+    const f = L.positions[pos];
+    if (!f.best) return `- ${pos}: no one with an ADP left; the user has ${card.have[pos]}.`;
+    const gone = L.later === null ? '' : `, chance gone ${goneText({ goneNext: f.goneByNext, goneLater: f.goneByLater }, L)}`;
+    return `- ${pos}: the user has ${card.have[pos]}; next up ${f.best} (ADP ${priceNum(f.bestAdp)}${gone})` +
+      (L.later === null ? '' : `; likely still there at #${L.later}: ${f.likelyLater || 'no one likely'}`) +
+      `; left by ADP: ${tierLeft(pos, f, L.later).map(t => `${t.label}: ${t.count}`).join('; ')}` +
+      (f.notCounted.length ? `; not counted, out: ${f.notCounted.join(', ')}` : '') + '.';
   }).join('\n');
 }
 // Carry-forward across states (the owner asked for it), never within one:
@@ -1668,54 +1935,55 @@ function buildCardPrompt(card, ctx = {}) {
   const prev = ctx.previous && ctx.previous.ranking && ctx.previous.ranking.length
     ? `\n\nYour previous answer, at pick ${ctx.previous.pick}, ranked: ` +
       ctx.previous.ranking.map((r, i) => `${i + 1}. ${r}`).join(' ') +
-      '. Keep that order where those players are still on the card unless a pick or the evidence changed it — and ' +
+      '. Keep that order where those players are still on the menu unless a pick or the evidence changed it, and ' +
       'if you move a player, say so in one clause.'
     : '';
-  const onCard = card.rows.filter(r => !r.placeholder);
-  const notes = onCard.map(r => {
+  const onMenu = card.menu.filter(r => !r.taken);
+  const notes = onMenu.map(r => {
     const note = (ctx.notes || {})[r.name];
     return note ? `---start ${r.name}---\n${note}\n---end ${r.name}---` : '';
   }).filter(Boolean).join('\n\n');
-  const gems = onCard.map(r => ((ctx.gems || {})[r.name] || []).map(g =>
-    `- ${r.name} (${g.source_date || 'undated'}${g.source_type ? ', ' + g.source_type : ''}): ${g.claim}` +
-    (g.mechanism ? ` Mechanism: ${g.mechanism}.` : '') + (g.status ? ` Status: ${g.status}.` : '')).join('\n')).filter(Boolean).join('\n');
-  return `It is pick ${card.pick} (round ${card.round}) of the ${ctx.season || ''} fantasy draft. ` +
+  const tail = card.forced.map(pos => TAIL_ADVICE[pos]).filter(Boolean).join(' ');
+  return `It is pick ${card.made + 1} of the ${ctx.season || ''} fantasy draft. ` +
     `${card.settings.teams} teams, ${card.settings.rounds} rounds, slot ${card.settings.slot}, ${card.settings.scoring} scoring. ` +
-    `${card.onClock ? 'The user is on the clock.' : `This is a preview of the user's next pick, ${card.pick}.`}` +
-    `${card.follow ? ` The user's following pick is ${card.follow}.` : ' This is the user\'s last pick.'}` +
-    `\n\nBelow is the tool's DECISION CARD for this pick. It is rule-based and deterministic (no model). ${card.order || ''} ` +
-    `Gates decide who may go first (lineup logic); the facts on a row (price source, reach in picks against that price, team change, ` +
-    `bye clash, injury designation) are checkable facts, not verdicts. ` +
-    `Its top recommendation is ${card.top || 'none'} — ${card.topWhy}.` +
-    `\n\nYour job is commentary on the card, not a new list:\n` +
-    `1. Comment on the card's players in card order, one or two sentences each, labelled **Upside play**, ` +
-    `**Stable play** or **Balanced**.\n` +
-    `2. Never name, suggest or rank any player who is not on the card.\n` +
-    `3. Do not re-rank silently. If you would take someone other than the card's #1, say so in a sentence that ` +
-    `starts "I disagree with the card:" and give the reason.\n` +
-    `4. Use only the facts given, the gems and the notes; do not invent news or projections, and do not use ESPN projections.\n` +
-    `5. Finish with a numbered list under the heading "Ranking" using only card players, each "Name (POS) — ` +
-    `Upside/Stable/Balanced, one short clause".` +
-    `\n\nThe user's roster so far, for context only: ${ctx.roster || 'empty'}.` + prev +
+    `${card.onClock ? 'The user is on the clock. ' : ''}${turnText(card.turn, card.made).replace(/^You pick/, 'The user picks')}` +
+    `\n\nBelow is the MENU for this pick: the first few players at each position, in the order of the user's board (${card.order.replace(/^Order: |\.$/g, '')}). ` +
+    'It is not a ranking across positions and nothing on it is a recommendation. Every line is a fact with its source.' +
+    '\n\nHow to answer:\n' +
+    '1. Keep the spread. Comment on every position on the menu, one or two sentences a player, and give each an ' +
+    '**Upside play**, **Stable play** or **Balanced** read with the fact behind it.\n' +
+    '2. Never name, suggest or rank any player who is not on the menu.\n' +
+    '3. The position counts and chances say what may be left later. They are context: do not name the position with the ' +
+    'fewest left as the pick, and do not tell the user which position to take.\n' +
+    '4. The roster is context too. It does not remove a position from the menu.\n' +
+    '5. Say plainly when a player is out, and what is not known about him.\n' +
+    '6. Use only the facts and notes given. Do not invent news or projections, and do not use ESPN projections.\n' +
+    '7. Finish with a numbered list under the heading "Ranking": your order of the menu\'s players, with at least one from each ' +
+    'position among the first five, each "Name (POS) — Upside/Stable/Balanced, one short clause".' +
+    `\n\nThe user's roster so far: ${ctx.roster || 'empty'}.` + prev +
     (ctx.custom ? `\n\nThe user adds: ${ctx.custom}` : '') +
-    `\n\nDECISION CARD (pick ${card.pick}):\n${cardPromptRows(card)}` +
-    (card.openSlots ? `\n${card.openSlots.text}.` : '') +
-    (card.runs.length ? `\nPosition runs (context only): ${card.runs.map(r => r.text).join('; ')}.` : '') +
-    (gems ? `\n\nReddit gems for card players (single sourced claims from this season, each with its date; not verified facts):\n${gems}` : '') +
-    (notes ? `\n\nThe user's own notes on card players (his opinion, not verified facts):\n${notes}` : '');
+    `\n\nINJURY STATUS: ${statusScope(ctx.briefsAsof)}` +
+    `\n\nMENU (pick ${card.pick}):\n${cardPromptRows(card, ctx.briefs || {})}` +
+    `\n\nWHAT IS LEFT AT EACH POSITION (${chanceSource(card)}):\n${leftPromptRows(card)}` +
+    (card.openSlots ? `\n\n${card.openSlots.text}.${card.forced.length ? ` Every pick left has to fill one of these. ${tail}` : ''}` : '') +
+    (notes ? `\n\nThe user's own notes on players on the menu (opinion, not verified facts):\n${notes}` : '');
 }
 // The cache key: every byte that goes to the model (system prompt and the
-// full user prompt, which carries the card, roster, notes, gems, previous
+// full user prompt, which carries the card, roster, notes, briefs, previous
 // ranking and the user's own text), the model, and the draft it belongs to.
 function askCacheKey({ system = '', prompt = '', model = '', draft = '' } = {}) {
   return sha256Hex(canonicalJson({ draft: String(draft), model: String(model), prompt: String(prompt), system: String(system) }));
 }
 
-// Board players an answer names that are not on the card (flagged, not hidden).
-function namesOffCard(answer, card, allPlayers) {
-  const on = new Set(card.rows.map(r => r.name));
+// Board players an answer names that are not on the menu (flagged, not hidden).
+// Players the answer brings in from outside the list. One it only quotes from
+// the prompt (a brief names teammates) is fine; one it ranks is not.
+function namesOffCard(answer, card, allPlayers, prompt = '') {
+  const on = new Set(card.menu.map(r => r.name));
   const text = String(answer || '');
-  return allPlayers.filter(p => !on.has(p.name) && p.name.length > 5 && text.includes(p.name)).map(p => p.name).sort();
+  const ranked = parseRanking(text).join('\n');
+  return allPlayers.filter(p => !on.has(p.name) && p.name.length > 5 && text.includes(p.name) &&
+    (!prompt.includes(p.name) || ranked.includes(p.name))).map(p => p.name).sort();
 }
 // Shorten a note for the prompt: its "Draft take" line plus the opening.
 function trimNote(note, max = 600) {
@@ -2046,6 +2314,25 @@ function feedProblemFor(core, data, players, numTeams, now) {
   return null;
 }
 
+// Would a list from a site's API or a paste, which replaces the log outright,
+// put another draft's picks over the saved ones? The same draft id is the
+// same draft, and a list that has every saved pick in its place loses
+// nothing. Pasting again may correct up to half of an earlier paste.
+function sourceConflict(core, data, ctx) {
+  const info = data.draft_info;
+  const list = data.picked_players;
+  if (!info || !list || !list.authoritative) return null;
+  const saved = feedDerive(core, ctx).entries;
+  if (!saved.length) return null;
+  const ext = core.extState || {};
+  const was = ext.draft_info || {};
+  if (info.draftId && [was.draftId, (ext.draft_source || {}).draftId].includes(info.draftId)) return null;
+  const nameOf = n => matchName(n, ctx.players, core.nameAliases || {}) || String(n || '').trim();
+  const lost = saved.filter((e, i) => e.name !== nameOf(list.players[i])).length;
+  if (!lost || (info.via === 'paste' && was.via === 'paste' && lost <= saved.length / 2)) return null;
+  return { reason: 'otherSource', via: info.via, site: info.site, draftId: info.draftId || null, incoming: list.players.length, lost };
+}
+
 // The draft room's own pick number, when the extension read it (ESPN's
 // on-the-clock header): {pick, mine} or null. The pick is the one being
 // made now; mine is true/false/null.
@@ -2057,7 +2344,7 @@ function roomClock(ext, teams) {
     const pp = ext && ext.picked_players;
     const nums = pp && Array.isArray(pp.picks) ? pp.picks.map(x => x && x.pick).filter(n => Number.isInteger(n) && n > 0) : [];
     if (pp && Array.isArray(pp.picks) && nums.length && nums.length === pp.picks.length) {
-      return { pick: Math.max(...nums) + 1, mine: null, team: null, at: pp.updatedAt || 0, via: 'ticker' };
+      return { pick: Math.max(...nums) + 1, mine: null, team: null, at: pp.updatedAt || 0, via: pp.authoritative ? 'list' : 'ticker' };
     }
     return null;
   }
@@ -2109,16 +2396,35 @@ function applyUndo(core, scrape, clockDrop) {
 function feedApply(core, data, ctx) {
   let gotData = false;
   const prevClock = roomClock(core.extState, ctx.teams);
-  for (const key of ['picked_players', 'roster_players', 'available_players', 'draft_clock']) {
+  for (const key of ['picked_players', 'roster_players', 'available_players', 'draft_clock', 'draft_info']) {
     if (data && data[key]) { core.extState = Object.assign({}, core.extState, { [key]: data[key] }); gotData = true; }
   }
   if (!gotData) return { gotData, added: 0, removed: [] };
+  const from = data.picked_players;
+  const info = core.extState.draft_info;
+  if (from && !from.authoritative && info && info.via === 'api' && info.site !== from.site) {
+    // Another site's room is adding picks: the log is no longer that draft's.
+    core.extState = Object.assign({}, core.extState);
+    delete core.extState.draft_info;
+  }
+  if (data.draft_source && data.available_players && !(core.extPickedRaw || []).length) {
+    core.extState = Object.assign({}, core.extState, { draft_source: data.draft_source });   // whose available list this is
+  }
   let added = 0;
   let removed = [];
   const clock = roomClock(core.extState, ctx.teams);
   const clockDrop = prevClock && clock && clock.pick < prevClock.pick ? prevClock.pick - clock.pick : 0;
   const picked = core.extState.picked_players;
-  if (picked && Array.isArray(picked.players) && data.picked_players) {
+  if (picked && picked.authoritative && data.picked_players) {
+    // A site's own numbered pick list (draft-sources.js): it IS the log.
+    const old = core.extPickedRaw || [];
+    core.extPickedRaw = picked.players.slice();
+    added += core.extPickedRaw.filter(n => !old.includes(n)).length;
+    removed = old.filter(n => !core.extPickedRaw.includes(n));
+    core.tickerDir = null;
+    core.missing = {};
+    if (core.detached && core.detached.length) core.detached = core.detached.filter(n => core.extPickedRaw.includes(n));
+  } else if (picked && Array.isArray(picked.players) && data.picked_players) {
     // The ticker's own pick numbers, when every entry carries one, settle
     // its order outright.
     let scrape = picked.players;
@@ -2165,6 +2471,11 @@ function feedDerive(core, ctx) {
   // Positions the room gives for your own cells (ESPN), keyed by the name
   // as the roster list carries it, then as the log carries it.
   const feedPositions = {};
+  const listed = ext.picked_players || {};
+  for (const p of listed.authoritative ? listed.picks : []) if (p.pos) feedPositions[p.name] = p.pos;
+  // Keepers parked on picks the draft has not reached: off the board, not in the count.
+  const kept = (listed.kept || []).map(k => ({ name: matchName(k.name, ctx.players, aliases) || k.name, pos: k.pos || 'UNK', mine: k.mine, pick: k.pick }));
+  for (const k of kept) if (k.pos !== 'UNK') feedPositions[k.name] = k.pos;
   for (const [n, pos] of Object.entries(rosterPayload.positions || {})) {
     feedPositions[n] = pos;
     const m = matchName(n, ctx.players, aliases);
@@ -2181,11 +2492,17 @@ function feedDerive(core, ctx) {
   // "you're on the clock" for the current pick laid over it.
   let owners = leagueOwners;
   let pickMath = ownersSource;
+  const spent = kept.filter(k => k.pick >= 1 && k.pick <= ctx.teams * ctx.rounds);
+  if (spent.length) {
+    owners = (leagueOwners || Array.from({ length: ctx.teams * ctx.rounds }, (_, i) => snakeTeamForPick(i + 1, ctx.teams))).slice();
+    for (const k of spent) owners[k.pick - 1] = KEPT_PICK;
+    pickMath += `; ${spent.length} pick${spent.length === 1 ? '' : 's'} spent on keepers`;
+  }
   if (clock && slot && clock.mine !== null) {
     const n = clock.pick;
     const snakeOwner = teamForPick(n, ctx.teams, leagueOwners);
     if ((clock.mine && snakeOwner !== slot) || (!clock.mine && snakeOwner === slot)) {
-      owners = (leagueOwners || Array.from({ length: ctx.teams * ctx.rounds }, (_, i) => snakeTeamForPick(i + 1, ctx.teams))).slice();
+      owners = (owners || Array.from({ length: ctx.teams * ctx.rounds }, (_, i) => snakeTeamForPick(i + 1, ctx.teams))).slice();
       owners[n - 1] = clock.mine ? slot : 0;
       pickMath += `; the room says pick ${n} is ${clock.mine ? 'yours' : 'not yours'}`;
     }
@@ -2194,15 +2511,16 @@ function feedDerive(core, ctx) {
   const attributed = slot ? attributeMine(entries, roster, slot, ctx.teams, ctx.rounds, owners) : [];
   // The true pick count comes from the room when it says; the feed's names
   // are counted, and untrusted, when it does not.
-  const roomMade = clock ? clock.pick - 1 : null;
+  // A site's list can run behind the room reader, so it never overrules a longer log.
+  const roomMade = !clock ? null : clock.via === 'list' ? Math.max(clock.pick - 1, entries.length) : clock.pick - 1;
   const unknownPicks = roomMade !== null ? Math.max(0, roomMade - entries.length) : 0;
   const countGap = roomMade !== null && roomMade !== entries.length ? { room: roomMade, feed: entries.length } : null;
   // Feed names that match no board player (aliases you confirmed aside).
   const unmatched = (core.extPickedRaw || []).map(r => String(r).trim())
     .filter(t => t && !(core.detached || []).includes(t) && !Object.prototype.hasOwnProperty.call(aliases, t) &&
-      !matchName(t, ctx.players, aliases) && feedPos(t, core.posOverrides || {}, feedPositions) !== 'DST');
+      !matchName(t, ctx.players, aliases) && !['DST', 'K'].includes(feedPos(t, core.posOverrides || {}, feedPositions)));
   return { entries, roster, slot, attributed, gaps: feedGaps(attributed), owners, pickMath,
-    pickSource: clock ? 'room' : 'counted', roomPick: clock ? clock.pick : null, unknownPicks, countGap, unmatched, feedPositions };
+    pickSource: clock ? 'room' : 'counted', roomPick: clock ? roomMade + 1 : null, kept, unknownPicks, countGap, unmatched, feedPositions };
 }
 
 // Your roster for the card: a board player's own position; an off-board
@@ -2211,12 +2529,13 @@ function feedMine(d, players, posOverrides) {
   const pos = new Map(d.entries.map(e => [e.name, e.pos]));
   const byName = new Map(players.map(p => [p.name, p]));
   return d.roster.map(n => ({ name: n, pos: byName.has(n) ? normPos(byName.get(n).pos)
-    : (pos.get(n) && pos.get(n) !== 'UNK' ? pos.get(n) : feedPos(n, posOverrides, d.feedPositions || {})) }));
+    : (pos.get(n) && pos.get(n) !== 'UNK' ? pos.get(n) : feedPos(n, posOverrides, d.feedPositions || {})) }))
+    .concat((d.kept || []).filter(k => k.mine).map(k => ({ name: k.name, pos: normPos(k.pos) })));
 }
 // The card for the current state of the feed (what renderCard shows).
 function feedCard(core, ctx, d = feedDerive(core, ctx)) {
   return cardEngine({ picks: d.entries.map(e => ({ name: e.name, pos: e.pos })), mine: feedMine(d, ctx.players, core.posOverrides || {}),
-    unknownPicks: d.unknownPicks }, ctx.cardData,
+    unknownPicks: d.unknownPicks, kept: (d.kept || []).map(k => k.name) }, ctx.cardData,
   Object.assign({}, ctx.cardSettings, { slot: d.slot, pickOwners: d.owners, pickSource: d.pickSource, pickMath: d.pickMath }), ctx.rules);
 }
 
@@ -2313,27 +2632,28 @@ const OPENAI_FALLBACK_MODELS = ['gpt-5-nano-2025-08-07', 'gpt-5-mini-2025-08-07'
 /* Node test hook: `require('./app.js')` gets the pure helpers and skips the DOM app. */
 if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
-    cleanName, fuzzyMatchPlayer, normName, nameKey, nameCandidates, truncateNote,
+    cleanName, fuzzyMatchPlayer, normName, nameKey, nameCandidates,
     computePickedFromAvailable, groupByPosition, renderMarkdown, escapeHtml,
     splitCsvLine, csvCell, parseRankingsText, buildRankingsCsv,
     normPos, snakeTeamForPick, teamForPick, pickOwners, nextPickForTeam, predictDraft, wouldDraft,
-    expectedPoints, waitCost,
+    LEFT_POSITIONS, horizons, upperTail, pGoneRaw, pGone, likelyLeft, starterGrade, scarcityFacts, pctText, tierLeft, goneText,
+    lineupRows, pickGroup, turnText, menuPlayers, briefContext, briefFact, sourceNotes, statusUnchecked, statusScope, injuryText,
     STARTER_SLOTS, ROSTER_CAPS, BADLY_NEEDED_BY_ROUND,
-    PICK_VALUE_FITS, PICK_VALUE_EXHAUSTED, BENCH_WEIGHT, FLEX_POSITIONS,
-    DEFAULT_SETTINGS, OPENAI_FALLBACK_MODELS, validDraftBackup, backupOnly,
+    UNPRICED_AT, FLEX_POSITIONS,
+    DEFAULT_SETTINGS, OPENAI_FALLBACK_MODELS, validDraftBackup,
     parseRanking, upgradeLegacyPrompts,
     rowTags, rankLabel,
     staleDraftReason, feedConflict, feedIsOld, guardText, formatAgo, roundsProblem,
     setupRows, leagueLineup, blockingProblems, extSilenceMs, DRAFT_STALE_MS, DRAFT_META_VERSION,
     CARD_SCHEMA, sha256Hex, canonicalJson, cardHash, normalizeRules, rulesIndex, ruleOn, ruleParam,
-    applyRuleOverrides, priceRound, priceWords, priceSourceOf, priceSourceWords, guideBands, roleLabel, cardEngine, decisionCard, prePickCheck,
+    applyRuleOverrides, priceRound, priceWords, priceSourceOf, priceSourceWords, roleLabel, cardEngine, decisionCard, prePickCheck,
     PLAYER_GATES, playerGates, gateNoBackupQb, gateNoBackupTe, gateNoQbBeforeRound, gateUnrankedNotFirst,
     gateRosterCaps, gateTeHeldBeforePrice, gateFillStartingSlots, gateQbByRound, gateTeByRound, deadlinePositions,
     projectedStarters, botRankFn,
-    divergenceFor, renderCardHtml, renderCheckHtml, cardPromptRows, buildCardPrompt,
+    divergenceFor, renderCardHtml, renderLeftHtml, renderMenuHtml, renderCheckHtml, cardPromptRows, buildCardPrompt,
     advicePrevious, adviceAfter, askCacheKey, namesOffCard, trimNote,
     feedPos, mergePickOrder, mergeSleeperPicks, myTurns, myRosterNames, derivePickLog, inferSlot, attributeMine,
-    orderMine, turnState, prefixKey, feedGaps, roomClock, applyUndo, matchName, UNMATCHED, feedProblemFor, feedApply, feedDerive, feedMine, feedCard, feedEngineAt, feedCardShown, feedSync,
+    orderMine, turnState, prefixKey, feedGaps, roomClock, applyUndo, matchName, UNMATCHED, feedProblemFor, sourceConflict, setupMismatch, feedApply, feedDerive, feedMine, feedCard, feedEngineAt, feedCardShown, feedSync,
     LOG_SCHEMA, makeDraftLog, memoryLogBackend, toJsonl, parseJsonl, auditRows,
   };
 } else {
@@ -2437,8 +2757,6 @@ function initApp() {
   let cardAt = {};                                              // pick -> {card, prefix}: the card shown on the clock
   const SEASON = DATA.season || (DATA.rankSources && DATA.rankSources.season) ||
     Number(String(DATA.generatedAt || '').slice(0, 4)) || new Date().getFullYear();
-  // The season the per-player ppgPrev / gPrev / xfp numbers describe.
-  const PREV_SEASON = DATA.prevSeason || (SEASON ? SEASON - 1 : 'last season');
 
   /* Your own read on a player, five steps from love him to never. The
      two middle values stay 'yes'/'no', so prep and backup files written
@@ -2462,7 +2780,6 @@ function initApp() {
   let posFilter = 'All';
   let searchText = '';
   let showPicked = false;
-  let showModelMarks = store.load('showModelMarks', true);
   let sortBy = 'board';         // 'board' | 'espn' | 'sleeper' (view only)
   let extDetected = false;
   let querying = false;
@@ -2472,14 +2789,12 @@ function initApp() {
   let openNotes = [];           // note tabs, in tab order (player names)
   let activeTab = 'ai';         // 'ai' or a player name
   let lastNoteTab = null;       // the note tab a plain click replaces (Obsidian-style)
+  let tabsIdle = true;          // nothing opened yet: the pick view gets the room
   let tabHistory = ['ai'];      // visit order (MRU last); closing a tab falls back here
   let noteEditingName = null;   // player whose note is being edited, or null
-  let teamCollapsed = store.load('teamCollapsed', false);
-  let teamGroupsCollapsed = store.load('teamGroupsCollapsed', {}); // pos -> true
   let predictMode = store.load('predictMode', false); // predictions stay on, re-simulated after every live pick
   let tourIndex = -1;           // -1 = tour not running
   let predicted = null;         // [{pick, round, team, name, pos}] from the pick simulation
-  let predictedMeta = null;     // {followNext, byPos, botSrc} — only valid while predicted is
   let lastExtDataAt = 0;        // when this tab last received real draft data (not a handshake)
   let guard = null;             // open stale-draft prompt: {kind, reason, picks, when}
   let heldFeed = [];            // extension payloads held while the prompt is open
@@ -2553,7 +2868,7 @@ function initApp() {
   // (cardData passes each player's place as boardOrder).
   function boardPlayers() {
     return pickMemoFor('boardOrder', () => {
-      const unpriced = ((DATA.rules && DATA.rules.card) || {}).unpricedAt || PICK_VALUE_EXHAUSTED;
+      const unpriced = ((DATA.rules && DATA.rules.card) || {}).unpricedAt || UNPRICED_AT;
       const key = (p) => {
         const o = rankOverrideFor(p);
         if (o !== null) return o;
@@ -2593,8 +2908,13 @@ function initApp() {
       gaps: d.gaps, divergences: Object.fromEntries(Object.entries(divergences).map(([k, v]) =>
         [k, v ? { took: v.took, top: v.top || null, rank: v.rank || null, same: Boolean(v.same) } : null])) };
   };
+  // League settings: from the site the draft is on when it told us, else the file.
+  function activeLeague() {
+    const info = extState.draft_info;
+    return (info && info.via === 'api' && info.format !== 'auction' && DraftSources.toLeague(info)) || DATA.league || null;
+  }
   function feedCtx() {
-    return { players: allPlayers(), teams: settings.numTeams, rounds: settings.numRounds, draftSlot: settings.draftSlot, league: DATA.league || null,
+    return { players: allPlayers(), teams: settings.numTeams, rounds: settings.numRounds, draftSlot: settings.draftSlot, league: activeLeague(),
       cardData: cardData(), cardSettings: cardSettings(), rules: rules() };
   }
   // Pick log, your roster, slot and your attributed picks, once per change.
@@ -2609,17 +2929,20 @@ function initApp() {
   // minus anything you un-picked by hand. Off-board names (K, D/ST) keep
   // their slot in the log but are not board players.
   function pickedSet() {
-    return pickMemoFor('picked', () => new Set(derived().entries.filter(e => e.player || e.src === 'manual').map(e => e.name)));
+    return pickMemoFor('picked', () => new Set(derived().entries.filter(e => e.player || e.src === 'manual').map(e => e.name)
+      .concat(derived().kept.map(k => k.name))));
   }
 
+  // Your roster, keepers on picks still to come included.
   function teamNames() {
-    return derived().roster;
+    const d = derived();
+    return d.roster.concat(d.kept.filter(k => k.mine && !d.roster.includes(k.name)).map(k => k.name));
   }
 
   function teamPlayers() {
     const byName = new Map(allPlayers().map(p => [p.name, p]));
     return teamNames().map(n => byName.get(n) || (() => {
-      const pos = feedPos(n, posOverrides);
+      const pos = feedPos(n, posOverrides, derived().feedPositions);
       return { name: n, team: '?', pos: pos === 'UNK' ? '?' : pos, rank: '?', rankNum: 9999, offBoard: true };
     })());
   }
@@ -2731,78 +3054,11 @@ function initApp() {
       if (pos === 'Backups') {
         btn.title = 'Only the direct backups to the running backs on your team — the ' +
           'handcuffs, wherever they sit on the board';
-        btn.classList.add('backups');
       }
       if (pos === posFilter) btn.classList.add('active');
       btn.addEventListener('click', () => { posFilter = pos; renderAll(); });
       box.appendChild(btn);
     }
-  }
-
-  /* ---------- last season's opportunity read ----------
-     Bundled by build_data.py from the engine's usage-based expected points
-     (analysis/export_opportunity.py): what he scored per game last season
-     (the bundle's prevSeason; fields ppgPrev / gPrev) and
-     what a typical player would have scored from the same targets and
-     carries. A plain number, no verdict: finding 38 found nothing beyond
-     the draft price that predicts next season, so the read says what
-     happened and stops there. */
-  function oppRead(p) {
-    if (p.xfp === undefined) return null;
-    return { tip: `${PREV_SEASON}: ${p.ppgPrev.toFixed(1)} PPG on ${p.xfp.toFixed(1)} expected from his chances (${p.gPrev} games).` };
-  }
-
-  /* Who else is in his team's position room, on the draft board:
-     "31 picks ahead of the next CIN receiver (Tee Higgins)."
-
-     This line used to open with "He's CIN's WR1 on the draft board",
-     which the meta line directly above it has already said in fewer
-     words ("CIN WR, rank 12"). For a team's clear #1 the two read as
-     the same sentence twice. So the standing is only spelled out when
-     he is NOT the top of his room — that is the case the meta cannot
-     tell you — and the room line otherwise goes straight to the fact
-     it alone carries: who is next, and how far back.
-     Context for the note page only (build_data.py load_rooms). */
-  function roomText(p) {
-    const rm = p.room;
-    if (!rm) return '';
-    // This tool shows team codes, not nicknames — match it: "DET's RB1".
-    const poss = p.team ? `${p.team}'s` : 'his team\'s';
-    const subj = p.team || 'His team';
-    const room = p.team ? `${p.team} ${p.pos}` : p.pos;
-    let rookSaid = false;
-    const rookTag = (n) => {
-      if (!rm.rook || rm.rook !== n) return '';
-      rookSaid = true;
-      return `, this year's pick ${rm.rookPick}`;
-    };
-    // Gaps are capped at 200 upstream; 0 means the market prices them level.
-    const gap = (n) => (n >= 200 ? '200+ picks' : `${n} picks`);
-    const bits = [];
-    if (rm.ahead && rm.aheadGap != null)
-      bits.push(rm.aheadGap === 0
-        ? `Priced level with ${poss} ${p.pos}${rm.rank - 1}, ` +
-          `${rm.ahead}${rookTag(rm.ahead)}`
-        : `${gap(rm.aheadGap)} behind ${poss} ${p.pos}${rm.rank - 1}, ` +
-          `${rm.ahead}${rookTag(rm.ahead)}`);
-    if (rm.behind && rm.behindGap != null)
-      bits.push((bits.length ? 'and ' : '') +
-        (rm.behindGap === 0
-          ? `priced level with the next ${room} (${rm.behind}${rookTag(rm.behind)})`
-          : `${gap(rm.behindGap)} ahead of the next ${room} ` +
-            `(${rm.behind}${rookTag(rm.behind)})`));
-    // Nobody else in the room is priced at all — worth saying plainly,
-    // it is the strongest version of "the job is his".
-    if (!bits.length && !rm.rook)
-      return `The only ${room} on the draft board.`;
-    const rook = rm.rook && !rookSaid
-      ? (rm.rook === p.name
-          ? ` A rookie — ${subj}'s pick ${rm.rookPick} this year.`
-          : ` ${subj} spent pick ${rm.rookPick} on a ${p.pos} (${rm.rook}).`)
-      : '';
-    if (!bits.length) return rook.trim();
-    const line = bits.join(' ');
-    return `${line[0].toUpperCase()}${line.slice(1)}.${rook}`;
   }
 
   // This season's Reddit gems for a player (data/gems/gems_<season>.jsonl,
@@ -2811,37 +3067,6 @@ function initApp() {
     const g = DATA.gems;
     if (!g || !g.byName || (g.season && SEASON && Number(g.season) !== Number(SEASON))) return [];
     return g.byName[cleanName(p.name)] || [];
-  }
-
-  /* Round-by-round guide: the findings condensed to one line per band,
-     generated from data/draft_rules.json (guideBands) — the same file the
-     decision card's gates come from, so the guide can't
-     say one thing while the card does another. A line tied to a disabled
-     rule disappears from both. */
-  const guideLinks = g => (g.links || []).map(([slug, label]) =>
-    `<a href="https://foss.football/#/blog/${slug}" target="_blank" ` +
-    `rel="noopener">${label} ↗</a>`).join(' · ');
-  function guide() { return guideBands(rules(), settings.numRounds); }
-
-  function renderRoundGuide() {
-    const el = $('round-guide');
-    const g = guide();
-    if (!showModelMarks || !g.bands.length) { el.hidden = true; return; }
-    const rnd = Math.min(settings.numRounds, Math.floor(
-      pickLogEntries().length / settings.numTeams) + 1);
-    const band = g.bands.find(x => rnd >= x.from && rnd <= x.to);
-    if (!band) { el.hidden = true; return; }    // no line for this round with the current switches
-    el.hidden = false;
-    $('round-guide-text').innerHTML =
-      `<b>R${rnd}</b> · ${escapeHtml(band.text)} ${guideLinks(band)}`;
-  }
-  function renderGuideDialog() {
-    const g = guide();
-    $('guide-intro').textContent = g.intro;
-    $('guide-body').innerHTML = g.bands.map(b =>
-      `<h3>Rounds ${b.from}–${b.to}</h3><p>${escapeHtml(b.text)} ${guideLinks(b)}</p>`
-    ).join('') + (g.bench ? `<h3>Bench, all rounds</h3><p>${escapeHtml(g.bench.text)} ${guideLinks(g.bench)}</p>` : '') +
-      (DATA.rules ? `<p class="muted">Rules version ${escapeHtml(String(DATA.rules.version))} · data/draft_rules.json</p>` : '');
   }
 
   // NFL-team depth charts off the bundled board: name -> slot (WR2 = the
@@ -2884,14 +3109,6 @@ function initApp() {
     const key = { STD: 'standard', '0.5PPR': 'half-ppr', PPR: 'ppr' }[loadedFormat()];
     return (source && source.formats && source.formats[key]) || null;
   }
-  // rankLabel() with this bundle's sample size; `prefix` is "#" in the team
-  // panel and prose. Unranked renders as a labelled "no ADP", never a dash.
-  function rankHtml(p, prefix = '') {
-    const r = rankLabel(p, (rankSample() || {}).rounds, settings.numTeams);
-    return r.none
-      ? `<span class="no-adp" title="${escapeHtml(r.title)}">no ADP</span>`
-      : `${prefix}${escapeHtml(r.text)}`;
-  }
   function tagChipsHtml(tags) {
     return tags.map(t => `<span class="rtag ${t.cls}" title="${escapeHtml(t.title)}">${escapeHtml(t.text)}</span>`).join('');
   }
@@ -2924,12 +3141,13 @@ function initApp() {
       const stale = sample && Date.now() - Date.parse(sample.end_date + 'T23:59:59Z') > 7 * 86400000;
       const missing = loadedFormat() !== settings.scoringFormat
         ? `${settings.scoringFormat} data is missing from this bundle — showing ${loadedFormat()} · ` : '';
-      const text = missing + (sample
-        ? `Board: FFC ${sample.teams}-team ${sample.type} mocks · through ${sample.end_date}${stale ? ' · STALE — refresh before drafting' : ''} · no ADP = outside the ${sample.rounds || 15}-round sample`
-        : 'Board source date unavailable — refresh before drafting');
+      // Said only when it is wrong; Settings → Draft has the source and dates.
+      const text = missing + (!sample ? 'Board date unknown. Refresh before drafting.'
+        : stale ? `Board prices are from ${sample.end_date}. Refresh before drafting.` : '');
+      stamp.hidden = !text;
       // A live region re-announces on every write; only write on change.
       if (stamp.textContent !== text) stamp.textContent = text;
-      stamp.classList.toggle('stamp-warn', Boolean(missing));
+      stamp.classList.toggle('stamp-warn', Boolean(text));
       stamp.title = source ? `Fetched ${source.fetched_at}. ${source.espn}. Blue ranks are your personal overrides.` : '';
     }
     $('th-espn').title = 'ESPN overall ADP order, not standard-only or draft-room order. Click to sort.';
@@ -2938,7 +3156,7 @@ function initApp() {
     const sites = siteColumns();
     $('th-espn').hidden = !sites.includes('espn');
     $('th-sleeper').hidden = !sites.includes('sleeper');
-    const nCols = 6 + sites.length;
+    const nCols = 5 + sites.length;
 
     // Sorting is a view of the board, not a reordering of it: the AI top-15,
     // predictions, and the pick marker all still use board (rank) order.
@@ -3007,22 +3225,21 @@ function initApp() {
     }
     // The marker counts *all* available players above it, so it only makes
     // sense on the unfiltered, rank-ordered board.
-    const wantMarker = Boolean(nextInfo) && posFilter === 'All' && !search && sortBy === 'board';
+    const wantMarker = Boolean(nextInfo) && nextInfo.until > 0 && posFilter === 'All' && !search && sortBy === 'board';
 
     const tbody = $('player-tbody');
+    const focused = tbody.contains(document.activeElement) && document.activeElement.closest('tr') ? selectedName : null;
     tbody.innerHTML = '';
 
     let shown = 0;
-    let available = 0;
     let availShown = 0;
     let markerPlaced = false;
     visibleNames = [];
     const cuffNames = posFilter === 'Backups' ? myHandcuffs() : null;
     // Every row advertises its click behavior — Ctrl+click is invisible otherwise.
-    const openHint = 'Click / Enter: open the note · Ctrl+click / Ctrl+Enter: open in an extra tab';
+    const openHint = 'Click or Enter: his facts and note · Ctrl+click or Ctrl+Enter: in an extra tab';
     for (const p of list) {
       const isPicked = picked.has(p.name);
-      if (!isPicked) available++;
       if (posFilter === 'Backups') { if (!cuffNames.has(p.name)) continue; }
       else if (posFilter !== 'All' && p.pos !== posFilter) continue;
       if (isPicked && !showPicked) continue;
@@ -3030,14 +3247,11 @@ function initApp() {
 
       if (wantMarker && !markerPlaced && !isPicked && availShown === nextInfo.until) {
         const mtr = document.createElement('tr');
-        mtr.className = 'next-pick-marker' + (nextInfo.until === 0 ? ' on-clock' : '');
+        mtr.className = 'next-pick-marker';
         mtr.title = 'Where your next pick lands if players go roughly in board order — ' +
           'league size, rounds and your slot are in Settings → Draft';
         mtr.innerHTML = `<td colspan="${nCols}">▼ ` +
-          (nextInfo.until === 0
-            ? `You're on the clock (pick ${nextInfo.next}) — make it in ${siteTab()}`
-            : `Your next pick — pick ${nextInfo.next}, ${nextInfo.until} away`) +
-          (predGone.size ? ' · orange rows = predicted gone by then' : '') + `</td>`;
+          `Your pick ${nextInfo.next}, ${nextInfo.until} away</td>`;
         tbody.appendChild(mtr);
         markerPlaced = true;
       }
@@ -3084,25 +3298,24 @@ function initApp() {
       // Picked/+Team live behind Manual mode (Settings) — in a live draft the
       // extension does this. Undo stays: it's how a bad fuzzy match gets fixed.
       const pickBtn = (manual || isPicked)
-        ? `<button class="act-pick" title="${isPicked
+        ? `<button class="act-pick" tabindex="-1" title="${isPicked
             ? (fromExt ? 'Un-pick — use this if the extension matched the wrong player' : 'Undo pick')
             : (unpicked.has(p.name) ? 'Re-pick (you un-picked this one)' : 'Mark as picked/drafted by someone')} (P)"` +
           `>${isPicked ? 'Undo' : 'Picked'}</button>`
         : '';
       const teamBtn = manual
-        ? `<button class="act-team" title="${team.has(p.name) ? 'Remove from your team' : 'Add to your team'} (T)">` +
+        ? `<button class="act-team" tabindex="-1" title="${team.has(p.name) ? 'Remove from your team' : 'Add to your team'} (T)">` +
           `${team.has(p.name) ? '−Team' : '+Team'}</button>`
         : '';
 
-      const opp = showModelMarks ? oppRead(p) : null;
-      const nameTip = opp ? opp.tip : '';
       const rl = rankLabel(p, (rankSample() || {}).rounds, settings.numTeams);
       // No board ADP: the fallback price in words, never in the Rank column.
       // A team that changed since the board CSV says so.
       if (rl.priced) tags.push({ cls: 'tag-noadp', text: `no ADP · ${rl.priced}`,
         title: 'No FFC mock-draft price; this is the next source in the price chain (FFC > Sleeper > ESPN > other formats)' });
       else if (rl.none) tags.push({ cls: 'tag-noadp', text: 'no price from any source',
-        title: 'No FFC, Sleeper, ESPN or other-format price: the card places him last' });
+        title: 'No FFC, Sleeper, ESPN or other-format price: the list puts him last' });
+      if (p.injury) tags.unshift({ cls: 'tag-out', text: injuryText(p.injury), title: injuryTitle(p.injury) });
       if (p.teamBoard) tags.push({ cls: 'tag-team', text: `team changed: was ${p.teamBoard}`,
         title: `The board CSV says ${p.teamBoard}; ${p.teamSrc || 'a newer source'}${p.teamAsof ? ' (' + p.teamAsof + ')' : ''} says ${p.team}` });
       const chips = tagChipsHtml(tags);
@@ -3110,10 +3323,11 @@ function initApp() {
         (ovRank !== null
           ? `<td class="rank-override" title="Your rank (bundled: ${escapeHtml(rl.text)})">${escapeHtml(String(ovRank))}</td>`
           : `<td class="rank-cell${rl.none ? ' no-adp' : ''}" title="${escapeHtml(rl.title)}">${escapeHtml(rl.text)}</td>`) +
-        `<td class="player-name"${nameTip ? ` title="${escapeHtml(nameTip)}"` : ''}>` +
+        `<td class="player-name">` +
         `${escapeHtml(p.name)}<span class="name-flags">` +
         `${step.v ? `<span class="${step.cls}" title="You marked him ${step.word}">${step.glyph}</span>` : ''}` +
-        `${team.has(p.name) ? '<span class="flag-star" title="On your team">★</span>' : ''}</span>` +
+        `${team.has(p.name) ? '<span class="flag-star" title="On your team">★</span>' : ''}` +
+        `${noteEditedFor(p) ? '<span title="You edited this note">✎</span>' : ''}</span>` +
         (chips ? `<span class="row-chips">${chips}</span>` : '') + '</td>' +
         `<td class="team-cell">${escapeHtml(p.team)}</td>` +
         // The ⛓ that used to sit here is gone: the row itself now carries
@@ -3139,11 +3353,9 @@ function initApp() {
             : `${label} is ${-d} spots lower on them than the board — they may fall to you there`;
           return `<td class="site-cell" title="${escapeHtml(tip)}">${site}${diff}</td>`;
         }).join('') +
-        `<td class="note-cell"${noteEditedFor(p) ? ' title="You edited this note"' : ''}>` +
-        `${noteEditedFor(p) ? '✎ ' : ''}${escapeHtml(truncateNote(noteFor(p)))}</td>` +
         `<td class="row-actions">` +
         pickBtn +
-        `<button class="act-mark ${step.cls}" aria-haspopup="menu" title="${escapeHtml(
+        `<button class="act-mark ${step.cls}" tabindex="-1" aria-haspopup="menu" title="${escapeHtml(
           `${step.v ? `You rate him ${step.word}` : 'Not rated'} — click to change` +
           ` (or press 1-5 with the row selected)\n${MARK_LEGEND}`)}">${step.glyph}</button>` +
         teamBtn +
@@ -3155,7 +3367,6 @@ function initApp() {
         if (e.target.closest('button')) return;
         selectedName = p.name;
         updateSelection();
-        selectForCheck(p.name);
         openNote(p, e.ctrlKey || e.metaKey);
       });
       const pickEl = tr.querySelector('.act-pick');
@@ -3174,8 +3385,14 @@ function initApp() {
       tbody.appendChild(tr);
     }
 
-    $('player-count').textContent =
-      `${shown} shown · ${available} available · ${picked.size} picked`;
+    if (!shown) {
+      tbody.innerHTML = `<tr class="no-match"><td colspan="${nCols}">${search ? `No player matches "${escapeHtml(searchText.trim())}"` : 'No player here'}` +
+        `${posFilter !== 'All' ? ` in ${escapeHtml(posFilter)}` : ''}${showPicked ? '' : '. Drafted players are hidden.'}</td></tr>`;
+    }
+    updateSelection();
+    if (focused) { const tr = tbody.querySelector('tr.selected'); if (tr) tr.focus(); }
+
+    $('player-count').textContent = String(picked.size);
 
     // Name the column after what the button in it does. In normal (extension-
     // driven) mode the only control there is your own rating, so the header
@@ -3233,117 +3450,45 @@ function initApp() {
     }
   }
 
+  /* Your lineup by starting slot, with byes and your backs' direct backups,
+     so an open slot and a backup still on the board both show without a
+     search. The slots are filled by price, cheapest pick number first. */
   function renderTeam() {
     const players = teamPlayers();
-    const team = new Set(teamNames());
+    const mine = new Set(teamNames());
     const picked = pickedSet();
-    const box = $('team-list');
-    $('team-count').textContent = players.length
-      ? `${players.length} player${players.length === 1 ? '' : 's'}` : '';
-
-    // "Still need" = unfilled starting slots. K/DST aren't on the board but
-    // the league still starts them, so they show up here until draft's end.
-    const needsEl = $('team-needs');
-    if (players.length) {
-      const counts = {};
-      for (const p of players) {
-        const pos = normPos(p.pos);
-        counts[pos] = (counts[pos] || 0) + 1;
-      }
-      const needs = Object.keys(STARTER_SLOTS).filter(pos => (counts[pos] || 0) < STARTER_SLOTS[pos]);
-      // Bold-red when a position is *badly* needed: this deep into the draft
-      // with none of them. K/DST are never flagged — they're not on the board,
-      // so a drafted one can't be counted (they stay listed until the end).
-      const curRound = Math.ceil((pickNumber() + 1) / settings.numTeams);
-      needsEl.hidden = false;
-      needsEl.innerHTML = needs.length
-        ? 'Still need: ' + needs.map(pos =>
-            (!counts[pos] && curRound >= (BADLY_NEEDED_BY_ROUND[pos] || 99))
-              ? `<b class="need-bad" title="Round ${curRound} with no ${pos} yet">${pos}</b>`
-              : pos).join(', ')
-        : 'All starting spots filled ✓';
-    } else {
-      needsEl.hidden = true;
-    }
-
-    if (!players.length) {
-      box.innerHTML = '<p class="muted">No players on your team yet — they appear here ' +
-        'automatically once the extension sees your draft room.</p>';
-      return;
-    }
-
-    box.innerHTML = '';
-    for (const group of groupByPosition(players)) {
-      const pos = normPos(group.pos);
-      const collapsed = Boolean(teamGroupsCollapsed[pos]);
-
-      const head = document.createElement('button');
-      head.type = 'button';
-      head.className = 'team-group-head';
-      head.title = collapsed ? `Show your ${pos}s` : `Hide your ${pos}s`;
-      head.innerHTML = `<span class="tg-arrow">${collapsed ? '▸' : '▾'}</span>` +
-        `<span>${escapeHtml(pos)}</span><span class="muted">· ${group.players.length}</span>`;
-      head.addEventListener('click', () => {
-        teamGroupsCollapsed[pos] = !collapsed;
-        store.save('teamGroupsCollapsed', teamGroupsCollapsed);
-        renderTeam();
-      });
-      box.appendChild(head);
-      if (collapsed) continue;
-
-      // Depth chart within the position: RB1, RB2, ... by rank.
-      group.players.forEach((p, i) => {
-        const row = document.createElement('div');
-        row.className = 'team-row';
-        row.innerHTML =
-          `<span class="pos-chip pos-${escapeHtml(pos)}" title="Your ${pos}${i + 1}">${escapeHtml(pos)}${i + 1}</span>` +
-          `<span class="t-name">${escapeHtml(p.name)}</span>` +
-          `<span class="t-team" title="NFL team">${escapeHtml(p.team)}</span>` +
-          `<span class="t-bye" title="Bye week — week ${escapeHtml(String(p.bye || '?'))}, they don't play">Bye ${escapeHtml(String(p.bye || '?'))}</span>` +
-          `<span class="t-rank" title="Overall board rank">${rankHtml(p, '#')}</span>`;
-        const real = playerByName(p.name);
-        if (real) {
-          row.title = `${p.name} — click: open the note · Ctrl+click: extra tab`;
-          row.addEventListener('click', (e) => {
-            if (e.target.closest('button')) return;
-            openNote(real, e.ctrlKey || e.metaKey);
-          });
-        }
-        if (settings.manualMode && manualTeam.includes(p.name)) {
-          const rm = document.createElement('button');
-          rm.className = 't-rm';
-          rm.textContent = '×';
-          rm.title = 'Remove from your team';
-          rm.addEventListener('click', () => toggleTeam(p.name));
-          row.appendChild(rm);
-        }
-        box.appendChild(row);
-        // Your running back's handcuff, right under him: who he is, where he
-        // sits on the board, and whether he can still be had. The board row
-        // highlight finds him while you scan; this line answers the question
-        // you actually ask on the clock — "do I still need to grab Gibbs's
-        // backup?" — without leaving the panel.
-        const backup = real && handcuffOf(real);
-        if (backup) {
-          const state = team.has(backup.name) ? 'yours'
-            : picked.has(backup.name) ? 'gone' : 'avail';
-          const label = state === 'yours' ? 'on your team ✓'
-            : state === 'gone' ? 'already drafted' : 'still available';
-          const sub = document.createElement('div');
-          sub.className = `team-sub team-sub-${state}`;
-          sub.title = `${backup.name} is the next ${escapeHtml(pos)} on ${backup.team}'s depth chart ` +
-            `behind your ${p.name} — the handcuff that pays exactly when he sits. ` +
-            'Click to open the note.';
-          sub.innerHTML = `<span class="ts-label">Backup</span> ` +
-            `<span class="ts-name">${escapeHtml(backup.name)}</span> ` +
-            `<span class="ts-rank">${rankHtml(backup, '#')}</span> ` +
-            `<span class="ts-state">${label}</span>`;
-          sub.addEventListener('click', (e) => openNote(backup, e.ctrlKey || e.metaKey));
-          box.appendChild(sub);
-        }
-      });
-    }
+    const lu = cardSettings();
+    const { rows, bench } = lineupRows(players.map(p => Object.assign({}, p, { pos: normPos(p.pos) })),
+      Object.assign({}, STARTER_SLOTS, lu.starters || {}), lu.flex === undefined ? 1 : lu.flex,
+      p => (typeof p.price === 'number' && p.price > 0 ? p.price : UNPRICED_AT));
+    const backupCell = p => {
+      const b = p && playerByName(p.name) && handcuffOf(playerByName(p.name));
+      if (!b) return '<td></td>';
+      const state = mine.has(b.name) ? 'yours' : picked.has(b.name) ? 'gone' : 'left';
+      return `<td class="lu-backup lu-${state}" data-name="${escapeHtml(b.name)}" title="${escapeHtml(b.name)} is next behind ${escapeHtml(p.name)} on the depth chart, by price">` +
+        `${escapeHtml(surname(b.name))} <span class="muted">${state === 'left' ? boardRankLabel(b) : state}</span></td>`;
+    };
+    const row = (slot, p) => {
+      if (!p) return `<tr class="lu-open"><th scope="row">${slot}</th><td colspan="3">open</td></tr>`;
+      const out = p.injury ? ` <span class="tag-out" title="${escapeHtml(injuryTitle(p.injury))}">out</span>` : '';
+      const unknown = p.pos === '?' ? ' <span class="muted">position unknown</span>' : '';
+      const rm = settings.manualMode && manualTeam.includes(p.name)
+        ? ` <button type="button" class="t-rm" data-rm="${escapeHtml(p.name)}" title="Remove from your team" aria-label="Remove ${escapeHtml(p.name)}">×</button>` : '';
+      return `<tr data-name="${escapeHtml(p.name)}"><th scope="row">${slot}</th><td>${escapeHtml(p.name)}${out}${unknown}${rm}</td>` +
+        `<td class="lu-bye">${escapeHtml(String(p.bye || ''))}</td>${backupCell(p)}</tr>`;
+    };
+    $('team-list').innerHTML = '<table class="lineup"><thead><tr><th>Slot</th><th>Your team</th><th class="lu-bye">Bye</th>' +
+      '<th title="The back next behind yours on his team, by price, and his board rank">Backup</th></tr></thead><tbody>' +
+      rows.map(r => row(r.slot === 'DST' ? 'D/ST' : r.slot, r.player)).join('') +
+      bench.map(p => row('bench', p)).join('') + '</tbody></table>';
   }
+  $('team-list').addEventListener('click', (e) => {
+    const rm = e.target.closest('[data-rm]');
+    if (rm) { toggleTeam(rm.dataset.rm); return; }
+    const at = e.target.closest('[data-name]');
+    const p = at && playerByName(at.dataset.name);
+    if (p) openNote(p, e.ctrlKey || e.metaKey);
+  });
 
   // This tool never makes a pick for you — you draft on ESPN/Sleeper and the
   // extension mirrors it here. That's easy to misread as a missing feature
@@ -3351,6 +3496,13 @@ function initApp() {
   // not just whether a connection exists.
   function renderExtStatus() {
     const el = $('ext-status');
+    const from = extState.draft_info;
+    if (!extDetected && from) {
+      el.textContent = from.via === 'paste' ? 'Picks: pasted by you' : `Picks: from ${from.site === 'sleeper' ? 'Sleeper' : from.site}`;
+      el.className = 'ext-on';
+      el.title = 'Settings, Draft shows when the list was last read. Draft on your site as usual.';
+      return;
+    }
     if (!extDetected) {
       el.textContent = 'Extension: not detected';
       el.className = 'ext-off';
@@ -3379,6 +3531,11 @@ function initApp() {
       ? `Extension: connected · draft data ${new Date(lastAt).toLocaleTimeString()}`
       : 'Extension: connected · no draft data yet';
     el.className = 'ext-on';
+    const reader = extState.picked_players || {};
+    if (reader.untested) {
+      el.textContent = `Extension: ${reader.site === 'cbs' ? 'CBS' : 'Yahoo'} reader is untested, check every pick`;
+      el.className = 'ext-warn';
+    }
     el.title = 'Picks sync in automatically from your draft site. Make every ' +
       'pick there — this board is a live mirror and never drafts for you.';
   }
@@ -3391,7 +3548,6 @@ function initApp() {
       computePrediction();
     } else if (predicted) {
       predicted = null;
-      predictedMeta = null;
     }
     $('btn-reset-top').hidden = !settings.manualMode;
     // Manual mode puts two more buttons on every row. The phone stylesheet
@@ -3402,7 +3558,6 @@ function initApp() {
     renderAlerts();
     renderPosFilters();
     renderTable();
-    renderRoundGuide();
     renderCard();
     renderTeam();
     renderExtStatus();
@@ -3430,11 +3585,19 @@ function initApp() {
      dealt with — so it sits above the rows, in words, with the fix one click
      away, rather than in a hover or a status line that the next message
      overwrites. The setup card is the same idea before the first pick. */
+  // Where the lists and the simulation come from (the card's own record of it).
+  function sourceHtml() {
+    const card = currentCard();
+    const f = card && card.footer;
+    if (!f) return '';
+    return `<p class="hint">Board: ${escapeHtml(f.board)}, fetched ${escapeHtml(f.boardAsof || 'at an unknown date')}, data ${escapeHtml(f.contentHash || 'unknown')}. ` +
+      `${escapeHtml(card.order)} Simulated opponents: ${escapeHtml(f.bots)}. Rules ${escapeHtml(f.rules)}.</p>`;
+  }
   /* The card's gates as switches: each with its state in the rules file,
      your choice if you changed it, and the evidence (the backtest verdict
      in research/draft_card_backtest/VERDICT.md). One click toggles a gate
-     for this browser; the rules file is never edited. Shown on the setup
-     card and in Settings → Draft. */
+     for this browser; the rules file is never edited. Shown in Settings →
+     Draft. They set the order written to the draft log, not the menu. */
   function gatePanelHtml() {
     const gates = ((DATA.rules && DATA.rules.rules) || []).filter(r => r.kind === 'gate');
     if (!gates.length) return '';
@@ -3442,8 +3605,8 @@ function initApp() {
     const on = id => Boolean((eff.rules.find(r => r.id === id) || {}).enabled);
     return '<div class="gate-panel">' +
       (DATA.rules.verdictSummary ? `<p class="gate-verdict">${escapeHtml(DATA.rules.verdictSummary)}</p>` : '') +
-      '<p class="gate-head"><b>Card gates</b> <span class="muted">— each decides only who may go first; ' +
-      'the evidence is the 2026 backtest verdict. A click switches one for this browser.</span></p><ul>' +
+      '<p class="gate-head"><b>Rules</b> <span class="muted">The list on screen has no first choice. The draft log also keeps the player these rules ' +
+      'would put first, so the draft can be reviewed afterwards. A click switches a rule for this browser.</span></p><ul>' +
       gates.map(r => `<li class="gate-row${on(r.id) ? ' gate-on' : ' gate-off'}">` +
         `<button type="button" data-gate="${escapeHtml(r.id)}" aria-pressed="${on(r.id)}">${on(r.id) ? 'On' : 'Off'}</button> ` +
         `<b>${escapeHtml(r.id)}</b>${r.id in ruleOverrides && ruleOverrides[r.id] !== Boolean(r.enabled)
@@ -3460,13 +3623,12 @@ function initApp() {
     store.save('ruleOverrides', ruleOverrides);
     logEvent('rule_switch', { id, enabled: next, file, rulesVersion: DATA.rules && DATA.rules.version });
     engineMemo = { key: null, engine: null };
-    setStatus(`Card gate ${id} ${next ? 'on' : 'off'}${next === file ? ' (as the rules file has it)' : ' (your switch; the rules file says ' + (file ? 'on' : 'off') + ')'}`);
+    setStatus(`Rule ${id} ${next ? 'on' : 'off'}${next === file ? ' (as the rules file has it)' : ' (your switch; the rules file says ' + (file ? 'on' : 'off') + ')'}`);
     renderGatePanels();
     renderAll();
   }
   function renderGatePanels() {
-    const el = $('settings-gates');
-    if (el) el.innerHTML = gatePanelHtml();
+    $('settings-gates').innerHTML = sourceHtml() + gatePanelHtml();
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-gate]');
@@ -3496,11 +3658,10 @@ function initApp() {
         `<button type="button" data-alert="fix-rounds" data-rounds="${rp.fixRounds}">` +
         `Set ${rp.fixRounds} rounds</button></div>`);
     }
-    // Your pick vs the card: neutral, dismissible, one per turn that differed.
-    for (const [n, d] of Object.entries(divergences)) {
-      if (!d || d.dismissed || d.same) continue;
-      parts.push(`<div class="alert alert-note" role="status">Pick ${escapeHtml(n)}: ${escapeHtml(d.text)} ` +
-        `<button type="button" data-alert="div-dismiss" data-pick="${escapeHtml(n)}" aria-label="Dismiss">Dismiss</button></div>`);
+    const shape = draftMeta && draftMeta.setupConfirmedAt ? setupMismatch(extState.draft_info, settings) : null;   // before that the setup card says it
+    if (shape) {
+      parts.push(`<div class="alert alert-bad" role="alert">${escapeHtml(shape.text)} ` +
+        `<button type="button" data-alert="use-shape" data-teams="${Number(shape.teams)}" data-rounds="${Number(shape.rounds)}">Use ${Number(shape.teams)} teams, ${Number(shape.rounds)} rounds</button></div>`);
     }
     // Your pick sits somewhere other than your turn in the feed's log: picks
     // are missing or out of order, so that turn's card cannot be rebuilt yet.
@@ -3513,16 +3674,18 @@ function initApp() {
       const k = dd.countGap.room - dd.countGap.feed;
       parts.push(`<div class="alert alert-bad" role="alert">Pick feed: the draft room is on pick ${dd.countGap.room + 1}, ` +
         `but the extension has named ${dd.countGap.feed} pick${dd.countGap.feed === 1 ? '' : 's'} — ` +
-        (k > 0 ? `${k} pick${k === 1 ? ' is' : 's are'} unknown. Players on the card may already be gone; open the room's pick list so the extension can read it.`
+        (k > 0 ? `${k} pick${k === 1 ? ' is' : 's are'} unknown. Players on your list may already be gone; open the room's pick list so the extension can read it.`
           : `${-k} more than the room counts (a duplicate or an undo); check the pick list.`) + '</div>');
     }
     // Feed names that match no board player: maybe a board player under
     // another spelling. One click confirms a candidate, or says "not on the board".
-    const offBoard = dd.unmatched.filter(n => !(nameAliases[n] === null));
+    // A name close to nobody is a kicker, a defense or a player off the
+    // board: nothing to ask.
+    const offBoard = dd.unmatched.filter(n => !(nameAliases[n] === null))
+      .map(n => [n, nameCandidates(n, allPlayers(), 3)]).filter(([, cands]) => cands.length);
     if (offBoard.length) {
-      parts.push('<div class="alert alert-warn" role="status">Names the board does not know (another spelling, a K, or a player off the board): ' +
-        offBoard.slice(0, 8).map(n => {
-          const cands = nameCandidates(n, allPlayers(), 3);
+      parts.push('<div class="alert alert-warn" role="status">Names not on the board. Another spelling? ' +
+        offBoard.slice(0, 8).map(([n, cands]) => {
           return `<span class="alias-row"><b>${escapeHtml(n)}</b> ` + cands.map(c =>
             `<button type="button" data-alert="alias" data-raw="${escapeHtml(n)}" data-name="${escapeHtml(c)}">is ${escapeHtml(c)}</button>`).join('') +
             `<button type="button" data-alert="alias" data-raw="${escapeHtml(n)}" data-name="">not on the board</button></span>`;
@@ -3541,7 +3704,7 @@ function initApp() {
     const unknown = teamPlayers().filter(p => p.offBoard && p.pos === '?');
     if (unknown.length) {
       parts.push('<div class="alert alert-warn" role="status">Position unknown — the feed did not say and the board does not list ' +
-        `${unknown.map(p => escapeHtml(p.name)).join(', ')}; the card counts no slot for ${unknown.length === 1 ? 'him' : 'them'}. ` +
+        `${unknown.map(p => escapeHtml(p.name)).join(', ')}; until you say, no starting spot is counted for ${unknown.length === 1 ? 'him' : 'them'}. ` +
         unknown.map(p => ['K', 'DST', 'QB', 'RB', 'WR', 'TE'].map(pos =>
           `<button type="button" data-alert="set-pos" data-name="${escapeHtml(p.name)}" data-pos="${pos}">${escapeHtml(surname(p.name))}: ${pos === 'DST' ? 'D/ST' : pos}</button>`).join('')).join(' ') +
         '</div>');
@@ -3555,7 +3718,7 @@ function initApp() {
     }
     if (!draftMeta || !draftMeta.setupConfirmedAt) {
       const sample = rankSample();
-      const rows = setupRows(settings, sample && sample.end_date, loadedFormat(), DATA.league, seasonBlocked());
+      const rows = setupRows(settings, sample && sample.end_date, loadedFormat(), activeLeague(), seasonBlocked());
       const off = rows.filter(r => r[2] && r[2].mismatch);
       const buttons = '<div class="btn-row">' +
         (off.length ? `<button type="button" data-alert="use-league">Use league values (${off.map(r => r[0].toLowerCase()).join(', ')})</button>` : '') +
@@ -3568,11 +3731,10 @@ function initApp() {
           `<div${m && m.mismatch ? ' class="setup-off"' : ''}><dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}` +
           (m ? (m.mismatch ? ` <span class="setup-league">league: ${escapeHtml(m.league)}</span>`
             : ' <span class="muted">= league</span>') : '') + '</dd></div>').join('') + '</dl>' +
-        gatePanelHtml() +
         (DATA.league && seasonBlocked() ? '<p class="setup-src setup-off">The league file is from another season or a past draft: its values are not offered. ' +
           'Refresh it on draft morning (engine/draft_data.sh).</p>'
-          : DATA.league && rows.find(r => r[2]) ? `<p class="muted setup-src">League values from ${escapeHtml(rows.find(r => r[2])[2].src)} ` +
-          '(data/draft_league.json, engine/draft_preflight.py).</p>' : '<p class="muted setup-src">No league file in this bundle — values are this browser\'s settings.</p>') +
+          : DATA.league && rows.find(r => r[2]) ? `<p class="muted setup-src">League values from ${escapeHtml(rows.find(r => r[2])[2].src)}.</p>`
+          : '<p class="muted setup-src">No league file: these are this browser\'s settings.</p>') +
         '</section>');
     }
     const html = parts.join('');
@@ -3594,6 +3756,13 @@ function initApp() {
         setStatus(`Rounds set to ${n}`);
         renderAll();
       }
+    } else if (what === 'use-shape') {
+      settings.numTeams = Number(b.dataset.teams);
+      settings.numRounds = Number(b.dataset.rounds);
+      if (settings.draftSlot > settings.numTeams) settings.draftSlot = 0;
+      store.save('settings', settings);
+      setStatus(`Set to ${settings.numTeams} teams, ${settings.numRounds} rounds, as in the draft you follow`);
+      renderAll();
     } else if (what === 'setup-ok') {
       saveDraftMeta({ setupConfirmedAt: Date.now() });
       setStatus(`Draft setup confirmed: ${settings.numTeams} teams, ${settings.numRounds} rounds, ` +
@@ -3602,18 +3771,14 @@ function initApp() {
     } else if (what === 'setup-edit') {
       openSettings('draft');
     } else if (what === 'use-league') {
-      const fixes = setupRows(settings, null, loadedFormat(), DATA.league, seasonBlocked()).filter(r => r[2] && r[2].mismatch);
+      const fixes = setupRows(settings, null, loadedFormat(), activeLeague(), seasonBlocked()).filter(r => r[2] && r[2].mismatch);
       for (const [, , m] of fixes) {
-        if (m.key === 'scoringFormat') { if (DATA.formats[m.fix]) { settings.scoringFormat = m.fix; invalidatePicks(); $('scoring-format').value = m.fix; } }
+        if (m.key === 'scoringFormat') { if (DATA.formats[m.fix]) { settings.scoringFormat = m.fix; invalidatePicks(); } }
         else settings[m.key] = Number(m.fix);
       }
       store.save('settings', settings);
       setStatus(`League values applied: ${settings.numTeams} teams, ${settings.numRounds} rounds, slot ${settings.draftSlot}, ${settings.scoringFormat}`);
       renderAll();
-    } else if (what === 'div-dismiss') {
-      const d = divergences[b.dataset.pick];
-      if (d) { d.dismissed = true; store.save('divergences', divergences); }
-      renderAlerts();
     } else if (what === 'export-log') {
       exportDraftLog();
     } else if (what === 'alias') {
@@ -3632,21 +3797,16 @@ function initApp() {
     }
   });
 
-  /* ---------- decision card, pre-pick check, divergence (browser) ----------
-     Everything decided here comes from decisionCard()/prePickCheck(), pure
-     functions of the pick log, your roster, the settings and the bundled
-     rules. The browser only gathers those inputs, draws the result and
-     writes the draft log. Tabs, predict mode and the Draft Board toolbar
-     never change the card. */
-  let checkName = null;          // player the check strip is about (on the clock only)
+  /* ---------- the pick view (browser) ----------
+     Everything decided here comes from cardEngine(), a pure function of the
+     pick log, your roster, the settings and the bundled rules. The browser
+     only gathers those inputs, draws the result and writes the draft log.
+     The same view stays up between your turns. */
   let divergences = store.load('divergences', {}); // pick -> divergence (or null) for your turns
-  let cardPreviewOpen = store.load('cardPreviewOpen', false);
-  let cardHiddenAt = null;       // pick at which you hid the on-clock card
-  let cardHtml = null;
+  let cardFoldedAt = null;       // your pick for which you folded the lists; the next one opens again
   let lastCardKey = null;
   let lastCardShownHash = null;
   let lastCheckLogged = '';
-  const cardDetailsOpen = { next: false, foot: false };
   // Your roster for the card: board players with their position; an
   // off-board name with the position the feed or you gave it, else UNK
   // (which fills no slot).
@@ -3654,13 +3814,13 @@ function initApp() {
     return feedMine(derived(), allPlayers(), posOverrides);
   }
   function cardSettings() {
-    const lu = leagueLineup(DATA.league);
+    const lu = leagueLineup(activeLeague());
     return { teams: settings.numTeams, rounds: settings.numRounds,
       scoring: loadedFormat(), starters: lu.starters || undefined, flex: lu.starters ? lu.flex : undefined };
   }
   function cardData() {
     return { players: pickMemoFor('cardPlayers', () => boardPlayers().map((p, i) => Object.assign({}, p, { boardOrder: i + 1 }))),
-      gems: (DATA.gems && DATA.gems.byName) || {}, prevSeason: DATA.prevSeason || null, contentHash: DATA.build && DATA.build.contentHash,
+      prevSeason: DATA.prevSeason || null, contentHash: DATA.build && DATA.build.contentHash,
       rankSources: DATA.rankSources, format: loadedFormat() };
   }
   let engineMemo = { key: null, engine: null };
@@ -3673,123 +3833,100 @@ function initApp() {
   }
   function currentCard() { return engine().card; }
 
-  // A click on any player while you're on the clock asks "about to take him?".
-  let checkPick = null;
-  function selectForCheck(name) {
+  // One player's facts at this pick, at the top of his tab. On the clock
+  // the check goes in the draft log.
+  function renderCheck(p) {
     const card = currentCard();
-    if (!card || card.problem || !card.onClock) { checkName = null; renderCheck(); return; }
-    checkName = name;
-    checkPick = card.pick;
-    renderCheck();
-    renderCard(true);
-  }
-  function renderCheck() {
-    const box = $('dc-check-box');
-    const card = currentCard();
-    if (!checkName || !card || card.problem || !card.onClock) { box.innerHTML = ''; return; }
-    const chk = engine().check(checkName);
-    box.innerHTML = renderCheckHtml(chk);
-    const sig = `${card.pick}|${checkName}`;
-    if (chk && sig !== lastCheckLogged) {
+    const box = $('note-check');
+    const chk = card && !card.problem ? engine().check(p.name) : null;
+    const brief = briefs()[p.name] || null;
+    const shown = brief && gemsFor(p).length ? Object.assign({}, brief, { facts: brief.facts.filter(f => f.k !== 'gem') }) : brief;
+    box.innerHTML = renderCheckHtml(chk, { brief: shown, unchecked: statusUnchecked(p.injury, brief), context: brief && card && !card.problem
+      ? briefContext(p.name, card.menu.filter(r => !r.taken).map(r => r.name), teamNames(), Object.fromEntries(allPlayers().map(q => [q.name, q])), briefs()) : [] });
+    if (!chk || !card.onClock) return;
+    const sig = `${card.pick}|${p.name}`;
+    if (sig !== lastCheckLogged) {
       lastCheckLogged = sig;
       logEvent('prepick_check', { pick: card.pick, check: chk });
     }
   }
-  $('dc-check-box').addEventListener('click', (e) => {
-    if (e.target.closest('.dc-check-x')) { checkName = null; renderCheck(); renderCard(true); }
-  });
+  // Player briefs (build_data.py): {name: {line, out, facts, ...}}, or none.
+  function briefs() { return (DATA.briefs && DATA.briefs.byName) || {}; }
 
-  function renderCard(force) {
+  function renderCard() {
     const sec = $('decision-card');
     const card = currentCard();
     sec.hidden = !card;
     if (!card) return;
     const onClock = Boolean(card.onClock);
-    const open = card.problem ? true : onClock ? cardHiddenAt !== card.pick : cardPreviewOpen;
+    // One pane at a time has no Hide button, so nothing stays folded there.
+    const open = Boolean(card.problem) || onePane() || cardFoldedAt !== card.pick;
     sec.classList.toggle('dc-on-clock', onClock);
     sec.classList.toggle('dc-collapsed', !open);
-    $('dc-toggle').textContent = open ? 'Hide' : (onClock ? 'Show card' : 'Show preview');
+    $('dc-toggle').textContent = open ? 'Hide' : 'Show';
     $('dc-toggle').setAttribute('aria-expanded', String(open));
     $('dc-toggle').hidden = Boolean(card.problem);
-    const ui = { selected: checkName, nextOpen: cardDetailsOpen.next, footOpen: cardDetailsOpen.foot };
+    const ui = { selected: isNoteTab(activeTab) ? activeTab : null, unsupported: leagueLineup(activeLeague()).unsupported.join(', ') };
     const key = cardHash(card) + '|' + canonicalJson(ui);
-    if (force || key !== lastCardKey) {
+    if (key !== lastCardKey) {
       lastCardKey = key;
-      cardHtml = renderCardHtml(card, ui);
-      $('dc-body').innerHTML = cardHtml;
-      for (const d of $('dc-body').querySelectorAll('details')) {
-        d.addEventListener('toggle', () => { cardDetailsOpen[d.classList.contains('dc-next') ? 'next' : 'foot'] = d.open; });
-      }
+      const at = document.activeElement && document.activeElement.closest('#dc-body tr[data-name]');
+      $('dc-body').innerHTML = renderCardHtml(card, Object.assign({ briefs: briefs() }, ui));
+      const rows = menuRows();
+      const stop = rows.find(r => r.dataset.name === ui.selected) || rows[0];
+      if (stop) stop.tabIndex = 0;
+      if (at) { const r = rows.find(x => x.dataset.name === at.dataset.name); if (r) r.focus(); }
+      const sel = $('dc-body').querySelector('.dc-sel');
+      if (sel) sel.scrollIntoView({ block: 'nearest' });
     }
-    renderCardMini(card);
     if (onClock && !card.problem) {
       feedCardShown(core, card, derived());
       const h = cardHash(card);
       if (h !== lastCardShownHash) {
         lastCardShownHash = h;
         logEvent('card_shown', { pick: card.pick, cardHash: h, card });
-        const top = card.rows[0];
-        announce(`You are on the clock at pick ${card.pick}. The card's top recommendation: ${card.top}` +
-          (top && top.warnings.length ? `. Facts on him: ${top.warnings.join(', ')}` : ''));
+        announce(`You are on the clock. ${turnText(card.turn, card.made)}`);
       }
     }
-    // The strip belongs to one turn: cleared off the clock and when the
-    // next turn comes, even back to back (two picks in a row at the turn).
-    if (checkName && (!onClock || checkPick !== card.pick)) { checkName = null; }
-    renderCheck();
   }
-  // Phone: the card's answer in the player view, one tap from the full card.
-  function renderCardMini(card) {
-    const el = $('dc-mini');
-    if (!card || card.problem) { el.hidden = true; el.innerHTML = ''; return; }
-    const top3 = card.rows.slice(0, 3).map(r => `${r.n}. ${escapeHtml(surnameOf(r.name))} ${escapeHtml(r.pos)}` +
-      (r.warnings.length ? ' <span class="dc-conf-inline">(see facts)</span>' : '')).join(' · ');
-    el.innerHTML = `<b>${card.onClock ? `Pick ${card.pick} — on the clock` : `Preview, pick ${card.pick}`}</b> · ${top3} ` +
-      '<button type="button" id="dc-mini-open">Full card</button>';
-    el.hidden = false;
-    el.classList.toggle('dc-on-clock', Boolean(card.onClock));
-  }
-  const surnameOf = n => { const p = String(n).split(/\s+/); return p.length > 1 ? p.slice(1).join(' ') : n; };
-  $('dc-mini').addEventListener('click', (e) => {
-    if (!e.target.closest('#dc-mini-open')) return;
-    showMobileView('note');
-    $('decision-card').focus();
-  });
+  const menuRows = () => [...$('dc-body').querySelectorAll('.dc-table tr[data-name]')];
   $('dc-toggle').addEventListener('click', () => {
     const card = currentCard();
     if (!card) return;
-    if (card.onClock) cardHiddenAt = cardHiddenAt === card.pick ? null : card.pick;
-    else { cardPreviewOpen = !cardPreviewOpen; store.save('cardPreviewOpen', cardPreviewOpen); }
-    renderCard(true);
+    cardFoldedAt = cardFoldedAt === card.pick ? null : card.pick;
+    renderCard();
   });
-  // A card row: check him (on the clock) and open his note.
-  $('dc-body').addEventListener('click', (e) => {
-    const tr = e.target.closest('tr[data-name]');
-    if (!tr || e.target.closest('a, button, summary')) return;
+  // A menu row works like a board row: click or Enter for his facts and note.
+  function openMenuRow(tr, inNewTab, stay) {
     const p = playerByName(tr.dataset.name);
-    selectForCheck(tr.dataset.name);
-    if (p) openNote(p, e.ctrlKey || e.metaKey);
-  });
-  function selectCardRow(n) {
-    const card = currentCard();
-    if (!card || card.problem) return false;
-    const row = card.rows[n - 1];
-    if (!row || row.placeholder) return false;
-    selectForCheck(row.name);
-    const p = playerByName(row.name);
-    if (p) openNote(p, false);
-    if (!card.onClock) setStatus(`The check is for your turn — you're not on the clock (next pick ${card.pick})`);
-    return true;
+    if (!p) return;
+    selectedName = p.name;
+    updateSelection();
+    openNote(p, inNewTab, stay);
   }
+  $('dc-body').addEventListener('click', (e) => {
+    const at = e.target.closest('button[data-name]') || e.target.closest('tr[data-name]');
+    if (at) openMenuRow(at, e.ctrlKey || e.metaKey);
+  });
+  $('dc-body').addEventListener('keydown', (e) => {
+    const tr = e.target.closest('tr[data-name]');
+    if (!tr || (e.key !== 'ArrowDown' && e.key !== 'ArrowUp' && e.key !== 'Enter')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    if (e.key === 'Enter') { openMenuRow(tr, e.ctrlKey || e.metaKey); return; }
+    const rows = menuRows();
+    const next = rows[Math.min(Math.max(rows.indexOf(tr) + (e.key === 'ArrowDown' ? 1 : -1), 0), rows.length - 1)];
+    next.focus();
+    openMenuRow(next, false, true);
+  });
   function focusCard() {
     const card = currentCard();
     if (!card) return;
-    if (!card.onClock && !cardPreviewOpen) { cardPreviewOpen = true; store.save('cardPreviewOpen', true); }
-    if (card.onClock && cardHiddenAt === card.pick) cardHiddenAt = null;
-    renderCard(true);
-    if (onPhone()) showMobileView('note');
-    $('decision-card').focus();
-    setStatus('Decision card focused — 1-9 checks that row');
+    cardFoldedAt = null;
+    renderCard();
+    if (onePane()) showMobileView('pick');
+    const row = menuRows().find(r => r.tabIndex === 0);
+    (row || $('decision-card')).focus();
   }
 
   /* ---------- draft log (IndexedDB, append-only, JSON Lines on export) ----------
@@ -3918,7 +4055,6 @@ function initApp() {
       setStatus(r.ok ? `Draft log saved as ${j.path}` : `Could not save the log: ${j.error || r.status}`);
     } catch (e) { setStatus(`Could not save the log: ${e.message}`); }
   }
-  $('btn-export-log').addEventListener('click', exportDraftLog);
   $('btn-export-log-settings').addEventListener('click', exportDraftLog);
   $('btn-save-log').addEventListener('click', saveLogToRepo);
 
@@ -3927,8 +4063,12 @@ function initApp() {
   function updateSelection() {
     const i = visibleNames.indexOf(selectedName);
     if (i >= 0) lastSelIndex = i;
-    document.querySelectorAll('#player-tbody tr').forEach(tr =>
-      tr.classList.toggle('selected', tr.dataset.name === selectedName));
+    // One row takes Tab; the arrows move from there.
+    const stop = i >= 0 ? selectedName : visibleNames[0];
+    document.querySelectorAll('#player-tbody tr[data-name]').forEach(tr => {
+      tr.classList.toggle('selected', tr.dataset.name === selectedName);
+      tr.tabIndex = tr.dataset.name === stop ? 0 : -1;
+    });
   }
 
   function moveSelection(delta) {
@@ -3941,8 +4081,20 @@ function initApp() {
     updateSelection();
     const tr = document.querySelector('#player-tbody tr.selected');
     if (tr) tr.scrollIntoView({ block: 'nearest' });
+    if (tr && $('player-tbody').contains(document.activeElement)) tr.focus();
+    showSelected();
+  }
+  $('player-tbody').addEventListener('focusin', (e) => {
+    const tr = e.target.closest('tr[data-name]');
+    if (tr && tr.dataset.name !== selectedName) { selectedName = tr.dataset.name; updateSelection(); }
+  });
+  // Moving through the board shows each player's facts: always on the clock,
+  // otherwise only if a player tab is already up. Never over an open edit.
+  function showSelected() {
     const card = currentCard();
-    if (card && card.onClock && !card.problem && !pickedSet().has(selectedName)) selectForCheck(selectedName);
+    const p = selectedPlayer();
+    if (!p || querying || (noteEditingName && noteEditingName !== p.name)) return;
+    if ((card && card.onClock && !card.problem) || isNoteTab(activeTab)) openNote(p, false, true);
   }
 
   function selectedPlayer() {
@@ -4146,7 +4298,8 @@ function initApp() {
     if (i >= 0) tabHistory.splice(i, 1);
   }
 
-  function openNote(player, inNewTab) {
+  // stay: keep the pane that is up (one-pane layout), as when moving with the keys.
+  function openNote(player, inNewTab, stay) {
     const name = player.name;
     if (!openNotes.includes(name)) {
       const replaceTarget = inNewTab ? null : (isNoteTab(activeTab) ? activeTab : lastNoteTab);
@@ -4160,10 +4313,11 @@ function initApp() {
       }
     }
     activeTab = name;
+    tabsIdle = false;
     lastNoteTab = name;
     touchTabHistory(name);
     // Tapping a row on a phone is a request to read the note, so go there.
-    if (onPhone()) showMobileView('note');
+    if (onePane() && !stay) showMobileView('note');
     renderTabs();
   }
 
@@ -4180,17 +4334,19 @@ function initApp() {
       lastNoteTab = [...tabHistory].reverse().find(t => isNoteTab(t) && openNotes.includes(t)) || null;
     }
     if (activeTab === name) activateTab(fallback);
-    else renderTabs();
+    if (fallback === 'ai' && !aiMeta) tabsIdle = true;
+    renderTabs();
   }
 
   function activateTab(tab) {
     activeTab = tab;
+    tabsIdle = false;
     if (isNoteTab(tab)) lastNoteTab = tab;
     touchTabHistory(tab);
     // On a phone the panel is only on screen in two of the four views, so
     // jumping to a tab (B, A, the tab strip) has to bring its view along —
     // otherwise the tab switches behind whatever pane you're looking at.
-    if (onPhone()) showMobileView(tab === 'board' ? 'board' : 'note');
+    if (onePane()) showMobileView(tab === 'board' ? 'board' : 'note');
     renderTabs();
   }
 
@@ -4233,18 +4389,21 @@ function initApp() {
       }
       strip.appendChild(wrap);
     };
-    mkTab('AI Output', 'ai', false, 'AI draft advice (A)');
-    mkTab('Draft Board', 'board', false, 'Snake draft board with pick prediction (B)');
+    mkTab('AI', 'ai', false, 'AI answer (A)');
+    mkTab('Draft Board', 'board', false, 'Every team\'s picks so far (B)');
     for (const name of openNotes) mkTab(name, name, true);
     if (hadFocus) { const cur = strip.querySelector('.tab.active'); if (cur) cur.focus(); }
 
     $('ai-output').hidden = activeTab !== 'ai';
     $('board-view').hidden = activeTab !== 'board';
     $('note-view').hidden = activeTab === 'ai' || activeTab === 'board';
+    $('right-panel').classList.toggle('board-up', activeTab === 'board');
+    $('right-panel').classList.toggle('tabs-idle', tabsIdle);
     const activeBtn = strip.querySelector('.tab.active');
     if (activeBtn) $(panelFor(activeTab)).setAttribute('aria-labelledby', activeBtn.id);
     if (activeTab === 'board') renderBoard();
     else if (activeTab !== 'ai') renderNotePane();
+    renderCard();   // the open player is marked on the menu
   }
 
   function renderNotePane() {
@@ -4252,16 +4411,10 @@ function initApp() {
     if (!p) return;
     const edited = noteEditedFor(p);
     const editing = noteEditingName === p.name;
-    const opp = showModelMarks ? oppRead(p) : null;
     $('note-meta').textContent = `${p.team} ${p.pos}, ${rankLabel(p, (rankSample() || {}).rounds, settings.numTeams).none
       ? (priceWords(p, settings.numTeams) || 'no ADP') : `rank ${p.rank}`}` +
-      (opp ? ` · ${PREV_SEASON}: ${p.ppgPrev.toFixed(1)} PPG, ${p.xfp.toFixed(1)} from his chances` : '') +
       `${edited ? ' · edited' : ''}`;
-    $('note-meta').title = opp ? opp.tip : '';
-    // Who else is in his position room. Plain facts off the draft board.
-    const roomLine = roomText(p);
-    $('note-room').hidden = !roomLine;
-    $('note-room').textContent = roomLine || '';
+    renderCheck(p);
     // This season's Reddit gems: claim, date, link — nothing from a past season.
     const gems = gemsFor(p);
     $('note-findings').hidden = !gems.length;
@@ -4337,11 +4490,10 @@ function initApp() {
     return { espn: 'ESPN ADP', sleeper: 'Sleeper rank', mine: 'my board' }[src] || src;
   }
 
-  // What each position looks like NOW vs at your next pick, per the
-  // simulation. This is the "should I take a QB now?" answer: if the drop-off
-  // between the two names is steep, the position is about to dry up.
+  // Above the grid: why there is no "next pick", or what the simulation shows.
   function renderOutlook(info) {
     const el = $('board-outlook');
+    el.hidden = Boolean(info) && !predicted;
     if (!info) {
       // Name the actual cause: rounds set too low, slot unknown, or done.
       const why = nextPickProblem();
@@ -4359,125 +4511,10 @@ function initApp() {
       });
       return;
     }
-    if (!predicted) {
-      el.innerHTML = '<span class="muted" title="“Simulate to my pick” fills the grid with the room between now ' +
-        'and your turn, then stays on and re-simulates after every real pick">' +
-        `Next pick <b>${info.next}</b>, ${info.until} away · the decision card above has the answer; ` +
-        '<b>Simulate to my pick</b> shows who the room is expected to take.</span>';
-      return;
-    }
-    const picked = pickedSet();
-    const goneByThen = new Set(predicted.filter(pr => pr.pick < info.next).map(pr => pr.name));
-    const avail = boardPlayers().filter(p => !picked.has(p.name));
-    const meta = predictedMeta;
-
-    // On the clock there is no gap between "now" and "your pick": nothing can
-    // go before you, so a "gone before you" column is always 0 and the "now"
-    // and "at your pick" columns are the same player. Drop both — what's left
-    // is the only live comparison, take it now vs. wait for your next turn.
-    const onClock = info.until <= 0;
-    const follow = meta ? meta.followNext : null;
-
-    // Two numbers per name, because two different rankings drive this table:
-    // your board rank (what the cost is priced off) and the ranking the bots
-    // sort on (what decides who's actually gone). Showing only the first is
-    // what makes a faller look impossible — "my #18 is still here at pick 28?"
-    // reads as a broken sim until you can see ESPN has him 36th.
-    const srcLabel = { espn: 'ESPN', sleeper: 'Sleeper' }[meta && meta.botSrc] || '';
-    // Already-escaped HTML: an override rank, the board rank, or "no ADP".
-    const myRank = (p, prefix = '') => {
-      const o = rankOverrideFor(p);
-      return o !== null ? prefix + escapeHtml(String(o).replace(/\.0$/, '')) : rankHtml(p, prefix);
-    };
-    const cell = (p) => {
-      if (!p) return '—';
-      const bot = srcLabel && p[meta.botSrc] ? p[meta.botSrc] : '';
-      return `${escapeHtml(p.name)} <span class="ol-rank">${myRank(p)}</span>` +
-        (bot ? ` <span class="ol-adp">${srcLabel}&nbsp;${escapeHtml(bot)}</span>` : '');
-    };
-    // The answer lives in the decision card (rule-based, same on every tab);
-    // this table is the detail behind its wait costs.
-    const card = currentCard();
-    const suggest = card && !card.problem && card.top
-      ? `<div class="ol-suggest"><div class="ol-suggest-head">${onClock ? 'Your pick now' : `At your pick ${info.next}`} — ` +
-        `the card's top: <b>${escapeHtml(card.top)}</b></div>` +
-        `<div class="ol-suggest-why">${escapeHtml(card.topWhy)} · the full card is at the top of this panel</div></div>`
-      : '';
-
-    const head = '<tr><th></th>' +
-      (onClock ? '' : '<th>Best now</th>' +
-        '<th title="How many at this position the simulation expects to come off the board before your turn">Taken before you</th>') +
-      `<th>${onClock ? 'Best available' : `Yours at ${info.next}`}</th>` +
-      `<th title="The best one at this position the simulation still leaves you at your following turn">If you pass${follow ? ` — pick ${follow}` : ''}</th>` +
-      '<th title="What passing here costs, in projected season points: the two names on this row ' +
-      'priced off this position\'s points-per-draft-slot curve. Points rather than rank spots, ' +
-      'because 30 spots of TE and 16 spots of RB are nothing like the same amount of football.">' +
-      'Cost of waiting</th></tr>';
-
-    const rows = [];
-    for (const pos of ['QB', 'RB', 'WR', 'TE']) {
-      const now = avail.find(p => p.pos === pos);
-      if (!now) continue;
-      const atPick = avail.find(p => p.pos === pos && !goneByThen.has(p.name));
-      const gone = avail.filter(p => p.pos === pos && goneByThen.has(p.name)).length;
-      const pv = meta && meta.byPos[pos];
-      // Points decide; the spot count rides along because "16 spots" is how
-      // the drop actually looks when you scroll the board next to this panel.
-      // A "bench" tag explains the one thing that otherwise looks broken here:
-      // why a row with a bigger number than the suggested pick didn't win.
-      const under = pv && pv.bench
-        ? `${pv.spots} spot${pv.spots === 1 ? '' : 's'} · <span class="ol-bench">bench</span>`
-        : pv ? `${pv.spots} spot${pv.spots === 1 ? '' : 's'}` : '';
-      const waitCells = !pv
-        ? '<td>—</td><td>—</td>'
-        : !pv.B
-          ? '<td class="ol-gone">none left</td><td class="ol-gone">runs out</td>'
-          : `<td>${cell(pv.B)}</td>` +
-            `<td class="ol-cost">${Math.round(pv.cost) < 1 ? '<span class="ol-free">nothing</span>'
-              : `${Math.round(pv.cost)} pts<span class="ol-spots">${under}</span>`}</td>`;
-      rows.push('<tr>' +
-        `<td><span class="pos-chip pos-${pos}">${pos}</span></td>` +
-        (onClock ? '' : `<td>${cell(now)}</td><td class="ol-gone">${gone}</td>`) +
-        `<td>${cell(atPick)}</td>` + waitCells + '</tr>');
-    }
-
-    // Spell out whose ranking is whose under the table, and what the points
-    // are. The two rank numbers are only interpretable as a pair, and the
-    // bots' source is the assumption most worth doubting — so it's named here,
-    // next to the button that changes it.
-    // Folded: the two-rank key stays on screen in one line; the paragraph on
-    // what the points mean opens on demand instead of pushing the grid down.
-    const legend = '<details class="ol-legend muted"><summary>' +
-      '<span class="ol-rank">18</span> your board rank' +
-      (srcLabel ? ` · <span class="ol-adp">${srcLabel}&nbsp;36</span> what the bots draft from` : '') +
-      ' · what the points mean</summary>' +
-      (srcLabel ? `Who disappears is decided by ${srcLabel}, not by your board. ` : '') +
-      '<b>Cost of waiting</b> is in season points a pick at that slot has historically returned ' +
-      '(standard scoring), from the points-per-draft-slot curve each position was fitted to over the ' +
-      '2020–2025 drafts — the value of a pick there, not a projection for the player. ' +
-      'That conversion is the point: rank spots are not comparable across positions, points are.' +
-      (Object.values(meta ? meta.byPos : {}).some(v => v.bench)
-        ? ' A row marked <span class="ol-bench">bench</span> has its starting spots filled ' +
-          'already, so its cost counts for less toward the suggested pick — points on your ' +
-          'bench are not points in your lineup.'
-        : '') +
-      '</details>';
-
-    el.innerHTML = suggest +
-      `<div class="ol-status muted">${onClock
-        ? `<b>You're on the clock — make the pick in ${siteTab()}.</b>`
-        : `Simulated through pick ${info.next}`} ` +
-      '<span title="Predict mode is live: the window re-simulates automatically after every ' +
-      'real pick">· live</span></div>' +
-      `<div class="ol-table-wrap"><table><thead>${head}</thead><tbody>${rows.join('')}</tbody></table></div>` +
-      legend;
-    const det = el.querySelector('details.ol-legend');
-    if (det) {
-      det.open = legendOpen;
-      det.addEventListener('toggle', () => { legendOpen = det.open; });
-    }
+    if (!predicted) return;
+    el.innerHTML = `<span class="muted">${info.until <= 0 ? `You're on the clock: make the pick in ${siteTab()}.`
+      : `Dashed picks are simulated up to your pick ${info.next}, from ${escapeHtml(botRanksLabel())}. They change as real picks come in.`}</span>`;
   }
-  let legendOpen = false;
   // One persistent polite live region for "your turn" news: the outlook and
   // header are rebuilt on every render, which screen readers can't follow.
   let lastAnnounced = '';
@@ -4676,11 +4713,9 @@ function initApp() {
   // Recomputes from the current live state and returns the pick info (or
   // null when your slot is unknown). In predict mode renderAll() calls this
   // again after every real pick, so the simulation tracks the live draft.
-  // On the clock (until 0) there is nothing to simulate before your pick,
-  // but the outlook/suggestion is exactly what you want right then.
+  // On the clock (until 0) there is nothing to simulate before your pick.
   function computePrediction() {
     predicted = null;
-    predictedMeta = null;
     const teams = settings.numTeams;
     const rounds = settings.numRounds;
     const entries = pickLogEntries();
@@ -4706,62 +4741,6 @@ function initApp() {
     predicted = predictDraft(avail, rosterCountsByTeam(entries, teams),
       made + 1, info.next - 1, teams, rounds, algo);
 
-    // Pick value for YOUR turn: for each position, compare the best player
-    // there at your pick (A) vs the best left at your FOLLOWING pick (B), with
-    // opponents simulated in between, and price both off that position's
-    // points-per-slot curve. E(pos, rank A) − E(pos, rank B) is the cost of
-    // waiting one turn in projected season points; among positions you'd
-    // reasonably draft, the most expensive wait is the pick. The extended
-    // simulation is internal — the grid still only shows up to your pick.
-    const goneNames = new Set(predicted.map(pr => pr.name));
-    const followNext = nextPickForTeam(info.slot, teams, info.next);
-    const countsAfter = rosterCountsByTeam(entries, teams);
-    for (const pr of predicted) {
-      countsAfter[pr.team - 1][pr.pos] = (countsAfter[pr.team - 1][pr.pos] || 0) + 1;
-    }
-    const ext = predictDraft(avail.filter(p => !goneNames.has(p.name)), countsAfter,
-      info.next + 1, Math.min(followNext - 1, teams * rounds), teams, rounds, algo);
-    const goneByFollowing = new Set([...goneNames, ...ext.map(pr => pr.name)]);
-
-    const myCounts = {};
-    for (const p of teamPlayers()) {
-      const pos = normPos(p.pos);
-      myCounts[pos] = (myCounts[pos] || 0) + 1;
-    }
-    const boardAvail = boardPlayers().filter(p => !picked.has(p.name));
-    const myGaps = new Set();
-    const poolPos = new Set(boardAvail.map(p => normPos(p.pos)));
-    for (const pos of Object.keys(STARTER_SLOTS)) {
-      if (poolPos.has(pos) && STARTER_SLOTS[pos] - (myCounts[pos] || 0) > 0) myGaps.add(pos);
-    }
-    // One flex on top of the fixed starters, so a third RB/WR is still lineup
-    // value rather than bench depth.
-    const flexBodies = FLEX_POSITIONS.reduce((n, pos) => n + (myCounts[pos] || 0), 0);
-    const flexSlots = FLEX_POSITIONS.reduce((n, pos) => n + STARTER_SLOTS[pos], 0) + 1;
-    const flexOpen = flexBodies < flexSlots;
-
-    const byPos = {};
-    for (const pos of ['QB', 'RB', 'WR', 'TE']) {
-      const A = boardAvail.find(p => p.pos === pos && !goneNames.has(p.name));
-      if (!A) continue;
-      const B = boardAvail.find(p => p.pos === pos && !goneByFollowing.has(p.name));
-      const spots = B ? effRank(B) - effRank(A) : null;
-      const cost = waitCost(pos, effRank(A), B ? effRank(B) : null);
-      // Points on the bench aren't points in the lineup: a position whose
-      // starting slots you've already filled is worth a fraction of the same
-      // wait cost. Without this the math cheerfully drafts a fifth running
-      // back because the RB curve is the steepest one on the board.
-      const bench = !(myGaps.has(pos) || (flexOpen && FLEX_POSITIONS.includes(pos)));
-      const weighted = bench ? cost * BENCH_WEIGHT : cost;
-      byPos[pos] = { A, B, cost, spots, bench, weighted };
-    }
-    // The pick itself is the decision card's job (decisionCard); this
-    // simulation feeds the grid and the outlook table.
-    // botSrc rides along so the outlook can show the number the bots actually
-    // sorted on next to your own rank. Without it the table mixes two rank
-    // systems silently, and any player your board likes more than the site
-    // does reads as an inexplicable faller.
-    predictedMeta = { followNext, byPos, botSrc: src, effRank };
     return info;
   }
 
@@ -4777,7 +4756,7 @@ function initApp() {
     predictMode = true;
     store.save('predictMode', true);
     setStatus(info.until <= 0
-      ? `You're on the clock — take the suggested pick in ${siteTab()}; predictions continue after you pick`
+      ? `You're on the clock. The simulation continues after you pick in ${siteTab()}`
       : `Simulated the ${info.until} picks before your turn (#${info.next}) — ` +
         'stays on and re-simulates as real picks come in');
     renderTable();
@@ -4833,23 +4812,101 @@ function initApp() {
     if (!msg || msg.source !== 'ffda-ext') return;
 
     extDetected = true;
+    const src = msg.type === 'state' && msg.data && msg.data.draft_source;
+    if (src && src.site === 'sleeper' && Date.now() - (src.updatedAt || 0) < 60000 && src.draftId !== store.load('sourceDeclined', null)) followSleeper(src.draftId, 'extension');
+    receiveFeed(msg);
+  });
+
+  // One door for every source: the extension, a site's API, a pasted list.
+  // False when the payload is held for your answer.
+  function receiveFeed(msg) {
     if (msg.type === 'state' && msg.data) {
       // Draft payloads wait while the "which draft is this?" prompt is up,
       // and a payload that cannot belong to the saved draft raises it.
-      const draftKeys = ['picked_players', 'roster_players', 'available_players', 'draft_clock'].filter(k => msg.data[k]);
+      const draftKeys = ['picked_players', 'roster_players', 'available_players', 'draft_clock', 'draft_info'].filter(k => msg.data[k]);
       if (draftKeys.length) {
-        if (guard) { heldFeed.push(msg.data); renderExtStatus(); return; }
-        const r = feedChecksOff ? null : feedProblem(msg.data);
+        if (guard) { heldFeed.push(msg.data); renderExtStatus(); return false; }
+        const r = sourceConflict(core, msg.data, feedCtx()) || (feedChecksOff ? null : feedProblem(msg.data));
         if (r) {
           heldFeed.push(msg.data);
           openGuard('feed', r);
           renderExtStatus();
-          return;
+          return false;
         }
       }
     }
     applyExtMessage(msg);
+    return true;
+  }
+
+  /* ---------- other sites: Sleeper's public API, a pasted pick list ---------- */
+  let source = null;      // {id, poller, by}: by 'you', 'extension' (an open Sleeper room) or 'reload'
+  function sourceStatus(text, bad) {
+    $('source-status').textContent = text;
+    $('source-status').classList.toggle('setup-off', Boolean(bad));
+  }
+  function showSourceNotes(message) {
+    $('source-notes').innerHTML = sourceNotes(message).map(t => `<li>${escapeHtml(t)}</li>`).join('');
+  }
+  function receiveSource(message) {
+    const data = DraftSources.toFeed(message, Date.now());
+    // The open Sleeper tab shows your own picks at once; the API is up to
+    // half a minute behind, so it must not take the newest one away.
+    const mine = extState.roster_players;
+    if (mine && !mine.via && Date.now() - (mine.updatedAt || 0) < 60000) delete data.roster_players;
+    const applied = receiveFeed({ type: 'state', data });
+    if (message.via === 'api' && message.status === 'complete') store.remove('sleeperDraft');   // nothing left to follow after a reload
+    const notes = message.unsupported.concat(message.problems);
+    if (notes.length) logEvent('source_notes', { site: message.site, notes });
+    showSourceNotes(message);
+    openBlockIfNeeded();
+    return applied;
+  }
+  // Stop reading a draft. Declined: the extension's open Sleeper room must
+  // not bring it back by itself; following its link again does.
+  function stopFollowing(declinedId) {
+    if (source) source.poller.stop();
+    source = null;
+    store.remove('sleeperDraft');
+    if (declinedId) store.save('sourceDeclined', declinedId);
+    sourceStatus('Not following a draft.');
+  }
+  // The site's id of the draft in the log, when it came with one.
+  const savedSourceId = () => (extState.draft_info || {}).draftId || (extState.draft_source || {}).draftId || null;
+  function followSleeper(id, by) {
+    if (source && source.id === id) return;
+    if (source) source.poller.stop();
+    store.save('sleeperDraft', id);
+    source = { id, by, poller: DraftSources.createPoller({
+      load: DraftSources.sleeper.loader(id, (u, o) => fetch(u, o), { mySlot: () => derived().slot }),
+      onMessage: receiveSource,
+      onState: s => {
+        sourceStatus(`Sleeper draft: ${s.text}`, s.state !== 'ok' && s.state !== 'done');
+        if (s.state === 'done' || s.state === 'failed') store.remove('sleeperDraft');
+      } }) };
+    source.poller.start();
+  }
+  $('btn-source-follow').addEventListener('click', () => {
+    const id = DraftSources.sleeper.parseRef($('source-link').value);
+    if (!id) { sourceStatus('That is not a Sleeper draft link. Open the draft on sleeper.com and copy the address, like https://sleeper.com/draft/nfl/123…', true); return; }
+    stopFollowing();
+    store.remove('sourceDeclined');
+    followSleeper(id, 'you');
   });
+  $('btn-source-stop').addEventListener('click', () => stopFollowing(source && source.id));
+  $('btn-paste-picks').addEventListener('click', () => {
+    const info = extState.draft_info;
+    const prev = info && info.via === 'paste' ? { picks: (extState.picked_players || {}).picks || [] } : null;
+    const message = DraftSources.paste.parse($('source-paste').value, { teams: settings.numTeams, rounds: settings.numRounds,
+      mySlot: settings.draftSlot, prev, startPick: prev ? prev.picks.length + 1 : 1,
+      isPlayer: n => Boolean(fuzzyMatchPlayer(n, allPlayers())) });
+    const held = message.picks.length > 0 && !receiveSource(message);
+    sourceStatus(`${message.picks.length} picks in the list` + (message.unread.length ? `, ${message.unread.length} lines not read` : ''), message.unread.length > 0);
+    showSourceNotes(message);
+    if (!message.unread.length && !held) $('source-paste').value = '';
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && source) source.poller.now(); });
+  if (store.load('sleeperDraft', null)) followSleeper(store.load('sleeperDraft', null), 'reload');
 
   // Would this payload put another draft's picks into the saved one?
   function feedProblem(data) {
@@ -4898,7 +4955,7 @@ function initApp() {
   function blockKey(problems) {
     return `${(DATA.build && DATA.build.contentHash) || ''}|${problems.map(p => p.id).join(',')}`;
   }
-  function currentBlocks() { return blockingProblems({ season: SEASON, league: DATA.league || null, now: Date.now() }); }
+  function currentBlocks() { return blockingProblems({ season: SEASON, league: activeLeague(), now: Date.now() }); }
   function seasonBlocked() {
     return currentBlocks().some(p => ['season', 'league-season', 'past-draft'].includes(p.id));
   }
@@ -4912,7 +4969,7 @@ function initApp() {
       store.save('blockAck', blockKey(problems));
       logEvent('block_ack', { problems: problems.map(p => p.id), season: SEASON });
       dlg.close();
-      setStatus('Using an out-of-date board or league file — the card is computed from it as it is');
+      setStatus('Using an out-of-date board or league file — your list is made from it as it is');
       renderAll();
       if (then) then();
     };
@@ -4948,6 +5005,7 @@ function initApp() {
     $('guard-feed').hidden = kind !== 'feed';
     $('btn-guard-cancel').hidden = kind !== 'manual';
     $('btn-guard-continue').hidden = kind === 'manual';
+    $('btn-guard-continue').textContent = reason.reason === 'otherSource' ? 'Keep the saved draft' : 'Continue this draft';
     const dlg = $('guard-dialog');
     if (!dlg.open) dlg.showModal();
     $(kind === 'manual' ? 'btn-guard-cancel' : 'btn-guard-continue').focus();
@@ -4971,15 +5029,18 @@ function initApp() {
   function continueSavedDraft() {
     const g = guard;
     closeGuard();
-    if (g && g.kind === 'feed') feedChecksOff = true;
+    const refused = g && g.reason.reason === 'otherSource' ? g.reason : null;
+    if (refused) {
+      if (refused.via === 'api') stopFollowing(refused.draftId);
+    } else if (g && g.kind === 'feed') feedChecksOff = true;
     // You said this is the draft: record that, so it isn't asked again
     // until it really does go quiet for a day.
     saveDraftMeta({ season: SEASON, ackAt: Date.now(),
       startedAt: (draftMeta && draftMeta.v === DRAFT_META_VERSION && draftMeta.startedAt) || Date.now(),
       pickCount: savedPickCount() });
     if (g) logEvent('guard_answer', { kind: g.kind, answer: 'continue' });
-    releaseHeld();
-    setStatus(g && g.kind === 'feed' ? 'Continuing the saved draft — incoming picks merged into it'
+    releaseHeld(refused ? d => !d.draft_info : null);
+    setStatus(refused ? 'Kept the saved draft; the other list was left out' : g && g.kind === 'feed' ? 'Continuing the saved draft — incoming picks merged into it'
       : 'Continuing the saved draft');
     renderAll();
   }
@@ -4992,19 +5053,25 @@ function initApp() {
     if (key === null) { renderAll(); return; } // archive failed: keep the old draft, banner says why
     if (logDraftId) logEvent('guard_answer', { kind: g.kind, answer: 'new draft', archivedAs: key });
     resetLogDraft();
+    // The list you were asked about is the new draft, and so is a Sleeper
+    // room the extension opened while last season's picks were still up.
+    const wanted = g.reason && g.reason.reason === 'otherSource' ? g.reason : null;
+    const next = wanted ? (wanted.via === 'api' ? wanted.draftId : null)
+      : g.kind === 'load' && source && source.by === 'extension' && source.id !== savedSourceId() ? source.id : null;
     clearDraftState();
+    if (next) { store.remove('sourceDeclined'); followSleeper(next, 'you'); }
     draftMeta = null;
     saveDraftMeta({ season: SEASON, startedAt: null, lastPickAt: null, pickCount: 0,
       firstPicks: [], setupConfirmedAt: null });
     if (g.kind === 'feed') {
-      // The held payload IS the new draft: apply it.
-      releaseHeld();
+      // The held payload IS the new draft: apply it, and nothing else that came in meanwhile.
+      releaseHeld(d => Boolean(d.draft_info) === Boolean(wanted));
     } else {
       // The extension's stored copy is the old draft: clear it, keep only
       // payloads stamped within the last day (a draft that just started).
       window.postMessage({ source: 'ffda-page', type: 'clear-state' }, '*');
       const now = Date.now();
-      releaseHeld(d => !feedIsOld(['picked_players', 'roster_players', 'available_players']
+      releaseHeld(d => !d.draft_info && !feedIsOld(['picked_players', 'roster_players', 'available_players']
         .map(k => d[k]).filter(Boolean), now));
     }
     setStatus(`New draft started — the old one is archived as ${key}`);
@@ -5051,6 +5118,7 @@ function initApp() {
     if (a.rankOverrides) rankOverrides = a.rankOverrides;
     if (a.ruleOverrides) ruleOverrides = a.ruleOverrides;
     if (a.settings) settings = Object.assign({}, DEFAULT_SETTINGS, a.settings, { apiKey: settings.apiKey });
+    if (a.extState && a.extState.draft_info && a.extState.draft_info.draftId === store.load('sourceDeclined', null)) store.remove('sourceDeclined');
     nameAliases = a.nameAliases || {};
     detached = a.detached || [];
     missing = a.missing || {};
@@ -5120,13 +5188,15 @@ function initApp() {
   // Draft state only. Prep — ratings, edited notes, imported ranks — and
   // settings belong to you, not to one draft, so they stay.
   function clearDraftState() {
+    // The draft being put away must not come back from its site. One with no
+    // pick yet is the draft about to start: it may.
+    stopFollowing(savedPickCount() > 0 ? (source && source.id) || savedSourceId() : null);
     manualPicked = new Set();
     manualTeam = [];
     extState = {};
     extPickedRaw = [];
     unpicked = new Set();
     predicted = null;
-    predictedMeta = null;
     predictMode = false;
     advice = null;
     aiMeta = null;
@@ -5148,7 +5218,6 @@ function initApp() {
     store.save('tickerDir', null);
     store.save('sleeperLog', []);
     store.save('posOverrides', {});
-    checkName = null;
     lastExtDataAt = 0;
     invalidatePicks();
     store.remove('lastAdvice');
@@ -5358,13 +5427,12 @@ function initApp() {
     }
   }
 
-  /* Ask AI comments on the decision card; it never builds its own slate.
-     The prompt is the card (rows, marks, prices, reasons) plus the notes of
-     the card's players, and the model is told to comment on those players
-     only and to say "I disagree with the card:" instead of re-ranking
-     quietly. The answer is cached by askCacheKey(card, prompts, model): a
-     second press on the same draft state returns the same text at once,
-     labelled cached; Regenerate is the explicit way to ask again. */
+  /* Ask AI reads the list on screen; it never builds its own. The prompt is
+     the list, the position table, the briefs, your roster and your notes
+     (buildCardPrompt), and the model gives a stable or upside read on those
+     players only. The answer is cached by every byte of the prompt
+     (askCacheKey): a second press on the same draft state returns the same
+     text at once, labelled cached; Regenerate asks again. */
   let aiMeta = null;   // the answer on screen: {pick, made, model, used, cached, names, takenBefore, offCard}
   const askMem = new Map();
   function requestedModel() {
@@ -5395,10 +5463,10 @@ function initApp() {
     const built = aiMeta.builtAt ? new Date(aiMeta.builtAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : null;
     stamp.innerHTML = `<span>Pick ${aiMeta.pick} · ${escapeHtml(model)}` +
       (aiMeta.cached ? ` · <b>cached</b> — built at pick ${aiMeta.pick}${built ? ` (${escapeHtml(built)})` : ''} from this exact prompt: ` +
-        `card ${escapeHtml(String(aiMeta.cardHash || '').slice(0, 8))}, your roster, notes, gems and previous ranking` : '') + '</span>' +
+        'the same players, roster, notes and previous ranking' : '') + '</span>' +
       (since > 0 ? ` <span class="ai-since">${since} pick${since === 1 ? '' : 's'} since${gone.length
         ? ': ' + gone.map(n => `<s>${escapeHtml(n)}</s>`).join(', ') : ''}</span>` : '') +
-      (aiMeta.offCard.length ? ` <span class="ai-off">names players not on the card: ${escapeHtml(aiMeta.offCard.join(', '))}</span>` : '') +
+      (aiMeta.offCard.length ? ` <span class="ai-off">names players not on the list: ${escapeHtml(aiMeta.offCard.join(', '))}</span>` : '') +
       ' <button type="button" id="btn-ai-regen" title="Ask the model again for this same draft state (a new, logged answer)">Regenerate</button>';
     let html = renderMarkdown(aiMeta.answer);
     for (const n of gone) html = html.split(escapeHtml(n)).join(`<s>${escapeHtml(n)}</s>`);
@@ -5415,37 +5483,34 @@ function initApp() {
         '- paste an **OpenAI API key**, or\n' +
         '- enable **Claude Code** on the local dashboard, or\n' +
         '- enable **Ollama** with a local model.\n\n' +
-        'The decision card works without any of them.');
+        'The list of players works without any of them.');
       return;
     }
     if (querying) return;
     const card = currentCard();
     if (!card || card.problem) {
-      $('ai-output').innerHTML = renderMarkdown('## No decision card yet\n\n' +
-        (card && card.problem === 'done' ? 'Your last pick has been made.' : 'Set your draft slot in Settings → Draft — Ask AI comments on the card.'));
+      $('ai-output').innerHTML = renderMarkdown('## Nothing to ask about yet\n\n' +
+        (card && card.problem === 'done' ? 'Your last pick has been made.' : 'Set your draft slot in Settings → Draft first.'));
       return;
     }
     const model = requestedModel();
     const hash = cardHash(card);
     // The prompt is built first: the cache key is every byte that goes to
-    // the model (card, roster, notes and edits, gems, previous ranking, your
-    // own text), the model and this draft's id.
+    // the model (card, roster, notes and edits, briefs, previous ranking,
+    // your own text), the model and this draft's id.
     const notes = {};
-    const gems = {};
-    for (const r of card.rows) {
+    for (const r of card.menu) {
       const p = playerByName(r.name);
       if (!p) continue;
       notes[r.name] = trimNote(noteFor(p));
-      const g = gemsFor(p);
-      if (g.length) gems[r.name] = g;
     }
     const previous = advicePrevious(advice, hash);
     const roster = rosterLine();
-    const prompt = buildCardPrompt(card, { season: SEASON, custom: settings.userPrompt, previous, notes, gems, roster });
+    const prompt = buildCardPrompt(card, { season: SEASON, custom: settings.userPrompt, previous, notes, roster, briefs: briefs(), briefsAsof: DATA.briefs && DATA.briefs.asof });
     const draftId = logId();
     const key = askCacheKey({ system: settings.systemPrompt, prompt, model, draft: draftId });
     const promptHash = sha256Hex(prompt);
-    const takenNow = card.rows.map(r => r.name).filter(n => pickedSet().has(n));
+    const takenNow = card.menu.filter(r => r.taken).map(r => r.name);
     if (!opts.regenerate) {
       const hit = askMem.get(key) || await logBackend.askGet(key).catch(() => null);
       if (hit && hit.draft === draftId && hit.promptHash === promptHash) {
@@ -5498,9 +5563,9 @@ function initApp() {
       else await streamOpenAI(messages, onChunk, onModel);
       if (renderFrame !== null) { cancelAnimationFrame(renderFrame); renderFrame = null; }
 
-      const names = card.rows.filter(r => !r.placeholder).map(r => r.name);
+      const names = card.menu.map(r => r.name);
       const rec = { key, draft: draftId, pick: card.pick, made: card.made, cardHash: hash, model: settings.useClaudeCode ? claudeModel : model,
-        used: used || null, names, takenBefore: takenNow, offCard: namesOffCard(answer, card, allPlayers()), answer,
+        used: used || null, names, takenBefore: takenNow, offCard: namesOffCard(answer, card, allPlayers(), prompt), answer,
         promptHash, roster, at: Date.now() };
       // A New draft while this was streaming: the answer belongs to the old draft.
       if (logId() !== draftId) throw new Error('A new draft started while the model was answering; ask again.');
@@ -5513,7 +5578,7 @@ function initApp() {
         used: rec.used, cached: false, regenerate: Boolean(opts.regenerate), previousPick: previous ? previous.pick : null,
         offCard: rec.offCard, answer });
       $('ai-status').textContent = `Answered by ${rec.used || rec.model}`;
-      setStatus('AI commentary on the card complete');
+      setStatus('AI answer complete');
     } catch (e) {
       $('ai-output').innerHTML = renderMarkdown('## Error\n\n' + String(e && e.message || e));
       $('ai-status').textContent = 'Error';
@@ -5579,6 +5644,7 @@ function initApp() {
       const archivedAs = archiveDraft();
       archiveWhy = null;
       if (archivedAs === null) { alert('Could not archive the current data first (storage full?) — nothing imported.'); return; }
+      stopFollowing(savedPickCount() > 0 ? (source && source.id) || savedSourceId() : null);
       settings = Object.assign({}, DEFAULT_SETTINGS, b.settings || {}, { apiKey: settings.apiKey });
       ruleOverrides = b.ruleOverrides || {};
       nameAliases = b.nameAliases || {};
@@ -5604,7 +5670,6 @@ function initApp() {
       store.save('tickerDir', tickerDir);
       store.save('posOverrides', posOverrides);
       predicted = null;
-      predictedMeta = null;
       predictMode = false;
       store.save('settings', settings);
       store.save('manualPicked', [...manualPicked]);
@@ -5626,7 +5691,6 @@ function initApp() {
       saveDraftMeta(Object.assign({}, b.meta || {}, { season: bSeason, importedAt: Date.now() }));
       logEvent('import', { archivedAs, season: bSeason });
       notePicksChanged();
-      $('scoring-format').value = settings.scoringFormat;
       $('settings-dialog').close();
       renderAll();
       setStatus('Prep imported from backup');
@@ -5766,7 +5830,6 @@ function initApp() {
     if (DATA.formats[fmt] && fmt !== settings.scoringFormat) {
       settings.scoringFormat = fmt;
       invalidatePicks();
-      $('scoring-format').value = fmt;
     }
     store.save('settings', settings);
     if (predictMode) computePrediction();
@@ -5798,31 +5861,25 @@ function initApp() {
   /* ---------- guided tour ---------- */
   const TOUR_STEPS = [
     { target: '#player-table', title: 'The board',
-      text: 'Every draftable player, best available on top. As the draft goes on, picked players drop off so this is always "who can I still get". A pink line shows where your next pick lands.' },
-    { target: '#pos-filters', title: 'Position filters',
-      text: 'Show only one position — handy when you know you need an RB and want to compare who\'s left.' },
-    { target: '#search-box', title: 'Search',
-      text: 'Type a few letters of a name or team. The board narrows as you type — fastest way to find someone mid-draft. Press / to jump here.' },
-    { target: '#player-tbody tr', title: 'Player notes',
-      text: 'Click any row to open that player\'s full analysis note in a tab on the right — Ctrl+click opens it in an extra tab (like Obsidian). Press E to edit the note and make it yours.' },
+      text: 'Every draftable player in board order. Drafted players drop off. A pink line shows where your next pick lands. Click a player, or press / and type a few letters, to see his facts and note.' },
     { target: '#player-tbody tr .row-actions', title: 'Rate the players',
       text: 'Click the Rating button and pick what you think of him — ✅ really good, ✔ good, ○ no opinion, ✘ bad, ❌ really bad. The picker shows the number key for each one, so once you know them you can just press 1 to 5 on the selected row and fly down the list. Your rating shows next to the player\'s name, so on draft day you can scan the board instead of reading it. It is a note to yourself, nothing more. Manual Picked/+Team buttons are hidden by default — the extension tracks the draft for you. Turn on Manual mode in Settings to run a draft by hand.' },
+    { target: '#decision-card', title: 'Your options',
+      text: 'The same view on the clock and between turns. The small table shows, for each position, how many you have, who is next on your board, the chance he is gone by your later pick, and how many of the top group are left now and then. A darker cell means a larger share is expected to go. Below it is a fixed list: 3 RB, 3 WR, 2 QB and 2 TE in board order, with no first choice. When you have two picks close together the list stays put for both and drafted players are crossed out. Press C to move into it with the arrow keys.' },
     { target: '#tab-bar', title: 'Tabs',
-      text: 'AI Output and Draft Board live here permanently; player notes open as tabs next to them. A normal click on a player replaces the current note tab, Ctrl+click adds another, × (or the X key) closes one.' },
+      text: 'The AI answer and the draft board are always here; players open as tabs next to them, with their facts at this pick, what is known about them and their note. A click replaces the current player tab, Ctrl+click adds another, × (or the X key) closes one. Press E to edit a note.' },
     { target: '#tab-strip .tab-wrap:nth-child(2)', title: 'The draft board',
       text: 'A snake-draft grid: every pick colored by position, your next pick pink. Team headers count what each team has drafted by position — read across a row to spot a run forming; a red 0 means they are badly short there. Hover a header for what they still need. "Simulate to my pick" fills in the picks the room is expected to make before your turn (no AI) and keeps re-simulating as real picks land; "Return to live" clears it.' },
-    { target: '#decision-card', title: 'The decision card',
-      text: 'On your turn this opens by itself: your board in order with the gates that decide who may go first, and the best few at RB, WR, QB and TE — rank or fallback price and its source, value or reach against this pick, whether he lasts to your next pick, the cost of waiting, a stable/upside label, and plain facts with their source (team changed, bye shared with a starter, injury). No AI: the same draft state always gives the same card. Press C to focus it, then 1-9 to check a row; on the clock, / and a few letters check any player at once.' },
     { target: '#btn-ask', title: 'Ask AI',
-      text: 'Sends the decision card (its players, prices, facts and reasons, with this season\'s notes and Reddit gems) to the AI for commentary on those players only. Asking again on the same draft state returns the cached answer instantly; Regenerate asks again. Press Q anytime.' },
-    { target: '#team-panel .panel-head', title: 'Your team',
-      text: 'Your roster as a depth chart — QB1, RB1, RB2 … — with a "still need" line for unfilled starting spots. Click a player to open their note; the » button collapses the panel.' },
+      text: 'Sends the listed players, their facts and the position table to the AI for a stable or upside read on each. It may only name players on the list. Asking again with nothing changed returns the same answer at once; Regenerate asks again. Press Q anytime.' },
+    { target: '#team-panel', title: 'Your team',
+      text: 'Your lineup by starting slot with byes, and for each of your running backs the next back on his team and whether he is still there.' },
     { target: '#ext-status', title: 'Live draft sync',
       text: 'With the Chrome extension installed, picks flow in automatically from the ESPN or Sleeper draft room — this badge turns green when connected. The board even shows the rank column for whichever site you\'re drafting on.' },
     { target: '#btn-help', title: 'Help',
       text: 'Press ? anytime for the keyboard shortcuts, what every column means, and this tour again.' },
     { target: '#btn-settings', title: 'Settings',
-      text: 'API key for the AI, Manual mode, the site-rank column, import/export your own rankings as a spreadsheet (CSV), and backing up all your prep to a file.' },
+      text: 'League size, slot and scoring, the AI, the rules and their evidence, your own rankings as a spreadsheet, the draft log and backups.' },
   ];
 
   function tourActive() { return tourIndex >= 0; }
@@ -5896,19 +5953,6 @@ function initApp() {
   });
 
   /* ---------- wire up ---------- */
-  // A format the bundle doesn't carry can't be chosen, and if it was chosen
-  // before, the selector shows the format actually loaded (the stamp says why).
-  for (const opt of $('scoring-format').options) {
-    if (!DATA.formats[opt.value]) { opt.disabled = true; opt.textContent += ' (no data)'; }
-  }
-  $('scoring-format').value = loadedFormat();
-  $('scoring-format').addEventListener('change', (e) => {
-    settings.scoringFormat = e.target.value;
-    store.save('settings', settings);
-    invalidatePicks();
-    if (predictMode) computePrediction();
-    renderAll();
-  });
   // Debounced: a full board rebuild per keystroke made typing lag mid-draft.
   let searchTimer = null;
   $('search-box').addEventListener('input', (e) => {
@@ -5916,32 +5960,17 @@ function initApp() {
     clearTimeout(searchTimer);
     searchTimer = setTimeout(() => { renderTable(); autoCheckFromSearch(); }, 120);
   });
-  /* The extension cannot see who you have open or queued in the draft
-     room (no saved room markup shows where ESPN keeps it), so the check
-     cannot fire before an unchecked pick. What it can do: on the clock,
-     "/" and a few letters check the first available match at once — no
-     click — and ↑/↓ check the row you move to. */
+  /* The tool cannot see who you have open in the draft room. On the clock,
+     "/" and a few letters show the first available match at once, no click. */
   function autoCheckFromSearch() {
     if (!searchText.trim()) return;
     const card = currentCard();
     if (!card || card.problem || !card.onClock) return;
     const picked = pickedSet();
     const first = visibleNames.find(n => !picked.has(n));
-    if (first && first !== checkName) { selectedName = first; updateSelection(); selectForCheck(first); }
+    if (first && first !== activeTab) { selectedName = first; updateSelection(); showSelected(); }
   }
   $('show-picked').addEventListener('change', (e) => { showPicked = e.target.checked; renderTable(); });
-  $('show-model-marks').checked = showModelMarks;
-  $('show-model-marks').addEventListener('change', (e) => {
-    showModelMarks = e.target.checked;
-    store.save('showModelMarks', showModelMarks);
-    renderTable();
-    renderRoundGuide();
-    renderTabs();
-  });
-  $('btn-round-guide').addEventListener('click', () => {
-    renderGuideDialog();
-    $('guide-dialog').showModal();
-  });
   const setSort = (s) => { sortBy = s; renderTable(); };
   // Sort headers are keyboard controls too: focusable, Enter/Space sorts,
   // and aria-sort says which one is active.
@@ -6051,13 +6080,13 @@ function initApp() {
     applySplit();
   });
 
-  /* ---------- phone layout: one pane at a time ---------- */
-  // The divider above is a mouse affordance for a two-pane screen. A phone
-  // has neither, so below the breakpoint the panes become four views and the
-  // bar at the bottom switches between them. The breakpoint here must match
-  // the one in style.css — the CSS hides the panes, this only picks which.
-  const phoneQuery = window.matchMedia('(max-width: 620px)');
-  function onPhone() { return phoneQuery.matches; }
+  /* ---------- narrow windows: one pane at a time ---------- */
+  // Two panes do not fit a phone, or a window that shares a laptop screen
+  // with the draft room. Below the breakpoint the panes become five views
+  // and the bar at the bottom switches between them. The breakpoint must
+  // match the one in style.css: the CSS hides the panes, this picks which.
+  const onePaneQuery = window.matchMedia('(max-width: 860px)');
+  function onePane() { return onePaneQuery.matches; }
 
   // Purely presentational: the CSS keys off the body attribute. It never
   // calls activateTab, so activateTab can call it without looping.
@@ -6081,25 +6110,12 @@ function initApp() {
       else showMobileView(v);
     });
   }
-  showMobileView('players');
-  // Rotating a phone into landscape crosses the breakpoint: the two-pane CSS
-  // takes over and the stale attribute stops mattering, but coming back has
-  // to land on a view whose pane matches the tab that's actually active.
-  phoneQuery.addEventListener('change', (e) => {
-    if (e.matches && document.body.dataset.mview !== 'players') {
-      showMobileView(activeTab === 'board' ? 'board' : 'note');
-    }
-  });
-
-  /* ---------- Your Team collapse ---------- */
-  function applyTeamCollapsed() {
-    $('team-panel').classList.toggle('collapsed', teamCollapsed);
-    $('btn-team-collapse').title = teamCollapsed ? 'Expand Your Team' : 'Collapse Your Team';
-  }
-  $('btn-team-collapse').addEventListener('click', () => {
-    teamCollapsed = !teamCollapsed;
-    store.save('teamCollapsed', teamCollapsed);
-    applyTeamCollapsed();
+  // Your options first, once there is a slot to show them for.
+  showMobileView(currentCard() && !currentCard().problem ? 'pick' : 'players');
+  // A window made narrow again has to land on a view that matches its tab.
+  onePaneQuery.addEventListener('change', (e) => {
+    renderCard();
+    if (e.matches && ['board', 'note'].includes(document.body.dataset.mview)) showMobileView(activeTab === 'board' ? 'board' : 'note');
   });
 
   /* ---------- draft board toolbar ---------- */
@@ -6109,24 +6125,18 @@ function initApp() {
     settings.numTeams = parseInt(e.target.value, 10) || 12;
     if (settings.draftSlot > settings.numTeams) settings.draftSlot = 0;
     store.save('settings', settings);
-    if (predictMode) computePrediction();
-    renderBoard();
-    renderTable();
+    renderAll();
   });
   $('board-slot').addEventListener('change', (e) => {
     settings.draftSlot = parseInt(e.target.value, 10) || 0;
     store.save('settings', settings);
-    if (predictMode) computePrediction();
-    renderBoard();
-    renderTable();
+    renderAll();
   });
   $('board-rounds').addEventListener('change', (e) => {
     const v = parseInt(e.target.value, 10);
     settings.numRounds = v >= 8 && v <= 30 ? v : DEFAULT_SETTINGS.numRounds;
     store.save('settings', settings);
-    if (predictMode) computePrediction();
-    renderBoard();
-    renderTable();
+    renderAll();
   });
   $('board-bot-ranks').addEventListener('change', (e) => {
     settings.botRanks = e.target.value;
@@ -6169,7 +6179,6 @@ function initApp() {
     predictMode = false;
     store.save('predictMode', false);
     predicted = null;
-    predictedMeta = null;
     setStatus('Back to live only — simulated picks removed (real picks always show as they happen)');
     renderTable();
     renderBoard();
@@ -6242,14 +6251,6 @@ function initApp() {
       const i = opts.indexOf(document.activeElement);
       opts[((i < 0 ? 0 : i) + (e.key === 'ArrowDown' ? 1 : -1) + opts.length)
         % opts.length].focus();
-      return;
-    }
-    // Inside the decision card, 1-9 check that card row (outside it they
-    // rate the selected board row, as before).
-    if (/^[1-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey &&
-        $('decision-card').contains(document.activeElement)) {
-      e.preventDefault();
-      selectCardRow(Number(e.key));
       return;
     }
     const sel = selectedPlayer();
@@ -6360,7 +6361,6 @@ function initApp() {
   setInterval(() => { if (extDetected) renderExtStatus(); }, 5000);
 
   applySplit();
-  applyTeamCollapsed();
   renderAll();
   setStatus('Ready — listening for draft updates');
   // Saved picks from another season, or quiet for more than a day, or

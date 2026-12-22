@@ -35,7 +35,7 @@ class ScoringConfig:
 @dataclass(frozen=True)
 class LeagueConfig:
     n_teams: int = 12
-    # Sumfun League setting (ESPN waiverOrderReset=True): priority is
+    # The owner's league setting (ESPN waiverOrderReset=True): priority is
     # rebuilt worst-record-first before every run. "rolling" = ESPN
     # default (claim something, go to the back).
     waiver_mode: str = "reverse_standings"

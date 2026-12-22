@@ -1,7 +1,7 @@
 {
   "schema": "ffda-draft-rules/2",
   "version": "2026-11-30.4",
-  "about": "One rule set for the draft tool's decision card AND its round guide, so the two cannot disagree. The card is BOARD ORDER (FFC ADP for the format, then name) plus the gates below; there are no score terms and no Buy/Fade marks. Kinds: 'gate' decides who may be first (each gate is its own switch, with an 'evidence' line the app shows; the switches follow the preregistered verdict in research/draft_card_backtest/VERDICT.md: fill_starting_slots, roster_caps and unranked_not_first on, every strategy gate off); 'display' only adds a plain fact to a row. Warnings on a row are checkable facts with their source (price source, reach in picks against that price, team change, bye clash with a starter, injury designation), never a verdict. To change a gate: edit its 'enabled' flag or 'params', bump 'version', rebuild the bundle offline with `.venv-league-sim/bin/python webapp/build_data.py`, then refresh the golden snapshot (`UPDATE_SNAPSHOT=1 node --test webapp/test_replay_2026.cjs`) and review its diff. Rule ids from schema 1 (second_qb_te_not_top, starting_slots_forced, open_slot_deadline, unranked_not_top) are still read and mapped onto these (normalizeRules in webapp/app.js).",
+  "about": "The draft tool's one rule set. The card is BOARD ORDER (FFC ADP for the format, then name) plus the gates below; there are no score terms and no Buy/Fade marks. Kinds: 'gate' decides who may be first (each gate is its own switch, with an 'evidence' line the app shows; the switches follow the preregistered verdict in research/draft_card_backtest/VERDICT.md: fill_starting_slots, roster_caps and unranked_not_first on, every strategy gate off); 'display' only adds a plain fact to a row. Warnings on a row are checkable facts with their source (price source, reach in picks against that price, team change, bye clash with a starter, injury designation), never a verdict. To change a gate: edit its 'enabled' flag or 'params', bump 'version', rebuild the bundle offline with `.venv-league-sim/bin/python webapp/build_data.py`, then refresh the golden snapshot (`UPDATE_SNAPSHOT=1 node --test webapp/test_replay_2026.cjs`) and review its diff. Rule ids from schema 1 (second_qb_te_not_top, starting_slots_forced, open_slot_deadline, unranked_not_top) are still read and mapped onto these (normalizeRules in webapp/app.js).",
   "card": {
     "slate": {
       "RB": 3,
@@ -174,55 +174,5 @@
       "params": {}
     }
   ],
-  "guide": {
-    "intro": "What the decision card's gates do in each round, from the same rules file (data/draft_rules.json). Only switched-on gates appear. No advice beyond the gates.",
-    "bands": [
-      {
-        "from": 1,
-        "to": 3,
-        "lines": [
-          {
-            "rule": "no_qb_before_round",
-            "text": "The card holds QBs back before round {no_qb_before_round.round}."
-          }
-        ],
-        "links": []
-      },
-      {
-        "from": 4,
-        "to": 8,
-        "lines": [
-          {
-            "rule": "qb_by_round",
-            "text": "With no QB by round {qb_by_round.round}, the card puts the first QB on your board first."
-          }
-        ],
-        "links": []
-      },
-      {
-        "from": 9,
-        "to": 11,
-        "lines": [
-          {
-            "rule": "te_by_round",
-            "text": "Still no tight end from round {te_by_round.round}: the card puts the first TE on your board first."
-          }
-        ],
-        "links": []
-      },
-      {
-        "from": 12,
-        "to": 99,
-        "lines": [
-          {
-            "rule": "fill_starting_slots",
-            "text": "Once your picks left equal your empty starting slots, the card's first pick fills one: QB, RB, WR, flex or TE first, then K and D/ST last."
-          }
-        ],
-        "links": []
-      }
-    ],
-    "bench": null
-  },
   "verdictSummary": "Inside the simulator, no draft rule could be told apart from taking the next player on your board (resolution about 0.15–0.3 wins a season; nothing survives adjustment for testing 23 comparisons)."
 }

@@ -41,7 +41,7 @@ was ticked). Keep as the 2027 pre-draft checklist; dates below are the
 
 The extension's draft-room sync depends on each site's CSS class names —
 the single most likely thing to be broken on draft day. **ESPN and
-Sleeper were verified in mock drafts; Yahoo, NFL.com and CBS have NEVER
+Sleeper were verified in mock drafts; Yahoo and CBS have NEVER
 been tested against a live draft room.** Their scrapers are educated
 guesses and should be assumed broken until a mock draft proves
 otherwise.
@@ -54,6 +54,9 @@ by **late August** so there's time to fix selectors.
 - [ ] **Sleeper mock draft** — re-verify (was working; selectors rot).
   Picks should appear in the app as they happen. Sleeper reports the
   *available* list, so the board should stay a complete snapshot.
+  Also run `node webapp/fixtures/sources/record_sleeper.cjs <draft link>
+  /tmp/mock.json --watch` to time how far Sleeper's public API runs behind
+  the room (`docs/SITE-SUPPORT.md`).
 - [ ] **ESPN mock draft** — re-verify (was working). Watch the console:
   `espn-draft.js` logs which container it scoped "Your Team" to. If it
   warns that no my-team container matched, your draft slot won't
@@ -61,7 +64,6 @@ by **late August** so there's time to fix selectors.
   `MY_ROSTER_CONTAINERS` in `chrome-extension/espn-draft.js`.
 - [ ] **Yahoo mock draft** — NEVER TESTED. Watch for `[ffda:yahoo]`
   console lines saying which selector matched.
-- [ ] **NFL.com mock draft** — NEVER TESTED. Watch for `[ffda:nfl]`.
 - [ ] **CBS mock draft** — NEVER TESTED. Watch for `[ffda:cbs]`.
 
 ## How to run one
@@ -75,12 +77,15 @@ by **late August** so there's time to fix selectors.
    and names match the right people (fuzzy matcher can miss — click
    Undo on a wrong row to override).
 
-## If nothing comes through (Yahoo / NFL / CBS especially)
+## If nothing comes through (Yahoo / CBS especially)
 
-Run `window.ffdaDiag()` in the draft-room page console and paste its
-output into a Claude session (or a GitHub issue). It dumps every panel
-that looks like a pick list, so the candidate selectors in
-`chrome-extension/<site>-draft.js` can be fixed in minutes.
+In the draft-room page console run
+`document.dispatchEvent(new Event('ffda-snapshot'))` and give the
+downloaded file to a Claude session (or a GitHub issue); `'ffda-diag'`
+instead prints only the panels that look like pick lists. Names and long
+ids are replaced, but look through it first. The selectors in
+`chrome-extension/<site>-draft.js` can be fixed from it. For any other
+site, paste its pick list in Settings, Draft.
 
 ## Also before draft day (smaller)
 

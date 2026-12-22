@@ -1,0 +1,8 @@
+{
+ "season": 2026,
+ "source": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv",
+ "source_sha256": "f33b67f1a1eb920bd3b010cfe937fc2ba183886d5b3ca9a20187e097d54ad9eb",
+ "built_at": "2026-12-21T21:32:06+00:00",
+ "names": 24525,
+ "built_by": "make_nfl_names.py"
+}

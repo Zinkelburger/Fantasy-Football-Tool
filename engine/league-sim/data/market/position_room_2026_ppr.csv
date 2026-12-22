@@ -58,9 +58,9 @@ Patrick Mahomes,QB,KC,1,,,,,249,Garrett Nussmeier,754e0e3d5b67e55b7aa6f0e33e54b2
 Evan Engram,TE,DEN,7,Dallen Bentley,,,,152,Justin Joly,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 David Njoku,TE,LAC,2,Oronde Gadsden II,53,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Alvin Kamara,RB,NO,2,Travis Etienne,111,Devin Neal,36,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Cooper Kupp,WR,SEA,4,Rashid Shaheed,32,Tory Horton,47,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Cooper Kupp,WR,SEA,3,Rashid Shaheed,32,Tory Horton,47,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Chris Godwin Jr.,WR,TB,2,Emeka Egbuka,44,Jalen McMillan,62,84,Ted Hurst,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Jeremy McNichols,RB,WAS,4,Rachaad White,,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Jeremy McNichols,RB,WAS,3,Rachaad White,,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Tyler Conklin,TE,DET,2,Sam LaPorta,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Marquez Valdes-Scantling,WR,DAL,4,Ryan Flournoy,,,,218,Anthony Smith,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Courtland Sutton,WR,DEN,2,Jaylen Waddle,16,Marvin Mims Jr.,129,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -68,7 +68,7 @@ Dallas Goedert,TE,PHI,1,,,,,54,Eli Stowers,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde
 Ian Thomas,TE,LV,2,Brock Bowers,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Dalton Schultz,TE,HOU,1,,,,,59,Marlin Klein,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Justin Watson,WR,HOU,6,Jayden Higgins,,,,204,Lewis Bond,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Cedrick Wilson Jr.,WR,DET,5,Isaac TeSlaa,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Cedrick Wilson Jr.,WR,DET,4,Isaac TeSlaa,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Braxton Berrios,WR,NYG,5,JuJu Smith-Schuster,,,,74,Malachi Fields,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Trent Sherfield,WR,BUF,4,Keon Coleman,,,,125,Skyler Bell,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Kyle Allen,QB,BUF,2,Josh Allen,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -108,10 +108,10 @@ Gardner Minshew,QB,ARI,2,Jacoby Brissett,,,,65,Carson Beck,754e0e3d5b67e55b7aa6f
 Scott Miller,WR,CHI,5,Kalif Raymond,,,,89,Zavion Thomas,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 David Sills,WR,TB,4,Jalen McMillan,,,,84,Ted Hurst,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Lil'Jordan Humphrey,WR,DEN,5,Pat Bryant,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Greg Dortch,WR,DET,6,Cedrick Wilson Jr.,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Greg Dortch,WR,DET,5,Cedrick Wilson Jr.,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Darius Slayton,WR,FA,2,Tyreek Hill,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Ty Johnson,RB,BUF,3,Ray Davis,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Tom Kennedy,WR,DET,7,Greg Dortch,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Tom Kennedy,WR,DET,6,Greg Dortch,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Travis Homer,RB,PIT,3,Rico Dowdle,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Drew Sample,TE,CIN,3,Mike Gesicki,,,,221,Jack Endries,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Parris Campbell,WR,DAL,5,Marquez Valdes-Scantling,,,,218,Anthony Smith,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -126,7 +126,7 @@ Dawson Knox,TE,BUF,2,Dalton Kincaid,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1f
 Josh Jacobs,RB,GB,1,,,MarShawn Lloyd,18,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Drew Lock,QB,SEA,2,Sam Darnold,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Daniel Jones,QB,IND,1,,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Cody White,WR,SEA,6,Tory Horton,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Cody White,WR,SEA,5,Tory Horton,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Patrick Taylor,RB,SF,4,Kyle Juszczyk,,,,90,Kaelon Black,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Dan Chisena,WR,CAR,4,David Moore,,,,83,Chris Brazzell II,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Tyler Huntley,QB,BAL,2,Lamar Jackson,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -209,7 +209,7 @@ Michael Carter,RB,TEN,4,Nicholas Singleton,,,,165,Nicholas Singleton,754e0e3d5b6
 Justin Fields,QB,KC,4,Garrett Nussmeier,,,,249,Garrett Nussmeier,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Terrace Marshall Jr.,WR,MIA,6,Tutu Atwell,,,,75,Caleb Douglas,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Michael Bandy,WR,DEN,6,Lil'Jordan Humphrey,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Amon-Ra St. Brown,WR,DET,1,,,Amon-Ra St. Brown,0,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Amon-Ra St. Brown,WR,DET,1,,,Jameson Williams,38,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Kyle Pitts,TE,ATL,1,,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Trevor Lawrence,QB,JAX,1,,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Mac Jones,QB,SF,2,Brock Purdy,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -232,22 +232,22 @@ Samori Toure,WR,PHI,7,Elijah Moore,,,,20,Makai Lemon,754e0e3d5b67e55b7aa6f0e33e5
 Jake Tonges,TE,SF,6,Khalil Dinkins,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Tyler Goodson,RB,ATL,3,Brian Robinson,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Britain Covey,WR,PHI,8,Samori Toure,,,,20,Makai Lemon,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Irvin Charles,WR,SEA,7,Cody White,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Irvin Charles,WR,SEA,6,Cody White,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Bam Knight,RB,ARI,4,James Conner,,,,3,Jeremiyah Love,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Isiah Pacheco,RB,DET,2,Jahmyr Gibbs,165,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jaylen Warren,RB,PIT,1,,,Rico Dowdle,13,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Kevin Austin Jr.,WR,NO,4,Devaughn Vele,,,,8,Jordyn Tyson,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Drake London,WR,ATL,1,,,Zachariah Branch,169,79,Zachariah Branch,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Chris Olave,WR,NO,1,,,Jordyn Tyson,129,8,Jordyn Tyson,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Jameson Williams,WR,DET,3,Amon-Ra St. Brown,38,Isaac TeSlaa,155,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Jameson Williams,WR,DET,2,Amon-Ra St. Brown,38,Isaac TeSlaa,155,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 George Pickens,WR,DAL,2,CeeDee Lamb,10,Ryan Flournoy,146,218,Anthony Smith,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 James Cook,RB,BUF,1,,,Ray Davis,169,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Greg Dulcich,TE,MIA,1,,,,,87,Will Kacmarek,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Rachaad White,RB,WAS,3,Jacory Croskey-Merritt,9,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Rachaad White,RB,WAS,2,Jacory Croskey-Merritt,9,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Dameon Pierce,RB,PHI,5,Elijah Mitchell,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Khalil Shakir,WR,BUF,2,DJ Moore,50,Keon Coleman,135,125,Skyler Bell,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Tyler Allgeier,RB,ARI,2,Jeremiyah Love,126,James Conner,62,3,Jeremiyah Love,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Jerome Ford,RB,WAS,5,Jeremy McNichols,,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Jerome Ford,RB,WAS,4,Jeremy McNichols,,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Ty Chandler,RB,NO,6,Audric Estime,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Teagan Quitoriano,TE,ARI,2,Trey McBride,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 James Mitchell,TE,CAR,3,Tommy Tremble,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -268,7 +268,7 @@ Stone Smartt,TE,PHI,4,Grant Calcaterra,,,,54,Eli Stowers,754e0e3d5b67e55b7aa6f0e
 Sincere McCormick,RB,SF,5,Patrick Taylor,,,,90,Kaelon Black,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jordan Mason,RB,MIN,2,Aaron Jones,15,,,198,Demond Claiborne,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Lucas Krull,TE,DEN,2,Adam Trautman,,,,152,Justin Joly,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Rashid Shaheed,WR,SEA,3,Jaxon Smith-Njigba,122,Cooper Kupp,32,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Rashid Shaheed,WR,SEA,2,Jaxon Smith-Njigba,122,Cooper Kupp,32,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Ronnie Rivers,RB,LAR,3,Blake Corum,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Malik Davis,RB,DAL,2,Javonte Williams,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Dennis Houston,WR,TB,5,David Sills,,,,84,Ted Hurst,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -327,7 +327,7 @@ Xavier Gipson,WR,NYG,9,Calvin Austin III,,,,74,Malachi Fields,754e0e3d5b67e55b7a
 E.J. Jenkins,TE,PHI,5,Stone Smartt,,,,54,Eli Stowers,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Nikko Remigio,WR,KC,6,Jason Brownlee,,,,176,Cyrus Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Bijan Robinson,RB,ATL,1,,,Brian Robinson,150,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Jaxon Smith-Njigba,WR,SEA,1,,,Jaxon Smith-Njigba,0,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Jaxon Smith-Njigba,WR,SEA,1,,,Rashid Shaheed,122,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Quentin Johnston,WR,LAC,2,Ladd McConkey,50,Tre Harris,126,105,Brenen Thompson,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Luke Schoonmaker,TE,DAL,2,Jake Ferguson,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Hendon Hooker,QB,TEN,3,Mitchell Trubisky,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -366,7 +366,7 @@ Julian Hill,TE,NE,2,Hunter Henry,,,,95,Eli Raridon,754e0e3d5b67e55b7aa6f0e33e54b
 Jared Wayne,WR,HOU,8,Xavier Hutchinson,,,,204,Lewis Bond,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Princeton Fant,TE,DAL,3,Luke Schoonmaker,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Hunter Luepke,RB,DAL,5,Emari Demercado,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Jake Bobo,WR,SEA,8,Irvin Charles,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Jake Bobo,WR,SEA,7,Irvin Charles,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Nate Adkins,TE,DEN,3,Lucas Krull,,,,152,Justin Joly,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jaleel McLaughlin,RB,DEN,6,Tyler Badie,,,,108,Jonah Coleman,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Emanuel Wilson,RB,SEA,9,Robbie Ouzts,,,,32,Jadarian Price,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -376,7 +376,7 @@ Mitchell Tinsley,WR,CIN,6,Andrei Iosivas,,,,140,Colbie Young,754e0e3d5b67e55b7aa
 Brycen Tremayne,WR,CAR,6,John Metchie III,,,,83,Chris Brazzell II,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Shedrick Jackson,WR,LV,7,Justin Shorter,,,,195,Malik Benson,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jacob Saylors,RB,DET,3,Isiah Pacheco,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Malik Cunningham,WR,DET,8,Tom Kennedy,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Malik Cunningham,WR,DET,7,Tom Kennedy,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Carlos Washington,RB,MIA,2,De'Von Achane,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Dalton Kincaid,TE,BUF,1,,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Brenton Strange,TE,JAX,1,,,,,56,Nate Boerkircher,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -526,7 +526,7 @@ Amar Johnson,RB,LAC,7,Scott Matlock,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1f
 Rivaldo Fairweather,TE,ARI,5,Tip Reiman,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Traeshon Holden,WR,DAL,9,Jonathan Mingo,,,,218,Anthony Smith,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Josh Kelly,WR,HOU,10,Jha'Quan Jackson,,,,204,Lewis Bond,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Tyrone Broden,WR,SEA,9,Jake Bobo,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Tyrone Broden,WR,SEA,8,Jake Bobo,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Nick Kallerup,TE,SEA,4,Harrison Bryant,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jacardia Wright,RB,SEA,7,Kenny McIntosh,,,,32,Jadarian Price,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 LaJohntay Wester,WR,BAL,8,Devontez Walker,,,,80,Ja'Kobi Lane,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -573,8 +573,8 @@ Kyle Monangai,RB,CHI,2,D'Andre Swift,65,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcd
 Tez Johnson,WR,TB,7,Kameron Johnson,,,,84,Ted Hurst,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 LeQuint Allen Jr.,RB,JAX,5,DeeJay Dallas,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Caleb Lohner,TE,DEN,4,Nate Adkins,,,,152,Justin Joly,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Dominic Lovett,WR,DET,9,Malik Cunningham,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Jacory Croskey-Merritt,RB,WAS,1,,,Jacory Croskey-Merritt,0,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Dominic Lovett,WR,DET,8,Malik Cunningham,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Jacory Croskey-Merritt,RB,WAS,1,,,Rachaad White,9,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Moliki Matavao,TE,NO,5,Treyton Welch,,,,73,Oscar Delp,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Junior Bergen,WR,SF,9,Jordan Watkins,,,,33,De'Zhaun Stribling,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Gage Larvadain,WR,CLE,8,Malachi Corley,,,,24,KC Concepcion,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -597,7 +597,7 @@ Jordan Moore,WR,CIN,8,Xavier Johnson,,,,140,Colbie Young,754e0e3d5b67e55b7aa6f0e
 Bryson Green,WR,ARI,10,Xavier Weaver,,,,143,Reggie Virgil,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Zach Horton,TE,DET,4,Brock Wright,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jakobie Keeney-James,WR,GB,7,Savion Williams,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Jackson Meeks,WR,DET,10,Dominic Lovett,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Jackson Meeks,WR,DET,9,Dominic Lovett,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Kye Robichaux,RB,DET,6,Jabari Small,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Anthony Tyus III,RB,CAR,4,AJ Dillon,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Brady Cook,QB,NYJ,3,Bailey Zappe,,,,110,Cade Klubnik,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -648,21 +648,21 @@ Mario Williams,WR,LAR,8,Brennan Presley,,,,197,CJ Daniels,754e0e3d5b67e55b7aa6f0
 Tru Edwards,WR,LAR,9,Mario Williams,,,,197,CJ Daniels,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Luke Floriea,WR,CLE,9,Gage Larvadain,,,,24,KC Concepcion,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Max Hurleman,RB,PIT,5,Lew Nichols III,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Montorie Foster Jr,WR,SEA,10,Tyrone Broden,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Montorie Foster Jr,WR,SEA,9,Tyrone Broden,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Drake Dabney,TE,GB,5,Messiah Swinson,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Dalevon Campbell,WR,LAC,8,Luke Grimm,,,,105,Brenen Thompson,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Lucas Scott,RB,BAL,4,Rasheen Ali,,,,174,Adam Randall,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Trevor Etienne,RB,CAR,5,Anthony Tyus III,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jalen Royals,WR,KC,9,Andrew Armstrong,,,,176,Cyrus Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Tory Horton,WR,SEA,5,Cooper Kupp,47,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Tory Horton,WR,SEA,4,Cooper Kupp,47,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Robbie Ouzts,RB,SEA,8,Jacardia Wright,,,,32,Jadarian Price,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Damien Martinez,RB,GB,6,Chris Brooks,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Ricky White III,WR,SEA,11,Montorie Foster Jr,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Ricky White III,WR,SEA,10,Montorie Foster Jr,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Harold Fannin Jr.,TE,CLE,1,,,,,170,Joe Royer,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Omarion Hampton,RB,LAC,1,,,Keaton Mitchell,132,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Matthew Golden,WR,GB,3,Jayden Reed,12,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Shedeur Sanders,QB,CLE,1,,,,,182,Taylen Green,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Isaac TeSlaa,WR,DET,4,Jameson Williams,155,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Isaac TeSlaa,WR,DET,3,Jameson Williams,155,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jalen Milroe,QB,SEA,3,Drew Lock,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Cam Ward,QB,TEN,1,,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jaxson Dart,QB,NYG,1,,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -701,7 +701,7 @@ Adam Randall,RB,BAL,5,Lucas Scott,,,,174,Adam Randall,754e0e3d5b67e55b7aa6f0e33e
 Cyrus Allen,WR,KC,3,Xavier Worthy,48,,,176,Cyrus Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Cole Payton,QB,PHI,4,Tanner McKee,,,,178,Cole Payton,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Malik Benson,WR,LV,10,Jack Bech,,,,195,Malik Benson,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Emmanuel Henderson,WR,SEA,12,Ricky White III,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Emmanuel Henderson,WR,SEA,11,Ricky White III,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Anthony Smith,WR,DAL,11,Jaden Smith,,,,218,Anthony Smith,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jaren Kanak,TE,TEN,6,David Martin-Robinson,,,,225,Jaren Kanak,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Garrett Nussmeier,QB,KC,3,Chris Oladokun,,,,249,Garrett Nussmeier,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -764,7 +764,7 @@ Tanner Koziol,TE,JAX,5,Patrick Herbert,,,,56,Nate Boerkircher,754e0e3d5b67e55b7a
 Joe Royer,TE,CLE,5,Brenden Bates,,,,170,Joe Royer,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Taylen Green,QB,CLE,4,Dillon Gabriel,,,,182,Taylen Green,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Bauer Sharp,TE,TB,5,Devin Culp,,,,185,Bauer Sharp,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Kaytron Allen,RB,WAS,7,Robert Henry,,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Kaytron Allen,RB,WAS,6,Robert Henry,,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Josh Cameron,WR,JAX,8,Chandler Brayboy,,,,191,Josh Cameron,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Demond Claiborne,RB,MIN,7,Kejon Owens,,,,198,Demond Claiborne,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 C.J. Williams,WR,JAX,9,Josh Cameron,,,,191,Josh Cameron,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -788,7 +788,7 @@ Omari Kelly,WR,CHI,9,Jahdae Walker,,,,89,Zavion Thomas,754e0e3d5b67e55b7aa6f0e33
 Hayden Large,TE,CHI,6,Qadir Ismail,,,,69,Sam Roush,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Miller Moss,QB,CHI,4,Tyson Bagent,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Jaden Bradley,WR,WAS,11,Nick Nash,,,,71,Antonio Williams,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Robert Henry,RB,WAS,6,Jerome Ford,,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Robert Henry,RB,WAS,5,Jerome Ford,,,,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Chris Hilton,WR,WAS,12,Jaden Bradley,,,,71,Antonio Williams,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Quentin Moore,TE,WAS,7,Ben Sinnott,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Vinny Anthony,WR,ATL,8,Casey Washington,,,,79,Zachariah Branch,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -876,7 +876,7 @@ Dean Patterson,WR,TB,10,Eric Rivers,,,,84,Ted Hurst,754e0e3d5b67e55b7aa6f0e33e54
 D.J. Herman,RB,MIA,7,Le'Veon Moss,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Carnell Tate,WR,TEN,1,,,Wan'Dale Robinson,7,4,Carnell Tate,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Skyler Bell,WR,BUF,13,Ja'Mori Maclin,,,,125,Skyler Bell,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Kendrick Law,WR,DET,11,Jackson Meeks,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Kendrick Law,WR,DET,10,Jackson Meeks,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Brock Rechsteiner,WR,NO,11,Bryce Lance,,,,8,Jordyn Tyson,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Johnny Pascuzzi,TE,LAC,5,Evan Svoboda,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Luke Altmyer,QB,DET,3,Teddy Bridgewater,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -885,7 +885,7 @@ Lewis Bond,WR,HOU,13,Daniel Sobkowicz,,,,204,Lewis Bond,754e0e3d5b67e55b7aa6f0e3
 Marlin Klein,TE,HOU,6,Layne Pryor,,,,59,Marlin Klein,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Mante Morrow,WR,LAC,12,Devonte Ross,,,,105,Brenen Thompson,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Trayvon Rudolph,WR,MIN,13,Luke Wysong,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Rashad Rochelle,WR,SEA,13,Emmanuel Henderson,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Rashad Rochelle,WR,SEA,12,Emmanuel Henderson,,,,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Terrill Davis,WR,MIN,14,Trayvon Rudolph,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Eli Stowers,TE,PHI,8,Dae'Quan Wright,,,,54,Eli Stowers,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Miles Davis,RB,CAR,6,Trevor Etienne,,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -904,7 +904,7 @@ Will Kacmarek,TE,MIA,4,Ben Sims,,,,87,Will Kacmarek,754e0e3d5b67e55b7aa6f0e33e54
 Chris Bell,WR,MIA,3,Caleb Douglas,6,,,75,Caleb Douglas,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Kevin Coleman,WR,MIA,12,Donaven McCulley,,,,75,Caleb Douglas,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Louis Hansen,TE,HOU,7,Marlin Klein,,,,59,Marlin Klein,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Kyre Duplessis,WR,DET,12,Kendrick Law,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
+Kyre Duplessis,WR,DET,11,Kendrick Law,,,,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Malick Meiga,WR,CAR,12,Kobe Prentice,,,,83,Chris Brazzell II,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 K.C. Concepcion,WR,CLE,1,,,Jerry Jeudy,14,24,KC Concepcion,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Fernando Mendoza,QB,LV,1,,,Kirk Cousins,62,1,Fernando Mendoza,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
@@ -913,11 +913,8 @@ Carson Beck,QB,ARI,4,Kedon Slovis,,,,65,Carson Beck,754e0e3d5b67e55b7aa6f0e33e54
 Sam Roush,TE,CHI,7,Hayden Large,,,,69,Sam Roush,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Drew Allar,QB,PIT,4,Will Howard,,,,76,Drew Allar,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Brenen Thompson,WR,LAC,13,Mante Morrow,,,,105,Brenen Thompson,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Jaxon Smith-Njigba,WR,SEA,2,Jaxon Smith-Njigba,0,Rashid Shaheed,122,199,Emmanuel Henderson Jr.,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Amon-Ra St. Brown,WR,DET,2,Amon-Ra St. Brown,0,Jameson Williams,38,168,Kendrick Law,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Stefon Diggs,WR,WAS,2,Terry McLaurin,50,Antonio Williams,138,71,Antonio Williams,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Deebo Samuel,WR,SF,2,Mike Evans,58,De'Zhaun Stribling,9,33,De'Zhaun Stribling,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
-Jacory Croskey-Merritt,RB,WAS,2,Jacory Croskey-Merritt,0,Rachaad White,9,187,Kaytron Allen,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Keenan Allen,WR,IND,3,Josh Downs,48,,,254,Deion Burks,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Najee Harris,RB,NYG,3,Tyrone Tracy Jr.,26,,,,,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01
 Brandon Aiyuk,WR,SF,14,Ricky Pearsall,,,,33,De'Zhaun Stribling,754e0e3d5b67e55b7aa6f0e33e54b23d0fcde1fd1c1de83a4521d01a0d8f8b01

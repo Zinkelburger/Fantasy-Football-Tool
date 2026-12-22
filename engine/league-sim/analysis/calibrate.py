@@ -1,7 +1,7 @@
 """Calibration check: simulated family league vs the real one.
 
 Compares (a) draft reach spread / biases and (b) per-seat waiver adds
-against the measured Sumfun values, and (c) prints one PickValue draft
+against the values measured in the owner's league, and (c) prints one PickValue draft
 for eyeball sanity.
 """
 

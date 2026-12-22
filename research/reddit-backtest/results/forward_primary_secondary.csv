@@ -1,0 +1,24 @@
+test,outcome,up,zero,down,n,b,lo,hi,p,mde,small,bh
+PRIMARY stance pooled,z_p12,173,221,171,565,0.104,-0.014,0.221,0.08,0.17,false,
+S1 rule score (per SD),z_p12,249,0,316,565,0.066,-0.02,0.15,0.124,0.121,false,false
+S2 role direction,z_p12,204,200,161,565,0.076,-0.022,0.175,0.13,0.141,false,false
+"S3 role, specific",z_p12,172,100,133,405,0.093,-0.019,0.201,0.109,0.16,false,false
+S4 availability doubt,z_p12,114,451,0,565,-0.318,-0.538,-0.099,0.004,0.317,false,true
+S5 availability -> games missed wk1-4,r_miss4,114,451,0,565,0.761,0.463,1.073,0.0,0.427,false,true
+"S6 stance, official/beat",z_p12,30,47,42,119,0.272,0.022,0.547,0.035,0.375,false,false
+"S7 stance, fan/none",z_p12,92,73,75,240,-0.002,-0.15,0.147,0.96,0.215,false,false
+"S8 stance, rank > 100",z_p12,60,105,99,264,0.149,-0.022,0.324,0.083,0.245,false,false
+"S9 stance, rank <= 100",z_p12,113,116,72,301,0.089,-0.088,0.264,0.334,0.251,false,false
+"S10 stance, disagrees with cost",z_p12,145,50,82,277,0.147,-0.007,0.301,0.059,0.221,false,false
+S11 role -> usage wk1-4,z_o4,189,144,149,482,0.166,0.058,0.273,0.002,0.154,false,true
+S12 2026 role claims,z_p12,124,24,30,178,0.167,-0.026,0.37,0.091,0.282,false,false
+S13 2026 injury claims,z_p12,17,12,72,101,0.017,-0.226,0.286,0.854,0.361,true,
+S14 2026 sentiment claims,z_p12,78,16,68,162,0.045,-0.131,0.217,0.638,0.249,false,false
+S15 2026 market claims,z_p12,109,26,29,164,0.239,0.045,0.434,0.018,0.28,false,true
+"S16 role, beat/official",z_p12,79,10,8,97,0.288,-0.173,0.736,0.198,0.648,true,
+"S17 role, analyst",z_p12,14,7,7,28,-0.023,-0.444,0.441,0.926,0.63,true,
+"S18 role, fans",z_p12,113,31,32,176,0.144,-0.052,0.337,0.167,0.281,false,false
+"S19 role, last 7 days",z_p12,112,26,34,172,0.132,-0.046,0.318,0.156,0.263,false,false
+"S20 role, older",z_p12,111,23,29,163,-0.018,-0.241,0.21,0.9,0.316,false,false
+S21 role -> usage wk1-4,z_o4,109,22,24,155,0.168,-0.054,0.384,0.136,0.313,false,false
+S22 role net of depth chart,z_p12,124,24,30,178,0.166,-0.032,0.372,0.1,0.285,false,false

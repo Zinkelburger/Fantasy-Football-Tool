@@ -1,8 +1,8 @@
-"""Review the Methuen Jackels' real drafts (2024-2025) against what
+"""Review the owner's real drafts (2024-2025) against what
 actually happened, and replay each draft with perfect hindsight.
 
 Reads the ESPN league exports in league-sim/data/espn/.
-Run:  venv/bin/python scripts/jackels_review.py
+Run:  venv/bin/python scripts/my_drafts_review.py
 """
 
 import json
@@ -19,7 +19,7 @@ from simfl.data import norm_name
 from simfl.pool import build_pool
 
 ESPN_DIR = Path(__file__).resolve().parent.parent / "data" / "espn"
-TEAM_ID = 1  # Methuen Jackels
+TEAM_ID = 1  # the owner's team id
 BOLD, DIM, END = "\033[1m", "\033[2m", "\033[0m"
 
 # espn player id -> (name, pos)
@@ -106,7 +106,7 @@ def review(year):
     picks = sorted(d["draftDetail"]["picks"], key=lambda p: p["overallPickNumber"])
     team_names = {t["id"]: t["name"] for t in d["teams"]}
 
-    print(f"\n{BOLD}=== {year} draft — Methuen Jackels (seat "
+    print(f"\n{BOLD}=== {year} draft — our team (seat "
           f"{[p['teamId'] for p in picks[:12]].index(TEAM_ID)+1}) ==={END}")
     mine, taken_before = [], {}
     pos_counter = {}

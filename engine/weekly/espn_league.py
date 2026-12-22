@@ -2,7 +2,7 @@
 projections; write lineup changes and add/drop transactions.
 
 Credentials (engine/weekly/.env, or engine/league-sim/.env):
-  ESPN_LEAGUE_ID   the league (Sumfun League = 112618)
+  ESPN_LEAGUE_ID   the league (leagueId= in its URL)
   ESPN_S2, ESPN_SWID   your espn.com cookies (private league + any write)
   ESPN_TEAM_ID     optional; otherwise found from SWID in the members list
 

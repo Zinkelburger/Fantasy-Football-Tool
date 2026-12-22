@@ -42,6 +42,11 @@ said so.
   setup card. If the prompt came from a live feed, the held payload is
   applied as the new draft's first data; otherwise the extension's stored
   copy is cleared and only payloads stamped within the last day are kept.
+- **A list from another site or draft** (a followed Sleeper draft, a paste)
+  asks too: "The Sleeper draft you follow is not the saved draft … Which one do
+  you want?", with how many saved picks it would replace. The first button
+  then reads **Keep the saved draft** and leaves the list out (see
+  live-draft-sync).
 - Ratings, edited notes, imported ranks and settings are kept either way.
 - If the archive can't be written (storage full), the old draft is left in
   place and the storage banner says why.

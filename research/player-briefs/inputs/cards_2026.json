@@ -1,0 +1,448 @@
+[
+ {
+  "pick": 11,
+  "took": "Christian McCaffrey",
+  "roster": [],
+  "card": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Saquon Barkley",
+   "CeeDee Lamb",
+   "Drake London",
+   "George Pickens",
+   "Josh Allen",
+   "Drake Maye",
+   "Brock Bowers",
+   "Trey McBride"
+  ]
+ },
+ {
+  "pick": 14,
+  "took": "De'Von Achane",
+  "roster": [
+   "Christian McCaffrey"
+  ],
+  "card": [
+   "De'Von Achane",
+   "CeeDee Lamb",
+   "Drake London",
+   "Chase Brown",
+   "George Pickens",
+   "Kyren Williams",
+   "Josh Allen",
+   "Drake Maye",
+   "Brock Bowers",
+   "Trey McBride",
+   "Kaelon Black"
+  ]
+ },
+ {
+  "pick": 35,
+  "took": "Zay Flowers",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane"
+  ],
+  "card": [
+   "Zay Flowers",
+   "Tee Higgins",
+   "Jameson Williams",
+   "Cam Skattebo",
+   "Travis Etienne",
+   "D'Andre Swift",
+   "Joe Burrow",
+   "Lamar Jackson",
+   "Colston Loveland",
+   "Tyler Warren",
+   "Kaelon Black",
+   "Jaylen Wright"
+  ]
+ },
+ {
+  "pick": 38,
+  "took": "Cam Skattebo",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers"
+  ],
+  "card": [
+   "Jameson Williams",
+   "Tetairoa McMillan",
+   "Emeka Egbuka",
+   "Cam Skattebo",
+   "Travis Etienne",
+   "D'Andre Swift",
+   "Joe Burrow",
+   "Dak Prescott",
+   "Colston Loveland",
+   "Tyler Warren",
+   "Kaelon Black",
+   "Jaylen Wright"
+  ]
+ },
+ {
+  "pick": 59,
+  "took": "Jameson Williams",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo"
+  ],
+  "card": [
+   "Jameson Williams",
+   "Christian Watson",
+   "DJ Moore",
+   "Joe Burrow",
+   "Josh Jacobs",
+   "Jaylen Warren",
+   "Dak Prescott",
+   "Tony Pollard",
+   "Tyler Warren",
+   "Tucker Kraft",
+   "Tyrone Tracy",
+   "Kaelon Black",
+   "Jaylen Wright"
+  ]
+ },
+ {
+  "pick": 62,
+  "took": "Parker Washington",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams"
+  ],
+  "card": [
+   "DJ Moore",
+   "Joe Burrow",
+   "Josh Jacobs",
+   "Mike Evans",
+   "Alec Pierce",
+   "Jaylen Warren",
+   "Dak Prescott",
+   "Tony Pollard",
+   "Tyler Warren",
+   "Tucker Kraft",
+   "Tyrone Tracy",
+   "Kaelon Black",
+   "Jaylen Wright"
+  ]
+ },
+ {
+  "pick": 83,
+  "took": "Dak Prescott",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington"
+  ],
+  "card": [
+   "Dak Prescott",
+   "Matthew Stafford",
+   "Michael Wilson",
+   "Quentin Johnston",
+   "Chuba Hubbard",
+   "Chris Godwin",
+   "Jacory Croskey-Merritt",
+   "Tucker Kraft",
+   "Jonathon Brooks",
+   "Oronde Gadsden",
+   "Tyrone Tracy",
+   "Kaelon Black",
+   "Jaylen Wright"
+  ]
+ },
+ {
+  "pick": 86,
+  "took": "Chris Godwin",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington",
+   "Dak Prescott"
+  ],
+  "card": [
+   "Matthew Stafford",
+   "Michael Wilson",
+   "Quentin Johnston",
+   "Chuba Hubbard",
+   "Chris Godwin",
+   "Brock Purdy",
+   "Tucker Kraft",
+   "Jonathon Brooks",
+   "Oronde Gadsden",
+   "Kyle Monangai",
+   "Tyrone Tracy",
+   "Kaelon Black",
+   "Jaylen Wright"
+  ]
+ },
+ {
+  "pick": 107,
+  "took": "Dallas Goedert",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington",
+   "Dak Prescott",
+   "Chris Godwin"
+  ],
+  "card": [
+   "Matthew Stafford",
+   "Brock Purdy",
+   "Jayden Reed",
+   "Oronde Gadsden",
+   "Jakobi Meyers",
+   "Deebo Samuel",
+   "James Conner",
+   "Dalton Schultz",
+   "Aaron Jones",
+   "Trey Benson",
+   "Tyrone Tracy",
+   "Kaelon Black",
+   "Jaylen Wright"
+  ]
+ },
+ {
+  "pick": 110,
+  "took": "Stefon Diggs",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington",
+   "Dak Prescott",
+   "Chris Godwin",
+   "Dallas Goedert"
+  ],
+  "card": [
+   "Matthew Stafford",
+   "Brock Purdy",
+   "Oronde Gadsden",
+   "Jakobi Meyers",
+   "Deebo Samuel",
+   "Romeo Doubs",
+   "James Conner",
+   "Dalton Schultz",
+   "Trey Benson",
+   "Zach Charbonnet",
+   "Tyrone Tracy",
+   "Kaelon Black",
+   "Jaylen Wright"
+  ]
+ },
+ {
+  "pick": 131,
+  "took": "Najee Harris",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington",
+   "Dak Prescott",
+   "Chris Godwin",
+   "Dallas Goedert",
+   "Stefon Diggs"
+  ],
+  "card": [
+   "Matthew Stafford",
+   "Oronde Gadsden",
+   "James Conner",
+   "Josh Downs",
+   "Jared Goff",
+   "Wan'Dale Robinson",
+   "Dalton Schultz",
+   "Rashid Shaheed",
+   "Trey Benson",
+   "Isiah Pacheco",
+   "Tyrone Tracy",
+   "Jaylen Wright"
+  ]
+ },
+ {
+  "pick": 134,
+  "took": "Rashid Shaheed",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington",
+   "Dak Prescott",
+   "Chris Godwin",
+   "Dallas Goedert",
+   "Stefon Diggs",
+   "Najee Harris"
+  ],
+  "card": [
+   "Matthew Stafford",
+   "Oronde Gadsden",
+   "James Conner",
+   "Jared Goff",
+   "Wan'Dale Robinson",
+   "Dalton Schultz",
+   "Rashid Shaheed",
+   "Jerry Jeudy",
+   "Trey Benson",
+   "Isiah Pacheco",
+   "Tyrone Tracy",
+   "Jaylen Wright",
+   "Devin Singletary"
+  ]
+ },
+ {
+  "pick": 155,
+  "took": "Tre Tucker",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington",
+   "Dak Prescott",
+   "Chris Godwin",
+   "Dallas Goedert",
+   "Stefon Diggs",
+   "Najee Harris",
+   "Rashid Shaheed"
+  ],
+  "card": [
+   "Jared Goff",
+   "Oronde Gadsden",
+   "James Conner",
+   "Dalton Schultz",
+   "Jerry Jeudy",
+   "Tre Tucker",
+   "Trey Benson",
+   "Rashod Bateman",
+   "Baker Mayfield",
+   "Braelon Allen",
+   "Tyrone Tracy",
+   "Jaylen Wright",
+   "Devin Singletary"
+  ]
+ },
+ {
+  "pick": 158,
+  "took": "Denzel Boston",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington",
+   "Dak Prescott",
+   "Chris Godwin",
+   "Dallas Goedert",
+   "Stefon Diggs",
+   "Najee Harris",
+   "Rashid Shaheed",
+   "Tre Tucker"
+  ],
+  "card": [
+   "Hunter Henry",
+   "Oronde Gadsden",
+   "James Conner",
+   "Dalton Schultz",
+   "Jerry Jeudy",
+   "Trey Benson",
+   "Rashod Bateman",
+   "Denzel Boston",
+   "Baker Mayfield",
+   "Kyler Murray",
+   "Braelon Allen",
+   "Tyrone Tracy",
+   "Jaylen Wright",
+   "Devin Singletary"
+  ]
+ },
+ {
+  "pick": 179,
+  "took": "Raiders D/ST",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington",
+   "Dak Prescott",
+   "Chris Godwin",
+   "Dallas Goedert",
+   "Stefon Diggs",
+   "Najee Harris",
+   "Rashid Shaheed",
+   "Tre Tucker",
+   "Denzel Boston"
+  ],
+  "card": [
+   "Oronde Gadsden",
+   "James Conner",
+   "Dalton Schultz",
+   "Jerry Jeudy",
+   "Trey Benson",
+   "Rashod Bateman",
+   "Baker Mayfield",
+   "Kyler Murray",
+   "Jayden Higgins",
+   "Tyrone Tracy",
+   "Jaylen Wright",
+   "Devin Singletary"
+  ]
+ },
+ {
+  "pick": 182,
+  "took": "Trey Smack",
+  "roster": [
+   "Christian McCaffrey",
+   "De'Von Achane",
+   "Zay Flowers",
+   "Cam Skattebo",
+   "Jameson Williams",
+   "Parker Washington",
+   "Dak Prescott",
+   "Chris Godwin",
+   "Dallas Goedert",
+   "Stefon Diggs",
+   "Najee Harris",
+   "Rashid Shaheed",
+   "Tre Tucker",
+   "Denzel Boston",
+   "Raiders D/ST"
+  ],
+  "card": [
+   "Oronde Gadsden",
+   "James Conner",
+   "Dalton Schultz",
+   "Jerry Jeudy",
+   "Trey Benson",
+   "Rashod Bateman",
+   "Baker Mayfield",
+   "Kyler Murray",
+   "Jayden Higgins",
+   "Tyrone Tracy",
+   "Jaylen Wright",
+   "Devin Singletary"
+  ]
+ }
+]
