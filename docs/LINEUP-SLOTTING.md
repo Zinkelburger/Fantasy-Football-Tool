@@ -48,7 +48,7 @@ weeks it matters and a no-op on the weeks it does not.
   slots 1, RB/WR and WR/TE 2, FLEX 3, OP 4. The more a slot accepts, the
   later the kickoff that belongs in it, so this ordering is the whole rule.
 - `kickoff_dt(player)` — the player's kickoff normalised to UTC. nflverse
-  writes a naive Eastern stamp (`2026-09-13T13:00`), the ESPN scoreboard
+  writes a naive Eastern stamp (`2026-09-13T13:00`), the Odds API
   overlay writes UTC with a `Z`, and both can land in the same week's lines
   file. Comparing the raw strings puts 13:00 ET and 17:00Z four hours apart
   in the wrong direction.

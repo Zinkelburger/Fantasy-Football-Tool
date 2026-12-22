@@ -589,6 +589,8 @@ class ToolIntegrationTests(unittest.TestCase):
         s = self.server
         patches =[patch.object(s, 'CORPUS', temp), patch.object(s, 'POSTS', temp / 'posts.jsonl'),
                    patch.object(s, 'COMMENTS', temp / 'comments.jsonl'),
+                   # else a fixture replaces the real index and the next corpus call takes minutes
+                   patch.object(s, 'INDEX_CACHE', temp / 'index_cache.json'),
                    patch.object(s.G, 'GEMS_DIR', temp / 'gems'),
                    patch.object(s.G, 'QUOTES_DIR', temp / 'quotes'), patch.object(s.G, 'LOCK_DIR', temp / 'locks')]
         for p in patches:

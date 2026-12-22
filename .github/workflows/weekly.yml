@@ -21,6 +21,9 @@
 #
 # Optional secret FANTASYPROS_API_KEY adds expert-consensus ranks from the
 # paid API; without it the keyless fftiers bucket is used.
+#
+# Optional secret ODDS_API_KEY puts The Odds API's median US line on this
+# week's games (2 credits a build); without it the nflverse lines are used.
 name: weekly
 
 on:
@@ -51,6 +54,7 @@ jobs:
         id: build
         env:
           FANTASYPROS_API_KEY: ${{ secrets.FANTASYPROS_API_KEY }}
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: |
           code=0
           python engine/weekly/build_week.py --status-file "$RUNNER_TEMP/sources.json" || code=$?

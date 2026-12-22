@@ -29,6 +29,7 @@ SUITES = [
     ("engine/weekly/schedule", "test_*.py"),
     ("engine/weather", "test_*.py"),
     ("engine/reddit-scraper", "test_gems.py"),
+    ("engine/reddit-scraper", "test_reports.py"),
     ("engine/reddit-scraper", "test_research.py"),
     ("engine/reddit-scraper", "test_resolve_names.py"),
     ("engine/reddit-scraper", "test_real_names.py"),        # corpus and ranking checks skip without the local files

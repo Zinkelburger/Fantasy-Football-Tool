@@ -1204,7 +1204,7 @@ class StartSitShowsNoProjection(TempLog):
         lg.settings.return_value = {"scoring_format": "std", "teams": [{"id": 1, "name": "Mine"}], "my_team_id": 1}
         lg.rosters.return_value = {1: [row(1, "Able Ash", "AAA"), row(2, "Bo Birch", "BBB")]}
         lg.free_agents.return_value = []
-        lines_live = {"teams": {}, "sources": [{"source": "espn", "status": "ok", "retrieved_at": "x"}]}
+        lines_live = {"teams": {}, "sources": [{"source": "oddsapi", "status": "fresh", "retrieved_at": "x"}]}
         item = {"status": "not_listed", "summary": "not on the report", "designations_published": True}
         ranking = {"ok": True, "generated_at": "2099-01-01T00:00:00Z", "path": "data/weekly/ecr.csv", "rows": 2,
                    "board_rows": 2, "problem": None}

@@ -153,8 +153,9 @@ thread request). Never use web/curl/wget, mirrors or `.json` endpoints on Reddit
 
 For a routine pass, choose up to six decision-relevant players and state the
 unresolved question for each. If none remain and Reddit was not requested, skip it.
-Call `research_brief(players=[full names], focus="weekly", days=3)` once for the
-batch; use `injury`, `usage` or `waivers` for narrower questions. It discovers
+Call `player_reports(players=[full names])` first: reported facts only, a few short
+lines, repeated as they are. If a role question is still open, call
+`research_brief(players=[full names], focus="weekly", days=3)` once for the batch; use `injury`, `usage` or `waivers` for narrower questions. It discovers
 leads, not verified facts, and fetches no comments. Team queries use current
 roster teams. Unknown players need full names.
 

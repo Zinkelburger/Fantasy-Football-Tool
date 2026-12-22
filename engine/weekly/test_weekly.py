@@ -229,12 +229,12 @@ class Bundle(unittest.TestCase):
 
 
 # Kickoff stamps as the two sources actually write them: nflverse is naive
-# Eastern, the ESPN scoreboard overlay is UTC with a Z.
+# Eastern, the Odds API overlay is UTC with a Z.
 THU = "2026-09-10T20:15"          # Thursday night
 SUN_EARLY = "2026-09-13T13:00"    # Sunday 1pm
 SUN_LATE = "2026-09-13T16:25"     # Sunday afternoon
-SNF = "2026-09-14T00:20Z"         # Sunday night, as ESPN writes it
-MNF = "2026-09-15T00:15Z"         # Monday night, as ESPN writes it
+SNF = "2026-09-14T00:20Z"         # Sunday night, in UTC
+MNF = "2026-09-15T00:15Z"         # Monday night, in UTC
 
 
 class SlotTiming(unittest.TestCase):

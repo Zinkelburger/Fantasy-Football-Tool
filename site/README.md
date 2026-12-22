@@ -22,7 +22,7 @@ python3 -m http.server 8080
   (findings 27/28 over the full schedule, `preseason.json`). The
   projection board that used to live here was retired 2026-08-05.
 - **Research** (`#/blog`) — all numbered findings rendered as posts,
-  newest first, with confidence pills.
+  newest first.
 - **Draft Tool** (`#/draft`) — full-screen mode: hides the site
   chrome and iframes `../webapp/index.html`, floating ✕ to exit.
 
@@ -63,14 +63,14 @@ boards), `games.csv` (season S's roofs for dome counts, and week-1
 lines if the weekly bundle is missing), `data/weekly/latest.json` (the
 weekly page, season and all), `site/posts/NN-*.md` plus
 `engine/league-sim/findings/NN-*.md` (each post's full write-up),
-`site/plan.md`, `site/cheatsheet.md` and `site/copy.md` (where
+`site/plan.md` and `site/copy.md` (where
 `{{season}}`/`{{last_season}}` stand in for years). Re-run after a model
 refresh or a new finding. No Buy/Fade marks anywhere (finding 42). The
 build fails on a `#/blog/` link to a post that does not exist.
 Tests: `python3 -m unittest discover -s site -p 'test_*.py'`.
 
 **Keeping posts and pages in line with the findings.** Every post, and
-`plan.md`, `cheatsheet.md` and `copy.md`, is hashed together with every
+`plan.md` and `copy.md`, is hashed together with every
 finding it cites into `site/post_sync.json`. After any change to a post,
 a page or a finding it cites, the build lists it as out of sync until
 someone reads it beside those findings, fixes it, and runs

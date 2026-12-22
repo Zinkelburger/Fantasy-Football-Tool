@@ -6,12 +6,12 @@
  *
  *   markup   <div data-copy="board.blurb"></div>        rendered markdown
  *            <p data-copy-text="home.tagline"></p>      the words only
- *            <th data-copy-title="tip.dome"></th>       hover text
+ *            <th data-copy-title="tip.own-implied"></th>       hover text
  *            <input data-copy-placeholder="live.field.placeholder">
  *            <a data-copy-aria="link.github">                 aria-label
  *
  *   script   Copy.text("league.loading")                for textContent
- *            Copy.attr("tip.dome")                      inside title="…"
+ *            Copy.attr("tip.own-implied")                      inside title="…"
  *            Copy.fill("live.hint.espn", {id: 42})      {placeholders}
  *
  * A missing key returns an empty string rather than throwing: a typo in

@@ -279,7 +279,7 @@ SIGNALS = {
     "usage": re.compile(r"\b(snaps?|targets?|carries|attempts?|routes?|touch(?:es)?|share|split|timeshare|usage|reps|backfield|committee|starter|starting|benched|depth chart|goal.line|red.zone|workload|role|lead back)\b", re.I),
     "transaction": re.compile(r"\b(signed|signing|traded|released|waived|activated|promoted)\b", re.I),
 }
-NOISE = re.compile(r"\b(game thread|megathread|index thread|rate my team|wdis|who do i start|should i|trade advice|trade help|meme|shitpost|hype train|upvote party)\b", re.I)
+NOISE = re.compile(r"\b(highlights?|game thread|megathread|index thread|rate my team|wdis|who do i start|should i|trade advice|trade help|meme|shitpost|hype train|upvote party)\b", re.I)
 
 
 def story_key(p):

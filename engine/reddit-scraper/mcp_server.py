@@ -41,6 +41,7 @@ from pydantic import Field
 import gems as G
 import resolve_names as R
 import sources as SRC
+import reports as REP
 import research as NEWS
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -54,9 +55,10 @@ class InputError(ToolError, ValueError):
 
 
 mcp = MCPServer("ff-reddit-scraper", version="2.0.0", instructions=(
-    "Reddit is mostly noise; look for gems, not a summary of the room. Weekly: read "
-    "ff-weekly.weekly_checklist first, then research_brief for up to six decision-relevant "
-    "players. Quote any gem it returns (player_gems lists logged ones); if there is none, "
+    "START with player_reports: what was reported about up to six players, in a few short "
+    "lines; repeat them as they are. The rest of Reddit is mostly noise; look for gems, not a "
+    "summary of the room. Weekly: read ff-weekly.weekly_checklist first, and use research_brief "
+    "only when a role question is still open after player_reports. Quote any gem it returns (player_gems lists logged ones); if there is none, "
     "say 'no gem found'. Never rank or weigh comments by upvotes. Verify linked original "
     "reports; read_research_thread only for a specific unresolved question. A gem is one "
     "player's role stated as a mechanism, against the price or the room, checkable in usage "
@@ -1437,13 +1439,55 @@ def _brief_gems(threads, names):
     return out
 
 
+def _title_names(title):
+    """Players a post title names confidently (exact, unique or by context)."""
+    return {m.player.player_name for m in _brief_mentions(title, title)
+            if m.tier in ("exact", "unique", "context")}
+
+
+@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
+@_pool_aware
+def player_reports(players: Annotated[list[str], Field(min_length=1, max_length=6, description="Full player names.")],
+                   days: Annotated[int, Field(ge=1, le=31)] = 7) -> str:
+    """START HERE. What was REPORTED about up to six players, a few short lines each.
+
+    Whether he can play comes first, then trades and cuts, then a named
+    reporter or coach on his job. Titles only, read by fixed rules (reports.py):
+    no comments, opinions, questions, highlights or votes, and nothing to
+    interpret. Repeat the lines as they are. "No report found" is not "healthy":
+    confirm status with ff-weekly.injury_check. One cached search.
+    """
+    NEWS.bounded(days, 1, 31, "days")
+    if not 1 <= len(players) <= 6:
+        raise InputError("Choose 1–6 full player names")
+    names, terms = [], set()
+    for raw in players:
+        raw = " ".join(raw.split())
+        if not 3 <= len(raw) <= 80 or not re.fullmatch(r"[\w .’'()-]+", raw) or len(raw.split()) < 2:
+            raise InputError("Use full player names, not surnames or search syntax")
+        name, own = _brief_terms(raw)
+        if name not in names:
+            names.append(name)
+        terms |= own
+    query = " OR ".join(f'"{t}"' for t in sorted(terms))
+    try:
+        found = NEWS.discover(_research_cache(), _research_reddit, SRC.WEEKLY_SEARCH, query, days)
+    except NEWS.RetrievalStopped as exc:
+        return f"Reddit could not be read: {exc} This is a gap, not an absence of news."
+    merged = REP.merge([r for p in found["posts"] for r in REP.parse(p, _title_names) if r["player"] in names])
+    out = REP.render(merged, names)
+    if found["scan_limit_reached"]:
+        out += f"\nOnly the newest {found['scan_limit']} posts were read; ask about fewer players for the rest."
+    return out + f"\nRead {found['scanned']} posts, last {days} days, r/fantasyfootball + r/nfl titles."
+
+
 @mcp.tool(annotations=ToolAnnotations(readOnlyHint=True, openWorldHint=True))
 @_pool_aware
 def research_brief(players: Annotated[list[str], Field(min_length=1, max_length=6, description="Full names tied to unresolved questions; not search syntax.")],
                    focus: Literal["weekly", "injury", "usage", "waivers"] = "weekly",
                    days: Annotated[int, Field(ge=1, le=31)] = 3,
                    limit: Annotated[int, Field(ge=1, le=12)] = 6) -> dict[str, Any]:
-    """START HERE for weekly Reddit research after the roster/waiver/lineup tools.
+    """Role questions player_reports left open, after the roster/waiver/lineup tools.
 
     Supply 1–6 full player names tied to unresolved roster decisions. One cached
     search of r/fantasyfootball + r/nfl; no comment fetches, no corpus sweep.

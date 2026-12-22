@@ -1,6 +1,9 @@
 """start_sit arithmetic/wording and the live line merge. Offline: fetchers are stubbed."""
+import contextlib
 import csv
+import io
 import json
+import os
 import tempfile
 import unittest
 from datetime import datetime, timedelta, timezone
@@ -156,48 +159,112 @@ class LiveLines(unittest.TestCase):
                         "spread": -6.5, "total": 42.5, "dome": "false", "kickoff": "k", "provider": "DK", "played": "false"})
             w.writerow({"week": 5, "team": "PHI", "opp": "JAX", "home": "false", "imp_own": 18, "imp_opp": 24.5,
                         "spread": 6.5, "total": 42.5, "dome": "false", "kickoff": "k", "provider": "DK", "played": "false"})
-        sched = pl.DataFrame([{"game_type": "REG", "week": 5, "away_team": "PHI", "home_team": "JAX"}])
+        def game(away, home, week=5, roof="outdoors", score=None):
+            return {"game_type": "REG", "week": week, "away_team": away, "home_team": home, "gameday": "2026-10-11",
+                    "gametime": "13:00", "spread_line": 6.5, "total_line": 42.5, "roof": roof,
+                    "home_score": score, "away_score": score}
+        # ATL has kicked off, KC is final, BUF is another week's game.
+        sched = pl.DataFrame([game("PHI", "JAX"), game("CHI", "DET", roof="dome"), game("NO", "ATL"),
+                              game("DEN", "KC", score=20), game("BUF", "LA", week=6)], infer_schema_length=None)
         p = patch.object(nfl_data, "schedules", lambda *a, **k: sched)
         p.start()
         self.addCleanup(p.stop)
+        self.calls = []
 
-    def run_live(self, key, espn, oapi):
-        with patch("common.load_env", return_value={"ODDS_API_KEY": key} if key else {}), \
-             patch.object(nfl_data, "espn_scoreboard_odds", espn), \
+    def feed(self, key):
+        """The whole upcoming schedule, as The Odds API returns it."""
+        self.calls.append(key)
+        now = datetime.now(timezone.utc)
+        soon, ago = (f"{now + d:%Y-%m-%dT%H:%M:%SZ}" for d in (timedelta(days=2), -timedelta(hours=1)))
+        return [{"away": a, "home": h, "kickoff": k, "spread_home": 7.5, "total": 42.0, "provider": "Odds API median"}
+                for a, h, k in (("PHI", "JAX", soon), ("CHI", "DET", soon), ("NO", "ATL", ago),
+                                ("DEN", "KC", soon), ("BUF", "LA", soon))], {"requests_remaining": "490"}
+
+    def boom(self, key):
+        self.calls.append(key)
+        raise RuntimeError("down")
+
+    def run_with(self, fn, key, oapi):
+        with patch("common.load_env", return_value={"ODDS_API_KEY": key} if key is not None else {}), \
              patch.object(nfl_data, "odds_api_lines", oapi):
-            return lines.live_week(2026, 5)
+            return fn(2026, 5)
+
+    def build(self, key, oapi):
+        """(rows by team, stderr) of a refreshed weekly build."""
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            df = self.run_with(lines.build, key, oapi)
+        return {r["team"]: r for r in df.to_dicts()}, err.getvalue()
+
+    def age_cache(self, hours):
+        path = lines.LIVE_DIR / "oddsapi_2026.json"
+        d = json.loads(path.read_text())
+        d["fetched_at"] = f"{datetime.now(timezone.utc) - timedelta(hours=hours):%Y-%m-%dT%H:%M:%SZ}"
+        path.write_text(json.dumps(d))
 
     def test_multi_book_line_preferred_and_every_source_kept(self):
-        game = {"away": "PHI", "home": "JAX", "kickoff": "2026-10-11T13:30Z"}
-        live = self.run_live("k", lambda s, w: [{**game, "spread_home": 7.5, "total": 41.5, "provider": "DraftKings"}],
-                             lambda key: ([{**game, "spread_home": 7.5, "total": 42.0, "provider": "Odds API median"},
-                                           {"away": "BUF", "home": "LA", "kickoff": "x", "spread_home": 1, "total": 50}],
-                                          {"requests_remaining": "490"}))
+        live = self.run_with(lines.live_week, "k", self.feed)
         phi = live["teams"]["PHI"]
         self.assertEqual((phi["source"], phi["total"], phi["spread"], phi["imp_own"], phi["stale"]),
                          ("oddsapi", 42.0, 7.5, 17.2, False))
-        self.assertEqual(set(phi["by_source"]), {"oddsapi", "espn", "saved"})
-        self.assertNotIn("BUF", live["teams"])          # other weeks' games are filtered out
+        self.assertEqual(set(phi["by_source"]), {"oddsapi", "saved"})
         self.assertEqual(live["sources"][0]["quota_remaining"], "490")
 
-    def test_failures_fall_back_to_saved_file_labelled_stale(self):
-        def boom(*a, **k):
-            raise RuntimeError("down")
-        live = self.run_live(None, boom, boom)
-        phi = live["teams"]["PHI"]
-        self.assertEqual((phi["source"], phi["total"], phi["stale"]), ("saved", 42.5, True))
-        self.assertEqual([s["status"] for s in live["sources"]], ["no key", "unavailable", "file"])
+    def test_other_weeks_started_and_finished_games_are_left_out(self):
+        live = self.run_with(lines.live_week, "k", self.feed)
+        self.assertEqual(set(live["teams"]), {"PHI", "JAX", "CHI", "DET"})
 
-    def test_cache_is_reused_within_ttl(self):
-        calls = []
+    def test_no_key_falls_back_to_saved_file_labelled_stale(self):
+        for key in (None, ""):
+            live = self.run_with(lines.live_week, key, self.feed)
+            phi = live["teams"]["PHI"]
+            self.assertEqual((phi["source"], phi["total"], phi["stale"]), ("saved", 42.5, True))
+            self.assertEqual([s["status"] for s in live["sources"]], ["no key", "file"])
+        self.assertEqual(self.calls, [])
 
-        def espn(s, w):
-            calls.append(1)
-            return [{"away": "PHI", "home": "JAX", "kickoff": "k", "spread_home": 7.5, "total": 41.5}]
-        self.run_live(None, espn, None)
-        again = self.run_live(None, espn, None)
-        self.assertEqual(len(calls), 1)
-        self.assertEqual(again["sources"][1]["status"], "cached")
+    def test_failed_fetch_uses_the_newer_old_copy_labelled_stale(self):
+        live = self.run_with(lines.live_week, "k", self.boom)
+        self.assertEqual((live["teams"]["PHI"]["source"], live["sources"][0]["status"]), ("saved", "unavailable"))
+        self.run_with(lines.live_week, "k", self.feed)
+        self.age_cache(5)
+        saved = lines.DATA / "lines_2026.csv"
+        for saved_age, want in ((1, "saved"), (24, "oddsapi")):
+            t = datetime.now().timestamp() - saved_age * 3600
+            os.utime(saved, (t, t))
+            live = self.run_with(lines.live_week, "k", self.boom)
+            phi = live["teams"]["PHI"]
+            self.assertEqual((phi["source"], phi["stale"], live["sources"][0]["status"]), (want, True, "stale"))
+
+    def test_build_and_live_week_share_one_paid_call(self):
+        self.build("k", self.feed)
+        again = self.run_with(lines.live_week, "k", self.feed)
+        self.build("k", self.feed)
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(again["sources"][0]["status"], "cached")
+
+    def test_build_overlays_only_this_weeks_games_not_started(self):
+        rows, err = self.build("k", self.feed)
+        self.assertEqual({t for t, r in rows.items() if r["provider"] == "Odds API median"},
+                         {"PHI", "JAX", "CHI", "DET"})
+        self.assertEqual((rows["JAX"]["total"], rows["JAX"]["spread"], rows["KC"]["total"]), (42.0, -7.5, 42.5))
+        self.assertEqual({t for t, r in rows.items() if r["played"]}, {"DEN", "KC"})
+        self.assertEqual({t for t, r in rows.items() if r["dome"]}, {"CHI", "DET"})
+        self.assertEqual((len(rows), err), (10, ""))
+
+    def test_build_without_a_key_or_a_feed_keeps_nflverse_lines_and_says_so(self):
+        for key, oapi, why in ((None, self.feed, "not set"), ("", self.feed, "not set"), ("k", self.boom, "fetch failed")):
+            rows, err = self.build(key, oapi)
+            self.assertEqual({r["provider"] for r in rows.values()}, {"nflverse"})
+            self.assertEqual(len(rows), 10)
+            self.assertIn(why, err)
+            self.assertEqual(err.count("\n"), 1)
+
+    def test_build_does_not_use_a_stale_copy(self):
+        self.build("k", self.feed)
+        self.age_cache(5)
+        rows, err = self.build("k", self.boom)
+        self.assertEqual({r["provider"] for r in rows.values()}, {"nflverse"})
+        self.assertIn("fetch failed", err)
 
 
 class OddsApiParse(unittest.TestCase):

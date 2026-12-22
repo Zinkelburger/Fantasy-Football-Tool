@@ -13,12 +13,13 @@ from test_weekly import FFTIERS_CSV, FFTIERS_DST
 
 
 class NewsTools(unittest.TestCase):
-    def test_offline_lines_build_never_fetches_scoreboard(self):
+    def test_offline_lines_build_never_fetches_odds(self):
         import lines
         with tempfile.TemporaryDirectory() as tmp, patch.object(lines, "DATA", Path(tmp)), \
                 patch.object(lines, "team_rows_from_schedule", return_value=lines._split(
                     2, "BAL", "NO", 3, 40, "outdoors", "2026-09-20", "cached")), \
-                patch.object(lines.nfl_data, "espn_scoreboard_odds") as fetch:
+                patch("common.load_env", return_value={"ODDS_API_KEY": "k"}), \
+                patch.object(lines.nfl_data, "odds_api_lines") as fetch:
             self.assertEqual(lines.build(2026, 2, refresh=False).height, 2)
             fetch.assert_not_called()
 

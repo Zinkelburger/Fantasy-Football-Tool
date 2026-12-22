@@ -79,12 +79,16 @@ async function setScoring(format) {
 test('all public views, research article and embedded draft load', async () => {
   const failures = [];
   page.on('response', r => { if (r.status() >= 400 && !r.url().includes('/api/claude/')) failures.push(r.url()); });
-  for (const view of ['home', 'plan', 'weekly', 'board', 'blog', 'models', 'live']) {
+  for (const view of ['home', 'plan', 'weekly', 'board', 'blog', 'live']) {
     await page.goto(`${base}/#/${view}`);
     await page.locator(`#view-${view}`).waitFor();
     await page.waitForFunction(id => document.getElementById(id).innerText.trim().length > 30, `view-${view}`);
     assert.equal(await page.locator(`#view-${view} > .load-error`).count(), 0);
   }
+  // The models page is gone; an old link to it lands on the findings list.
+  await page.goto(`${base}/#/models`);
+  await page.locator('#blog-list a.post-row').first().waitFor();
+  assert.equal(await page.locator('#section-tabs a.active').getAttribute('data-sect'), 'blog');
   await page.goto(`${base}/#/blog`);
   await page.locator('#view-blog a[href^="#/blog/"]').first().click();
   await page.locator('#post-body p').first().waitFor();

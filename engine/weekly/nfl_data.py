@@ -12,7 +12,7 @@ from pathlib import Path
 
 import polars as pl
 
-from common import CACHE, TEAMS, http_json, norm_team, now_iso
+from common import CACHE, TEAMS
 
 
 def _cached(name: str, loader, refresh: bool) -> pl.DataFrame:
@@ -62,47 +62,6 @@ def players(refresh: bool = False) -> pl.DataFrame:
          "status"]), refresh)
 
 
-def espn_scoreboard_odds(season: int, week: int) -> list[dict]:
-    """Current lines from ESPN's public scoreboard (DraftKings). These
-    move all week; nflverse's schedule file carries a lookahead line
-    that is refreshed less often. One row per game:
-      {game: 'SF@LA', away, home, kickoff, state, spread_home, total,
-       provider}
-    spread_home is the home margin (positive = home favoured), matching
-    nflverse spread_line, so the same implied-total arithmetic applies.
-    """
-    url = ("https://site.api.espn.com/apis/site/v2/sports/football/nfl/"
-           f"scoreboard?week={week}&seasontype=2&dates={season}")
-    d = http_json(url)
-    out = []
-    for ev in d.get("events", []):
-        c = ev["competitions"][0]
-        teams = {t["homeAway"]: t for t in c["competitors"]}
-        home = norm_team(teams["home"]["team"]["abbreviation"])
-        away = norm_team(teams["away"]["team"]["abbreviation"])
-        row = {"game": f"{away}@{home}", "away": away, "home": home,
-               "kickoff": ev.get("date"),
-               "state": c.get("status", {}).get("type", {}).get("name"),
-               "spread_home": None, "total": None, "provider": None,
-               "home_score": None, "away_score": None}
-        if row["state"] in ("STATUS_FINAL", "STATUS_IN_PROGRESS"):
-            row["home_score"] = int(teams["home"].get("score") or 0)
-            row["away_score"] = int(teams["away"].get("score") or 0)
-        for o in c.get("odds", []):
-            if o.get("overUnder") is None:
-                continue
-            # ESPN's `spread` is from the home team's view (LAR -3.5 ->
-            # spread=-3.5). nflverse spread_line is the home margin, so
-            # flip the sign.
-            sp = o.get("spread")
-            row["spread_home"] = -float(sp) if sp is not None else None
-            row["total"] = float(o["overUnder"])
-            row["provider"] = o.get("provider", {}).get("name")
-            break
-        out.append(row)
-    return out
-
-
 ODDS_API = "https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds"
 
 
@@ -117,8 +76,11 @@ def odds_api_lines(api_key: str) -> tuple[list[dict], dict]:
     """Every upcoming game's consensus line from The Odds API: the median
     home spread and total across US books. Two credits per call on the
     free tier, so callers cache it. Errors never include the URL (it
-    carries the key). Rows match espn_scoreboard_odds:
+    carries the key). The feed also holds games in progress, with in-play
+    lines: callers drop them by kickoff. One row per game:
       {away, home, kickoff, spread_home, total, provider, books}
+    spread_home is the home margin (positive = home favoured), matching
+    nflverse spread_line, so the same implied-total arithmetic applies.
     """
     import statistics
     import urllib.error

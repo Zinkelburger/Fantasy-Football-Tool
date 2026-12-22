@@ -27,8 +27,9 @@
 - Preserve kickoff flexibility in every final lineup, including after a manual
   starter change: `docs/LINEUP-SLOTTING.md`. Surface timing-only moves.
 - Reddit is reachable only through `ff-reddit` MCP, including pasted permalinks.
-  Never use web/curl/wget, mirrors or `.json` endpoints to bypass it. Report
-  only gems (one player's role as a checkable mechanism, against the price or
+  Never use web/curl/wget, mirrors or `.json` endpoints to bypass it. Start with
+  `player_reports` (reported facts, short lines) and repeat its lines as they
+  are. Beyond those, report only gems (one player's role as a checkable mechanism, against the price or
   the room): quote them from `research_brief`/`gem_candidates`/`player_gems`,
   otherwise say "no gem found". Never rank or pick comments by upvotes. The
   prefilter misses gems; read the whole thread when a specific question matters.

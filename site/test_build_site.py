@@ -103,7 +103,14 @@ class SeasonFromData(TempRoot):
         copy = bs.build_copy(2027)
         self.assertIn("2027 draft", copy["board.title"]["text"])
         self.assertNotIn("{{", json.dumps(copy))
-        self.assertIn("2026 expected", json.dumps(copy))     # {{last_season}}
+        # no block uses {{last_season}} today; the token is documented for
+        # whoever edits copy.md, so it still has to work
+        (self.root / "copy.md").write_text("# a.b\n{{last_season}} expected\n")
+        saved, bs.SITE = bs.SITE, self.root
+        try:
+            self.assertEqual(bs.build_copy(2027)["a.b"]["text"], "2026 expected")
+        finally:
+            bs.SITE = saved
 
 
 class NoMarks(TempRoot):
@@ -155,7 +162,7 @@ class PostsInStep(unittest.TestCase):
             site = Path(d)
             (site / "posts").mkdir()
             (site / "posts" / "01-a.md").write_text("[x](#/blog/02-gone)\n")
-            for f in ("plan.md", "cheatsheet.md", "copy.md"):
+            for f in ("plan.md", "copy.md"):
                 (site / f).write_text("")
             saved = bs.POSTS, bs.SITE, bs.ROOT
             bs.POSTS, bs.SITE, bs.ROOT = site / "posts", site, site
@@ -174,7 +181,7 @@ class PostsInStep(unittest.TestCase):
         marks removed (2026-11-30). Reader-facing text may mention them
         only as history."""
         texts = {p.name: p.read_text() for p in bs.POSTS.glob("*.md")}
-        for f in ("plan.md", "cheatsheet.md", "copy.md"):
+        for f in ("plan.md", "copy.md"):
             texts[f] = (bs.SITE / f).read_text()
         banned = [r"(?<![\"“])[Nn]ever (shop for one in )?rounds? 5", r"hallway",
                   r"draft tool marks", r"marks are on the \[draft tool\]",
@@ -185,15 +192,15 @@ class PostsInStep(unittest.TestCase):
         self.assertEqual(hits, [])
 
     def test_relabelled_posts_match_their_findings(self):
-        blog = {p["id"]: p for p in bs.build_blog()}
-        for stem in ("14-qb-round-sweep", "20-second-qb-te"):
-            self.assertTrue(blog[stem]["confidence"].startswith("Low"), stem)
-        for stem in ("01-robust-rb-wins", "02-zero-rb-is-a-trap"):
-            self.assertTrue(blog[stem]["confidence"].startswith("Low"), stem)
+        for stem in ("14-qb-round-sweep", "20-second-qb-te",
+                     "01-robust-rb-wins", "02-zero-rb-is-a-trap"):
+            line = next(l for l in (bs.POSTS / f"{stem}.md").read_text().splitlines()
+                        if "Confidence:" in l)
+            level = line.split("Confidence:", 1)[1].strip(" *")
+            self.assertTrue(level.startswith("Low"), stem)
 
     def test_post_confidence_matches_its_finding(self):
-        """Every confidence level a post states (its pill and any level in
-        its confidence paragraph) is one its finding states, and the
+        """Every confidence level in a post's confidence paragraph is one its finding states, and the
         headline level, the first one, is the same. Post 08 said Low where
         finding 08 says Medium until 2026-11-30."""
         lv = r"(High|Medium|Low)"
@@ -239,8 +246,7 @@ class PostsInStep(unittest.TestCase):
         tldr = post.split("## TL;DR", 1)[1].split("\n## ", 1)[0]
         self.assertNotIn("5 to 12", tldr)
         self.assertIn("30 points", tldr)
-        for f in ("plan.md", "cheatsheet.md"):
-            self.assertNotIn("5 to 12", (bs.SITE / f).read_text(), f)
+        self.assertNotIn("5 to 12", (bs.SITE / "plan.md").read_text())
 
     def test_no_synced_post_is_behind_its_finding(self):
         """A post/page, or a finding it cites, edited after it was marked
@@ -378,9 +384,9 @@ class DeployStrictness(unittest.TestCase):
 
 
 class SyncCoversPages(unittest.TestCase):
-    def test_sync_units_are_every_post_and_the_three_pages(self):
+    def test_sync_units_are_every_post_and_both_pages(self):
         units = bs.sync_units()
-        for page in ("page:plan.md", "page:cheatsheet.md", "page:copy.md"):
+        for page in ("page:plan.md", "page:copy.md"):
             self.assertIn(page, units)
         posts = {p.stem for p in bs.POSTS.glob("[0-9][0-9]-*.md")
                  if (bs.FINDINGS / f"{p.stem}.md").exists()}

@@ -1,4 +1,39 @@
-# Reddit: gems, not summaries
+# Reddit: reports first, then gems, never summaries
+
+## Start here: `player_reports`
+
+```bash
+PY=.venv-league-sim/bin/python
+.venv-reddit-scraper/bin/python engine/reddit-scraper/reports.py "Jordyn Tyson" "Tucker Kraft"   # live, last 7 days (MCP: player_reports)
+$PY engine/reddit-scraper/reports.py --draft 180                     # draft morning, from the saved corpus
+```
+
+`reports.py` reads thread titles and keeps the ones that report a fact: out,
+hurt, holdout, back, moved, or a named reporter on his depth-chart
+spot. Each becomes one short line in our own words with its date and source. No
+comments, opinions, questions, highlights, votes or model.
+
+Why titles only: the 2024-2026 backtest found availability news was the one
+thing on Reddit that price had not absorbed (`research/reddit-backtest/`). The
+old note writer was handed every loose sentence about a player: 778 of them for
+Blake Corum, and nobody had reported anything.
+
+What the lines were worth on 2026 draft morning
+(`research/reddit-backtest/scripts/09_reports_check.py`, top 180 by price):
+
+| newest line | players | games missed, weeks 1-4 |
+|---|---|---|
+| OUT | 8 | 3.25 |
+| HURT | 16 | 0.44 |
+| BACK | 12 | 0.25 |
+| nothing reported | 134 | 0.41 |
+
+So `--draft` puts OUT and holdouts on top and gives the rest one line.
+Eight players in one season is a small sample, and the rules were written while
+reading those titles; 2027 is the first real test. The corpus must hold August:
+`sweep_many` from about August 10. A line is a pointer: check the club.
+
+## Gems
 
 Most Reddit comments are noise. Once in a while one is a gem: a player's role
 stated as a mechanism (boundary receiver in two-WR sets, top of the depth
@@ -404,6 +439,5 @@ Removed because they worked against finding gems or were dead code:
 - the 2025 batch pipeline (17 files including `main_scrape_reddit_api.py` and
   `OpenAIQuery.py`); there is no OpenAI dependency any more.
 
-Local files they left in `corpus/` (`claims.jsonl`, `decisions.jsonl`,
-`dossiers/`, `leases.json`, `skipped.json`, `notes_written.json`,
-`nickname_scan.json`) are no longer read by anything.
+The local files they left in `corpus/` were deleted on 2026-12-21, except
+`claims.jsonl`: `measure_prefilter.py` and `research/reddit-backtest/` read it.

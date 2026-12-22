@@ -23,9 +23,9 @@ RULES
     before it. Never type a year that should roll over. `{word}`
     placeholders are filled in by the page.
   - Text NOT in this file: the <title> and search-engine description in
-    index.html's <head>, the column headers inside the data tables, and
-    the research posts (site/posts/*.md) and cheat sheet
-    (site/cheatsheet.md), which are already their own markdown files.
+    index.html's <head>, the column headers inside the data tables, the
+    draft plan's rules (site/plan.md) and the research posts
+    (site/posts/*.md), which are already their own markdown files.
 
 
 # site.name
@@ -60,9 +60,6 @@ This week
 # tab.blog
 Findings
 
-# tab.models
-How the models work
-
 
 # home.title
 Fantasy football advice you can check
@@ -92,8 +89,8 @@ The draft plan
 Everything worth doing on draft night, in the order the rounds come at
 you: who to take early, when to take a quarterback, what to do about
 tight end, and which popular ideas to ignore. Pick standard, half PPR
-or full PPR at the top: most of the plan holds in every format, and the
-rules that don't are flagged.
+or full PPR at the top: most of the plan holds in every format, and a
+checkbox shows just the part that doesn't.
 
 Every rule links to the write-up behind it, so you can check any of it
 rather than taking our word.
@@ -175,7 +172,8 @@ backup rule here.
 
 Pick your league's scoring first. Whether a catch is worth nothing,
 half a point or a full point moves whole positions, tight end most of
-all. Most rules hold in every format; the ones that don't are flagged.
+all. Most rules hold in every format; the checkbox below shows just the ones
+that don't.
 
 # plan.scoring.label
 Scoring
@@ -205,13 +203,6 @@ position that moves the most.
 
 # plan.changed-only
 Show only the {n} rules that change with scoring
-
-# plan.changes
-changes with scoring
-
-# plan.changes.tip
-This rule says something different depending on whether your league
-pays for catches.
 
 # plan.why.tip
 The write-up this rule comes from.
@@ -292,12 +283,10 @@ Reading the columns
 **Opp. score** is a running average of expected points that leans on
 recent weeks (35% on the newest game) and starts the season from last
 year's role, so week 1 is not blank. **EP/g** is expected points per
-game this season; **Pts/g** is what he actually scored. A **hot** tag
-means he has scored 3+ a game above his usage, **cold** 3+ below; both
-tend to regress toward the usage number. **Last** is expected / actual
-in his most recent game. **Implied** is how many points Vegas expects
-his team to score this week. Injury tags come from the NFL's official
-report and are refreshed Tuesday and Saturday.
+game this season; **Pts/g** is what he actually scored. **Last** is
+expected / actual in his most recent game. **Implied** is how many
+points Vegas expects his team to score this week. Injury tags come from
+the NFL's official report and are refreshed Tuesday and Saturday.
 
 
 # board.title
@@ -305,7 +294,6 @@ report and are refreshed Tuesday and Saturday.
 
 # board.subtitle
 The only two positions worth ranking.
-[See the models](#/models)
 
 # board.blurb
 Draft everyone else in the order your app already lists them, and
@@ -336,121 +324,6 @@ Take a defense with your other last pick, off this list. A defense's
 points come mostly from the offenses it has to play, so the list is
 sorted by how much its {{season}} opponents are expected to score.
 [Defense model](#/blog/27-dst-model)
-
-
-# models.title
-The models
-
-# models.subtitle
-What each model predicts, what it reads, and how we tested it.
-
-# models.body
-## Why we don't rank quarterbacks, running backs, receivers or tight ends
-
-We built one, and it lost to the draft market.
-
-The model used 20 inputs for returning players: how much they were
-used, their expected points, touchdown luck, age, seasons played, where
-they were drafted, their contract and share of the cap, and whether
-they changed teams. We graded it against the draft market on the same
-set of players. The market ranked them better at every position, .598
-to .544. [Finding 25](#/blog/25-player-model)
-
-Then we tested it in 1,800 simulated leagues per strategy, with full drafts and full
-seasons. Drafting by the model instead of by ADP cut the odds of
-winning a title roughly in half, from 20.7% down to 10.8%. Every blend
-of the two finished behind plain ADP.
-[Finding 32](#/blog/32-draft-sim)
-
-We built a rookie model too, from draft position, combine numbers and
-landing spot, deliberately leaving fantasy ADP out of it. It came out
-almost identical to the NFL draft order. Its projections are honest:
-rookies it put at 8 or more points a game averaged 10.0 and were worth
-starting 86% of the time, against 1% for its bottom group. But that
-information is just what round a player was drafted in, which anyone
-can look up and which is already priced into every draft board.
-[Finding 31](#/blog/31-rookie-model)
-
-So our advice for these four positions is the boring one: take your
-platform's ADP in order and don't reach. Three pieces of that work are
-still useful, and all three describe last season rather than predicting
-the next one: expected points, touchdown-luck regression, and the
-position-room note in the draft tool. The code and the dead ends are
-kept in `archive/season-projection-model/`.
-
-## Expected points, the "{{last_season}} expected" column
-
-This is not a prediction. It is a review of last season.
-
-For every play in {{last_season}} it asks what an average player would have scored
-from the same situation: who got the ball, where on the field, and on
-what down and distance. Then it adds those up. A player who scored well
-above his expected points usually got there on touchdown luck, which
-does not repeat. The opportunities themselves do repeat.
-
-That gap describes last season. It is not shown to be a reason to buy
-or avoid a player on draft day: against players who cost the same pick,
-touchdown luck looks priced in, and the targets signal is a near-miss we
-could not prove either way.
-[Finding 16](#/blog/16-td-luck-regresses)
-[Finding 17](#/blog/17-buy-targets-not-efficiency)
-[Finding 42](#/blog/42-marks-vs-price)
-
-## Kicker model
-
-**Predicts:** kicker points, for a week and for a season.
-
-**Reads:** how many points Vegas expects his own offense to score. That
-one number is nearly the whole model. On top of it, an indoor game is
-worth about 0.7 points and a windy one costs about 0.5. A kicker's own
-past stats predict almost nothing.
-[Finding 28](#/blog/28-kicker-model)
-
-## Defense model
-
-**Predicts:** defense points, for a week and for a season.
-
-**Reads:** how many points Vegas expects the opposing offense to score.
-That does about 97% of the work. Every point off the opponent's
-expected total is worth about 0.38 more defense points. The season list
-adds this up across all 17 games of the {{season}} schedule.
-[Finding 27](#/blog/27-dst-model)
-
-## Weekly player model, starting in September
-
-**Predicts:** this week's points for quarterbacks, running backs,
-receivers and tight ends.
-
-**Reads:** how a player has scored recently, his expected points from
-recent usage (the most useful of the four), how many points the
-opposing defense gives up to his position, and the Vegas line for the
-game.
-
-## Injury model
-
-**Predicts:** whether a player will actually play.
-
-**Reads:** the injury reports from 2018 through 2025. It gives the
-chance that a player listed on Friday plays on Sunday, how much playing
-hurt costs him, how long each type of injury keeps a player out, and
-how much he is slowed in his first game back.
-[Finding 21](#/blog/21-injury-model)
-
-## Vegas offense table
-
-This one is not ours. It is the betting market's.
-
-Add up the lines for all 272 games on the {{season}} schedule and you get the
-points per game expected from every offense. The kicker and defense
-models both read it.
-
-It is not a tiebreaker between two skill players. Everyone can see the
-same lines, so it is already priced into what those players cost in a
-draft. [Finding 30](#/blog/30-good-offense-tiebreak)
-
-# models.source
-Every model's code and data are public:
-[github.com/Zinkelburger/Fantasy-Football-Tool](https://github.com/Zinkelburger/Fantasy-Football-Tool)
 
 
 # blog.title
@@ -758,22 +631,10 @@ How many points Vegas expects the opponent to score. Lower is better.
 This one number does about 97% of the work: every point off the
 opponent's total is worth about 0.38 more defense points (finding 27).
 
-# tip.stream
-One of the three best matchups this week. Picking defenses by the
-opponent's total ranks them more than twice as well as picking by how
-good the defense itself is, .30 against .13. Play the matchup, don't
-hold a name (finding 27).
-
 # tip.own-implied
 How many points Vegas expects this kicker's own offense to score.
 Higher is better. Kickers score when their team moves the ball and
 wins. The kicker's own past stats predict almost nothing (finding 28).
-
-# tip.dome
-Indoors, so no wind and no weather. Worth about 0.7 points to a kicker
-in our model. That is small, but it is the second-biggest effect we can
-see, after how much his offense is expected to score. Wind costs about
-0.5 (finding 28).
 
 # tip.own-season
 How many points Vegas expects this offense to score per game, averaged
@@ -825,11 +686,3 @@ His most recent game: expected points / actual points.
 # tip.usage
 Per game: carries, targets, red-zone touches (inside the 20), end-zone
 targets. For quarterbacks: pass attempts and carries.
-
-# tip.gap-hot
-Scoring 3+ points a game above what his usage is worth. Touchdown luck
-regresses (finding 16).
-
-# tip.gap-cold
-Scoring 3+ points a game below what his usage is worth. Usage this
-good usually catches up.

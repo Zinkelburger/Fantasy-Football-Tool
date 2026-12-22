@@ -48,7 +48,7 @@ ROUTES = {
         "STOP: choose the available defense with the lowest opponent implied total; never rank or break ties with ESPN fantasy projections. Weather is context only.",
     ),
     "reddit": (
-        "START: ff-reddit.research_brief(players=[full_names], focus='injury'|'usage'|'waivers'|'weekly', days=3), only for an unresolved question or requested Reddit discussion.",
+        "START: ff-reddit.player_reports(players=[full_names]): reported facts, repeat its lines. Then, if a role question is still open, ff-reddit.research_brief(players=[full_names], focus='injury'|'usage'|'waivers'|'weekly', days=3), only for an unresolved question or requested Reddit discussion.",
         "NEXT: quote any gem from gems/gem_candidates/logged_gems (claim, quote, check, status) after reading it whole; otherwise say 'no gem found'. Never rank by upvotes. Verify material claims at the linked original source. If comments can answer a specific question, read_research_thread(thread_id=..., max_comments=10), at most two threads per pass.",
         "READ: filtered_titles (posts naming the player that a filter dropped, with reasons) before calling coverage empty. ambiguous_titles are posts where the player merely shares a bare name (Brown, JJ): settle with read_research_thread(id, max_comments=0) + resolve_text, or report as unresolved; never attribute.",
         "GEMS: log_gem only a real gem (one player's role as a mechanism, against the price or the room, checkable in usage data); player_gems(name) lists logged gems with status. Most passes find no gem.",
@@ -75,7 +75,7 @@ def checklist(task: str) -> str:
                 "matchup: team/opponent strength -> my_roster, team_roster, power_rankings\n"
                 "history: prior points/usage -> player_lookup(name=...), league_points\n"
                 "defense: streaming DST -> dst_rankings, then verify availability\n"
-                "reddit: unresolved reporting/discussion -> ff-reddit.research_brief\n"
+                "reddit: unresolved reporting/discussion -> ff-reddit.player_reports, then research_brief\n"
                 + COMMON + "\nFull runbook only when needed: weekly_checklist(task='full').")
     if task not in ROUTES:
         raise ValueError("Choose quick, startsit, injury, receiving, lineup, waivers, matchup, history, defense, reddit or full")

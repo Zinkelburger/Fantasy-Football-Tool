@@ -1036,11 +1036,10 @@ def refresh_week(week: int = 0) -> str:
 @mcp.tool(annotations=READ_ONLY)
 def vegas_lines(week: int = 0, refresh: bool = False) -> str:
     """Every game's total, spread and implied team totals for the week, read
-    live: The Odds API median across US books (cached 3 h, ODDS_API_KEY) and
-    ESPN's public scoreboard (one book, cached 30 min), with the weekly
-    build's saved file as the fallback. Each source prints its retrieval
-    time; the chosen column is the freshest multi-book line available.
-    refresh=True refetches both feeds now (costs Odds API credits)."""
+    live: The Odds API median across US books (cached 3 h, ODDS_API_KEY),
+    with the weekly build's saved file as the fallback, marked STALE. Each
+    source prints its retrieval time. A game that has kicked off shows its
+    saved line. refresh=True refetches now (costs Odds API credits)."""
     import lines as lines_mod
     season, week = _week(week)
     live = lines_mod.live_week(season, week, refresh)
@@ -1085,7 +1084,7 @@ def start_sit(
     """START HERE for "should I start A or B?" One call, no judgment needed.
 
     For each player, from data only: live ESPN identity/team, this week's
-    Vegas line (Odds API median + ESPN, with retrieval time), FantasyPros
+    Vegas line (Odds API median or the saved file, with retrieval time), FantasyPros
     expert consensus rank and tier, his opportunity score and actual
     points for each of the last N games, usage (targets, carries, snap %),
     official club injury report (via injury_check), the team's results
@@ -1241,7 +1240,7 @@ def start_sit(
     flagged = [m["name"] for r in results for m in r["teammates"] if ss.teammate_flag(m)]
     # The compared players first, every one of them; flagged teammates fill what is left.
     reddit_names = list(dict.fromkeys([r["name"] for r in results] + flagged))[:6]
-    next_calls = [f"ff-reddit.research_brief(players={reddit_names!r}, focus='weekly', days=4)"]
+    next_calls = [f"ff-reddit.player_reports(players={reddit_names!r}, days=4)"]
     next_calls += [f"ff-weather.game_weather(week={week}, season={season}, team={t!r})"
                    for t in dict.fromkeys(r["team"] for r in results)]
 

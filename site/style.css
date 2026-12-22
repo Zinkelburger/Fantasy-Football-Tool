@@ -214,19 +214,6 @@ html, body {
 .card p { margin: 0; color: var(--fg-dim); font-size: 0.92rem; flex: 1; }
 .card-stat { color: var(--accent); font-size: 0.86rem; font-weight: 600; }
 
-.pill {
-  font-size: 0.72rem;
-  padding: 0.1rem 0.5rem;
-  border-radius: 99px;
-  vertical-align: 2px;
-  margin-right: 0.3rem;
-  font-weight: 600;
-}
-.pill-board    { background: #2b3c5e; color: #9cc0ff; }
-.pill-weekly   { background: #274436; color: #7fe0b0; }
-.pill-research { background: #46333c; color: #f0a9c4; }
-.pill-draft    { background: #4a3a22; color: #ffce7a; }
-
 /* -------------------------------------------------------------- tabs */
 .tabs { display: flex; gap: 0.4rem; margin: 0.8rem 0 1rem; flex-wrap: wrap; }
 .tab {
@@ -280,12 +267,8 @@ td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
   color: var(--fg-dim);
   margin-left: 0.4rem;
 }
-/* A colored tag is a verdict, a gray one is context — app.js leans on
-   that split for the hot/cold chips, so these have to out-rank the
-   plain .tag color above. */
-.tag.up   { color: var(--green); border-color: var(--green); }
+/* Injury tags: red for out or doubtful. Has to out-rank .tag's color. */
 .tag.down { color: var(--red);   border-color: var(--red); }
-.tag.dome { color: var(--pos-k); border-color: var(--pos-k); }
 
 /* ------------------------------------------------- table toolbars */
 .board-tools {
@@ -356,7 +339,7 @@ tr.is-taken td.mark-cell { opacity: 1; }
 
 /* The prose views get a centred reading column. The table views (board,
    weekly) keep #main's full width, because their tables want it. */
-#view-plan, #view-models, #view-blog, #view-post { max-width: 46rem; margin: 0 auto; }
+#view-plan, #view-blog, #view-post { max-width: 46rem; margin: 0 auto; }
 
 /* -------------------------------------------------------- draft plan
    Each rule is a headline plus a body. The headline is a real heading
@@ -398,22 +381,6 @@ tr.is-taken td.mark-cell { opacity: 1; }
 .plan-body > :last-child { margin-bottom: 0; }
 .plan-body strong { color: var(--fg); }
 
-.plan-flag {
-  display: inline-block;
-  font-size: 0.68rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--pos-te);
-  border: 1px solid var(--pos-te);
-  border-radius: 99px;
-  padding: 0.03rem 0.5rem;
-  margin-left: 0.5rem;
-  vertical-align: 0.14em;
-  white-space: nowrap;
-  cursor: help;
-}
-
 .plan-why {
   margin: 0.6rem 0 0;
   display: flex;
@@ -430,26 +397,6 @@ tr.is-taken td.mark-cell { opacity: 1; }
 }
 .plan-why a:hover { color: var(--fg); border-color: var(--accent); }
 
-/* ----------------------------------------- board cheat-sheet rules */
-.cheat {
-  list-style: none;
-  padding: 0;
-  margin: 0.3rem 0 0.6rem;
-  max-width: 44rem;
-}
-.cheat li {
-  color: var(--fg-dim);
-  padding: 0.3rem 0 0.3rem 1.05rem;
-  position: relative;
-}
-.cheat li::before {
-  content: "▸";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-}
-.cheat b { color: var(--fg); }
-.cheat .tag { margin-left: 0; }
 /* The kicker and defense lists, side by side; stacked on a phone. The
    subgrid rows keep the two headings, the two blurbs and the two
    tables level with each other even when one blurb wraps longer. */
@@ -542,18 +489,6 @@ details.note dd { color: var(--fg-dim); margin: 0.1rem 0 0 0; }
 .post-row h3 { margin: 0 0 0.25rem; font-size: 1.02rem; }
 .post-row .hook { color: var(--fg-dim); font-size: 0.9rem; margin: 0; }
 .post-num { color: var(--fg-dim); font-size: 0.8rem; margin-right: 0.5rem; }
-.conf {
-  font-size: 0.74rem;
-  padding: 0.06rem 0.45rem;
-  border-radius: 99px;
-  margin-left: 0.5rem;
-  vertical-align: 1px;
-  font-weight: 600;
-}
-.conf-high { background: #23422c; color: #7fe0a0; }
-.conf-med  { background: #46401f; color: #ffd97a; }
-.conf-low  { background: #4a2b2b; color: #ff9d9d; }
-
 .back { color: var(--fg-dim); text-decoration: none; display: inline-block; margin-bottom: 0.8rem; }
 .back:hover { color: var(--fg); }
 

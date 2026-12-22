@@ -1,8 +1,10 @@
 """Vegas lines -> team implied totals -> D/ST and K weekly rankings.
 
 Sources, freshest first:
-  1. ESPN's public scoreboard (DraftKings line, moves all week)
+  1. The Odds API, median of US books, when ODDS_API_KEY is set (this
+     week's games that have not started)
   2. nflverse schedules (lookahead lines for every week of the season)
+ESPN's odds are not used (docs/ODDS-SOURCES.md).
 
 Implied totals from the home spread s (home margin) and total t:
   home = t/2 + s/2,   away = t/2 - s/2
@@ -57,34 +59,29 @@ def _split(week, home, away, spread_home, total, roof, kickoff, provider,
 
 def build(season: int, current_week: int, refresh: bool = True) -> pl.DataFrame:
     rows = team_rows_from_schedule(season, refresh)
-    roofs = {}
-    for r in rows:
-        roofs[(r["week"], r["team"])] = r["dome"]
-    # Overlay the live ESPN line for the current week where it exists.
-    try:
-        live = nfl_data.espn_scoreboard_odds(season, current_week) if refresh else []
-    except Exception as e:  # noqa: BLE001 - keep the schedule line
-        print(f"  espn scoreboard unavailable: {e}", file=sys.stderr)
-        live = []
+    # Overlay The Odds API's line on this week's games that have not started.
+    # A stale copy is not used: the schedule was just refreshed.
+    feed = odds_api_week(season, current_week) if refresh else {"games": []}
     live_rows = []
-    for g in live:
+    for g in feed["games"] if feed.get("status") in CURRENT else []:
         if g["total"] is None or g["spread_home"] is None:
             continue
-        dome = roofs.get((current_week, g["home"]), False)
         live_rows += _split(current_week, g["home"], g["away"], g["spread_home"],
-                            g["total"], "dome" if dome else "outdoors", g["kickoff"],
-                            g["provider"] or "ESPN", g["home_score"], g["away_score"])
+                            g["total"], g["roof"], g["kickoff"], g["provider"])
     if live_rows:
         have = {(r["week"], r["team"]) for r in live_rows}
         rows = [r for r in rows if (r["week"], r["team"]) not in have] + live_rows
+    elif refresh:
+        print(f"  Odds API: {feed.get('note') or 'no upcoming game with a line'}; "
+              f"week {current_week} keeps the nflverse lines", file=sys.stderr)
     df = pl.DataFrame(rows).sort(["week", "team"])
     df.write_csv(DATA / f"lines_{season}.csv")
     return df
 
 
 LIVE_DIR = CACHE / "lines_live"
-ESPN_TTL = 30 * 60          # the free scoreboard: cheap, re-read every half hour
 ODDS_API_TTL = 3 * 3600     # two credits a call on the free tier
+CURRENT = ("fresh", "cached")
 
 
 def _age_seconds(stamp: str | None) -> float | None:
@@ -118,47 +115,57 @@ def _cached_fetch(path, ttl: int, fetch, refresh: bool) -> dict:
         return {"games": [], "fetched_at": None, "status": "unavailable", "note": note}
 
 
-def live_week(season: int, week: int, refresh: bool = False) -> dict:
-    """This week's lines from every source we have, each with its own
-    retrieval time, plus one chosen line per team.
-
-      espn     ESPN's public scoreboard (one book, DraftKings), cached 30 min
-      oddsapi  The Odds API median across US books (ODDS_API_KEY), cached 3 h
-      saved    data/weekly/lines_<season>.csv from the last weekly build
-
-    The chosen line is the Odds API median when it is under 3 hours old
-    (several books beat one), else the ESPN line, else the saved file.
-    Returns {"teams": {team: row}, "sources": [...]} where each row has
-    opp, home, kickoff, total, spread (own, negative = favoured),
-    imp_own, imp_opp, source, retrieved_at, plus `by_source`.
-    """
+def odds_api_week(season: int, week: int, refresh: bool = False) -> dict:
+    """The Odds API feed cut to this week's games, as _cached_fetch returns it.
+    build() and live_week() share the cached copy, so they pay once. The feed
+    holds every upcoming game and the ones in progress: a game that has
+    kicked off or has a score is dropped, so in-play odds never pass for its
+    pregame line."""
     from common import load_env
-    sched = {}
+    key = load_env().get("ODDS_API_KEY")
+    if not key:
+        return {"games": [], "fetched_at": None, "status": "no key",
+                "note": "ODDS_API_KEY not set in the environment or an engine .env"}
     try:
         s = nfl_data.schedules(season).filter(
             (pl.col("game_type") == "REG") & (pl.col("week") == week))
         sched = {(g["away_team"], g["home_team"]): g for g in s.iter_rows(named=True)}
-    except Exception:  # noqa: BLE001 - schedule only filters the Odds API feed
-        pass
-    espn = _cached_fetch(LIVE_DIR / f"espn_{season}_wk{week:02d}.json", ESPN_TTL,
-                         lambda: (nfl_data.espn_scoreboard_odds(season, week), {}), refresh)
-    key = load_env().get("ODDS_API_KEY")
-    if key:
-        def odds():
-            games, quota = nfl_data.odds_api_lines(key)
-            return games, {"quota": quota}
-        oapi = _cached_fetch(LIVE_DIR / f"oddsapi_{season}.json", ODDS_API_TTL, odds, refresh)
-        oapi["games"] = [g for g in oapi["games"] if (g["away"], g["home"]) in sched] if sched else []
-        if not sched:
-            oapi["note"] = "schedule unavailable, so Odds API games could not be matched to this week"
-    else:
-        oapi = {"games": [], "fetched_at": None, "status": "no key",
-                "note": "ODDS_API_KEY not set in the environment or an engine .env"}
+    except Exception:  # noqa: BLE001 - no game could be matched to the week, so do not pay for any
+        return {"games": [], "fetched_at": None, "status": "unavailable",
+                "note": "schedule unavailable, so Odds API games could not be matched to this week"}
+
+    def odds():
+        games, quota = nfl_data.odds_api_lines(key)
+        return games, {"quota": quota}
+    feed = _cached_fetch(LIVE_DIR / f"oddsapi_{season}.json", ODDS_API_TTL, odds, refresh)
+    games = []
+    for g in feed["games"]:
+        game = sched.get((g["away"], g["home"]))
+        since_kickoff = _age_seconds(g["kickoff"])
+        if game and game["home_score"] is None and since_kickoff is not None and since_kickoff < 0:
+            games.append({**g, "roof": game["roof"]})
+    return {**feed, "games": games}
+
+
+def live_week(season: int, week: int, refresh: bool = False) -> dict:
+    """This week's lines from every source we have, each with its own
+    retrieval time, plus one chosen line per team.
+
+      oddsapi  The Odds API median across US books (ODDS_API_KEY), cached 3 h
+      saved    data/weekly/lines_<season>.csv from the last weekly build
+
+    The chosen line is the Odds API median when it is under 3 hours old,
+    else the newer of its last copy and the saved file, labelled stale.
+    Returns {"teams": {team: row}, "sources": [...]} where each row has
+    opp, home, kickoff, total, spread (own, negative = favoured),
+    imp_own, imp_opp, source, retrieved_at, plus `by_source`.
+    """
+    oapi = odds_api_week(season, week, refresh)
+    from datetime import datetime, timezone
     saved_path = DATA / f"lines_{season}.csv"
     saved_rows = []
     saved_at = None
     if saved_path.exists():
-        from datetime import datetime, timezone
         saved_at = datetime.fromtimestamp(saved_path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
         saved_rows = load(season).filter(pl.col("week") == week).to_dicts()
 
@@ -176,28 +183,25 @@ def live_week(season: int, week: int, refresh: bool = False) -> dict:
         if kickoff and name != "saved":
             row["kickoff"] = kickoff
 
-    for name, feed in (("espn", espn), ("oddsapi", oapi)):
-        for g in feed["games"]:
-            for team, opp, home in ((g["home"], g["away"], True), (g["away"], g["home"], False)):
-                put(name, team, opp, home, g["spread_home"], g["total"], g["kickoff"],
-                    g.get("provider") or name, feed["fetched_at"])
+    for g in oapi["games"]:
+        for team, opp, home in ((g["home"], g["away"], True), (g["away"], g["home"], False)):
+            put("oddsapi", team, opp, home, g["spread_home"], g["total"], g["kickoff"],
+                g["provider"], oapi["fetched_at"])
     for r in saved_rows:
         spread_home = -r["spread"] if r["home"] else r["spread"]
         put("saved", r["team"], r["opp"], r["home"], spread_home, r["total"], r["kickoff"],
             f"{r['provider']} (saved file)", saved_at)
 
-    status = {"oddsapi": oapi["status"], "espn": espn["status"], "saved": "file"}
-    current = {n for n, st in status.items() if st in ("fresh", "cached")}
-    order = [n for n in ("oddsapi", "espn") if n in current] + ["oddsapi", "espn", "saved"]
+    current = oapi["status"] in CURRENT
     for row in by_team.values():
-        pick = next(n for n in order if n in row["by_source"])
-        row.update(row["by_source"][pick], source=pick, stale=pick not in current)
+        have = row["by_source"]
+        pick = "oddsapi" if current and "oddsapi" in have else max(
+            have, key=lambda n: datetime.fromisoformat(have[n]["retrieved_at"].replace("Z", "+00:00")))
+        row.update(have[pick], source=pick, stale=not (current and pick == "oddsapi"))
     sources = [
         {"source": "oddsapi", "what": "median of US books (The Odds API)", "status": oapi["status"],
          "retrieved_at": oapi["fetched_at"], "games": len(oapi["games"]), "note": oapi.get("note"),
          "quota_remaining": (oapi.get("quota") or {}).get("requests_remaining")},
-        {"source": "espn", "what": "ESPN public scoreboard (one book)", "status": espn["status"],
-         "retrieved_at": espn["fetched_at"], "games": len(espn["games"]), "note": espn.get("note")},
         {"source": "saved", "what": f"data/weekly/lines_{season}.csv (weekly build)", "status": "file",
          "retrieved_at": saved_at, "games": len(saved_rows) // 2, "note": None},
     ]

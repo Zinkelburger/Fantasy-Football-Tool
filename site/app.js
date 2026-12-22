@@ -2,17 +2,19 @@
 "use strict";
 
 const VIEWS = ["home", "live", "weekly", "board", "blog", "post", "plan",
-  "models", "draft"];
+  "draft"];
 
-/* The five views that make up "Rankings & research": one nav entry, a
-   tab row inside it. They were five peer nav entries until 2026-08-06,
-   which put "Cheat sheet" and "Models" beside "My league" as if they
-   were the same kind of thing. #section-tabs is shown on exactly these,
-   and the nav entry stays lit across all of them. */
-const SECTION = ["plan", "board", "weekly", "blog", "post", "models"];
+/* The views that make up "Rankings & research": one nav entry, a tab
+   row inside it. They were peer nav entries until 2026-08-06, beside
+   "My league" as if they were the same kind of thing. #section-tabs is
+   shown on exactly these, and the nav entry stays lit across all of
+   them. */
+const SECTION = ["plan", "board", "weekly", "blog", "post"];
 
-/* Routes that moved. Kept because they are linked from outside. */
-const ALIASES = { cheat: "plan" };
+/* Routes that moved or were removed. Kept because they are linked from
+   outside. The models page went 2026-12-21; each model's write-up is in
+   the findings list. */
+const ALIASES = { cheat: "plan", models: "blog" };
 
 const cache = {};
 
@@ -161,13 +163,6 @@ function renderSkill(w) {
     document.querySelectorAll("#skill-fmt .tab").forEach(t => t.classList.toggle("active", t.dataset.fmt === fmt));
     const rows = w.skill.filter(r => r.pos === pos).sort((a, b) => b.ewma[fmt] - a.ewma[fmt]);
     const n = v => (v == null ? "–" : v.toFixed(1));
-    const gap = r => {
-      if (r.ep[fmt] == null || r.games < 2) return "";
-      const g = r.pts[fmt] - r.ep[fmt];
-      if (g >= 3) return `<span class="tag up" title="${Copy.attr("tip.gap-hot")}">hot</span>`;
-      if (g <= -3) return `<span class="tag down" title="${Copy.attr("tip.gap-cold")}">cold</span>`;
-      return "";
-    };
     const inj = r => {
       if (!r.injury) return "";
       const st = r.injury.status || "";
@@ -199,7 +194,7 @@ function renderSkill(w) {
          <td class="num">${n(r.pts[fmt])}</td>
          <td class="num dim">${r.last.week ? `${n(r.last.ep[fmt])} / ${n(r.last.pts[fmt])}` : "–"}</td>
          <td class="dim">${r.games ? usage(r) : "no game yet"}</td>
-         <td>${gap(r)} ${inj(r)}</td>
+         <td>${inj(r)}</td>
          <td class="mark-cell"></td></tr>`).join("") + "</tbody>";
     applyWeeklyFilters();
   };
@@ -230,13 +225,12 @@ async function renderWeekly() {
   dst.innerHTML =
     `<thead><tr><th class="rank">#</th><th>Defense</th><th>vs</th>
      <th class="num" title="${Copy.attr("tip.opp-implied")}">Opp implied</th>
-     <th></th><th class="mark-col"></th></tr></thead><tbody>` +
+     <th class="mark-col"></th></tr></thead><tbody>` +
     w.dst.map((r, i) =>
       `<tr ${rowAttrs("dst", r)}><td class="rank">${i + 1}</td>
        <td><b>${r.team}</b></td>
        <td>${r.home ? "" : "@ "}${r.opp}</td>
        <td class="num ${r.imp <= 18.5 ? "up" : ""}">${r.imp.toFixed(1)}</td>
-       <td>${i < 3 ? `<span class="tag up" title="${Copy.attr("tip.stream")}">stream</span>` : ""}</td>
        <td class="mark-cell"></td></tr>`
     ).join("") + "</tbody>";
 
@@ -244,13 +238,12 @@ async function renderWeekly() {
   k.innerHTML =
     `<thead><tr><th class="rank">#</th><th>Kicker slot</th><th>vs</th>
      <th class="num" title="${Copy.attr("tip.own-implied")}">Own implied</th>
-     <th></th><th class="mark-col"></th></tr></thead><tbody>` +
+     <th class="mark-col"></th></tr></thead><tbody>` +
     w.k.map((r, i) =>
       `<tr ${rowAttrs("k", r)}><td class="rank">${i + 1}</td>
        <td><b>${r.team}</b> K</td>
        <td>${r.home ? "" : "@ "}${r.opp}</td>
        <td class="num">${r.imp.toFixed(1)}</td>
-       <td>${r.dome ? `<span class="tag dome" title="${Copy.attr("tip.dome")}">dome</span>` : ""}</td>
        <td class="mark-cell"></td></tr>`
     ).join("") + "</tbody>";
 
@@ -327,13 +320,6 @@ async function renderBoard() {
 }
 
 /* -------------------------------------------------------------- blog */
-function confClass(c) {
-  const s = c.toLowerCase();
-  if (s.startsWith("high")) return "conf-high";
-  if (s.startsWith("low")) return "conf-low";
-  return "conf-med";
-}
-
 let blogDone = false;
 async function renderBlogList() {
   if (blogDone) return;
@@ -342,9 +328,7 @@ async function renderBlogList() {
   document.getElementById("blog-list").innerHTML = posts.map(p =>
     `<a class="post-row" href="#/blog/${p.id}">
        <h3><span class="post-num">#${String(p.num).padStart(2, "0")}</span>
-       ${p.title}
-       ${p.confidence ? `<span class="conf ${confClass(p.confidence)}">
-         ${p.confidence}</span>` : ""}</h3>
+       ${p.title}</h3>
        <p class="hook">${p.hook}</p></a>`).join("");
 }
 
@@ -406,10 +390,8 @@ function drawPlan(plan, fmt) {
     return `<section class="plan-band">
       <h3 class="plan-band-title">${s.title}</h3>` +
       rules.map(r => `
-        <article class="plan-rule${r.changes ? " changes" : ""}" id="rule-${r.id}">
-          <h4>${r.title}${r.changes
-            ? `<span class="plan-flag" title="${Copy.attr("plan.changes.tip")}"
-                     >${Copy.text("plan.changes")}</span>` : ""}</h4>
+        <article class="plan-rule" id="rule-${r.id}">
+          <h4>${r.title}</h4>
           <div class="plan-body">${r.html[fmt]}</div>
           <p class="plan-why">${r.why.map(w =>
             `<a href="#/blog/${w}" title="${Copy.attr("plan.why.tip")}">#${num(w)} ${title(w)}</a>`

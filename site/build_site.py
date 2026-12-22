@@ -14,7 +14,7 @@ Inputs (all tracked in the repo; MKT = engine/league-sim/data/market):
 - data/weekly/latest.json (fallback: games.csv,
   season S week 1)                                -> weekly.json
 - site/posts/NN-*.md + findings/NN-*.md           -> blog.json
-- site/plan.md, site/cheatsheet.md                -> plan.json, cheatsheet.json
+- site/plan.md                                    -> plan.json
 - site/copy.md                                    -> copy.json ({{season}},
   {{last_season}} and {{posts}} filled in here)
 - MKT/ingame_params.json                          -> ingame.json
@@ -31,16 +31,16 @@ engine/league-sim/findings/ (same filenames; the research docs are the
 record, the posts are the articles). A finding without a post is skipped
 with a warning, unless it is listed in UNPUBLISHED.
 
-Sync check. site/post_sync.json records, for every post and for plan.md,
-cheatsheet.md and copy.md, one sha256 over the unit's own text plus every
+Sync check. site/post_sync.json records, for every post and for plan.md
+and copy.md, one sha256 over the unit's own text plus every
 finding it cites (a post's own finding, every #/blog/ link, every plan
 @why). Any edit to the unit or to a cited finding since the last
 `--mark-synced` is reported in a loud WARNING block. `--mark-synced` is a
 human assertion that the unit was read beside those findings and agrees
 with them; the tool cannot verify that, only notice change after it. The
 one mechanical content check is the numbers list: figures in a sentence
-that cites a finding (a plan rule against its @why, a cheat-sheet bullet
-against its links) that do not occur in the cited finding's text. It has
+that cites a finding (a plan rule against its @why, a copy block against
+its links) that do not occur in the cited finding's text. It has
 false alarms (reworded or derived numbers) and only ever warns;
 `--numbers` prints it.
 
@@ -679,9 +679,6 @@ def build_blog():
         lines = md.splitlines()
         title = re.sub(r"^#\s*\d+\s*—?\s*", "", lines[0]).strip()
         num = int(p.name[:2])
-        conf = next((re.sub(r"\*\*|Confidence:\s*", "", ln).strip()
-                     for ln in lines if "Confidence:" in ln), "")
-        conf = conf.split("(")[0].strip().rstrip("*").strip()
         body = "\n".join(lines[1:])
         # The posts used to end with a "full write-up on GitHub" pointer;
         # now the full write-up ships on the page itself, synopsis first.
@@ -701,8 +698,7 @@ def build_blog():
                 m = re.search(r"^.*[.!?](?=\s|$)", cut, re.S)
                 hook = m.group(0) if m and len(m.group(0)) > 80 \
                     else cut + "…"
-        posts.append(dict(id=p.stem, num=num, title=title,
-                          confidence=conf, hook=hook,
+        posts.append(dict(id=p.stem, num=num, title=title, hook=hook,
                           html=glossarize(md2html(body))))
     posts.sort(key=lambda d: -d["num"])
     return posts
@@ -775,14 +771,6 @@ def build_plan():
         raise SystemExit(f"plan.md links to findings that don't exist: "
                          f"{', '.join(sorted(set(missing)))}")
     return {"sections": sections}
-
-
-def build_cheatsheet():
-    """site/cheatsheet.md — the findings distilled to one page of
-    draft-night rules, every rule linking to its finding."""
-    lines = (SITE / "cheatsheet.md").read_text().splitlines()
-    return dict(title=re.sub(r"^#\s*", "", lines[0]).strip(),
-                html=glossarize(md2html("\n".join(lines[1:]))))
 
 
 _TAG = re.compile(r"<[^>]+>")
@@ -858,13 +846,13 @@ _BLOG_LINK = re.compile(r"\(#/blog/([0-9][0-9]-[a-z0-9-]+)\)")
 
 
 def check_blog_links():
-    """Every #/blog/<slug> link in the posts, the plan, the cheat sheet
-    and the copy must name a post that exists. A renamed finding whose
+    """Every #/blog/<slug> link in the posts, the plan and the copy
+    must name a post that exists. A renamed finding whose
     links were not all updated fails the build here instead of shipping
     a "post not found" page."""
     posts = {p.stem for p in POSTS.glob("[0-9][0-9]-*.md")}
     sources = [*sorted(POSTS.glob("[0-9][0-9]-*.md")), SITE / "plan.md",
-               SITE / "cheatsheet.md", SITE / "copy.md"]
+               SITE / "copy.md"]
     bad = sorted({f"{src.relative_to(ROOT)} -> {slug}"
                   for src in sources
                   for slug in _BLOG_LINK.findall(src.read_text())
@@ -880,7 +868,7 @@ def finding_hash(stem):
 
 
 # Pages checked like posts: each against every finding it cites.
-PAGES = ("plan.md", "cheatsheet.md", "copy.md")
+PAGES = ("plan.md", "copy.md")
 _WHY_LINE = re.compile(r"^@why\s+(.+)$", re.M)
 
 
@@ -1036,7 +1024,7 @@ def _chunks(key):
     for para in re.split(r"\n\s*\n|\n(?=- )", text):
         para = " ".join(para.split())
         if key.startswith("page:"):
-            # a cheat-sheet bullet or copy block cites at its end, for all of it
+            # a copy block cites at its end, for all of it
             linked = _BLOG_LINK.findall(para)
             if linked or repo_docs(para):
                 yield para, linked
@@ -1164,7 +1152,6 @@ def main(argv=None):
     for name, data in (("preseason", pre),
                        ("weekly", build_weekly(season)), ("blog", build_blog()),
                        ("ingame", build_ingame()),
-                       ("cheatsheet", build_cheatsheet()),
                        ("plan", build_plan()),
                        ("copy", build_copy(pre["season"]))):
         (out / f"{name}.json").write_text(json.dumps(data))

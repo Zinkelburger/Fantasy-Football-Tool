@@ -220,6 +220,7 @@ tracking possible on a static site with no backend. Re-checked
   matters: without it you get whatever week ESPN thinks is current, so
   a Tuesday visit reads the wrong clock. It also returns
   `week.teamsOnBye` outright, which beats inferring byes from absence.
+  Scores and clock only: its odds are not used ([ODDS-SOURCES.md](ODDS-SOURCES.md)).
 - **ESPN fantasy leagues** — `https://lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/{season}/segments/0/leagues/{id}`.
   - **Public leagues work from the browser with no auth at all.** ESPN
     echoes our Origin back, allows credentials, and allows
@@ -485,7 +486,7 @@ validated against 2026 outcomes yet — that is what the accuracy harness in
 |---|---|---|---|
 | NFL state (season/week) | `https://api.sleeper.app/v1/state/nfl` | none | every build |
 | Play-by-play, weekly player stats, schedules (with lookahead lines), injuries, depth charts, player id crosswalk | nflverse via `nflreadpy` | none | Tue + Sat (GitHub Actions) and on `refresh_week()` |
-| Live lines (DraftKings) | `https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard` | none; **send no browser User-Agent** (403 otherwise) | every build |
+| Live lines (median of US books) | `https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds` | `ODDS_API_KEY` (optional; without it the nflverse lines stand) | every build and lines question, cached 3 h; 2 credits a call. ESPN odds are not used: [ODDS-SOURCES.md](ODDS-SOURCES.md) |
 | ESPN league: rosters, free agents, projections, matchups | `lm-api-reads.fantasy.espn.com/apis/v3/games/ffl/seasons/<y>/segments/0/leagues/<id>` | `espn_s2` + `SWID` cookies (private league) | on each tool call |
 | ESPN league writes: lineup, add/drop, waiver claims | `lm-api-writes.fantasy.espn.com/.../transactions/` | cookies; gated behind a previewed token + user confirmation | only when asked |
 | FantasyPros ECR (weekly) | `https://api.fantasypros.com/public/v2/json/nfl/<y>/consensus-rankings` | `FANTASYPROS_API_KEY` (optional) | every build when keyed |

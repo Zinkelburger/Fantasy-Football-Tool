@@ -124,8 +124,8 @@ def project(player: dict, opp_row: dict | None, line: dict | None,
 def kickoff_dt(player: dict) -> datetime | None:
     """When this player's game starts, in UTC, or None if we do not know.
 
-    nflverse writes a naive Eastern stamp ("2026-09-13T13:00"); the ESPN
-    scoreboard overlay writes UTC with a Z. Both can appear in the same
+    nflverse writes a naive Eastern stamp ("2026-09-13T13:00"); the Odds
+    API overlay writes UTC with a Z. Both can appear in the same
     week's lines file, so normalise before comparing -- 13:00 ET and
     17:00Z are the same kickoff, and a raw string sort reads them as four
     hours apart in the wrong direction.

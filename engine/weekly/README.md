@@ -29,7 +29,7 @@ check their source manifests and warnings before using an empty result.
 
 | module | writes | what |
 |---|---|---|
-| `lines.py` | `data/weekly/lines_<season>.csv` | Vegas spread/total per team-week; ESPN's DraftKings line overlays the nflverse lookahead for the current week. D/ST + K ranks per findings 27/28. |
+| `lines.py` | `data/weekly/lines_<season>.csv` | Vegas spread/total per team-week; with `ODDS_API_KEY`, The Odds API's median US line overlays the nflverse line for this week's games that have not started. D/ST + K ranks per findings 27/28. |
 | `ep_model.py` | `model/ep_coefficients.json` | Opportunity score model: per-position OLS from play-by-play usage to fantasy points (finding 39). |
 | `opportunity.py` | `data/weekly/opportunity_<season>*.csv` | Per player-week expected points, actual points, leak-free EWMA seeded from last season. |
 | `injuries.py` | `data/weekly/injuries_<season>.csv`, `depth_<season>.csv` | NFL official injury report; latest depth chart. |
@@ -61,6 +61,7 @@ ranks come from `fftiers.py` instead, which needs no credential. The key
 buys start/sit grades and full-depth coverage; the keyless feed buys
 tiers and stops at the startable players (QB 26, RB 40, WR 60, TE 24,
 K/DST 20, FLX 20-95), so most of the waiver tail has no rank either way.
+`ODDS_API_KEY` is optional too: without it the lines are nflverse's.
 
 ## The MCP tools (`ff-weekly`)
 

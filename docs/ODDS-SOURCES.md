@@ -8,7 +8,7 @@ that it is allowed. Prices are US dollars a month.
 | [The Odds API](https://the-odds-api.com/) | yes | yes, per game | no: its only NFL future is the [Super Bowl winner](https://the-odds-api.com/sports-odds-data/sports-apis.html) | lines from 2020-06-06, props from 2023-05-03, paid plans only | free 500 credits; $30 for 20,000; $59 for 100,000 | yes, "indefinitely" | yes; no reselling or redistributing the feed ([terms](https://the-odds-api.com/terms-and-conditions.html)) | **use** |
 | [nflverse data](https://github.com/nflverse/nflverse-data) | closing only | no | no | 1999 on | free | yes, CC-BY-4.0 | yes, with credit | **use** |
 | [nfelo files](https://github.com/greerreNFL/nfelo/blob/main/LICENSE) | opening and closing spread; opening total from 2024 | no | no | 2009 on | free | ratings: may be analyzed and republished; the line columns belong to others | aggregates only | **use for private tests**; do not run its code |
-| ESPN scoreboard (one book; already used by `lines.py`) | yes | not used | no | no | free | [Disney terms](https://disneytermsofuse.com/english/) 2.B(x) bar access by "a robot, spider, script, or other automated means" and building datasets | personal, noncommercial license | **owner decision**: not allowed as written |
+| ESPN scoreboard (one book) | yes | not used | no | no | free | [Disney terms](https://disneytermsofuse.com/english/) 2.B(x) bar access by "a robot, spider, script, or other automated means" and building datasets | personal, noncommercial license | **no longer used** for odds (owner decision, 2026-12-21): not allowed as written |
 | [SportsDataIO](https://sportsdata.io/historical-odds) | yes | yes | archive lists futures and player futures; which stats is not stated | props and futures from 2020 | quote from sales; the trial's data is scrambled | not stated | "No content may be... republished" without consent | **ask for a quote** only for preseason props |
 | [SportsGameOdds](https://sportsgameodds.com/pricing) | yes | yes | not stated | $299 plan and up | free 2,500 objects; $99; $299 | not stated | not stated | no: dearer, terms unread |
 | OddsJam / OpticOdds | yes | yes | said to include futures | yes | sales quote only | site refused our reader | unknown | no |
@@ -40,6 +40,8 @@ ones. It would **not** answer whether preseason props beat ADP.
 
 ## What is built
 
+- `engine/weekly/lines.py`: spreads and totals. The Odds API median of US books when
+  `ODDS_API_KEY` is set (2 credits a call, cached 3 hours), else the nflverse lines.
 - `engine/weekly/odds_props.py`: the loader. A plain run prints the cost and makes no
   request. Spending needs `ODDS_PROPS_ENABLED=1`, `--fetch`, a cost under
   `--max-credits` (100), room in the monthly props budget (400,
