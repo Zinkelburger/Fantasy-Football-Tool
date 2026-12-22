@@ -601,6 +601,8 @@ test('restore, import and reset stop following; a followed draft exports and imp
   const alerts = [];
   page.on('dialog', d => { alerts.push(d.message()); d.accept(); });
   await page.locator('#file-backup').setInputFiles({ name: 'backup.json', mimeType: 'application/json', buffer });
+  // The counter says 21 before the import too, so wait for the import itself.
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem('ffda.sleeperDraft')) === null);
   await onPick(21);
   assert.ok(!alerts.some(t => /Not a valid/.test(t)), alerts.join());
   assert.equal(await stored('sleeperDraft'), null);
