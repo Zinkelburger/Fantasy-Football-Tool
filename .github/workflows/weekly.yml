@@ -70,13 +70,8 @@ jobs:
           code=0
           python engine/reddit-scraper/grade_gems.py || code=$?
           echo "code=$code" >> "$GITHUB_OUTPUT"
-      # The check rewrites the tracked site/data/*.json. The deploy builds them
-      # again itself, so put them back: left modified, they make every
-      # `git pull --rebase` below refuse to run (six lost builds, Dec 2-19).
       - name: Check the site still builds from it
-        run: |
-          python3 site/build_site.py
-          git checkout -- site/data
+        run: python3 site/build_site.py
       - name: Commit if anything moved
         run: |
           git config user.name "weekly-bot"
@@ -87,6 +82,11 @@ jobs:
           git add data/weekly data/gems
           git diff --cached --quiet && echo "nothing changed" && exit 0
           git commit -m "data: weekly build $(date -u +%F)"
+          # The build also rewrites tracked files this job does not commit (the
+          # Reddit player pool, site/data). Left modified, they make every
+          # rebase below refuse to run: every build from Dec 2 to 21 was lost.
+          git status --short --untracked-files=no
+          git checkout -- .
           # The weather workflow pushes to main too: rebase and retry.
           for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep $((i * 10)); done
           exit 1

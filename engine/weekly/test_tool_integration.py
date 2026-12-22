@@ -130,7 +130,8 @@ class ToolIntegration(unittest.TestCase):
                             result = await client.call_tool(name, args)
                             self.assertFalse(result.is_error, result)
                             output = "\n".join(c.text for c in result.content if hasattr(c, "text"))
-                            self.assertIn(expected, output)
+                            # mcp 2.4 writes structured JSON without spaces, earlier versions with them.
+                                self.assertIn(expected.replace('": ', '":'), output.replace('": ', '":'))
                         result = await client.call_tool("receiving_opportunity", {
                             "team": "DET", "week": 3, "season": 2026, "concern": "Test Player"})
                         self.assertFalse(result.is_error, result)
