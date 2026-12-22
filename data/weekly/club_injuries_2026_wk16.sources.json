@@ -1,0 +1,752 @@
+{
+  "season": 2026,
+  "week": 16,
+  "generated_at": "2026-12-22T20:38:08Z",
+  "requested_hosts": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CHI",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "HOU",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PHI",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+  ],
+  "skill_only": false,
+  "missing_teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "BUF",
+    "CAR",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DEN",
+    "DET",
+    "GB",
+    "IND",
+    "JAX",
+    "KC",
+    "LA",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PIT",
+    "SEA",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+  ],
+  "pending_teams": [
+    "ARI",
+    "ATL",
+    "BAL",
+    "CAR",
+    "CIN",
+    "CLE",
+    "DAL",
+    "DET",
+    "IND",
+    "JAX",
+    "KC",
+    "LAC",
+    "LV",
+    "MIA",
+    "MIN",
+    "NE",
+    "NO",
+    "NYG",
+    "NYJ",
+    "PIT",
+    "SF",
+    "TB",
+    "TEN",
+    "WAS"
+  ],
+  "unavailable_teams": [
+    "BUF",
+    "DEN",
+    "GB",
+    "LA",
+    "SEA"
+  ],
+  "coverage": {
+    "ARI": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "NO",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "ATL": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "TB",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "BAL": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "CLE",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "BUF": {
+      "status": "unavailable",
+      "rows": 0,
+      "sources": [],
+      "opponent": "DEN",
+      "game_date": "2026-12-25",
+      "expected_first_report_date": "2026-12-21"
+    },
+    "CAR": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "PIT",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "CHI": {
+      "status": "available",
+      "rows": 11,
+      "sources": [
+        "https://www.chicagobears.com/team/injury-report/week/REG-16"
+      ],
+      "opponent": "GB",
+      "game_date": "2026-12-25",
+      "expected_first_report_date": "2026-12-21"
+    },
+    "CIN": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "IND",
+      "game_date": "2026-12-26",
+      "expected_first_report_date": "2026-12-22",
+      "reason": "No report found yet; first practice report expected 2026-12-22"
+    },
+    "CLE": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "BAL",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "DAL": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "JAX",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "DEN": {
+      "status": "unavailable",
+      "rows": 0,
+      "sources": [],
+      "opponent": "BUF",
+      "game_date": "2026-12-25",
+      "expected_first_report_date": "2026-12-21"
+    },
+    "DET": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "NYG",
+      "game_date": "2026-12-28",
+      "expected_first_report_date": "2026-12-24",
+      "reason": "No report found yet; first practice report expected 2026-12-24"
+    },
+    "GB": {
+      "status": "unavailable",
+      "rows": 0,
+      "sources": [],
+      "opponent": "CHI",
+      "game_date": "2026-12-25",
+      "expected_first_report_date": "2026-12-21"
+    },
+    "HOU": {
+      "status": "available",
+      "rows": 19,
+      "sources": [
+        "https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles"
+      ],
+      "opponent": "PHI",
+      "game_date": "2026-12-24",
+      "expected_first_report_date": "2026-12-21"
+    },
+    "IND": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "CIN",
+      "game_date": "2026-12-26",
+      "expected_first_report_date": "2026-12-22",
+      "reason": "No report found yet; first practice report expected 2026-12-22"
+    },
+    "JAX": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "DAL",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "KC": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "SF",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "LA": {
+      "status": "unavailable",
+      "rows": 0,
+      "sources": [],
+      "opponent": "SEA",
+      "game_date": "2026-12-25",
+      "expected_first_report_date": "2026-12-21"
+    },
+    "LAC": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "MIA",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "LV": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "TEN",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "MIA": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "LAC",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "MIN": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "WAS",
+      "game_date": "2026-12-26",
+      "expected_first_report_date": "2026-12-22",
+      "reason": "No report found yet; first practice report expected 2026-12-22"
+    },
+    "NE": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "NYJ",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "NO": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "ARI",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "NYG": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "DET",
+      "game_date": "2026-12-28",
+      "expected_first_report_date": "2026-12-24",
+      "reason": "No report found yet; first practice report expected 2026-12-24"
+    },
+    "NYJ": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "NE",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "PHI": {
+      "status": "available",
+      "rows": 20,
+      "sources": [
+        "https://www.philadelphiaeagles.com/team/injury-report/week/REG-16"
+      ],
+      "opponent": "HOU",
+      "game_date": "2026-12-24",
+      "expected_first_report_date": "2026-12-21"
+    },
+    "PIT": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "CAR",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "SEA": {
+      "status": "unavailable",
+      "rows": 0,
+      "sources": [],
+      "opponent": "LA",
+      "game_date": "2026-12-25",
+      "expected_first_report_date": "2026-12-21"
+    },
+    "SF": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "KC",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "TB": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "ATL",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "TEN": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "LV",
+      "game_date": "2026-12-27",
+      "expected_first_report_date": "2026-12-23",
+      "reason": "No report found yet; first practice report expected 2026-12-23"
+    },
+    "WAS": {
+      "status": "pending",
+      "rows": 0,
+      "sources": [],
+      "opponent": "MIN",
+      "game_date": "2026-12-26",
+      "expected_first_report_date": "2026-12-22",
+      "reason": "No report found yet; first practice report expected 2026-12-22"
+    }
+  },
+  "schedule_error": null,
+  "teams": {
+    "ARI": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.azcardinals.com/rss/news",
+        "articles": []
+      }
+    },
+    "ATL": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.atlantafalcons.com/rss/news",
+        "articles": []
+      }
+    },
+    "BAL": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.baltimoreravens.com/rss/news",
+        "articles": []
+      }
+    },
+    "BUF": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.buffalobills.com/rss/news",
+        "articles": []
+      }
+    },
+    "CAR": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.panthers.com/rss/news",
+        "articles": []
+      }
+    },
+    "CHI": {
+      "status": "available",
+      "rows": 11,
+      "error": null,
+      "reported_teams": [
+        "CHI"
+      ]
+    },
+    "CIN": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.bengals.com/rss/news",
+        "articles": []
+      }
+    },
+    "CLE": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.clevelandbrowns.com/rss/news",
+        "articles": []
+      }
+    },
+    "DAL": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.dallascowboys.com/rss/news",
+        "articles": []
+      }
+    },
+    "DEN": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.denverbroncos.com/rss/news",
+        "articles": []
+      }
+    },
+    "DET": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.detroitlions.com/rss/news",
+        "articles": []
+      }
+    },
+    "GB": {
+      "status": "available",
+      "rows": 11,
+      "error": null,
+      "reported_teams": [
+        "CHI"
+      ],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.packers.com/rss/news",
+        "articles": []
+      }
+    },
+    "HOU": {
+      "status": "available",
+      "rows": 20,
+      "error": null,
+      "reported_teams": [
+        "PHI"
+      ],
+      "article_fallback": {
+        "status": "available",
+        "feed": "https://www.houstontexans.com/rss/news",
+        "articles": [
+          {
+            "url": "https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles",
+            "status": "available",
+            "published_at": "2026-12-22T00:33:16+00:00",
+            "rows": 19
+          }
+        ]
+      }
+    },
+    "IND": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.colts.com/rss/news",
+        "articles": []
+      }
+    },
+    "JAX": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.jaguars.com/rss/news",
+        "articles": []
+      }
+    },
+    "KC": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.chiefs.com/rss/news",
+        "articles": []
+      }
+    },
+    "LA": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.therams.com/rss/news",
+        "articles": []
+      }
+    },
+    "LAC": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.chargers.com/rss/news",
+        "articles": []
+      }
+    },
+    "LV": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.raiders.com/rss/news",
+        "articles": []
+      }
+    },
+    "MIA": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.miamidolphins.com/rss/news",
+        "articles": []
+      }
+    },
+    "MIN": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.vikings.com/rss/news",
+        "articles": []
+      }
+    },
+    "NE": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.patriots.com/rss/news",
+        "articles": []
+      }
+    },
+    "NO": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.neworleanssaints.com/rss/news",
+        "articles": []
+      }
+    },
+    "NYG": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.giants.com/rss/news",
+        "articles": []
+      }
+    },
+    "NYJ": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.newyorkjets.com/rss/news",
+        "articles": []
+      }
+    },
+    "PHI": {
+      "status": "available",
+      "rows": 20,
+      "error": null,
+      "reported_teams": [
+        "PHI"
+      ]
+    },
+    "PIT": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.steelers.com/rss/news",
+        "articles": []
+      }
+    },
+    "SEA": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.seahawks.com/rss/news",
+        "articles": []
+      }
+    },
+    "SF": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.49ers.com/rss/news",
+        "articles": []
+      }
+    },
+    "TB": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.buccaneers.com/rss/news",
+        "articles": []
+      }
+    },
+    "TEN": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.tennesseetitans.com/rss/news",
+        "articles": []
+      }
+    },
+    "WAS": {
+      "status": "no_report",
+      "rows": 0,
+      "error": null,
+      "reported_teams": [],
+      "article_fallback": {
+        "status": "not_found",
+        "feed": "https://www.commanders.com/rss/news",
+        "articles": []
+      }
+    }
+  }
+}

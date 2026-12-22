@@ -1,0 +1,51 @@
+team,week,player,position,injury,mon,tue,wed,thu,fri,sat,sun,practice_days,game_status,page_team,source,source_kind,published_at
+CHI,16,Cam Lewis,DB,Ankle,"",LP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Clark Phillips III,DB,Knee,"",DNP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Coby Bryant,DB,Knee,"",LP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Dillon Thieneman,DB,Concussion,"",DNP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Elijah Hicks,DB,Toe,"",DNP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Kyler Gordon,DB,Hamstring,"",DNP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Austin Booker,DL,Oblique,"",LP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Buddy Johnson,LB,Hamstring,"",DNP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Jonah Jackson,OL,Ankle/Knee,"",LP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Zavier Scott,RB,Thumb,"",FP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+CHI,16,Colston Loveland,TE,Knee,"",LP,"","","","","","tue,wed,thu","",CHI,https://www.chicagobears.com/team/injury-report/week/REG-16,club_grid,""
+HOU,16,Derek Stingley Jr.,CB,Knee,LP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Kamari Lassiter,CB,Ankle,FP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Danielle Hunter,DE,Shoulder,FP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Jadeveon Clowney,DE,Ankle /Foot,LP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Will Anderson Jr.,DE,Foot,LP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Logan Hall,DT,Knee,LP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Tommy Togiai,DT,Hip,DNP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Ed Ingram,G,Ankle,DNP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Febechi Nwaiwu,G,Knee,FP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Caleb Johnson,LB,Knee,FP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Henry To'oTo'o,LB,Hand / Shoulder,DNP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Jake Hansen,LB,Back,FP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Reed Blankenship,S,Elbow / Shoulder,LP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Braden Smith,T,Ankle / Knee / Shoulder,FP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Trent Brown,T,Finger,FP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Brevin Jordan,TE,Foot,FP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Marlin Klein,TE,Concussion,LP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Tank Dell,WR,Abdomen,LP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+HOU,16,Xavier Hutchinson,WR,Hip,LP,"","","","","","","mon,wed","",HOU,https://www.houstontexans.com/news/week-16-injury-report-texans-at-eagles,club_article,2026-12-22T00:33:16+00:00
+PHI,16,Drew Kendall,C/G,Knee/Heel,LP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Jonathan Jones,CB,Ankle,LP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Kelee Ringo,CB,Hamstring,LP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Mac McWilliams,CB,Ankle,FP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Riq Woolen,CB,Quad,DNP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Byron Young,DT,Pectoral,DNP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Jalen Carter,DT,Neck,DNP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Landon Dickerson,G,Ankle,DNP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Jake Elliott,K,Abdomen,FP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Jeremiah Trotter Jr.,LB,Knee,LP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Jihaad Campbell,LB,Hip,LP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Nolan Smith,OLB,Elbow,DNP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Joe Milton III,QB,Ankle,DNP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Saquon Barkley,RB,Neck,DNP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Will Shipley,RB,Abdomen,DNP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Markel Bell,T,Wrist,FP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Dallas Goedert,TE,Shoulder,LP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Eli Stowers,TE,Ankle,LP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,Darius Cooper,WR,Knee,DNP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
+PHI,16,DeVonta Smith,WR,Glute,LP,"","","","","","","mon,tue,wed","",PHI,https://www.philadelphiaeagles.com/team/injury-report/week/REG-16,club_grid,""
