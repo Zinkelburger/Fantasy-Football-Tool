@@ -1885,7 +1885,7 @@ function renderCheckHtml(check, { brief = null, context = [], unchecked = false 
   return (check ? `<div class="pc-check"><h4>At pick ${check.pick}</h4><ul>` +
     check.items.map(i => `<li class="ck-${e(i.k)}">${e(i.t)}</li>`).join('') +
     context.map(t => `<li>${e(t)}.</li>`).join('') + '</ul></div>' : '') +
-    (briefItems ? `<div class="pc-brief"><h4>What is known</h4><ul>${briefItems}</ul></div>` : '');
+    (briefItems ? `<div class="pc-brief"><h4>What is known</h4>${brief && brief.why ? `<p class="pc-why">${e(brief.why)}</p>` : ''}<ul>${briefItems}</ul></div>` : '');
 }
 
 /* ---------- Ask AI as commentary on the card (pure parts) ---------- */

@@ -2,7 +2,9 @@
 
 One line of at most 40 words per player (status, last year's role, what
 changed, the room, the open question) and the dated facts behind it, for the
-draft tool. No projections, no verdicts, no model.
+draft tool. `why` tells the same facts as a short paragraph at the top of his
+tab: whose job it is, who left it, how he got there, last season's finish, who
+calls the plays. No projections, no verdicts, no model.
 
 ```bash
 PY=.venv-league-sim/bin/python
@@ -29,7 +31,8 @@ club behind it.
 |---|---|
 | status (IR, PUP, NFI, exempt, suspended, waived injured, injury settlement, released) | the clubs' own transaction pages, or a reviewed entry with a `status`; what those leave out, the league's roster codes (nflverse), on the day it is read only. Nothing else sets one |
 | role | nflverse stats, snaps and play-by-play of last season; draft pick for a rookie |
-| changed | ESPN depth chart (nflverse), club logs, dated Wikipedia revisions for coaches |
+| finish | last season's points and rank at his position, in the league's scoring (nflverse) |
+| changed | ESPN depth chart (nflverse), club logs, dated Wikipedia revisions for coaches; who calls the plays from Sam Hoppen's list (github.com/samhoppen/NFL_public), as it stood on the as-of day; a missing list is a WARNING |
 | room | ESPN depth chart, prices from the draft board |
 | report | in its own words, the newest item of the last 21 days that names him in full: a club's news feed or an account in `engine/weekly/bluesky.py`. An item on injury, practice, suspension or a holdout goes before any on his role, and the line gives its date. Also the newest reviewed text |
 | gem | `data/gems`, only if logged by the as-of day; one sourced claim, with no measured edge over price |

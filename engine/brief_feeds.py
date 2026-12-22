@@ -19,6 +19,7 @@ test_player_briefs.py rebuilds from feeds physically cut at the draft and gets
 the same bytes.
 """
 import collections
+import csv
 import datetime
 import json
 import os
@@ -45,6 +46,10 @@ WIKI_URL = "https://en.wikipedia.org/w/index.php?oldid={}"
 LAST_WEEK = 18                  # regular-season weeks; a feed that stops earlier is unfinished
 DEPTH_MAX_DAYS = 7
 NEWS_DAYS = 21                  # older news is not the state of the room
+CALLERS = ("samhoppen/NFL_public", "data/all_playcallers.csv")      # who called each game since 1999, kept by Sam Hoppen
+CALLER_YEARS = 5                # how far back a play-caller's record goes
+CALLER_GAMES = 16               # fewer games than this elsewhere are no record of his backs
+POINTS = {"STD": ("standard", 0.0), "0.5PPR": ("half PPR", 0.5), "PPR": ("PPR", 1.0)}
 
 
 class MissingInput(SystemExit):
@@ -116,12 +121,40 @@ def fetch(season, asof, out=None):
         path = out / f"{name}_{prev}.parquet"
         if not path.exists():
             load().write_parquet(path)
+    fetch_callers(season, asof, out)
     for key, title in WIKI.items():
         for name, start in (("cur", f"{asof}T23:59:59Z"), ("prev", f"{season}-01-03T00:00:00Z")):
             q = urllib.parse.urlencode({"action": "query", "prop": "revisions", "titles": title, "rvstart": start, "rvlimit": 1,
                                         "rvdir": "older", "rvprop": "timestamp|ids|content", "rvslots": "main", "format": "json", "redirects": 1})
             (out / f"{key}_{name}.json").write_bytes(_get("https://en.wikipedia.org/w/api.php?" + q))
     (out / "fetched.json").write_text(json.dumps({"season": season, "asof": asof, "retrieved": today}))
+
+
+def fetch_callers(season, asof, out):
+    """The play-caller list as it stood on asof (the file's own git history),
+    and what running backs got in the CALLER_YEARS seasons before this one.
+    Context only: a failure is a WARNING and the briefs say less."""
+    import nflreadpy as nfl
+    import polars as pl
+    repo, name = CALLERS
+    for old in ("callers.csv", "callers.json"):
+        (out / old).unlink(missing_ok=True)         # never another day's list under today's stamp
+    try:
+        q = urllib.parse.urlencode({"path": name, "per_page": 1, "until": f"{asof}T23:59:59Z"})
+        commit = json.loads(_get(f"https://api.github.com/repos/{repo}/commits?{q}"))[0]
+        text = _get(f"https://raw.githubusercontent.com/{repo}/{commit['sha']}/{name}")
+        (out / "callers.csv").write_bytes(text)
+        (out / "callers.json").write_text(json.dumps({"timestamp": commit["commit"]["committer"]["date"], "revision": commit["sha"],
+                                                      "url": f"https://github.com/{repo}/blob/{commit['sha']}/{name}"}))
+    except Exception as e:  # noqa: BLE001 - reported, and collect() warns again
+        warn(f"the play-caller list could not be read ({type(e).__name__})")
+    path = out / f"backs_{season - 1}.parquet"
+    if not path.exists():
+        rb = pl.col("position").is_in(["RB", "HB", "FB"])
+        s = nfl.load_player_stats(list(range(season - CALLER_YEARS, season)), summary_level="week").filter(pl.col("season_type") == "REG")
+        s.group_by("season", "week", "team").agg(
+            targets=pl.col("targets").sum(), rbTargets=pl.col("targets").filter(rb).sum(),
+            rbCarries=pl.col("carries").filter(rb).sum()).sort("season", "week", "team").write_parquet(path)
 
 
 def fetch_news(season, out=None):
@@ -180,17 +213,19 @@ def finished(df, path, col="season_type"):
     return reg
 
 
-def usage(folder, prev):
+def usage(folder, prev, fmt="STD"):
     """{gsis_id: his role in season `prev`}, {team: season totals}. Shares are
     of his team's totals in the games he played, so a missed month does not
-    read as a small role."""
+    read as a small role. `pts` and `finish` are what he scored that season in
+    the league's format and his rank at his position: history, not a forecast."""
     import polars as pl
 
     def load(name, cols, col="season_type"):
         path = folder / f"{name}_{prev}.parquet"
         return finished(read_parquet(path, cols), path, col)
     s = load("stats", ["player_id", "player_display_name", "position", "season_type", "week", "team",
-                       "targets", "carries", "attempts"])
+                       "targets", "carries", "attempts", "fantasy_points", "fantasy_points_ppr"])
+    ppr = POINTS[fmt][1]
     ids = dict(read_parquet(folder / "players.parquet", ["pfr_id", "gsis_id"]).drop_nulls().iter_rows())
     snaps = {}
     for r in load("snaps", ["game_type", "week", "pfr_player_id", "offense_snaps", "offense_pct"], "game_type").filter(
@@ -238,7 +273,13 @@ def usage(folder, prev):
             "glTeam": sum(gl_team[(r["team"], r["week"])] for r in played),
             "targets": sum(r["targets"] or 0 for r in played), "carries": sum(r["carries"] or 0 for r in played),
             "attempts": sum(r["attempts"] or 0 for r in played),
+            "pts": round(sum((1 - ppr) * (r["fantasy_points"] or 0) + ppr * (r["fantasy_points_ppr"] or 0) for r in rows), 1),
         }
+    for pos in SKILL:
+        ranked = sorted((r["pts"] for r in out.values() if r["pos"] == pos), reverse=True)
+        for r in out.values():
+            if r["pos"] == pos:
+                r["finish"] = ranked.index(r["pts"]) + 1
     totals = collections.defaultdict(collections.Counter)
     for (t, _), c in team_tot.items():
         totals[db.norm_team(t)].update(c)
@@ -308,6 +349,58 @@ def head_coaches(path, asof):
         who = _person(cell)
         if who and team.split()[-1] in NICK:
             out[NICK[team.split()[-1]]] = who
+    return out, rev
+
+
+def play_callers(folder, season, asof):
+    """({team: {name, prev, back}}, revision): who calls the plays in week 1,
+    who called them last season ([(name, games)], most games first) and what
+    running backs got in the new man's games elsewhere. ({}, None) with a
+    WARNING when the list is missing, too new, or not made for this season.
+
+    `back` is given for a new caller only: {teams, first, last, games, tgt,
+    tgtLg, car, carLg}, or {} for a man with under CALLER_GAMES such games.
+    Of a caller's habits only the backs' share of targets followed him to his
+    next team (research/player-briefs/README.md)."""
+    path, stats = folder / "callers.csv", folder / f"backs_{season - 1}.parquet"
+    if not (path.exists() and (folder / "callers.json").exists() and stats.exists()):
+        warn("no play-caller list: the briefs name coaches but not who calls the plays")
+        return {}, None
+    rev = json.loads(read_text(folder / "callers.json"))
+    if day(rev["timestamp"]) > asof:
+        raise MissingInput(f"ERROR: {path} is of {day(rev['timestamp'])}, after {asof}; fetch again for that day")
+    rows = [dict(r, season=int(r["season"]), week=int(r["week"]), team=db.norm_team(r["team"]))
+            for r in csv.DictReader(read_text(path).splitlines()) if r["off_play_caller"] not in ("", "NA")]
+    now = {r["team"]: r["off_play_caller"] for r in rows if r["season"] == season and r["week"] == 1}
+    if len(now) < 24:
+        warn(f"the play-caller list names {len(now)} teams for {season}: not used")
+        return {}, None
+    game = {(r["season"], r["week"], db.norm_team(r["team"])): r for r in read_parquet(stats).iter_rows(named=True)}
+    league = collections.defaultdict(collections.Counter)
+    for (y, _, _), r in game.items():
+        league[y].update(games=1, tgt=r["targets"], rb=r["rbTargets"], car=r["rbCarries"])
+    before, called = collections.defaultdict(collections.Counter), collections.defaultdict(list)
+    for r in rows:
+        g = game.get((r["season"], r["week"], r["team"]))
+        if g and r["season"] < season:              # the regular season only: `game` has no other weeks
+            called[r["off_play_caller"]].append((r["season"], r["team"], g))
+            if r["season"] == season - 1:
+                before[r["team"]][r["off_play_caller"]] += 1
+    out = {}
+    for t, who in now.items():
+        prev = sorted(before[t].items(), key=lambda x: (-x[1], x[0]))
+        out[t] = {"name": who, "prev": prev, "back": None}
+        if prev and who not in dict(prev):
+            mine = [x for x in called[who] if x[1] != t]
+            out[t]["back"] = {}
+            if len(mine) >= CALLER_GAMES:
+                lg = [league[y] for y, _, _ in mine]
+                out[t]["back"] = {
+                    "teams": list(dict.fromkeys(x[1] for x in mine)), "first": min(x[0] for x in mine), "last": max(x[0] for x in mine), "games": len(mine),
+                    "tgt": round(sum(g["rbTargets"] for *_, g in mine) / sum(g["targets"] for *_, g in mine), 3),
+                    "tgtLg": round(sum(x["rb"] / x["tgt"] for x in lg) / len(lg), 3),
+                    "car": round(sum(g["rbCarries"] for *_, g in mine) / len(mine), 1),
+                    "carLg": round(sum(x["car"] / x["games"] for x in lg) / len(lg), 1)}
     return out, rev
 
 
@@ -559,7 +652,7 @@ def gems(asof, season):
 def live_board(root, fmt):
     """The current draft board (data/ranks) as collect() wants it."""
     res = db.resolve_boards(str(root))
-    return {"season": res["season"], "asof": res["fetched_at"], "what": f"data/ranks, {fmt}",
+    return {"season": res["season"], "asof": res["fetched_at"], "what": f"data/ranks, {fmt}", "fmt": fmt,
             "players": [{"name": r["name"].strip(), "pos": r["pos"], "team": r["team"], "price": r["price"]}
                         for r in res["formats"][fmt].values()]}
 
@@ -579,7 +672,8 @@ def collect(season, asof, board, folder=None, reports_dir=None):
     if day(board["asof"]) > (datetime.date.fromisoformat(asof) + datetime.timedelta(days=1)).isoformat():
         raise MissingInput(f"ERROR: the board's prices are of {day(board['asof'])}, after the as-of day {asof}; pass --board")
     pool = [p for p in board["players"] if p["pos"] in SKILL]
-    use, totals = usage(folder, prev)
+    fmt = board.get("fmt", "STD")           # a saved board is a standard one
+    use, totals = usage(folder, prev, fmt)
     ddate, depth = depth_asof(folder / f"depth_{season}.parquet", asof)
 
     club = json.loads(read_text(folder / "club_transactions.json"))
@@ -618,6 +712,7 @@ def collect(season, asof, board, folder=None, reports_dir=None):
             if gone:
                 warn(f"Wikipedia's {key} list ({when}) names nobody for {', '.join(gone)}")
 
+    callers, callers_rev = play_callers(folder, season, asof)
     names, teams_of = {p["name"]: p["pos"] for p in pool}, {p["name"]: p["team"] for p in pool}
     moves = club_moves(raw, names, asof, season)
     stamp = json.loads(read_text(folder / "fetched.json"))
@@ -659,7 +754,7 @@ def collect(season, asof, board, folder=None, reports_dir=None):
     teams = {t: {"qb": qb1.get(t), "qbPrev": prev_qb.get(t, (0, None))[1],
                  "qbNew": threw[(t, name_key(qb1.get(t) or ""))] < 0.2,
                  "oc": staff["oc", "cur"].get(t), "ocPrev": (staff["oc", "prev"].get(t) or {}).get("name"),
-                 "hc": staff["hc", "cur"].get(t), "hcPrev": staff["hc", "prev"].get(t),
+                 "hc": staff["hc", "cur"].get(t), "hcPrev": staff["hc", "prev"].get(t), "caller": callers.get(t),
                  "left": {c: sorted(left[(t, c)], key=lambda x: (-x["share"], x["name"])) for c in ("targets", "carries")}}
              for t in sorted(NICK.values())}
 
@@ -686,13 +781,14 @@ def collect(season, asof, board, folder=None, reports_dir=None):
     if unmatched:
         warn(f"on the board but in no other feed: {', '.join(sorted(unmatched))}")
     return {
-        "asof": asof, "season": season, "cutdown": cutdown, "teams": teams, "players": players,
+        "asof": asof, "season": season, "scoring": POINTS[fmt][0], "cutdown": cutdown, "teams": teams, "players": players,
         "sources": {
             "board": {"what": f"names, teams and prices: {board['what']}", "asof": board["asof"]},
             "usage": {"what": f"nflverse player stats, snap counts and play-by-play, {prev} regular season", "asof": f"{season}-01"},
             "depth": {"what": "ESPN depth chart via nflverse", "asof": ddate},
             "oc": {"what": "Wikipedia list of offensive coordinators, dated revisions", "now": staff["oc", "cur", "rev"], "before": staff["oc", "prev", "rev"]},
             "hc": {"what": "Wikipedia list of head coaches, dated revisions", "now": staff["hc", "cur", "rev"], "before": staff["hc", "prev", "rev"]},
+            "callers": {"what": "play-callers by game, list by Sam Hoppen, as it stood that day; backs' targets and carries from nflverse", "now": callers_rev},
             "club": {"what": "the 32 clubs' own transaction pages", "retrieved": club["retrieved"], "failed": failed, "partial": partial},
             "roster": {"what": "league roster codes via nflverse", "used": stamp["retrieved"] == asof},
             "news": {"what": "club news feeds and followed Bluesky accounts, saved daily", "items": len(recent(news_rows, asof))},

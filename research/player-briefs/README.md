@@ -10,6 +10,7 @@ on 2026-11-30, which left the draft tool with no text about most players.
 | `injuries_2026.json` | `{name: {status, src, asof}}`, what `build_data.py` sets as `p.injury`; for the 2026 replay board. The briefs for it are `data/briefs/briefs_2026.json` (same names) |
 | `brief_context.cjs` | what a brief means at one pick; copied into `webapp/app.js` |
 | `inputs/cards_2026.json` | his 16 turns with every card row (`dump_cards.cjs`) |
+| `caller_test.py` | does a play-caller's record with running backs follow him to his next team |
 | `coverage.py` | what the owner saw per player on draft day, before the briefs and now |
 
 ```bash
@@ -60,6 +61,33 @@ in 2 of 4 pairs at RB and none of 8 at WR or 2 at TE.
 
 The table was written on the prototype, which also held 75 paraphrased August
 reports; the committed file has none (`data/briefs/README.md`).
+
+## Does a new play-caller bring his habits?
+
+"New OC, likes running backs" was a staple of the 2024 notes. 90 teams of
+2011-2025 took a new play-caller who had called 16 or more games elsewhere in
+the five seasons before (`caller_test.py`). Correlation of his record there,
+against the league, with what the new team then did:
+
+| habit | his record | 95% | the team's own last year |
+|---|---|---|---|
+| share of targets to running backs | +0.29 | +0.06 to +0.50 | +0.35 |
+| running back points a game (standard) | +0.17 | -0.01 to +0.34 | +0.06 |
+| pass rate | +0.14 | -0.10 to +0.35 | +0.17 |
+| running back carries a game | +0.12 | -0.08 to +0.32 | +0.10 |
+| top target's share | +0.08 | -0.14 to +0.28 | +0.25 |
+| tight ends' share of targets | +0.03 | -0.19 to +0.26 | +0.24 |
+| lead back's share of the carries | -0.16 | -0.36 to +0.04 | +0.32 |
+
+Seven habits were tried and one interval excludes zero, so treat even that one as
+modest. The brief therefore gives running backs his record with backs (targets,
+and carries as context) and gives receivers only who he is and where he called
+plays. "Uses one workhorse" and "feeds his WR1" did not follow a caller and are
+not said. Whether any of it beats the draft price was not tested.
+
+The title is not the job: in 2026 the Bears, Chiefs, Rams and Bills named a new
+coordinator while the same man went on calling the plays, and the briefs had said
+"New OC" for all four.
 
 ## Not taken over
 

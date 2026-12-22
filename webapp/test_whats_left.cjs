@@ -304,6 +304,8 @@ test('briefs: a dated line on the menu, the facts in the player tab, and nothing
   const chk = app.prePickCheck(stateAt(59), dataOf(BOARD.players), S, RULES, name);
   const pane = app.renderCheckHtml(chk, { brief: briefs[name], context: ['Same offence as your X (WR)'] });
   assert.match(pane, /Named the starter\..*team site, 2026-08-30.*href="https:\/\/example\.com\/a"/s);
+  assert.doesNotMatch(pane, /pc-why/, 'an older brief has no paragraph');
+  assert.match(app.renderCheckHtml(chk, { brief: { ...briefs[name], why: 'RB1 <now>.' } }), /What is known<\/h4><p class="pc-why">RB1 &lt;now&gt;\.<\/p><ul>/);
   // Availability comes first, whatever its date; a club page nobody could read is said, not left blank.
   const hurt = { ...briefs[name], facts: [...briefs[name].facts, { k: 'status', t: 'Limited in practice.', src: 'club report', date: '2026-08-01' }] };
   assert.match(app.renderCardHtml(c, { briefs: { [name]: hurt } }), /dc-brief[^>]*>Aug 1: Limited in practice\./);

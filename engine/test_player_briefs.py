@@ -62,6 +62,24 @@ class CommittedBriefs(unittest.TestCase):
             self.assertLessEqual(B.words(b["line"]), B.MAX_WORDS, n)
             self.assertNotRegex(b["line"], r"(?i)\b(project\w*|sleeper|bust|avoid|must|should|steal|value|upside|espn)\b", n)
 
+    def test_why_says_how_he_got_the_job(self):
+        g = COMMITTED["byName"]
+        for n, *parts in (("Jahmyr Gibbs", "DET's RB1", "David Montgomery (36% of carries, now HOU)", "RB4 in standard", "New play-caller Drew Petzing", "for ARI, 2023-25"),
+                          ("Chuba Hubbard", "Rico Dowdle (51% of carries, now PIT)"), ("A.J. Brown", "NE's WR1", "traded Jun 1, was with PHI")):
+            for x in parts:
+                self.assertIn(x, g[n]["why"])
+        for n, b in g.items():
+            self.assertLessEqual(B.words(b.get("why", "")), B.WHY_WORDS, n)
+            self.assertNotRegex(b.get("why", ""), r"(?i)\b(project\w*|sleeper|bust|avoid|must|should|steal|value|upside|likes?|None)\b", n)
+            if b.get("out"):
+                self.assertRegex(b["why"], r"^(On|Released|Waived|Suspended)", n)
+
+    def test_a_new_coordinator_is_not_news_when_the_coach_still_calls_the_plays(self):
+        """Chicago, 2026: Press Taylor's title is new; Ben Johnson calls the plays."""
+        b = COMMITTED["byName"]["D'Andre Swift"]
+        self.assertNotIn("Taylor", b["line"] + b["why"])
+        self.assertIn("Press Taylor replaced Declan Doyle as offensive coordinator; Ben Johnson still calls the plays.", [f["t"] for f in b["facts"]])
+
     def test_changes_and_rooms_read_as_sentences(self):
         gone = [{"name": "Rico Dowdle", "pos": "RB", "share": 0.51, "now": "PIT"}]
         self.assertEqual(B.departed(gone, "51%", "carries", "CAR", 2025), "Rico Dowdle left for PIT; he had 51% of CAR carries in 2025.")
@@ -355,7 +373,7 @@ def make_feeds(d, season=2031, **change):
     who = {t: (f"id{t}", f"Rb {t.title()}") for t in TEAMS}
     weeks = range(1, change.get("weeks", 18) + 1)
     pl.DataFrame([{"player_id": i, "player_display_name": n, "position": "RB", "season_type": "REG", "week": w, "team": t,
-                   "targets": 2, "carries": 10, "attempts": 0} for t, (i, n) in who.items() for w in weeks]).write_parquet(d / f"stats_{prev}.parquet")
+                   "targets": 2, "carries": 10, "attempts": 0, "fantasy_points": 5.0, "fantasy_points_ppr": 7.0} for t, (i, n) in who.items() for w in weeks]).write_parquet(d / f"stats_{prev}.parquet")
     pl.DataFrame([{"game_type": "REG", "week": w, "pfr_player_id": "p" + i, "offense_snaps": 30, "offense_pct": 0.5}
                   for i, _ in who.values() for w in weeks]).write_parquet(d / f"snaps_{prev}.parquet")
     pl.DataFrame([{"season_type": "REG", "week": w, "posteam": t, "yardline_100": 3, "rush_attempt": 1, "qb_kneel": 0, "rusher_player_id": i}
@@ -409,6 +427,47 @@ class Feeds(unittest.TestCase):
         self.assertIn("no transaction page for DAL", err)
         self.assertIn("no saved club or Bluesky news", err)
         self.assertNotRegex(json.dumps(out), r"\b20(?!30|31)\d\d-\d\d", "another season's date")
+
+    def test_last_season_is_scored_in_the_leagues_format(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            board = make_feeds(d)
+            for fmt, points in ((None, "standard scoring in 2030: 90 points in 18 games, 5.0"), ("0.5PPR", "half PPR scoring in 2030: 108 points in 18 games, 6.0"),
+                                ("PPR", "PPR scoring in 2030: 126 points in 18 games, 7.0")):
+                with mock.patch.object(C, "PICKS", d / "picks.parquet"):
+                    facts, _ = quiet(C.collect, 2031, "2031-09-05", dict(board, **({"fmt": fmt} if fmt else {})), d, d)
+                self.assertIn(f"RB1 in {points} a game.", [f["t"] for f in B.build(facts)["byName"]["Rb Gb"]["facts"]])
+
+    def callers(self, d, stamp="2031-08-01", season=2031, move=True):
+        """GB's caller of 2029 and 2030 calls SF's plays in 2031; the rest stay."""
+        import polars as pl
+        rows = [(y, w, t, "Guru" if t == "GB" and y < season or t == "SF" and y == season and move else f"Caller {t}")
+                for y in (season - 2, season - 1, season) for w in range(1, 19) for t in TEAMS]
+        rows += [(season - 1, 19, "SF", "Playoff Man"), (season, 5, "SF", "Later Man")]
+        (d / "callers.csv").write_text("season,week,team,off_play_caller\n" + "\n".join(",".join(map(str, r)) for r in rows))
+        (d / "callers.json").write_text(json.dumps({"timestamp": stamp + "T00:00:00Z", "revision": "abc", "url": "https://list.example"}))
+        pl.DataFrame([{"season": y, "week": w, "team": t, "targets": 30, "rbTargets": 9 if t == "GB" else 6, "rbCarries": 20}
+                      for y in (season - 2, season - 1) for w in range(1, 19) for t in TEAMS]).write_parquet(d / f"backs_{season - 1}.parquet")
+
+    def test_a_new_play_caller_comes_with_his_record_and_an_old_one_is_not_news(self):
+        with tempfile.TemporaryDirectory() as d:
+            d = pathlib.Path(d)
+            board = make_feeds(d)
+            self.callers(d)
+            with mock.patch.object(C, "PICKS", d / "picks.parquet"):
+                facts, err = quiet(C.collect, 2031, "2031-09-05", board, d, d)
+            by = B.build(facts)["byName"]
+            self.assertNotIn("play-caller list", err)
+            self.assertIn("running backs got 30% of targets (league 20%) and 20 carries a game (league 20)", by["Rb Sf"]["why"])
+            f = next(f for f in by["Rb Sf"]["facts"] if "calls the plays now" in f["t"])
+            self.assertTrue(f["t"].startswith("Guru calls the plays now; in 2030 it was Caller SF. In his 36 games before (GB, 2029-30)"), f)
+            self.assertEqual((f["date"], f["url"]), ("2031-08-01", "https://list.example"))
+            self.assertNotRegex(json.dumps(by), "Playoff Man|Later Man")
+            self.assertIn("no recent record", by["Rb Gb"]["why"], "Caller GB never called a game before")
+            self.assertNotIn("play-caller", by["Rb Kc"]["why"])
+            self.callers(d, stamp="2031-09-20")
+            with mock.patch.object(C, "PICKS", d / "picks.parquet"), self.assertRaisesRegex(SystemExit, "after 2031-09-05"):
+                quiet(C.collect, 2031, "2031-09-05", board, d, d)
 
     def test_the_league_roster_counts_only_on_the_day_it_was_read(self):
         facts, _ = self.collect(read="2031-09-05")

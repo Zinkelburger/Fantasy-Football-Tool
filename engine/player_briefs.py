@@ -13,7 +13,8 @@ format is in data/briefs/README.md). The season is the draft board's
 draft date in data/draft_league.json when that is this season's.
 
 A brief is one line of at most MAX_WORDS words (status, last year's role, what
-changed, the room, the open question) plus the dated facts behind it. A field
+changed, the room, the open question) plus the dated facts behind it, and
+`why`: the same facts as a short paragraph on how he came to his job. A field
 with no source is left out and listed in `missing`; nothing is guessed. What
 depends on the pick is not in the text: the page works it out when it draws
 the card.
@@ -38,6 +39,8 @@ SCHEMA = "player-briefs/1"
 OUT_TEMPLATE = "data/briefs/briefs_{season}.json"
 FORMATS = {"std": "STD", "half": "0.5PPR", "ppr": "PPR"}
 MAX_WORDS = 40
+WHY_WORDS = 75
+TOOK = 0.10                 # a departed teammate with this share of the work explains the opening
 SEASON_START = "07-01"      # older club moves are last season's business
 ROSTER_LAG = 3              # days the league's roster may trail a club's own log
 CLOSE = 30                  # picks: a teammate priced this near shares the job
@@ -167,13 +170,100 @@ def changes(p, t, season):
         out.append((f"{who} left {tot} of {col}.", departed(gone, tot, col, p["team"], season - 1), "usage+depth", None, None))
     if t["qb"] and t["qbPrev"] and t.get("qbNew") and p["pos"] != "QB":
         out.append((f"New QB {last(t['qb'])}.", f"{t['qb']} is the quarterback now; it was {t['qbPrev']} in {season - 1}.", "depth", None, None))
-    oc = t["oc"] or {}
+    oc, call = t["oc"] or {}, t.get("caller") or {}
+    new_caller = call.get("back") is not None
+    if new_caller:
+        both = "coach" if call["name"] == t["hc"] != t["hcPrev"] else "play-caller"
+        out.append((f"New {both} {last(call['name'])}.", caller_fact(p, call, season), "callers", None, None))
     if t["hc"] and t["hcPrev"] and t["hc"] != t["hcPrev"]:
-        out.append((f"New coach {last(t['hc'])}.", f"{t['hc']} replaced {t['hcPrev']} as head coach" +
+        out.append(("" if new_caller else f"New coach {last(t['hc'])}.", f"{t['hc']} replaced {t['hcPrev']} as head coach" +
                     (f", with {oc['name']} as the new offensive coordinator." if oc.get("since") == season else "."), "hc", None, None))
     elif oc.get("since") == season and t["ocPrev"] and oc["name"] != t["ocPrev"]:
-        out.append((f"New OC {last(oc['name'])}.", f"{oc['name']} replaced {t['ocPrev']} as offensive coordinator.", "oc", None, None))
+        # A new coordinator under the man who still calls the plays changes little: Chicago, 2026.
+        same = call.get("name") if call and not new_caller else None
+        out.append(("" if call else f"New OC {last(oc['name'])}.", f"{oc['name']} replaced {t['ocPrev']} as offensive coordinator" +
+                    (f"; {same} still calls the plays." if same and same != oc["name"] else "."), "oc", None, None))
     return out
+
+
+def backs(c):
+    """What running backs got in a play-caller's earlier games, beside the
+    league in the same seasons. A record, not a forecast."""
+    return f"running backs got {pct(c['tgt'])} of targets (league {pct(c['tgtLg'])}) and {c['car']:.0f} carries a game (league {c['carLg']:.0f})"
+
+
+def years(c):
+    return f"{listing(c['teams'])}, {c['first']}" + (f"-{c['last'] % 100:02d}" if c["last"] != c["first"] else "")
+
+
+def caller_fact(p, call, season):
+    """Who calls the plays now, who did, and his record with running backs."""
+    was = listing([n + (f" ({g} games)" if len(call["prev"]) > 1 else "") for n, g in call["prev"][:3]])
+    head, c = f"{call['name']} calls the plays now; in {season - 1} it was {was}.", call["back"]
+    if not c:
+        return f"{head} No recent record elsewhere: under {feeds.CALLER_GAMES} games as play-caller since {season - feeds.CALLER_YEARS}."
+    if p["pos"] != "RB":
+        return f"{head} Before: {years(c)}, {c['games']} games."
+    return f"{head} In his {c['games']} games before ({years(c)}) {backs(c)}."
+
+
+def finish(p, facts):
+    """Where he ended last season at his position, in the league's scoring."""
+    u = p["last"]
+    if not u or u["pts"] <= 0 or not u.get("finish"):
+        return ""
+    return f"{u['pos']}{u['finish']} in {facts['scoring']} scoring in {facts['season'] - 1}: {u['pts']:.0f} points in {u['games']} game{'s' if u['games'] != 1 else ''}, {u['pts'] / u['games']:.1f} a game."
+
+
+def why(p, facts, st, unsure):
+    """The brief as a paragraph, in the order of the owner's 2024 notes: can he
+    play, whose job it is and who left it, where he came from, what he did, who
+    calls the plays, who throws. Only what facts already hold; the
+    last sentences go first when it is over WHY_WORDS."""
+    season, t, u = facts["season"], facts["teams"].get(p["team"]) or NO_TEAM, p["last"]
+    out = []
+    if st:
+        out.append(f"{st['text'][0].upper()}{st['text'][1:]} since {md(st['date'])}.")
+    elif unsure:
+        out.append(f"Not confirmed: {unsure['text']} ({md(unsure['date'])}).")
+    elif nowhere(p, facts["asof"]):
+        out.append(nowhere(p, facts["sources"]["depth"]["asof"]))
+    col = "carries" if p["pos"] == "RB" else "targets"
+    gone = [x for x in t["left"][col] if p["pos"] != "QB" and x["share"] >= TOOK and x["name"] != (u or {}).get("name")
+            and (p["pos"] != "TE" or x["pos"] == "TE")]
+    if p["slot"]:
+        a, b = room(p)
+        job = f"{p['team']}'s {p['pos']}{p['slot']} on the depth chart"
+        if a:
+            job += f", behind {tag(a)}"
+        elif b:
+            job += f"; next is {tag(b)}"
+        else:
+            job += "; nobody behind him has a price"
+        out.append(job + ".")
+        if gone:
+            each = [f"{x['name']} ({pct(x['share'])} of {col}{', now ' + x['now'] if x['now'] else ''})" for x in gone[:2]]
+            out.append(f"Left since last season: {listing(each)}.")
+    if u and u["teams"][-1] != p["team"] and p["team"] in TEAMS:
+        a = arrival(p)
+        how = {"signed": "signed", "traded": "traded", "claimed": "claimed"}[a["kind"]] if a else "moved"
+        out.append(f"New to the team: {how}" + (f" {md(a['date'])}, was with {u['teams'][-1]}." if a else f" from {u['teams'][-1]}."))
+    if u:
+        out.append(finish(p, facts))
+    elif p["rookie"]:
+        out.append(f"Rookie, pick {p['rookie']} overall.")
+    call = t.get("caller") or {}
+    if call.get("back") is not None:
+        c = call["back"]
+        out.append(f"New play-caller {call['name']}" + (", no recent record as one elsewhere." if not c else f" ({years(c)})." if p["pos"] != "RB" else f": in his games for {years(c)}, {backs(c)}."))
+    elif not call and t["hc"] and t["hcPrev"] and t["hc"] != t["hcPrev"]:
+        out.append(f"New head coach {t['hc']}.")
+    if t["qb"] and t["qbPrev"] and t.get("qbNew") and p["pos"] != "QB":
+        out.append(f"New quarterback {t['qb']}.")
+    out = [x for x in out if x]
+    while words(" ".join(out)) > WHY_WORDS and len(out) > 1:
+        out.pop()
+    return " ".join(out)
 
 
 def departed(gone, total, col, team, prev):
@@ -280,7 +370,7 @@ def brief(p, facts):
         lead = f"Not confirmed: {unsure['text']} ({md(unsure['date'])}). {lead}".strip()
     if not st and p["news"] and p["news"]["health"]:
         lead = f"{lead} Availability news {md(p['news']['date'])} ({p['news']['src'].replace('www.', '')}).".strip()
-    extra = [c[0] for c in ch]
+    extra = [c[0] for c in ch if c[0]]
     line = [x for x in (lead, did, room_text(p), q or "") if x]
     for k in range(len(extra), -1, -1):     # drop the least relevant change until it fits
         parts = [x for x in (lead, did, *extra[:k], room_text(p), q or "") if x]
@@ -289,7 +379,9 @@ def brief(p, facts):
             break
     while words(" ".join(line)) > MAX_WORDS and len(line) > 2:
         line.pop(-2)                        # then the room, never the status or the question
-    out = {"line": " ".join(line), "facts": []}
+    out = {"line": " ".join(line), "why": why(p, facts, st, unsure), "facts": []}
+    if not out["why"]:
+        del out["why"]
 
     def add(k, text, source, date, url=None):
         out["facts"].append({x: v for x, v in (("k", k), ("t", text), ("src", source), ("date", date), ("url", url)) if v})
@@ -304,11 +396,14 @@ def brief(p, facts):
         add("report", r["text"], r["src"], r["date"], r["url"])
     if did:
         add("role", did, "nflverse" if p["last"] else "NFL draft", src["usage"]["asof"] if p["last"] else f"{season}-04")
-    label = {"club": "club log", "depth": "depth chart", "usage+depth": "nflverse, depth chart", "hc": "Wikipedia, dated", "oc": "Wikipedia, dated"}
+    if finish(p, facts):
+        add("finish", finish(p, facts), "nflverse", src["usage"]["asof"])
+    label = {"callers": "play-caller list, nflverse", "club": "club log", "depth": "depth chart", "usage+depth": "nflverse, depth chart", "hc": "Wikipedia, dated", "oc": "Wikipedia, dated"}
     for _, text, s, d, url in ch:
         wiki = src[s]["now"] if s in ("hc", "oc") else None
-        add("changed", text, label[s], d or (wiki["timestamp"][:10] if wiki else src["depth"]["asof"]),
-            url or (feeds.WIKI_URL.format(wiki["revision"]) if wiki else None))
+        listed = src["callers"]["now"] if s == "callers" else None
+        add("changed", text, label[s], d or ((wiki or listed)["timestamp"][:10] if wiki or listed else src["depth"]["asof"]),
+            url or (feeds.WIKI_URL.format(wiki["revision"]) if wiki else listed["url"] if listed else None))
     if p["slot"]:
         add("room", room_fact(p), "ESPN depth chart via nflverse", src["depth"]["asof"])
     elif absent:
