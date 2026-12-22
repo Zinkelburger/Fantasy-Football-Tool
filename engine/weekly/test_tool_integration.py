@@ -131,7 +131,7 @@ class ToolIntegration(unittest.TestCase):
                             self.assertFalse(result.is_error, result)
                             output = "\n".join(c.text for c in result.content if hasattr(c, "text"))
                             # mcp 2.4 writes structured JSON without spaces, earlier versions with them.
-                                self.assertIn(expected.replace('": ', '":'), output.replace('": ', '":'))
+                            self.assertIn(expected.replace('": ', '":'), output.replace('": ', '":'))
                         result = await client.call_tool("receiving_opportunity", {
                             "team": "DET", "week": 3, "season": 2026, "concern": "Test Player"})
                         self.assertFalse(result.is_error, result)
@@ -151,7 +151,8 @@ class ToolIntegration(unittest.TestCase):
                                 self.assertIn("one NFL team", error_text)
                         unresolved = await client.call_tool("injury_check", {"names": "Unique Unknown Fixture", "week": 3})
                         self.assertFalse(unresolved.is_error)
-                        self.assertIn('"status": "unresolved"', "\n".join(c.text for c in unresolved.content if hasattr(c, "text")))
+                        self.assertIn('"status":"unresolved"', "\n".join(
+                            c.text for c in unresolved.content if hasattr(c, "text")).replace('": ', '":'))
                         invalid = await client.call_tool("injury_check", {"names": "Test Player", "week": 19})
                         self.assertTrue(invalid.is_error)
         asyncio.run(asyncio.wait_for(run(), timeout=30))
