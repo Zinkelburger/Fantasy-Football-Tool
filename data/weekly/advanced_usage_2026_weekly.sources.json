@@ -1,51 +1,51 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-01T16:05:05Z",
+  "generated_at": "2026-12-22T03:16:16Z",
   "sources": {
     "pbp_2026": {
       "status": "available",
       "error": null,
-      "rows": 31236,
-      "sha256": "f30dc19a024940f2c668c373bccc12e0b1067c98a7256e6dfeaba16f0ecc0032",
-      "cache_written_at": "2026-12-01T16:05:01.326060+00:00"
+      "rows": 38812,
+      "sha256": "9ad40aa144481e247447a9bd368dc1f206d105b5da8a4f338129d3c8c6389617",
+      "cache_written_at": "2026-12-22T03:16:13.958859+00:00"
     },
     "player_stats_2026": {
       "status": "available",
       "error": null,
-      "rows": 12445,
-      "sha256": "2bb2d2c868f54b71754f0a66a0f2118e40e9481427b747937cf8344bf3f7b9af",
-      "cache_written_at": "2026-12-01T16:05:01.520060+00:00"
+      "rows": 15436,
+      "sha256": "30f65d66da80fdd06e0a431c4bfef9359e215261101692752aff9a6b10fffee7",
+      "cache_written_at": "2026-12-22T03:16:14.124858+00:00"
     },
     "ftn_2026": {
       "status": "available",
       "error": null,
-      "rows": 28477,
-      "sha256": "8ed0941d49c6ce33cdb769811a0d7203bb2f1a0c02a128842e8efc5f32de9689",
-      "cache_written_at": "2026-12-01T16:05:05.341058+00:00"
+      "rows": 35679,
+      "sha256": "52ba56b0c918cce05daa91456d8eaf0d2d2e9be3f796b2743783eeb44943bd89",
+      "cache_written_at": "2026-12-22T03:16:16.561846+00:00"
     },
     "pfr_rush_week_2026": {
       "status": "available",
       "error": null,
-      "rows": 1348,
-      "sha256": "85c977abeeaf6e91c11bd2fb1d978f99a81924c86f0043082bac04e0bc51acbd",
-      "cache_written_at": "2026-12-01T16:05:05.386058+00:00"
+      "rows": 1670,
+      "sha256": "0e4f6bf2389332f78155fd24f38052104e45b643d208e72c6b4fe5bb8dbfdf9a",
+      "cache_written_at": "2026-12-22T03:16:16.705845+00:00"
     },
     "pfr_ids": {
       "status": "available",
       "error": null,
-      "rows": 26512,
-      "sha256": "237e79dfe77375991f29fea28211bb420a0d042f715dcd036b7b7c5ce09fb2bb",
-      "cache_written_at": "2026-12-01T16:05:05.502058+00:00"
+      "rows": 26513,
+      "sha256": "4c37c226a0105fcc282dcbcbc1e03b9ca2bbda0bc89475846a3288c9370f22da",
+      "cache_written_at": "2026-12-22T03:16:16.746845+00:00"
     },
     "snaps_2026": {
       "status": "available",
       "error": null,
-      "rows": 16709,
-      "sha256": "8d30d06ce737ab3c0a7e5629b504be9fad21a8c24586575c4c42651bfe350eec",
-      "cache_written_at": "2026-12-01T16:05:05.551058+00:00"
+      "rows": 20824,
+      "sha256": "998366b6772ddf3535d8d37f7925c0a324dc6449b6ad865e4138d1540e123eb2",
+      "cache_written_at": "2026-12-22T03:16:16.871845+00:00"
     }
   },
-  "output_sha256": "08ef4f7ee698ccb5b8167589705582d7a714297003e26ae0b6feaf9fd28e4f9e",
+  "output_sha256": "b6817c238ded4f0442257f5e15c456c076ae3bca6894cf1549936d6bb6a3dc42",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); PFR advanced rushing and snap counts via nflverse; nflverse play-by-play/player stats",
   "source_documentation": {
     "ftn": "https://nflreadr.nflverse.com/reference/load_ftn_charting.html",
@@ -72,7 +72,7 @@
       "targeted_players": 251,
       "players_with_complete_catchability": 251,
       "players_with_ybcon": 106,
-      "players_with_snaps": 308
+      "players_with_snaps": 309
     },
     {
       "week": 2,
@@ -81,7 +81,7 @@
       "targeted_players": 253,
       "players_with_complete_catchability": 253,
       "players_with_ybcon": 124,
-      "players_with_snaps": 313
+      "players_with_snaps": 314
     },
     {
       "week": 3,
@@ -90,7 +90,7 @@
       "targeted_players": 263,
       "players_with_complete_catchability": 263,
       "players_with_ybcon": 106,
-      "players_with_snaps": 314
+      "players_with_snaps": 315
     },
     {
       "week": 4,
@@ -99,7 +99,7 @@
       "targeted_players": 257,
       "players_with_complete_catchability": 257,
       "players_with_ybcon": 106,
-      "players_with_snaps": 305
+      "players_with_snaps": 306
     },
     {
       "week": 5,
@@ -108,7 +108,7 @@
       "targeted_players": 244,
       "players_with_complete_catchability": 244,
       "players_with_ybcon": 111,
-      "players_with_snaps": 289
+      "players_with_snaps": 290
     },
     {
       "week": 6,
@@ -117,7 +117,7 @@
       "targeted_players": 221,
       "players_with_complete_catchability": 221,
       "players_with_ybcon": 91,
-      "players_with_snaps": 263
+      "players_with_snaps": 264
     },
     {
       "week": 7,
@@ -126,7 +126,7 @@
       "targeted_players": 222,
       "players_with_complete_catchability": 222,
       "players_with_ybcon": 103,
-      "players_with_snaps": 265
+      "players_with_snaps": 266
     },
     {
       "week": 8,
@@ -152,8 +152,8 @@
       "player_rows": 275,
       "targeted_players": 227,
       "players_with_complete_catchability": 227,
-      "players_with_ybcon": 102,
-      "players_with_snaps": 273
+      "players_with_ybcon": 103,
+      "players_with_snaps": 275
     },
     {
       "week": 11,
@@ -161,17 +161,44 @@
       "player_rows": 258,
       "targeted_players": 214,
       "players_with_complete_catchability": 214,
-      "players_with_ybcon": 90,
-      "players_with_snaps": 257
+      "players_with_ybcon": 91,
+      "players_with_snaps": 258
     },
     {
       "week": 12,
       "games": 16,
       "player_rows": 299,
       "targeted_players": 245,
-      "players_with_complete_catchability": 79,
-      "players_with_ybcon": 36,
+      "players_with_complete_catchability": 245,
+      "players_with_ybcon": 112,
       "players_with_snaps": 299
+    },
+    {
+      "week": 13,
+      "games": 14,
+      "player_rows": 273,
+      "targeted_players": 221,
+      "players_with_complete_catchability": 221,
+      "players_with_ybcon": 92,
+      "players_with_snaps": 273
+    },
+    {
+      "week": 14,
+      "games": 15,
+      "player_rows": 296,
+      "targeted_players": 244,
+      "players_with_complete_catchability": 244,
+      "players_with_ybcon": 98,
+      "players_with_snaps": 296
+    },
+    {
+      "week": 15,
+      "games": 15,
+      "player_rows": 289,
+      "targeted_players": 234,
+      "players_with_complete_catchability": 50,
+      "players_with_ybcon": 9,
+      "players_with_snaps": 289
     }
   ]
 }

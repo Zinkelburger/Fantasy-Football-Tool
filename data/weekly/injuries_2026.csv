@@ -79,7 +79,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 1,IND,00-0039164,Anthony Richardson,QB,,,Full Participation in Practice,Illness
 1,IND,00-0039178,Austin Ajiake,LB,Out,Hamstring,Did Not Participate In Practice,Hamstring
 1,IND,00-0039876,Sedrick Van Pran-Granger,C,,,Full Participation in Practice,Illness
-1,IND,00-0041043,A.J. Haulcy,S,,,Full Participation in Practice,Ankle
+1,IND,00-0041043,AJ Haulcy,S,,,Full Participation in Practice,Ankle
 1,JAX,00-0034960,Jakobi Meyers,WR,,,Limited Participation in Practice,Thumb
 1,JAX,00-0036655,Cole Van Lanen,T,,,Limited Participation in Practice,Knee
 1,JAX,00-0038934,Anton Harrison,T,,,Did Not Participate In Practice,Foot
@@ -595,7 +595,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 3,LAC,00-0039915,Ladd McConkey,WR,,,Full Participation in Practice,Rib
 3,LAC,00-0041381,Rodney Shelley,CB,Questionable,Hamstring,Limited Participation in Practice,Hamstring
 3,LAC,00-0041550,Brenen Thompson,WR,Out,Quadricep,Did Not Participate In Practice,Quadricep
-3,LV,00-0034275,Foley Fatukasi,DT,,,Full Participation in Practice,Shoulder
+3,LV,00-0034275,Folorunso Fatukasi,DT,,,Full Participation in Practice,Shoulder
 3,LV,00-0036479,Kwity Paye,DE,Questionable,Illness,Limited Participation in Practice,Illness
 3,LV,00-0037093,Dareke Young,WR,,,Full Participation in Practice,Hamstring
 3,LV,00-0037527,Segun Olubi,LB,,,Full Participation in Practice,Knee
@@ -901,7 +901,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 4,LAC,00-0039835,Justin Eboigbe,DE,,,Full Participation in Practice,Eye
 4,LAC,00-0039915,Ladd McConkey,WR,Questionable,Foot,Limited Participation in Practice,Foot
 4,LAC,00-0041550,Brenen Thompson,WR,Out,Quadricep,Did Not Participate In Practice,Quadricep
-4,LV,00-0034275,Foley Fatukasi,DT,,,Full Participation in Practice,Shoulder
+4,LV,00-0034275,Folorunso Fatukasi,DT,,,Full Participation in Practice,Shoulder
 4,LV,00-0035891,Cody White,WR,,,Limited Participation in Practice,Ankle
 4,LV,00-0036901,Eric Stokes,CB,,,Full Participation in Practice,Ankle
 4,LV,00-0037461,Tristin McCollum,S,,,Full Participation in Practice,Knee
@@ -1238,7 +1238,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 5,LAC,00-0040212,Branson Taylor,G,Questionable,Neck,Full Participation in Practice,Neck
 5,LAC,00-0041381,Rodney Shelley,CB,Questionable,Hamstring,Did Not Participate In Practice,Hamstring
 5,LAC,00-0041550,Brenen Thompson,WR,Out,Quadricep,Did Not Participate In Practice,Quadricep
-5,LV,00-0034275,Foley Fatukasi,DT,,,Full Participation in Practice,Shoulder
+5,LV,00-0034275,Folorunso Fatukasi,DT,,,Full Participation in Practice,Shoulder
 5,LV,00-0035891,Cody White,WR,,,Full Participation in Practice,Ankle
 5,LV,00-0037093,Dareke Young,WR,,,Full Participation in Practice,Shoulder
 5,LV,00-0037291,Jalen Nailor,WR,Out,Concussion,Did Not Participate In Practice,Concussion
@@ -1616,7 +1616,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 6,LAC,00-0040727,Tre Harris,WR,Out,Hamstring,Did Not Participate In Practice,Hamstring
 6,LAC,00-0041381,Rodney Shelley,CB,Doubtful,Hamstring,Did Not Participate In Practice,Hamstring
 6,LAC,00-0041550,Brenen Thompson,WR,Questionable,Quadricep,Limited Participation in Practice,Quadricep
-6,LV,00-0034275,Foley Fatukasi,DT,,,Full Participation in Practice,Shoulder
+6,LV,00-0034275,Folorunso Fatukasi,DT,,,Full Participation in Practice,Shoulder
 6,LV,00-0036922,Patrick Johnson,DE,,,Full Participation in Practice,Oblique
 6,LV,00-0036989,Malcolm Koonce,DE,,,Full Participation in Practice,Elbow
 6,LV,00-0037093,Dareke Young,WR,,,Full Participation in Practice,Shoulder
@@ -1962,7 +1962,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 7,LA,00-0039075,Puka Nacua,WR,Questionable,Calf,Did Not Participate In Practice,Calf
 7,LA,00-0039137,Byron Young,LB,,,Did Not Participate In Practice,Not injury related - resting player
 7,LA,00-0039772,Josh Wallace,CB,,,Full Participation in Practice,Calf
-7,LV,00-0034275,Foley Fatukasi,DT,,,Full Participation in Practice,Shoulder
+7,LV,00-0034275,Folorunso Fatukasi,DT,,,Full Participation in Practice,Shoulder
 7,LV,00-0034759,Kolton Miller,T,,,Full Participation in Practice,Shoulder
 7,LV,00-0037074,Quay Walker,LB,Questionable,Chest,Full Participation in Practice,Chest
 7,LV,00-0037527,Segun Olubi,LB,,,Full Participation in Practice,Wrist
@@ -2325,7 +2325,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 8,LAC,00-0040727,Tre Harris,WR,,,Full Participation in Practice,Hamstring
 8,LAC,00-0041381,Rodney Shelley,CB,Questionable,Hamstring,Limited Participation in Practice,Hamstring
 8,LAC,00-0041550,Brenen Thompson,WR,Out,Quadricep,Did Not Participate In Practice,Quadricep
-8,LV,00-0034275,Foley Fatukasi,DT,,,Full Participation in Practice,Shoulder
+8,LV,00-0034275,Folorunso Fatukasi,DT,,,Full Participation in Practice,Shoulder
 8,LV,00-0034365,Ian Thomas,TE,,,Full Participation in Practice,Shoulder
 8,LV,00-0036479,Kwity Paye,DE,,,Full Participation in Practice,Not injury related - resting player
 8,LV,00-0036901,Eric Stokes,CB,,,Limited Participation in Practice,Illness
@@ -2621,7 +2621,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 9,IND,00-0039816,Anthony Gould,WR,,,Full Participation in Practice,Concussion
 9,IND,00-0040139,Justin Walley,CB,Out,Knee,Did Not Participate In Practice,Knee
 9,IND,00-0040163,Jalen Travis,T,Questionable,Thumb,Full Participation in Practice,Thumb
-9,IND,00-0041043,A.J. Haulcy,S,Out,Ankle,Limited Participation in Practice,Ankle
+9,IND,00-0041043,AJ Haulcy,S,Out,Ankle,Limited Participation in Practice,Ankle
 9,IND,00-0041518,Bryce Boettcher,LB,,,Full Participation in Practice,Groin
 9,JAX,00-0033038,Eric Murray,S,,,Did Not Participate In Practice,Elbow
 9,JAX,00-0034960,Jakobi Meyers,WR,,,Limited Participation in Practice,Hamstring
@@ -2670,7 +2670,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 9,LAC,00-0038553,Daiyan Henley,LB,,,Full Participation in Practice,Shoulder
 9,LAC,00-0041381,Rodney Shelley,CB,,,Full Participation in Practice,Hamstring
 9,LAC,00-0041550,Brenen Thompson,WR,Doubtful,Quadricep,Did Not Participate In Practice,Quadricep
-9,LV,00-0034275,Foley Fatukasi,DT,,,Full Participation in Practice,Shoulder
+9,LV,00-0034275,Folorunso Fatukasi,DT,,,Full Participation in Practice,Shoulder
 9,LV,00-0034365,Ian Thomas,TE,,,Full Participation in Practice,Ankle
 9,LV,00-0037262,Thomas Booker,DT,Out,Ankle,Did Not Participate In Practice,Ankle
 9,LV,00-0040581,Dont'e Thornton Jr.,WR,,,Full Participation in Practice,Back
@@ -2870,7 +2870,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 10,BUF,00-0040192,Jordan Hancock,CB,Questionable,Hamstring,Full Participation in Practice,Hamstring
 10,BUF,00-0040724,T.J. Sanders,DE,,,Full Participation in Practice,Shoulder
 10,BUF,00-0041128,Ar'maj Reed-Adams,G,,,Full Participation in Practice,Back
-10,CAR,00-0035277,Mike Jackson,CB,Doubtful,Groin,Limited Participation in Practice,Groin
+10,CAR,00-0035277,Michael Jackson,CB,Doubtful,Groin,Limited Participation in Practice,Groin
 10,CAR,00-0035687,Bobby Okereke,LB,Out,Foot,Did Not Participate In Practice,Foot
 10,CAR,00-0036417,Damien Lewis,G,,,Full Participation in Practice,Knee
 10,CAR,00-0036555,Chuba Hubbard,RB,,,Full Participation in Practice,Not injury related - resting player
@@ -2977,7 +2977,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 10,IND,00-0040139,Justin Walley,CB,,,Full Participation in Practice,Knee
 10,IND,00-0040163,Jalen Travis,T,Out,Knee,Did Not Participate In Practice,Knee
 10,IND,00-0041039,CJ Allen,LB,,,Full Participation in Practice,Back
-10,IND,00-0041043,A.J. Haulcy,S,,,Full Participation in Practice,Ankle
+10,IND,00-0041043,AJ Haulcy,S,,,Full Participation in Practice,Ankle
 10,JAX,00-0034675,Jessie Bates,S,Out,Not injury related - resting player,Limited Participation in Practice,Not injury related - resting player
 10,JAX,00-0034960,Jakobi Meyers,WR,,,Limited Participation in Practice,Ankle
 10,JAX,00-0036327,Ezra Cleveland,G,,,Full Participation in Practice,Knee
@@ -3035,7 +3035,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 10,LAC,00-0041107,Alex Harkey,G,,,Full Participation in Practice,Foot
 10,LAC,00-0041381,Rodney Shelley,CB,,,Full Participation in Practice,Calf
 10,LAC,00-0041550,Brenen Thompson,WR,Doubtful,Hamstring,Did Not Participate In Practice,Hamstring
-10,LV,00-0034275,Foley Fatukasi,DT,,,Full Participation in Practice,Shoulder
+10,LV,00-0034275,Folorunso Fatukasi,DT,,,Full Participation in Practice,Shoulder
 10,LV,00-0034365,Ian Thomas,TE,,,Full Participation in Practice,Ankle
 10,LV,00-0037262,Thomas Booker,DT,Questionable,Ankle,Full Participation in Practice,Ankle
 10,LV,00-0040581,Dont'e Thornton Jr.,WR,Questionable,Back,Did Not Participate In Practice,Back
@@ -3207,7 +3207,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 11,BUF,00-0040194,Jackson Hawes,TE,Questionable,Shoulder,Limited Participation in Practice,Shoulder
 11,BUF,00-0040724,T.J. Sanders,DE,Questionable,Shoulder,Limited Participation in Practice,Shoulder
 11,CAR,00-0031610,Darren Waller,TE,Questionable,Knee,Limited Participation in Practice,Knee
-11,CAR,00-0035277,Mike Jackson,CB,Questionable,Groin,Full Participation in Practice,Groin
+11,CAR,00-0035277,Michael Jackson,CB,Questionable,Groin,Full Participation in Practice,Groin
 11,CAR,00-0035687,Bobby Okereke,LB,Out,Foot,Did Not Participate In Practice,Foot
 11,CAR,00-0036305,Trevis Gipson,LB,,,Full Participation in Practice,Ankle
 11,CAR,00-0036356,Isaiah Simmons,S,Out,Knee,Did Not Participate In Practice,Knee
@@ -3345,7 +3345,7 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 11,LAC,00-0040065,Isas Waxter,CB,Questionable,Ankle,Limited Participation in Practice,Ankle
 11,LAC,00-0041381,Rodney Shelley,CB,Out,Ankle,Did Not Participate In Practice,Ankle
 11,LAC,00-0041550,Brenen Thompson,WR,Doubtful,Hamstring,Did Not Participate In Practice,Hamstring
-11,LV,00-0034275,Foley Fatukasi,DT,Questionable,Toe,Full Participation in Practice,Toe
+11,LV,00-0034275,Folorunso Fatukasi,DT,Questionable,Toe,Full Participation in Practice,Toe
 11,LV,00-0034365,Ian Thomas,TE,,,Full Participation in Practice,Calf
 11,LV,00-0035269,Matt Gay,K,Questionable,Hip,Limited Participation in Practice,Hip
 11,LV,00-0037262,Thomas Booker,DT,,,Full Participation in Practice,Ankle
@@ -3833,3 +3833,1034 @@ week,team,gsis_id,full_name,position,report_status,report_primary_injury,practic
 12,WAS,00-0039686,Colson Yankoff,TE,,,Full Participation in Practice,Knee
 12,WAS,00-0039910,Jayden Daniels,QB,,,Full Participation in Practice,Elbow
 12,WAS,00-0041028,Sonny Styles,LB,,,Full Participation in Practice,Ankle
+13,ARI,00-0032954,Isaac Seumalo,G,,,Full Participation in Practice,Not injury related - resting player
+13,ARI,00-0033890,Budda Baker,S,,,Full Participation in Practice,Not injury related - resting player
+13,ARI,00-0034381,Josh Sweat,LB,,,Full Participation in Practice,Not injury related - resting player
+13,ARI,00-0035258,Hjalte Froholdt,C,,,Full Participation in Practice,Not injury related - resting player
+13,ARI,00-0036933,Zaven Collins,LB,Questionable,Hip,Limited Participation in Practice,Hip
+13,ARI,00-0037157,Bam Knight,RB,Out,Back,Did Not Participate In Practice,Back
+13,ARI,00-0038571,Jon Gaines II,G,Questionable,Ankle,Limited Participation in Practice,Ankle
+13,ARI,00-0038782,Eku Leota,LB,Questionable,Ribs,Did Not Participate In Practice,Ribs
+13,ARI,00-0039807,Max Melton,CB,Questionable,Foot,Limited Participation in Practice,Foot
+13,ARI,00-0040645,Cody Simon,LB,Out,Shoulder,Did Not Participate In Practice,Shoulder
+13,ARI,00-0041027,Jeremiyah Love,RB,Out,Ankle,Limited Participation in Practice,Ankle
+13,ARI,00-0041368,Harrison Wallace III,WR,,,Full Participation in Practice,Quadricep
+13,ARI,00-0041561,Carson Beck,QB,Out,Back,Limited Participation in Practice,Back
+13,ATL,00-0031279,Jake Matthews,T,,,Limited Participation in Practice,Not injury related - resting player
+13,ATL,00-0031576,Za'Darius Smith,DE,,,Full Participation in Practice,Not injury related - resting player
+13,ATL,00-0035237,Jawaan Taylor,T,,,Full Participation in Practice,Not injury related - resting player
+13,ATL,00-0036990,Divine Deablo,LB,Doubtful,Hamstring,Limited Participation in Practice,Hamstring
+13,ATL,00-0037741,Jahan Dotson,WR,Out,Hamstring,Did Not Participate In Practice,Hamstring
+13,ATL,00-0037815,Cameron Thomas,DE,Questionable,Groin,Limited Participation in Practice,Groin
+13,ATL,00-0038542,Bijan Robinson,RB,,,Full Participation in Practice,Not injury related - resting player
+13,ATL,00-0038628,DeMarcco Hellams,S,Questionable,Foot,Limited Participation in Practice,Foot
+13,ATL,00-0039048,Matthew Bergeron,G,Questionable,Back,Limited Participation in Practice,Back
+13,ATL,00-0039917,Michael Penix Jr.,QB,Questionable,Back,Did Not Participate In Practice,Back
+13,ATL,00-0040156,Billy Bowman Jr.,CB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+13,ATL,00-0040578,James Pearce Jr.,DE,,,Full Participation in Practice,Back
+13,ATL,00-0041044,Zachariah Branch,WR,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+13,ATL,00-0041066,Kendal Daniels,LB,,,Full Participation in Practice,Achilles
+13,BUF,00-0034832,Bradley Chubb,LB,,,Limited Participation in Practice,Not injury related - resting player
+13,BUF,00-0035230,Ed Oliver,DE,,,Did Not Participate In Practice,Not injury related - resting player
+13,BUF,00-0036914,Greg Rousseau,LB,,,Limited Participation in Practice,Not injury related - resting player
+13,BUF,00-0037248,James Cook,RB,,,Full Participation in Practice,Illness
+13,BUF,00-0037254,Terrel Bernard,LB,,,Did Not Participate In Practice,Not injury related - resting player
+13,BUF,00-0037288,Christian Benford,CB,Questionable,Groin,Limited Participation in Practice,Groin
+13,BUF,00-0038548,O'Cyrus Torrence,G,,,Full Participation in Practice,Ankle
+13,BUF,00-0038933,Dalton Kincaid,TE,,,Full Participation in Practice,Thumb
+13,BUF,00-0040724,T.J. Sanders,DE,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+13,CAR,00-0031610,Darren Waller,TE,,,Limited Participation in Practice,Knee
+13,CAR,00-0035687,Bobby Okereke,LB,Questionable,Foot,Full Participation in Practice,Foot
+13,CAR,00-0036555,Chuba Hubbard,RB,,,Full Participation in Practice,Not injury related - resting player
+13,CAR,00-0036825,Feleipe Franks,TE,Questionable,Wrist,Full Participation in Practice,Wrist
+13,CAR,00-0036934,Jaelan Phillips,LB,,,Limited Participation in Practice,Knee
+13,CAR,00-0037005,Tommy Tremble,TE,,,Limited Participation in Practice,Knee
+13,CAR,00-0037007,Patrick Jones II,LB,,,Full Participation in Practice,Ankle
+13,CAR,00-0037196,Rasheed Walker,T,Questionable,Groin,Limited Participation in Practice,Groin
+13,CAR,00-0039150,Bryce Young,QB,,,Full Participation in Practice,Foot
+13,CAR,00-0039344,Jonathon Brooks,RB,,,Full Participation in Practice,Groin
+13,CAR,00-0040187,Mitchell Evans,TE,,,Full Participation in Practice,Achilles
+13,CAR,00-0041034,Monroe Freeling,T,Questionable,Knee,Limited Participation in Practice,Knee
+13,CHI,00-0035588,Garrett Bradbury,C,,,Full Participation in Practice,Elbow
+13,CHI,00-0037096,Elijah Hicks,S,,,Full Participation in Practice,Concussion
+13,CHI,00-0038111,Kyler Gordon,CB,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+13,CHI,00-0038932,Darnell Wright,T,Questionable,Calf,Did Not Participate In Practice,Calf
+13,CHI,00-0039021,Roschon Johnson,RB,,,Full Participation in Practice,Ankle
+13,CHI,00-0039918,Caleb Williams,QB,,,Full Participation in Practice,Finger
+13,CHI,00-0040126,Colston Loveland,TE,Out,Knee,Did Not Participate In Practice,Knee
+13,CHI,00-0041170,Hayden Large,TE,Questionable,Abdomen,Full Participation in Practice,Abdomen
+13,CIN,00-0033523,Jonathan Allen,DT,,,Limited Participation in Practice,Not injury related - resting player
+13,CIN,00-0034446,Jalen Davis,CB,,,Full Participation in Practice,Hamstring
+13,CIN,00-0034800,B.J. Hill,DT,,,Did Not Participate In Practice,Not injury related - resting player
+13,CIN,00-0035683,Dexter Lawrence,DT,,,Did Not Participate In Practice,Not injury related - resting player
+13,CIN,00-0035702,Dalton Risner,G,,,Full Participation in Practice,Knee
+13,CIN,00-0036410,Tee Higgins,WR,Questionable,Hamstring,Full Participation in Practice,Hamstring
+13,CIN,00-0036442,Joe Burrow,QB,Questionable,Ankle,Limited Participation in Practice,Ankle
+13,CIN,00-0040738,Demetrius Knight Jr.,LB,Out,Knee,Limited Participation in Practice,Knee
+13,CLE,00-0033876,Derek Barnett,DE,Out,Hamstring,Did Not Participate In Practice,Hamstring
+13,CLE,00-0035234,Tytus Howard,T,,,Full Participation in Practice,Not injury related - resting player
+13,CLE,00-0035526,Elgton Jenkins,C,,,Full Participation in Practice,Knee
+13,CLE,00-0036282,Grant Delpit,S,,,Full Participation in Practice,Quadricep
+13,CLE,00-0036407,Jerry Jeudy,WR,,,Limited Participation in Practice,Hip
+13,CLE,00-0039920,Malachi Corley,WR,Out,Quadricep,Did Not Participate In Practice,Quadricep
+13,CLE,00-0040663,Harold Fannin Jr.,TE,,,Limited Participation in Practice,Concussion
+13,CLE,00-0040685,Mason Graham,DT,,,Full Participation in Practice,Shoulder
+13,CLE,00-0041037,Denzel Boston,WR,Questionable,Quadricep,Did Not Participate In Practice,Quadricep
+13,CLE,00-0041049,Austin Barber,G,,,Full Participation in Practice,Knee
+13,CLE,00-0041547,KC Concepcion,WR,,,Limited Participation in Practice,Hamstring
+13,DAL,00-0035227,P.J. Locke,S,,,Full Participation in Practice,Concussion
+13,DAL,00-0035718,Quinnen Williams,DT,,,Full Participation in Practice,Ribs
+13,DAL,00-0037801,KaVontae Turpin,WR,Out,Toe,Did Not Participate In Practice,Toe
+13,DAL,00-0038041,Jake Ferguson,TE,Out,Knee,Did Not Participate In Practice,Knee
+13,DAL,00-0038731,TJ Bass,G,Out,Knee,Did Not Participate In Practice,Knee
+13,DAL,00-0039062,Jonathan Mingo,WR,Out,Ankle,Did Not Participate In Practice,Ankle
+13,DAL,00-0040007,Tyler Booker,G,Questionable,Ankle,Limited Participation in Practice,Ankle
+13,DAL,00-0040872,Jaishawn Barham,LB,,,Full Participation in Practice,Hip
+13,DAL,00-0040875,Devin Moore,CB,,,Full Participation in Practice,Hip
+13,DAL,00-0040880,LT Overton,DT,Out,Shoulder,Did Not Participate In Practice,Shoulder
+13,DAL,00-0040930,Camden Brown,WR,,,Full Participation in Practice,Illness
+13,DAL,00-0041537,Malachi Lawrence,LB,Questionable,Ankle,Full Participation in Practice,Ankle
+13,DEN,00-0034348,Courtland Sutton,WR,,,Full Participation in Practice,Not injury related - resting player
+13,DEN,00-0035248,Zach Allen,DE,,,Full Participation in Practice,Not injury related - resting player
+13,DEN,00-0035663,Taylor Rapp,S,,,Full Participation in Practice,Quadricep
+13,DEN,00-0037294,Jordan Jackson,DE,,,Full Participation in Practice,Back
+13,DEN,00-0038783,Nate Adkins,TE,,,Full Participation in Practice,Elbow
+13,DEN,00-0040240,Caleb Lohner,TE,Out,Foot,Full Participation in Practice,Foot
+13,DEN,00-0040730,RJ Harvey,RB,Questionable,Knee,Full Participation in Practice,Knee
+13,DET,00-0033294,Chuck Clark,S,,,Full Participation in Practice,Hamstring
+13,DET,00-0036335,DJ Wonnum,DE,Questionable,Back,Limited Participation in Practice,Back
+13,DET,00-0037197,Isiah Pacheco,RB,Out,Back,Full Participation in Practice,Back
+13,DET,00-0037289,Malcolm Rodriguez,LB,Out,Ankle,Did Not Participate In Practice,Ankle
+13,DET,00-0039141,Brian Branch,S,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+13,DET,00-0039862,Ennis Rakestraw Jr.,CB,Out,Shoulder,Did Not Participate In Practice,Shoulder
+13,DET,00-0040728,Tate Ratledge,G,Questionable,Knee,Limited Participation in Practice,Knee
+13,DET,00-0041441,Derrick Moore,DE,Questionable,Ankle,Did Not Participate In Practice,Ankle
+13,GB,00-0029592,Kevin Zeitler,G,Questionable,Back,Limited Participation in Practice,Back
+13,GB,00-0033858,Jonnu Smith,TE,Questionable,Glute,Limited Participation in Practice,Glute
+13,GB,00-0034431,Zaire Franklin,LB,Questionable,Shin,Full Participation in Practice,Shin
+13,GB,00-0035133,Keisean Nixon,CB,Questionable,Foot,Limited Participation in Practice,Foot
+13,GB,00-0035700,Josh Jacobs,RB,Questionable,Finger,Limited Participation in Practice,Finger
+13,GB,00-0036932,Micah Parsons,LB,,,Limited Participation in Practice,Knee
+13,GB,00-0037094,Jonathan Ford,DT,Questionable,Calf,Limited Participation in Practice,Calf
+13,GB,00-0038124,Christian Watson,WR,Questionable,Concussion,Limited Participation in Practice,Concussion
+13,GB,00-0039112,Lukas Van Ness,LB,Questionable,Toe,Limited Participation in Practice,Toe
+13,GB,00-0039867,Javon Bullard,S,Questionable,Neck,Limited Participation in Practice,Neck
+13,GB,00-0040667,Matthew Golden,WR,Questionable,Ankle,Limited Participation in Practice,Ankle
+13,GB,00-0040869,Chris McClellan,DT,,,Full Participation in Practice,Ankle
+13,HOU,00-0031565,Danielle Hunter,DE,Out,Hamstring,Did Not Participate In Practice,Hamstring
+13,HOU,00-0035685,David Montgomery,RB,,,Full Participation in Practice,Foot
+13,HOU,00-0036556,Brevin Jordan,TE,,,Full Participation in Practice,Finger
+13,HOU,00-0037457,Jake Hansen,LB,Out,Back,Did Not Participate In Practice,Back
+13,HOU,00-0037633,Jacob Hummel,LB,Out,Abdomen,Did Not Participate In Practice,Abdomen
+13,HOU,00-0038131,Ed Ingram,G,,,Full Participation in Practice,Neck
+13,HOU,00-0038519,Nikko Remigio,WR,Out,Concussion,Did Not Participate In Practice,Concussion
+13,HOU,00-0038608,Kayshon Boutte,WR,Out,Hip,Did Not Participate In Practice,Hip
+13,HOU,00-0038977,Tank Dell,WR,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+13,HOU,00-0039108,Will Anderson Jr.,DE,,,Full Participation in Practice,Eye
+13,HOU,00-0039163,C.J. Stroud,QB,,,Full Participation in Practice,Ankle
+13,HOU,00-0039343,Kamari Lassiter,CB,,,Full Participation in Practice,Wrist
+13,HOU,00-0039849,Marvin Harrison Jr.,WR,Questionable,Hamstring,Full Participation in Practice,Hamstring
+13,HOU,00-0039857,Blake Fisher,T,,,Full Participation in Practice,Thumb
+13,HOU,00-0041465,Wade Woodaz,LB,,,Full Participation in Practice,Ankle
+13,HOU,00-0041532,Keylan Rutledge,G,,,Full Participation in Practice,Neck
+13,JAX,00-0034473,Dennis Gardeck,LB,,,Full Participation in Practice,Neck
+13,JAX,00-0034960,Jakobi Meyers,WR,,,Full Participation in Practice,Ankle
+13,JAX,00-0035112,Patrick Mekari,G,Questionable,Back,Full Participation in Practice,Back
+13,JAX,00-0036590,Quintin Morris,TE,,,Limited Participation in Practice,Ankle
+13,JAX,00-0036975,Walker Little,T,Out,Knee,Did Not Participate In Practice,Knee
+13,JAX,00-0038606,Parker Washington,WR,Out,Shoulder,Did Not Participate In Practice,Shoulder
+13,JAX,00-0038823,Kaevon Merriweather,S,Questionable,Foot,Limited Participation in Practice,Foot
+13,JAX,00-0038935,Brenton Strange,TE,Out,Concussion,Did Not Participate In Practice,Concussion
+13,JAX,00-0039353,Jarrian Jones,CB,Out,Knee,Did Not Participate In Practice,Knee
+13,JAX,00-0040145,Caleb Ransaw,S,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+13,JAX,00-0040146,Wyatt Milum,G,Out,Concussion,Did Not Participate In Practice,Concussion
+13,JAX,00-0040719,Bhayshul Tuten,RB,Out,Ankle,Did Not Participate In Practice,Ankle
+13,KC,00-0030506,Travis Kelce,TE,,,Full Participation in Practice,Back
+13,KC,00-0033873,Patrick Mahomes,QB,,,Full Participation in Practice,Elbow
+13,KC,00-0036557,Jaylon Moore,T,Out,Ankle,Limited Participation in Practice,Ankle
+13,KC,00-0036621,Nick Bolton,LB,,,Full Participation in Practice,Foot
+13,KC,00-0036637,Noah Gray,TE,,,Full Participation in Practice,Rib
+13,KC,00-0036660,Trey Smith,G,Out,Ankle,Did Not Participate In Practice,Ankle
+13,KC,00-0036909,Khyiris Tonga,DT,,,Full Participation in Practice,Ankle
+13,KC,00-0037807,Joshua Ezeudu,G,Questionable,Foot,Limited Participation in Practice,Foot
+13,KC,00-0038134,Kenneth Walker III,RB,,,Full Participation in Practice,Groin
+13,KC,00-0039067,Rashee Rice,WR,,,Full Participation in Practice,Knee
+13,KC,00-0040646,Jalen Royals,WR,Out,Ankle,Did Not Participate In Practice,Ankle
+13,KC,00-0040748,Omarr Norman-Lott,DT,Out,Not injury related - personal matter,Did Not Participate In Practice,Not injury related - personal matter
+13,KC,00-0041545,Peter Woods,DT,Questionable,Neck,Limited Participation in Practice,Neck
+13,LA,00-0026498,Matthew Stafford,QB,,,Full Participation in Practice,Elbow
+13,LA,00-0033110,Tyler Higbee,TE,,,Full Participation in Practice,Chest
+13,LA,00-0033868,Myles Garrett,LB,,,Limited Participation in Practice,Knee
+13,LA,00-0034114,Coleman Shelton,C,Out,Hamstring,Did Not Participate In Practice,Hamstring
+13,LA,00-0036244,Colby Parkinson,TE,,,Full Participation in Practice,Ankle
+13,LA,00-0036349,Kam Curl,S,,,Full Participation in Practice,Toe
+13,LA,00-0037840,Kyren Williams,RB,,,Limited Participation in Practice,Toe
+13,LA,00-0039058,Steve Avila,G,,,Full Participation in Practice,Hamstring
+13,LA,00-0039749,Tyler Davis,DT,,,Full Participation in Practice,Back
+13,LA,00-0039776,Jaylen McCollough,S,,,Full Participation in Practice,Knee
+13,LAC,00-0031040,Khalil Mack,DE,,,Full Participation in Practice,Not injury related - resting player
+13,LAC,00-0032146,Bud Dupree,DE,Questionable,Illness,Limited Participation in Practice,Illness
+13,LAC,00-0033546,Dalvin Tomlinson,DT,,,Full Participation in Practice,Knee
+13,LAC,00-0033885,David Njoku,TE,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+13,LAC,00-0036355,Justin Herbert,QB,Questionable,Concussion,Full Participation in Practice,Concussion
+13,LAC,00-0038454,Keaton Mitchell,RB,,,Full Participation in Practice,Knee
+13,LAC,00-0038553,Daiyan Henley,LB,Out,Knee,Did Not Participate In Practice,Knee
+13,LAC,00-0038573,Derius Davis,WR,Out,Concussion,Did Not Participate In Practice,Concussion
+13,LAC,00-0039111,Tuli Tuipulotu,DE,,,Full Participation in Practice,Ankle
+13,LAC,00-0039366,Tarheeb Still,CB,Questionable,Ankle,Limited Participation in Practice,Ankle
+13,LAC,00-0039391,Kimani Vidal,RB,Out,Knee,Did Not Participate In Practice,Knee
+13,LAC,00-0040727,Tre Harris,WR,Questionable,Back,Limited Participation in Practice,Back
+13,LAC,00-0041058,Travis Burke,T,Questionable,Shoulder,Did Not Participate In Practice,Shoulder
+13,LAC,00-0041105,Logan Taylor,G,Out,Concussion,Did Not Participate In Practice,Concussion
+13,LAC,00-0041544,Akheem Mesidor,DE,,,Full Participation in Practice,Ankle
+13,LAC,00-0041550,Brenen Thompson,WR,Out,Hamstring,Limited Participation in Practice,Hamstring
+13,MIA,00-0032065,Bradley Pinion,P,Out,Groin,Did Not Participate In Practice,Groin
+13,MIA,00-0036171,Aaron Brewer,C,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+13,MIA,00-0036248,Austin Jackson,T,Out,Elbow,Did Not Participate In Practice,Elbow
+13,MIA,00-0036362,Willie Gay Jr.,LB,Questionable,Neck,Limited Participation in Practice,Neck
+13,MIA,00-0036677,Zayne Anderson,S,Questionable,Neck,Full Participation in Practice,Neck
+13,MIA,00-0037252,Greg Dulcich,TE,,,Full Participation in Practice,Knee
+13,MIA,00-0038728,Jared Wayne,WR,Out,Quadricep,Did Not Participate In Practice,Quadricep
+13,MIA,00-0039156,Julius Brents,CB,Questionable,Neck,Limited Participation in Practice,Neck
+13,MIA,00-0039383,Jaylin Simpson,CB,,,Full Participation in Practice,Knee
+13,MIA,00-0040178,Jason Marshall Jr.,CB,,,Full Participation in Practice,Shoulder
+13,MIA,00-0040182,Dante Trader Jr.,S,,,Full Participation in Practice,Groin
+13,MIA,00-0040198,Ollie Gordon II,RB,,,Full Participation in Practice,Ankle
+13,MIA,00-0041522,Jacob Rodriguez,LB,,,Full Participation in Practice,Hand
+13,MIA,00-0041533,Chris Johnson,CB,,,Full Participation in Practice,Toe
+13,MIN,00-0029606,Harrison Smith,S,,,Limited Participation in Practice,Not injury related - resting player
+13,MIN,00-0031360,Kyle Van Noy,LB,,,Limited Participation in Practice,Not injury related - resting player
+13,MIN,00-0034158,Brian O'Neill,T,,,Limited Participation in Practice,Not injury related - resting player
+13,MIN,00-0035276,Blake Cashman,LB,Out,Back,Did Not Participate In Practice,Back
+13,MIN,00-0036222,Isaiah Rodgers,CB,Out,Thigh,Did Not Participate In Practice,Thigh
+13,MIN,00-0036322,Justin Jefferson,WR,,,Limited Participation in Practice,Not injury related - resting player
+13,MIN,00-0036616,Christian Darrisaw,T,Questionable,Shoulder,Did Not Participate In Practice,Shoulder
+13,MIN,00-0038778,Jalen Redmond,DT,,,Full Participation in Practice,Ankle
+13,MIN,00-0038994,Jordan Addison,WR,Questionable,Thumb,Limited Participation in Practice,Thumb
+13,MIN,00-0040506,Myles Price,WR,Questionable,Groin,Limited Participation in Practice,Groin
+13,NE,00-0031330,Morgan Moses,T,,,Full Participation in Practice,Foot
+13,NE,00-0033555,Mack Hollins,WR,,,Full Participation in Practice,Ankle
+13,NE,00-0034778,Carlton Davis III,CB,Out,Knee,Limited Participation in Practice,Knee
+13,NE,00-0036187,Reggie Gilliam,FB,,,Limited Participation in Practice,Knee
+13,NE,00-0036813,Christian Elliss,LB,Questionable,Foot,Limited Participation in Practice,Foot
+13,NE,00-0036979,Alijah Vera-Tucker,G,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+13,NE,00-0036981,Christian Barmore,DT,Out,Knee,Did Not Participate In Practice,Knee
+13,NE,00-0037816,Romeo Doubs,WR,Questionable,Shoulder,Full Participation in Practice,Shoulder
+13,NE,00-0039770,Charles Woods,CB,Questionable,Ankle,Limited Participation in Practice,Ankle
+13,NE,00-0039851,Drake Maye,QB,Out,Fibula,Did Not Participate In Practice,Fibula
+13,NE,00-0040147,Jared Wilson,C,Questionable,Elbow,Limited Participation in Practice,Elbow
+13,NE,00-0040699,Will Campbell,T,Questionable,Ankle,Limited Participation in Practice,Ankle
+13,NO,00-0035644,Noah Fant,TE,,,Full Participation in Practice,Calf
+13,NO,00-0035668,David Edwards,G,,,Full Participation in Practice,Hamstring
+13,NO,00-0036040,Juwan Johnson,TE,,,Full Participation in Practice,Hamstring
+13,NO,00-0036973,Travis Etienne,RB,,,Full Participation in Practice,Not injury related - personal matter
+13,NO,00-0037250,Martin Emerson,CB,Questionable,Shin,Did Not Participate In Practice,Shin
+13,NO,00-0038601,Asim Richards,T,,,Full Participation in Practice,Knee
+13,NO,00-0039339,Taliese Fuaga,T,,,Full Participation in Practice,Knee
+13,NO,00-0040166,Quincy Riley,CB,Questionable,Back,Limited Participation in Practice,Back
+13,NO,00-0040743,Tyler Shough,QB,Out,Shoulder,Did Not Participate In Practice,Shoulder
+13,NYG,00-0031270,Shelby Harris,DT,,,Full Participation in Practice,Illness
+13,NYG,00-0031503,Jameis Winston,QB,,,Full Participation in Practice,Hamstring
+13,NYG,00-0032424,DJ Reader,DT,,,Full Participation in Practice,Knee
+13,NYG,00-0034248,Elijah Campbell,S,,,Full Participation in Practice,Hamstring
+13,NYG,00-0034488,Tavierre Thomas,S,Out,Hamstring,Did Not Participate In Practice,Hamstring
+13,NYG,00-0036998,Jevon Holland,S,,,Full Participation in Practice,Groin
+13,NYG,00-0038094,Jordan Stout,P,,,Limited Participation in Practice,Groin
+13,NYG,00-0038496,Xavier Gipson,WR,,,Full Participation in Practice,Groin
+13,NYG,00-0039000,Deonte Banks,CB,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+13,NYG,00-0039337,Malik Nabers,WR,Questionable,Heel,Did Not Participate In Practice,Heel
+13,NYG,00-0039384,Tyrone Tracy Jr.,RB,Doubtful,Hamstring,Limited Participation in Practice,Hamstring
+13,NYG,00-0039821,Andru Phillips,CB,,,Full Participation in Practice,Neck
+13,NYG,00-0039847,Theo Johnson,TE,,,Full Participation in Practice,Shoulder
+13,NYG,00-0040243,Korie Black,CB,Questionable,Groin,Full Participation in Practice,Groin
+13,NYG,00-0040677,Abdul Carter,LB,Questionable,Neck,Did Not Participate In Practice,Neck
+13,NYG,00-0040715,Cam Skattebo,RB,Out,Calf,Did Not Participate In Practice,Calf
+13,NYG,00-0041143,Ben Mann,LS,,,Full Participation in Practice,Illness
+13,NYG,00-0041145,Dominic Zvada,K,,,Full Participation in Practice,Heel
+13,NYG,00-0041505,Francis Mauigoa,T,Questionable,Neck,Limited Participation in Practice,Neck
+13,PHI,00-0032580,Jonathan Jones,CB,Out,Ankle,Did Not Participate In Practice,Ankle
+13,PHI,00-0034351,Dallas Goedert,TE,Out,Shoulder,Did Not Participate In Practice,Shoulder
+13,PHI,00-0034844,Saquon Barkley,RB,,,Full Participation in Practice,Neck
+13,PHI,00-0034993,Marcus Epps,S,Out,Foot,Did Not Participate In Practice,Foot
+13,PHI,00-0036224,Jonathan Greenard,LB,,,Did Not Participate In Practice,Ankle
+13,PHI,00-0036501,Michael Carter II,CB,,,Full Participation in Practice,Abdomen
+13,PHI,00-0036912,DeVonta Smith,WR,Questionable,Glute,Limited Participation in Practice,Glute
+13,PHI,00-0037132,Britain Covey,WR,,,Full Participation in Practice,Knee
+13,PHI,00-0038116,Arnold Ebiketie,LB,,,Full Participation in Practice,Oblique
+13,PHI,00-0038400,Tanner McKee,QB,,,Full Participation in Practice,Rib
+13,PHI,00-0038412,Moro Ojomo,DT,,,Full Participation in Practice,Shoulder
+13,PHI,00-0038555,Tank Bigsby,RB,Doubtful,Abdomen,Full Participation in Practice,Abdomen
+13,PHI,00-0039265,Gabe Hall,DT,,,Full Participation in Practice,Wrist
+13,PHI,00-0039740,Jalyx Hunt,LB,,,Full Participation in Practice,Shoulder
+13,PHI,00-0039746,Will Shipley,RB,,,Full Participation in Practice,Foot
+13,PHI,00-0039841,Cooper DeJean,CB,,,Full Participation in Practice,Concussion
+13,PHI,00-0040013,Smael Mondon Jr.,LB,,,Full Participation in Practice,Ankle
+13,PHI,00-0040587,Drew Kendall,C,,,Full Participation in Practice,Heel
+13,PHI,00-0041554,Markel Bell,T,,,Full Participation in Practice,Illness
+13,PIT,00-0033055,Jalen Ramsey,CB,,,Full Participation in Practice,Not injury related - resting player
+13,PIT,00-0033886,T.J. Watt,LB,,,Full Participation in Practice,Not injury related - resting player
+13,PIT,00-0034277,DeShon Elliott,S,,,Did Not Participate In Practice,Knee
+13,PIT,00-0035640,DK Metcalf,WR,,,Full Participation in Practice,Groin
+13,PIT,00-0036252,Michael Pittman,WR,Questionable,Foot,Full Participation in Practice,Foot
+13,PIT,00-0036333,Alex Highsmith,LB,,,Full Participation in Practice,Ankle
+13,PIT,00-0036504,Brandin Echols,CB,Out,Quadricep,Did Not Participate In Practice,Quadricep
+13,PIT,00-0036894,Pat Freiermuth,TE,Questionable,Illness,Full Participation in Practice,Illness
+13,PIT,00-0037228,Jaylen Warren,RB,,,Full Participation in Practice,Not injury related - personal matter
+13,PIT,00-0038558,Darnell Washington,TE,,,Full Participation in Practice,Not injury related - resting player
+13,PIT,00-0040160,Jack Sawyer,LB,Out,Knee,Did Not Participate In Practice,Knee
+13,PIT,00-0041396,Gennings Dunker,G,,,Full Participation in Practice,Knee
+13,SEA,00-0031411,DeMarcus Lawrence,LB,,,Full Participation in Practice,Shoulder
+13,SEA,00-0031933,Leonard Williams,DT,,,Full Participation in Practice,Stinger
+13,SEA,00-0032387,Jarran Reed,DT,Out,Toe,Did Not Participate In Practice,Toe
+13,SEA,00-0033908,Cooper Kupp,WR,,,Limited Participation in Practice,Hip
+13,SEA,00-0034342,Quenton Nelson,G,,,Full Participation in Practice,Knee
+13,SEA,00-0034350,Uchenna Nwosu,LB,,,Full Participation in Practice,Ankle
+13,SEA,00-0036994,Ernest Jones,LB,,,Full Participation in Practice,Knee
+13,SEA,00-0037812,Abraham Lucas,T,Out,Ankle,Did Not Participate In Practice,Ankle
+13,SEA,00-0038543,Jaxon Smith-Njigba,WR,,,Full Participation in Practice,Not injury related - resting player
+13,SEA,00-0038765,Ty Okada,S,,,Full Participation in Practice,Knee
+13,SEA,00-0038922,Drake Thomas,LB,,,Full Participation in Practice,Elbow
+13,SEA,00-0039020,Anthony Bradford,G,Out,Knee,Did Not Participate In Practice,Knee
+13,SEA,00-0039047,Derick Hall,LB,,,Full Participation in Practice,Back
+13,SEA,00-0039165,Zach Charbonnet,RB,,,Full Participation in Practice,Shoulder
+13,SEA,00-0040647,Rylie Mills,DT,,,Full Participation in Practice,Groin
+13,SEA,00-0041512,Jadarian Price,RB,Out,Knee,Did Not Participate In Practice,Knee
+13,SF,00-0027857,Trent Williams,T,,,Full Participation in Practice,Not injury related - resting player
+13,SF,00-0030279,Keenan Allen,WR,,,Full Participation in Practice,Not injury related - resting player
+13,SF,00-0031408,Mike Evans,WR,Questionable,Achilles,Limited Participation in Practice,Achilles
+13,SF,00-0032378,DeForest Buckner,DT,Questionable,Stinger,Limited Participation in Practice,Stinger
+13,SF,00-0033280,Christian McCaffrey,RB,,,Full Participation in Practice,Not injury related - resting player
+13,SF,00-0034391,Siran Neal,S,,,Limited Participation in Practice,Knee
+13,SF,00-0034982,Dre Greenlaw,LB,,,Full Participation in Practice,Neck
+13,SF,00-0035719,Deebo Samuel Sr.,WR,Out,Shoulder,Did Not Participate In Practice,Shoulder
+13,SF,00-0036972,Mac Jones,QB,Questionable,Ankle,Limited Participation in Practice,Ankle
+13,SF,00-0037834,Brock Purdy,QB,,,Full Participation in Practice,Ankle
+13,SF,00-0038554,Ji'Ayir Brown,S,,,Full Participation in Practice,Illness
+13,SF,00-0039345,Renardo Green,CB,,,Full Participation in Practice,Knee
+13,SF,00-0039351,Dominick Puni,G,Questionable,Knee,Did Not Participate In Practice,Knee
+13,SF,00-0040152,Upton Stout,CB,,,Limited Participation in Practice,Shoulder
+13,SF,00-0040172,Jordan Watkins,WR,,,Full Participation in Practice,Groin
+13,SF,00-0040711,C.J. West,DT,,,Full Participation in Practice,Knee
+13,TB,00-0035942,Christian Rozeboom,LB,,,Full Participation in Practice,Finger
+13,TB,00-0036411,Antoine Winfield Jr.,S,Out,Ankle,Did Not Participate In Practice,Ankle
+13,TB,00-0038129,Cade Otton,TE,,,Full Participation in Practice,Thumb
+13,TB,00-0039049,SirVocea Dennis,LB,,,Full Participation in Practice,Back
+13,TB,00-0039051,Josh Hayes,CB,Out,Knee,Full Participation in Practice,Knee
+13,TB,00-0039063,Calijah Kancey,DT,,,Full Participation in Practice,Ankle
+13,TB,00-0039846,Tykee Smith,S,,,Full Participation in Practice,Nose
+13,TB,00-0039855,Jalen McMillan,WR,Questionable,Knee,Full Participation in Practice,Knee
+13,TB,00-0040089,Kevin Knowles,CB,,,Full Participation in Practice,Knee
+13,TB,00-0041502,Josiah Trotter,LB,,,Full Participation in Practice,Oblique
+13,TEN,00-0034805,John Franklin-Myers,DE,Questionable,Back,Limited Participation in Practice,Back
+13,TEN,00-0035261,Tony Pollard,RB,,,Full Participation in Practice,Not injury related - resting player
+13,TEN,00-0036421,Terrell Burgess,S,Questionable,Knee,Limited Participation in Practice,Knee
+13,TEN,00-0036869,Dan Moore Jr.,T,Out,Biceps,Did Not Participate In Practice,Biceps
+13,TEN,00-0037758,Cordale Flott,CB,,,Full Participation in Practice,Neck
+13,TEN,00-0038121,Alontae Taylor,CB,Questionable,Neck,Full Participation in Practice,Neck
+13,TEN,00-0038536,Chandler Zavala,G,Out,Hamstring,Did Not Participate In Practice,Hamstring
+13,TEN,00-0040190,Jackson Slater,G,Out,Foot,Limited Participation in Practice,Foot
+13,TEN,00-0040705,Chimere Dike,WR,Out,Shoulder,Did Not Participate In Practice,Shoulder
+13,TEN,00-0040881,Fernando Carmona,G,Questionable,Ankle,Full Participation in Practice,Ankle
+13,TEN,00-0041438,Carnell Tate,WR,Questionable,Shoulder,Full Participation in Practice,Shoulder
+13,WAS,00-0031588,Stefon Diggs,WR,,,Did Not Participate In Practice,Not injury related - resting player
+13,WAS,00-0033082,Lucas Patrick,C,Questionable,Back,Full Participation in Practice,Back
+13,WAS,00-0033699,Austin Ekeler,RB,,,Full Participation in Practice,Knee
+13,WAS,00-0033831,Andrew Wylie,T,,,Full Participation in Practice,Hip
+13,WAS,00-0033947,Deatrich Wise,DE,,,Limited Participation in Practice,Not injury related - resting player
+13,WAS,00-0035279,Charles Omenihu,DE,,,Full Participation in Practice,Rib
+13,WAS,00-0036375,Amik Robertson,CB,Out,Ankle,Did Not Participate In Practice,Ankle
+13,WAS,00-0036618,Sam Cosmi,G,,,Full Participation in Practice,Knee
+13,WAS,00-0036626,Dyami Brown,WR,Questionable,Calf,Full Participation in Practice,Calf
+13,WAS,00-0036628,John Bates,TE,,,Full Participation in Practice,Shoulder
+13,WAS,00-0036940,Odafe Oweh,LB,,,Full Participation in Practice,Hip
+13,WAS,00-0037742,Treylon Burks,WR,,,Full Participation in Practice,Hip
+13,WAS,00-0037809,Chig Okonkwo,TE,,,Full Participation in Practice,Neck
+13,WAS,00-0039149,Quan Martin,S,,,Full Participation in Practice,Shoulder
+13,WAS,00-0039355,Luke McCaffrey,WR,Out,Neck,Did Not Participate In Practice,Neck
+13,WAS,00-0039368,Jordan Magee,LB,,,Full Participation in Practice,Ankle
+13,WAS,00-0039910,Jayden Daniels,QB,,,Full Participation in Practice,Elbow
+13,WAS,00-0040318,Ale Kaho,LB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+13,WAS,00-0041040,Antonio Williams,WR,Out,Knee,Did Not Participate In Practice,Knee
+14,ATL,00-0031279,Jake Matthews,T,,,Limited Participation in Practice,Not injury related - resting player
+14,ATL,00-0031576,Za'Darius Smith,DE,,,Did Not Participate In Practice,Not injury related - personal matter
+14,ATL,00-0033945,Samson Ebukam,DE,Questionable,Hamstring,Full Participation in Practice,Hamstring
+14,ATL,00-0035237,Jawaan Taylor,T,,,Full Participation in Practice,Not injury related - resting player
+14,ATL,00-0036204,LaCale London,DT,Out,Hip,Did Not Participate In Practice,Hip
+14,ATL,00-0036970,Kyle Pitts,TE,Questionable,Foot,Limited Participation in Practice,Foot
+14,ATL,00-0037741,Jahan Dotson,WR,,,Full Participation in Practice,Hamstring
+14,ATL,00-0037815,Cameron Thomas,DE,,,Limited Participation in Practice,Back
+14,ATL,00-0038628,DeMarcco Hellams,S,,,Limited Participation in Practice,Foot
+14,ATL,00-0039002,Sydney Brown,S,Questionable,Calf,Did Not Participate In Practice,Calf
+14,ATL,00-0039048,Matthew Bergeron,G,,,Limited Participation in Practice,Back
+14,ATL,00-0039070,Gervon Dexter Sr.,DT,Questionable,Knee,Limited Participation in Practice,Knee
+14,ATL,00-0040156,Billy Bowman Jr.,CB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+14,ATL,00-0040432,Beaux Collins,WR,Out,Concussion,Did Not Participate In Practice,Concussion
+14,ATL,00-0040687,Cameron Williams,T,Questionable,Illness,Did Not Participate In Practice,Illness
+14,ATL,00-0041044,Zachariah Branch,WR,,,Full Participation in Practice,Hamstring
+14,ATL,00-0041066,Kendal Daniels,LB,,,Full Participation in Practice,Achilles
+14,ATL,00-0041121,Ethan Onianwa,T,,,Did Not Participate In Practice,Not injury related - personal matter
+14,BAL,00-0026190,Calais Campbell,DT,,,Did Not Participate In Practice,Not injury related - resting player
+14,BAL,00-0032965,Ronnie Stanley,T,,,Did Not Participate In Practice,Not injury related - resting player
+14,BAL,00-0033935,Trey Hendrickson,LB,Out,Elbow,Did Not Participate In Practice,Elbow
+14,BAL,00-0036130,Nnamdi Madubuike,DT,,,Full Participation in Practice,Hamstring
+14,BAL,00-0036302,Jaylinn Hawkins,S,,,Full Participation in Practice,Knee
+14,BAL,00-0036550,Rashod Bateman,WR,Doubtful,Illness,Did Not Participate In Practice,Illness
+14,BAL,00-0040073,Bilhal Kone,CB,Questionable,Quadricep,Full Participation in Practice,Quadricep
+14,BAL,00-0040074,Tyler Loop,K,Questionable,Groin,Limited Participation in Practice,Groin
+14,BAL,00-0040866,Olaivavega Ioane,G,Questionable,Hand,Did Not Participate In Practice,Hand
+14,BUF,00-0033904,Dion Dawkins,T,,,Full Participation in Practice,Not injury related - personal matter
+14,BUF,00-0035230,Ed Oliver,DE,,,Did Not Participate In Practice,Not injury related - resting player
+14,BUF,00-0036914,Greg Rousseau,LB,Out,Knee,Did Not Participate In Practice,Knee
+14,BUF,00-0037254,Terrel Bernard,LB,,,Did Not Participate In Practice,Not injury related - resting player
+14,BUF,00-0040724,T.J. Sanders,DE,,,Full Participation in Practice,Shoulder
+14,CAR,00-0031610,Darren Waller,TE,Questionable,Knee,Did Not Participate In Practice,Knee
+14,CAR,00-0036325,Robert Hunt,G,,,Full Participation in Practice,Knee
+14,CAR,00-0036417,Damien Lewis,G,,,Full Participation in Practice,Toe
+14,CAR,00-0036555,Chuba Hubbard,RB,,,Full Participation in Practice,Not injury related - resting player
+14,CAR,00-0036825,Feleipe Franks,TE,Questionable,Wrist,Full Participation in Practice,Wrist
+14,CAR,00-0037005,Tommy Tremble,TE,,,Full Participation in Practice,Knee
+14,CAR,00-0037007,Patrick Jones II,LB,Out,Ankle,Did Not Participate In Practice,Ankle
+14,CAR,00-0037229,Ikem Ekwonu,T,Questionable,Knee,Limited Participation in Practice,Knee
+14,CAR,00-0037244,Devin Lloyd,LB,,,Limited Participation in Practice,Ankle
+14,CAR,00-0039150,Bryce Young,QB,,,Full Participation in Practice,Foot
+14,CHI,00-0036275,D'Andre Swift,RB,Questionable,Knee,Limited Participation in Practice,Knee
+14,CHI,00-0037129,Josh Blackwell,CB,Out,Ankle,Did Not Participate In Practice,Ankle
+14,CHI,00-0038111,Kyler Gordon,CB,,,Full Participation in Practice,Shoulder
+14,CHI,00-0040126,Colston Loveland,TE,Out,Knee,Did Not Participate In Practice,Knee
+14,CHI,00-0041170,Hayden Large,TE,Questionable,Abdomen,Full Participation in Practice,Abdomen
+14,CIN,00-0033523,Jonathan Allen,DT,,,Limited Participation in Practice,Not injury related - resting player
+14,CIN,00-0034800,B.J. Hill,DT,,,Did Not Participate In Practice,Not injury related - resting player
+14,CIN,00-0035683,Dexter Lawrence,DT,,,Did Not Participate In Practice,Not injury related - resting player
+14,CIN,00-0036410,Tee Higgins,WR,,,Full Participation in Practice,Hamstring
+14,CIN,00-0036442,Joe Burrow,QB,,,Full Participation in Practice,Ankle
+14,CIN,00-0040738,Demetrius Knight Jr.,LB,,,Full Participation in Practice,Knee
+14,CLE,00-0033876,Derek Barnett,DE,,,Full Participation in Practice,Hamstring
+14,CLE,00-0035234,Tytus Howard,T,,,Full Participation in Practice,Knee
+14,CLE,00-0035526,Elgton Jenkins,C,,,Full Participation in Practice,Knee
+14,CLE,00-0035680,Quincy Williams,LB,,,Full Participation in Practice,Ankle
+14,CLE,00-0036407,Jerry Jeudy,WR,,,Full Participation in Practice,Hip
+14,CLE,00-0039895,Mike Hall Jr.,DT,Questionable,Ankle,Limited Participation in Practice,Ankle
+14,CLE,00-0039920,Malachi Corley,WR,,,Full Participation in Practice,Quadricep
+14,CLE,00-0040663,Harold Fannin Jr.,TE,,,Full Participation in Practice,Groin
+14,CLE,00-0040685,Mason Graham,DT,,,Full Participation in Practice,Shoulder
+14,CLE,00-0040784,Quinshon Judkins,RB,Out,Concussion,Did Not Participate In Practice,Concussion
+14,CLE,00-0041037,Denzel Boston,WR,,,Full Participation in Practice,Quadricep
+14,CLE,00-0041115,Toriano Pride Jr.,CB,,,Full Participation in Practice,Concussion
+14,CLE,00-0041547,KC Concepcion,WR,,,Full Participation in Practice,Hamstring
+14,DEN,00-0035248,Zach Allen,DE,,,Full Participation in Practice,Not injury related - resting player
+14,DEN,00-0038106,Eyioma Uwazurike,DE,Questionable,Shoulder,Full Participation in Practice,Shoulder
+14,DEN,00-0038783,Nate Adkins,TE,,,Full Participation in Practice,Neck
+14,DET,00-0035895,Joe Bachie,LB,Out,Knee,Did Not Participate In Practice,Knee
+14,DET,00-0036880,Penei Sewell,T,Out,Knee,Did Not Participate In Practice,Knee
+14,DET,00-0037197,Isiah Pacheco,RB,Questionable,Back,Full Participation in Practice,Back
+14,DET,00-0038940,Tyler Lacy,DE,Out,Shoulder,Did Not Participate In Practice,Shoulder
+14,DET,00-0039139,Jahmyr Gibbs,RB,Questionable,Ankle,Limited Participation in Practice,Ankle
+14,DET,00-0039862,Ennis Rakestraw Jr.,CB,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+14,DET,00-0040374,Seth McLaughlin,C,Questionable,Back,Did Not Participate In Practice,Back
+14,DET,00-0041441,Derrick Moore,DE,Questionable,Ankle,Limited Participation in Practice,Ankle
+14,GB,00-0029592,Kevin Zeitler,G,,,Full Participation in Practice,Back
+14,GB,00-0035700,Josh Jacobs,RB,Questionable,Finger,Limited Participation in Practice,Finger
+14,GB,00-0036551,Aaron Banks,G,Questionable,Elbow,Limited Participation in Practice,Elbow
+14,GB,00-0036932,Micah Parsons,LB,,,Limited Participation in Practice,Knee
+14,GB,00-0037076,Sean Rhyan,C,Questionable,Ankle,Limited Participation in Practice,Ankle
+14,GB,00-0037094,Jonathan Ford,DT,Questionable,Calf,Limited Participation in Practice,Calf
+14,GB,00-0038090,Skyy Moore,WR,Out,Rib,Did Not Participate In Practice,Rib
+14,GB,00-0038124,Christian Watson,WR,,,Limited Participation in Practice,Rib
+14,GB,00-0039112,Lukas Van Ness,LB,,,Limited Participation in Practice,Toe
+14,GB,00-0039817,Jacob Monk,C,Questionable,Quadricep,Limited Participation in Practice,Quadricep
+14,GB,00-0040012,Collin Oliver,LB,Out,Calf,Limited Participation in Practice,Calf
+14,GB,00-0040667,Matthew Golden,WR,,,Limited Participation in Practice,Ankle
+14,HOU,00-0031565,Danielle Hunter,DE,,,Full Participation in Practice,Hamstring
+14,HOU,00-0032071,Trent Brown,T,Out,Finger,Did Not Participate In Practice,Finger
+14,HOU,00-0034278,Tremon Smith,CB,,,Did Not Participate In Practice,Not injury related - personal matter
+14,HOU,00-0036556,Brevin Jordan,TE,,,Full Participation in Practice,Finger
+14,HOU,00-0037457,Jake Hansen,LB,Out,Back,Did Not Participate In Practice,Back
+14,HOU,00-0038519,Nikko Remigio,WR,,,Full Participation in Practice,Concussion
+14,HOU,00-0038608,Kayshon Boutte,WR,Out,Hip,Did Not Participate In Practice,Hip
+14,HOU,00-0038977,Tank Dell,WR,Questionable,Shoulder,Full Participation in Practice,Shoulder
+14,HOU,00-0039343,Kamari Lassiter,CB,,,Full Participation in Practice,Illness
+14,HOU,00-0039857,Blake Fisher,T,,,Full Participation in Practice,Thumb
+14,HOU,00-0040745,Aireontae Ersery,T,Out,Groin,Did Not Participate In Practice,Groin
+14,HOU,00-0041440,Kayden McDonald,DT,,,Full Participation in Practice,Knee
+14,IND,00-0033952,Grover Stewart,DT,,,Full Participation in Practice,Not injury related - resting player
+14,IND,00-0034573,Charvarius Ward,CB,,,Did Not Participate In Practice,Knee
+14,IND,00-0034825,Arden Key,DE,Out,Ankle,Did Not Participate In Practice,Ankle
+14,IND,00-0035674,Jerry Tillery,DT,,,Full Participation in Practice,Calf
+14,IND,00-0037292,Andrew Ogletree,TE,Questionable,Knee,Did Not Participate In Practice,Knee
+14,IND,00-0038107,Micheal Clemons,DE,Questionable,Toe,Full Participation in Practice,Toe
+14,IND,00-0038394,Will Mallory,TE,Out,Hamstring,Did Not Participate In Practice,Hamstring
+14,IND,00-0040163,Jalen Travis,T,,,Full Participation in Practice,Knee
+14,IND,00-0041125,Seth McGowan,RB,Questionable,Hamstring,Did Not Participate In Practice,Hamstring
+14,JAX,00-0034413,Foyesade Oluokun,LB,,,Full Participation in Practice,Not injury related - resting player
+14,JAX,00-0034473,Dennis Gardeck,LB,,,Limited Participation in Practice,Neck
+14,JAX,00-0034960,Jakobi Meyers,WR,,,Full Participation in Practice,Ankle
+14,JAX,00-0036590,Quintin Morris,TE,,,Full Participation in Practice,Ankle
+14,JAX,00-0036655,Cole Van Lanen,T,,,Full Participation in Practice,Knee
+14,JAX,00-0038596,Antonio Johnson,S,,,Limited Participation in Practice,Shoulder
+14,JAX,00-0038606,Parker Washington,WR,Out,Shoulder,Limited Participation in Practice,Shoulder
+14,JAX,00-0038823,Kaevon Merriweather,S,,,Full Participation in Practice,Foot
+14,JAX,00-0038935,Brenton Strange,TE,,,Full Participation in Practice,Concussion
+14,JAX,00-0040145,Caleb Ransaw,S,,,Full Participation in Practice,Concussion
+14,JAX,00-0040146,Wyatt Milum,G,,,Full Participation in Practice,Concussion
+14,JAX,00-0040209,Jalen McLeod,LB,,,Full Participation in Practice,Concussion
+14,JAX,00-0040719,Bhayshul Tuten,RB,Questionable,Ankle,Limited Participation in Practice,Ankle
+14,KC,00-0033873,Patrick Mahomes,QB,,,Full Participation in Practice,Elbow
+14,KC,00-0036374,L'Jarius Sneed,CB,Out,Knee,Limited Participation in Practice,Knee
+14,KC,00-0036557,Jaylon Moore,T,,,Full Participation in Practice,Ankle
+14,KC,00-0036660,Trey Smith,G,,,Full Participation in Practice,Ankle
+14,KC,00-0037807,Joshua Ezeudu,G,,,Full Participation in Practice,Foot
+14,KC,00-0038982,Chamarri Conner,S,,,Full Participation in Practice,Hand
+14,KC,00-0039067,Rashee Rice,WR,,,Full Participation in Practice,Knee
+14,KC,00-0040748,Omarr Norman-Lott,DT,Out,Knee,Limited Participation in Practice,Knee
+14,KC,00-0041501,R Mason Thomas,DE,,,Full Participation in Practice,Ankle
+14,KC,00-0041545,Peter Woods,DT,,,Full Participation in Practice,Neck
+14,LA,00-0026498,Matthew Stafford,QB,,,Full Participation in Practice,Elbow
+14,LA,00-0031388,Aaron Donald,DT,,,Did Not Participate In Practice,Not injury related - resting player
+14,LA,00-0033110,Tyler Higbee,TE,,,Did Not Participate In Practice,Not injury related - resting player
+14,LA,00-0033868,Myles Garrett,LB,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+14,LA,00-0034114,Coleman Shelton,C,,,Full Participation in Practice,Hamstring
+14,LA,00-0036349,Kam Curl,S,,,Full Participation in Practice,Toe
+14,LA,00-0036849,Tutu Atwell,WR,,,Full Participation in Practice,Illness
+14,LA,00-0037840,Kyren Williams,RB,,,Full Participation in Practice,Toe
+14,LA,00-0039137,Byron Young,LB,,,Did Not Participate In Practice,Not injury related - resting player
+14,LA,00-0039151,Emmanuel Forbes,CB,,,Full Participation in Practice,Achilles
+14,LA,00-0039772,Josh Wallace,CB,Doubtful,Hamstring,Limited Participation in Practice,Hamstring
+14,LA,00-0039774,Omar Speights,LB,Out,Knee,Did Not Participate In Practice,Knee
+14,LAC,00-0030294,Tony Jefferson,S,,,Full Participation in Practice,Not injury related - resting player
+14,LAC,00-0031040,Khalil Mack,DE,,,Full Participation in Practice,Not injury related - resting player
+14,LAC,00-0032146,Bud Dupree,DE,,,Full Participation in Practice,Not injury related - resting player
+14,LAC,00-0033546,Dalvin Tomlinson,DT,,,Full Participation in Practice,Not injury related - resting player
+14,LAC,00-0033885,David Njoku,TE,,,Limited Participation in Practice,Shoulder
+14,LAC,00-0036181,Teair Tart,DT,,,Full Participation in Practice,Illness
+14,LAC,00-0038553,Daiyan Henley,LB,Out,Knee,Did Not Participate In Practice,Knee
+14,LAC,00-0038573,Derius Davis,WR,,,Full Participation in Practice,Concussion
+14,LAC,00-0039391,Kimani Vidal,RB,Out,Knee,Did Not Participate In Practice,Knee
+14,LAC,00-0040311,Theo Wease Jr.,WR,Questionable,Groin,Limited Participation in Practice,Groin
+14,LAC,00-0040727,Tre Harris,WR,Questionable,Back,Did Not Participate In Practice,Back
+14,LAC,00-0041058,Travis Burke,T,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+14,LAC,00-0041105,Logan Taylor,G,,,Full Participation in Practice,Concussion
+14,LV,00-0033381,Adam Butler,DT,,,Full Participation in Practice,Concussion
+14,LV,00-0034973,Maxx Crosby,DE,,,Full Participation in Practice,Back
+14,LV,00-0037074,Quay Walker,LB,,,Full Participation in Practice,Hand
+14,LV,00-0037615,Nakobe Dean,LB,,,Full Participation in Practice,Elbow
+14,LV,00-0038594,Darrell Luter Jr.,CB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+14,LV,00-0039338,Brock Bowers,TE,Questionable,Ankle,Limited Participation in Practice,Ankle
+14,LV,00-0040169,Tonka Hemingway,DT,,,Full Participation in Practice,Stinger
+14,LV,00-0040199,JJ Pegues,DT,Out,Elbow,Did Not Participate In Practice,Elbow
+14,LV,00-0040868,Treydan Stukes,S,,,Full Participation in Practice,Calf
+14,LV,00-0041563,Jermod McCoy,CB,,,Full Participation in Practice,Knee
+14,MIA,00-0036171,Aaron Brewer,C,,,Full Participation in Practice,Shoulder
+14,MIA,00-0036248,Austin Jackson,T,Doubtful,Elbow,Limited Participation in Practice,Elbow
+14,MIA,00-0036677,Zayne Anderson,S,,,Full Participation in Practice,Neck
+14,MIA,00-0038128,Malik Willis,QB,Questionable,Groin,Limited Participation in Practice,Groin
+14,MIA,00-0038728,Jared Wayne,WR,Out,Quadricep,Did Not Participate In Practice,Quadricep
+14,MIA,00-0039156,Julius Brents,CB,,,Limited Participation in Practice,Neck
+14,MIA,00-0039911,Chop Robinson,LB,,,Full Participation in Practice,Knee
+14,MIA,00-0040066,Jackson Woodard,LB,,,Full Participation in Practice,Shoulder
+14,MIA,00-0040182,Dante Trader Jr.,S,Questionable,Groin,Limited Participation in Practice,Groin
+14,MIA,00-0040198,Ollie Gordon II,RB,Doubtful,Ankle,Did Not Participate In Practice,Ankle
+14,MIA,00-0041526,Trey Moore,LB,Doubtful,Ankle,Limited Participation in Practice,Ankle
+14,MIN,00-0031360,Kyle Van Noy,LB,,,Full Participation in Practice,Not injury related - personal matter
+14,MIN,00-0035272,Andrew Van Ginkel,LB,Out,Shoulder,Did Not Participate In Practice,Shoulder
+14,MIN,00-0035276,Blake Cashman,LB,Questionable,Back,Full Participation in Practice,Back
+14,MIN,00-0036222,Isaiah Rodgers,CB,Out,Thigh,Did Not Participate In Practice,Thigh
+14,MIN,00-0036616,Christian Darrisaw,T,,,Full Participation in Practice,Shoulder
+14,MIN,00-0038994,Jordan Addison,WR,,,Full Participation in Practice,Thumb
+14,MIN,00-0040500,Joe Huber,G,,,Full Participation in Practice,Knee
+14,MIN,00-0040506,Myles Price,WR,Out,Groin,Did Not Participate In Practice,Groin
+14,MIN,00-0041083,Charles Demmings,CB,,,Full Participation in Practice,Shoulder
+14,NE,00-0031330,Morgan Moses,T,,,Full Participation in Practice,Foot
+14,NE,00-0034778,Carlton Davis III,CB,,,Full Participation in Practice,Knee
+14,NE,00-0036187,Reggie Gilliam,FB,,,Full Participation in Practice,Knee
+14,NE,00-0036813,Christian Elliss,LB,,,Full Participation in Practice,Foot
+14,NE,00-0036875,Rhamondre Stevenson,RB,,,Full Participation in Practice,Not injury related - resting player
+14,NE,00-0036981,Christian Barmore,DT,,,Full Participation in Practice,Knee
+14,NE,00-0037253,Marcus Jones,CB,,,Full Participation in Practice,Ankle
+14,NE,00-0038476,Tommy DeVito,QB,,,Full Participation in Practice,Chest
+14,NE,00-0038621,DeMario Douglas,WR,,,Full Participation in Practice,Ankle
+14,NE,00-0039770,Charles Woods,CB,,,Full Participation in Practice,Ankle
+14,NE,00-0039851,Drake Maye,QB,Out,Fibula,Did Not Participate In Practice,Fibula
+14,NO,00-0033906,Alvin Kamara,RB,,,Full Participation in Practice,Not injury related - resting player
+14,NO,00-0035402,Carl Granderson,LB,Questionable,Hip,Did Not Participate In Practice,Hip
+14,NO,00-0035668,David Edwards,G,,,Full Participation in Practice,Shoulder
+14,NO,00-0037250,Martin Emerson,CB,Out,Shin,Did Not Participate In Practice,Shin
+14,NO,00-0039229,Charlie Smyth,K,Questionable,Hip,Full Participation in Practice,Hip
+14,NO,00-0040166,Quincy Riley,CB,,,Full Participation in Practice,Back
+14,NO,00-0040743,Tyler Shough,QB,Out,Shoulder,Did Not Participate In Practice,Shoulder
+14,NO,00-0041099,Barion Brown,WR,Out,Knee,Did Not Participate In Practice,Knee
+14,NO,00-0041326,CJ Donaldson,RB,Out,Knee,Did Not Participate In Practice,Knee
+14,NYG,00-0027940,Von Miller,LB,,,Did Not Participate In Practice,Not injury related - personal matter
+14,NYG,00-0033290,Jermaine Eluemunor,T,,,Full Participation in Practice,Ankle
+14,NYG,00-0034248,Elijah Campbell,S,,,Full Participation in Practice,Knee
+14,NYG,00-0034488,Tavierre Thomas,S,,,Full Participation in Practice,Hamstring
+14,NYG,00-0036998,Jevon Holland,S,,,Full Participation in Practice,Groin
+14,NYG,00-0037838,Isaiah Likely,TE,,,Full Participation in Practice,Ankle
+14,NYG,00-0038094,Jordan Stout,P,,,Full Participation in Practice,Groin
+14,NYG,00-0039000,Deonte Banks,CB,,,Full Participation in Practice,Hamstring
+14,NYG,00-0039337,Malik Nabers,WR,,,Did Not Participate In Practice,Heel
+14,NYG,00-0039384,Tyrone Tracy Jr.,RB,,,Limited Participation in Practice,Hamstring
+14,NYG,00-0039446,Bryan Hudson,C,,,Full Participation in Practice,Biceps
+14,NYG,00-0039861,Tyler Nubin,S,,,Full Participation in Practice,Foot
+14,NYG,00-0040243,Korie Black,CB,Questionable,Groin,Full Participation in Practice,Groin
+14,NYG,00-0040677,Abdul Carter,LB,,,Limited Participation in Practice,Neck
+14,NYG,00-0040715,Cam Skattebo,RB,,,Limited Participation in Practice,Calf
+14,NYG,00-0041462,Colton Hood,CB,,,Full Participation in Practice,Concussion
+14,NYG,00-0041505,Francis Mauigoa,T,,,Full Participation in Practice,Neck
+14,NYJ,00-0034782,Harrison Phillips,DT,,,Full Participation in Practice,Ankle
+14,NYJ,00-0036500,Jamien Sherwood,LB,Questionable,Toe,Limited Participation in Practice,Toe
+14,NYJ,00-0037526,Marcelino McCrary-Ball,LB,Questionable,Ankle,Full Participation in Practice,Ankle
+14,NYJ,00-0039158,Blake Freeland,T,Out,Back,Did Not Participate In Practice,Back
+14,NYJ,00-0040165,Malachi Moore,S,Questionable,Knee,Limited Participation in Practice,Knee
+14,NYJ,00-0041097,Anez Cooper,G,Questionable,Shoulder,Full Participation in Practice,Shoulder
+14,NYJ,00-0041511,Omar Cooper Jr.,WR,,,Full Participation in Practice,Ankle
+14,PHI,00-0032580,Jonathan Jones,CB,Out,Ankle,Did Not Participate In Practice,Ankle
+14,PHI,00-0033393,Kenny Moore II,CB,Questionable,Foot,Limited Participation in Practice,Foot
+14,PHI,00-0034351,Dallas Goedert,TE,Out,Shoulder,Did Not Participate In Practice,Shoulder
+14,PHI,00-0034429,Jordan Mailata,T,,,Full Participation in Practice,Ankle
+14,PHI,00-0034844,Saquon Barkley,RB,,,Full Participation in Practice,Neck
+14,PHI,00-0034993,Marcus Epps,S,,,Limited Participation in Practice,Foot
+14,PHI,00-0036224,Jonathan Greenard,LB,,,Limited Participation in Practice,Ankle
+14,PHI,00-0036501,Michael Carter II,CB,,,Full Participation in Practice,Abdomen
+14,PHI,00-0036912,DeVonta Smith,WR,,,Full Participation in Practice,Glute
+14,PHI,00-0036980,Elijah Moore,WR,,,Full Participation in Practice,Illness
+14,PHI,00-0037002,Landon Dickerson,G,,,Full Participation in Practice,Knee
+14,PHI,00-0037079,Riq Woolen,CB,Out,Quadricep,Did Not Participate In Practice,Quadricep
+14,PHI,00-0037086,Grant Calcaterra,TE,,,Full Participation in Practice,Knee
+14,PHI,00-0037132,Britain Covey,WR,,,Full Participation in Practice,Shoulder
+14,PHI,00-0038116,Arnold Ebiketie,LB,,,Full Participation in Practice,Oblique
+14,PHI,00-0038386,Jalen Carter,DT,,,Limited Participation in Practice,Knee
+14,PHI,00-0038400,Tanner McKee,QB,,,Full Participation in Practice,Rib
+14,PHI,00-0038555,Tank Bigsby,RB,Questionable,Abdomen,Full Participation in Practice,Abdomen
+14,PHI,00-0038978,Byron Young,DT,,,Full Participation in Practice,Knee
+14,PHI,00-0039140,Kelee Ringo,CB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+14,PHI,00-0039398,Joe Milton III,QB,,,Full Participation in Practice,Quadricep
+14,PHI,00-0039740,Jalyx Hunt,LB,,,Full Participation in Practice,Shoulder
+14,PHI,00-0039746,Will Shipley,RB,,,Full Participation in Practice,Foot
+14,PHI,00-0039826,Jeremiah Trotter Jr.,LB,Out,Concussion,Limited Participation in Practice,Concussion
+14,PHI,00-0039888,Quinyon Mitchell,CB,,,Full Participation in Practice,Quadricep
+14,PHI,00-0040013,Smael Mondon Jr.,LB,,,Full Participation in Practice,Ankle
+14,PHI,00-0040587,Drew Kendall,C,,,Full Participation in Practice,Heel
+14,PHI,00-0040708,Jihaad Campbell,LB,,,Full Participation in Practice,Knee
+14,PHI,00-0040867,Makai Lemon,WR,,,Full Participation in Practice,Hip
+14,PIT,00-0027969,Cameron Heyward,DT,,,Full Participation in Practice,Not injury related - resting player
+14,PIT,00-0033055,Jalen Ramsey,CB,,,Full Participation in Practice,Not injury related - resting player
+14,PIT,00-0033757,Robert Tonyan,TE,,,Full Participation in Practice,Illness
+14,PIT,00-0033886,T.J. Watt,LB,,,Full Participation in Practice,Not injury related - resting player
+14,PIT,00-0036139,Rico Dowdle,RB,Questionable,Concussion,Did Not Participate In Practice,Concussion
+14,PIT,00-0036504,Brandin Echols,CB,Out,Quadricep,Did Not Participate In Practice,Quadricep
+14,PIT,00-0038558,Darnell Washington,TE,,,Full Participation in Practice,Knee
+14,PIT,00-0040160,Jack Sawyer,LB,Out,Knee,Did Not Participate In Practice,Knee
+14,PIT,00-0040232,Donte Kent,CB,Out,Knee,Full Participation in Practice,Knee
+14,SEA,00-0032387,Jarran Reed,DT,Doubtful,Toe,Did Not Participate In Practice,Toe
+14,SEA,00-0034160,Michael Dickson,P,Questionable,Not injury related - personal matter,Did Not Participate In Practice,Not injury related - personal matter
+14,SEA,00-0034342,Quenton Nelson,G,Questionable,Knee,Did Not Participate In Practice,Knee
+14,SEA,00-0036994,Ernest Jones,LB,,,Full Participation in Practice,Knee
+14,SEA,00-0037156,Irvin Charles,WR,,,Full Participation in Practice,Knee
+14,SEA,00-0037812,Abraham Lucas,T,Out,Ankle,Did Not Participate In Practice,Ankle
+14,SEA,00-0038543,Jaxon Smith-Njigba,WR,,,Full Participation in Practice,Not injury related - resting player
+14,SEA,00-0038764,Patrick O'Connell,LB,,,Full Participation in Practice,Toe
+14,SEA,00-0038797,Emanuel Wilson,RB,,,Full Participation in Practice,Shoulder
+14,SEA,00-0039795,Nehemiah Pritchett,CB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+14,SF,00-0027857,Trent Williams,T,,,Full Participation in Practice,Not injury related - resting player
+14,SF,00-0030279,Keenan Allen,WR,,,Full Participation in Practice,Not injury related - resting player
+14,SF,00-0031408,Mike Evans,WR,Questionable,Achilles,Limited Participation in Practice,Achilles
+14,SF,00-0033280,Christian McCaffrey,RB,,,Full Participation in Practice,Hip
+14,SF,00-0034391,Siran Neal,S,,,Limited Participation in Practice,Knee
+14,SF,00-0034815,Fred Warner,LB,,,Full Participation in Practice,Not injury related - resting player
+14,SF,00-0034982,Dre Greenlaw,LB,,,Full Participation in Practice,Not injury related - resting player
+14,SF,00-0035719,Deebo Samuel Sr.,WR,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+14,SF,00-0036972,Mac Jones,QB,,,Full Participation in Practice,Ankle
+14,SF,00-0039351,Dominick Puni,G,Questionable,Knee,Limited Participation in Practice,Knee
+14,SF,00-0040152,Upton Stout,CB,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+14,TB,00-0032889,A'Shawn Robinson,DT,,,Full Participation in Practice,Not injury related - resting player
+14,TB,00-0033921,Chris Godwin Jr.,WR,Questionable,Shoulder,Full Participation in Practice,Shoulder
+14,TB,00-0034989,Justin Skule,T,Out,Calf,Did Not Participate In Practice,Calf
+14,TB,00-0035942,Christian Rozeboom,LB,,,Full Participation in Practice,Finger
+14,TB,00-0036411,Antoine Winfield Jr.,S,Out,Ankle,Did Not Participate In Practice,Ankle
+14,TB,00-0037311,Ko Kieft,TE,,,Full Participation in Practice,Elbow
+14,TB,00-0038129,Cade Otton,TE,,,Full Participation in Practice,Thumb
+14,TB,00-0039063,Calijah Kancey,DT,,,Full Participation in Practice,Ankle
+14,TB,00-0039157,Cody Mauch,G,Questionable,Knee,Full Participation in Practice,Knee
+14,TB,00-0039361,Bucky Irving,RB,,,Full Participation in Practice,Not injury related - resting player
+14,TB,00-0039855,Jalen McMillan,WR,,,Full Participation in Practice,Knee
+14,TB,00-0041253,Ayden Garnes,CB,,,Full Participation in Practice,Not injury related - personal matter
+14,TEN,00-0034805,John Franklin-Myers,DE,Questionable,Back,Full Participation in Practice,Back
+14,TEN,00-0035261,Tony Pollard,RB,,,Full Participation in Practice,Not injury related - resting player
+14,TEN,00-0036421,Terrell Burgess,S,,,Full Participation in Practice,Knee
+14,TEN,00-0036869,Dan Moore Jr.,T,Out,Biceps,Did Not Participate In Practice,Biceps
+14,TEN,00-0037758,Cordale Flott,CB,,,Full Participation in Practice,Illness
+14,TEN,00-0038121,Alontae Taylor,CB,,,Full Participation in Practice,Neck
+14,TEN,00-0038514,Truman Jones,DE,Out,Hamstring,Did Not Participate In Practice,Hamstring
+14,TEN,00-0038536,Chandler Zavala,G,Questionable,Hamstring,Full Participation in Practice,Hamstring
+14,TEN,00-0040020,Micah Robinson,CB,Questionable,Illness,Did Not Participate In Practice,Illness
+14,TEN,00-0040190,Jackson Slater,G,Questionable,Foot,Full Participation in Practice,Foot
+14,TEN,00-0041438,Carnell Tate,WR,,,Full Participation in Practice,Shoulder
+14,WAS,00-0031588,Stefon Diggs,WR,,,Did Not Participate In Practice,Not injury related - resting player
+14,WAS,00-0033082,Lucas Patrick,C,,,Full Participation in Practice,Back
+14,WAS,00-0033699,Austin Ekeler,RB,,,Full Participation in Practice,Knee
+14,WAS,00-0033947,Deatrich Wise,DE,,,Limited Participation in Practice,Not injury related - resting player
+14,WAS,00-0034302,Frankie Luvu,LB,,,Full Participation in Practice,Illness
+14,WAS,00-0034465,Jeremy Reaves,S,,,Limited Participation in Practice,Not injury related - resting player
+14,WAS,00-0035279,Charles Omenihu,DE,Out,Calf,Did Not Participate In Practice,Calf
+14,WAS,00-0036375,Amik Robertson,CB,,,Full Participation in Practice,Ankle
+14,WAS,00-0036618,Sam Cosmi,G,,,Full Participation in Practice,Knee
+14,WAS,00-0037742,Treylon Burks,WR,,,Full Participation in Practice,Hip
+14,WAS,00-0039355,Luke McCaffrey,WR,Out,Neck,Did Not Participate In Practice,Neck
+14,WAS,00-0039368,Jordan Magee,LB,Questionable,Ankle,Did Not Participate In Practice,Ankle
+14,WAS,00-0039910,Jayden Daniels,QB,,,Full Participation in Practice,Ankle
+14,WAS,00-0040092,Esa Pole,T,,,Did Not Participate In Practice,Not injury related - personal matter
+14,WAS,00-0041040,Antonio Williams,WR,Out,Knee,Did Not Participate In Practice,Knee
+15,ARI,00-0032954,Isaac Seumalo,G,,,Full Participation in Practice,Not injury related - resting player
+15,ARI,00-0033890,Budda Baker,S,,,Full Participation in Practice,Not injury related - resting player
+15,ARI,00-0034381,Josh Sweat,LB,,,Full Participation in Practice,Not injury related - resting player
+15,ARI,00-0035258,Hjalte Froholdt,C,,,Full Participation in Practice,Not injury related - resting player
+15,ARI,00-0037157,Bam Knight,RB,,,Full Participation in Practice,Back
+15,ARI,00-0037277,Teagan Quitoriano,TE,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+15,ARI,00-0038571,Jon Gaines II,G,,,Full Participation in Practice,Ankle
+15,ARI,00-0038782,Eku Leota,LB,,,Full Participation in Practice,Ribs
+15,ARI,00-0039807,Max Melton,CB,,,Full Participation in Practice,Foot
+15,ARI,00-0040645,Cody Simon,LB,,,Full Participation in Practice,Shoulder
+15,ARI,00-0041027,Jeremiyah Love,RB,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,ARI,00-0041370,Wydett Williams Jr.,S,Questionable,Knee,Did Not Participate In Practice,Knee
+15,ARI,00-0041561,Carson Beck,QB,Questionable,Back,Limited Participation in Practice,Back
+15,ATL,00-0031279,Jake Matthews,T,,,Limited Participation in Practice,Not injury related - resting player
+15,ATL,00-0031576,Za'Darius Smith,DE,,,Full Participation in Practice,Not injury related - resting player
+15,ATL,00-0033945,Samson Ebukam,DE,,,Limited Participation in Practice,Hamstring
+15,ATL,00-0034801,Josh Woods,LB,Questionable,Back,Limited Participation in Practice,Back
+15,ATL,00-0035237,Jawaan Taylor,T,,,Full Participation in Practice,Not injury related - resting player
+15,ATL,00-0036204,LaCale London,DT,Questionable,Hip,Limited Participation in Practice,Hip
+15,ATL,00-0036281,C.J. Henderson,CB,,,Full Participation in Practice,Knee
+15,ATL,00-0036970,Kyle Pitts,TE,,,Limited Participation in Practice,Foot
+15,ATL,00-0037746,Brian Robinson,RB,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+15,ATL,00-0037815,Cameron Thomas,DE,,,Full Participation in Practice,Groin
+15,ATL,00-0038628,DeMarcco Hellams,S,Questionable,Foot,Did Not Participate In Practice,Foot
+15,ATL,00-0038980,Zach Harrison,DE,,,Full Participation in Practice,Knee
+15,ATL,00-0039002,Sydney Brown,S,,,Full Participation in Practice,Calf
+15,ATL,00-0039048,Matthew Bergeron,G,,,Full Participation in Practice,Back
+15,ATL,00-0039070,Gervon Dexter Sr.,DT,,,Limited Participation in Practice,Knee
+15,ATL,00-0039859,Brandon Dorlus,DT,,,Limited Participation in Practice,Illness
+15,ATL,00-0040156,Billy Bowman Jr.,CB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+15,ATL,00-0040432,Beaux Collins,WR,,,Full Participation in Practice,Concussion
+15,ATL,00-0041044,Zachariah Branch,WR,,,Full Participation in Practice,Hamstring
+15,ATL,00-0041066,Kendal Daniels,LB,,,Full Participation in Practice,Achilles
+15,BAL,00-0026190,Calais Campbell,DT,,,Did Not Participate In Practice,Not injury related - resting player
+15,BAL,00-0032965,Ronnie Stanley,T,,,Did Not Participate In Practice,Not injury related - resting player
+15,BAL,00-0033935,Trey Hendrickson,LB,Out,Elbow,Did Not Participate In Practice,Elbow
+15,BAL,00-0035698,Chuma Edoga,T,,,Full Participation in Practice,Knee
+15,BAL,00-0036130,Nnamdi Madubuike,DT,,,Limited Participation in Practice,Hamstring
+15,BAL,00-0036369,John Simpson,G,,,Full Participation in Practice,Groin
+15,BAL,00-0036550,Rashod Bateman,WR,,,Full Participation in Practice,Illness
+15,BAL,00-0038038,Kyle Hamilton,S,,,Full Participation in Practice,Hip
+15,BAL,00-0039064,Zay Flowers,WR,,,Full Participation in Practice,Foot
+15,BAL,00-0039232,Nate Wiggins,CB,Out,Concussion,Did Not Participate In Practice,Concussion
+15,BAL,00-0039234,T.J. Tampa,CB,,,Full Participation in Practice,Groin
+15,BAL,00-0039792,Devontez Walker,WR,Out,Knee,Did Not Participate In Practice,Knee
+15,BAL,00-0040073,Bilhal Kone,CB,Questionable,Quadricep,Full Participation in Practice,Quadricep
+15,BAL,00-0040074,Tyler Loop,K,Questionable,Groin,Full Participation in Practice,Groin
+15,BAL,00-0040636,Keyon Martin,CB,Out,Concussion,Did Not Participate In Practice,Concussion
+15,BAL,00-0040722,Mike Green,LB,Questionable,Foot,Limited Participation in Practice,Foot
+15,BAL,00-0040866,Olaivavega Ioane,G,,,Full Participation in Practice,Hand
+15,BUF,00-0034827,DJ Moore,WR,,,Limited Participation in Practice,Knee
+15,BUF,00-0035230,Ed Oliver,DE,,,Did Not Participate In Practice,Not injury related - resting player
+15,BUF,00-0035667,Greg Gaines,DT,,,Full Participation in Practice,Calf
+15,BUF,00-0036914,Greg Rousseau,LB,Questionable,Knee,Limited Participation in Practice,Knee
+15,BUF,00-0037254,Terrel Bernard,DT,,,Did Not Participate In Practice,Not injury related - resting player
+15,BUF,00-0040363,Keleki Latu,TE,Out,Thumb,Did Not Participate In Practice,Thumb
+15,BUF,00-0040724,T.J. Sanders,DE,,,Full Participation in Practice,Shoulder
+15,CAR,00-0031610,Darren Waller,TE,Doubtful,Knee,Did Not Participate In Practice,Knee
+15,CAR,00-0036220,Derrick Brown,DT,,,Limited Participation in Practice,Calf
+15,CAR,00-0036417,Damien Lewis,G,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,CAR,00-0036555,Chuba Hubbard,RB,,,Full Participation in Practice,Not injury related - resting player
+15,CAR,00-0036825,Feleipe Franks,TE,Out,Wrist,Did Not Participate In Practice,Wrist
+15,CAR,00-0036944,Jaycee Horn,CB,Questionable,Quadricep,Limited Participation in Practice,Quadricep
+15,CAR,00-0037007,Patrick Jones II,LB,Out,Ankle,Did Not Participate In Practice,Ankle
+15,CAR,00-0037229,Ikem Ekwonu,T,Questionable,Knee,Limited Participation in Practice,Knee
+15,CAR,00-0037244,Devin Lloyd,LB,Out,Groin,Did Not Participate In Practice,Groin
+15,CAR,00-0039150,Bryce Young,QB,,,Full Participation in Practice,Foot
+15,CHI,00-0035357,Cam Lewis,S,Out,Ankle,Did Not Participate In Practice,Ankle
+15,CHI,00-0036275,D'Andre Swift,RB,,,Full Participation in Practice,Knee
+15,CHI,00-0038136,Coby Bryant,S,Questionable,Knee,Limited Participation in Practice,Knee
+15,CHI,00-0038568,Clark Phillips III,CB,Out,Knee,Did Not Participate In Practice,Knee
+15,CHI,00-0039840,Austin Booker,DE,Questionable,Oblique,Limited Participation in Practice,Oblique
+15,CHI,00-0040126,Colston Loveland,TE,Out,Knee,Did Not Participate In Practice,Knee
+15,CHI,00-0040740,Ozzy Trapilo,T,Out,Foot,Did Not Participate In Practice,Foot
+15,CHI,00-0041170,Hayden Large,TE,Questionable,Abdomen,Full Participation in Practice,Abdomen
+15,CIN,00-0033523,Jonathan Allen,DT,,,Limited Participation in Practice,Not injury related - resting player
+15,CIN,00-0033526,Samaje Perine,RB,Questionable,Hip,Did Not Participate In Practice,Hip
+15,CIN,00-0034754,Oren Burks,LB,Doubtful,Groin,Full Participation in Practice,Groin
+15,CIN,00-0034800,B.J. Hill,DT,,,Did Not Participate In Practice,Not injury related - resting player
+15,CIN,00-0035683,Dexter Lawrence,DT,,,Did Not Participate In Practice,Not injury related - resting player
+15,CIN,00-0036442,Joe Burrow,QB,,,Limited Participation in Practice,Ribs
+15,CLE,00-0033131,Maliek Collins,DT,,,Full Participation in Practice,Elbow
+15,CLE,00-0035234,Tytus Howard,T,,,Full Participation in Practice,Knee
+15,CLE,00-0035526,Elgton Jenkins,C,,,Full Participation in Practice,Knee
+15,CLE,00-0038574,Isaiah McGuire,DE,,,Full Participation in Practice,Finger
+15,CLE,00-0039852,Jared Verse,DE,,,Full Participation in Practice,Illness
+15,CLE,00-0039895,Mike Hall Jr.,DT,Out,Concussion,Did Not Participate In Practice,Concussion
+15,CLE,00-0040663,Harold Fannin Jr.,TE,,,Full Participation in Practice,Groin
+15,CLE,00-0040784,Quinshon Judkins,RB,Out,Concussion,Did Not Participate In Practice,Concussion
+15,CLE,00-0041037,Denzel Boston,WR,Questionable,Concussion,Limited Participation in Practice,Concussion
+15,DAL,00-0035718,Quinnen Williams,DT,,,Full Participation in Practice,Ribs
+15,DAL,00-0037801,KaVontae Turpin,WR,Questionable,Toe,Limited Participation in Practice,Toe
+15,DAL,00-0038041,Jake Ferguson,TE,Questionable,Knee,Limited Participation in Practice,Knee
+15,DAL,00-0039062,Jonathan Mingo,WR,,,Full Participation in Practice,Ankle
+15,DAL,00-0039109,Broderick Jones,T,,,Full Participation in Practice,Calf
+15,DAL,00-0040007,Tyler Booker,G,,,Full Participation in Practice,Ankle
+15,DAL,00-0040865,Caleb Downs,S,,,Full Participation in Practice,Hamstring
+15,DEN,00-0033538,Garett Bolles,T,,,Did Not Participate In Practice,Illness
+15,DEN,00-0035248,Zach Allen,DE,,,Full Participation in Practice,Not injury related - resting player
+15,DEN,00-0036428,Justin Strnad,LB,,,Full Participation in Practice,Shoulder
+15,DEN,00-0036564,Talanoa Hufanga,S,,,Full Participation in Practice,Knee
+15,DEN,00-0036613,Jaylen Waddle,WR,,,Full Participation in Practice,Ankle
+15,DEN,00-0036683,Devon Key,S,,,Full Participation in Practice,Toe
+15,DEN,00-0036952,Jonathon Cooper,LB,Out,Ankle,Did Not Participate In Practice,Ankle
+15,DEN,00-0037278,Luke Wattenberg,C,,,Full Participation in Practice,Elbow
+15,DEN,00-0038783,Nate Adkins,TE,,,Full Participation in Practice,Foot
+15,DET,00-0031763,DeAndre Carter,WR,Questionable,Abdomen,Limited Participation in Practice,Abdomen
+15,DET,00-0037197,Isiah Pacheco,RB,Out,Ankle,Did Not Participate In Practice,Ankle
+15,DET,00-0037414,Devin Cochran,T,Out,Knee,Did Not Participate In Practice,Knee
+15,DET,00-0038940,Tyler Lacy,DE,Out,Shoulder,Did Not Participate In Practice,Shoulder
+15,DET,00-0039139,Jahmyr Gibbs,RB,,,Limited Participation in Practice,Ankle
+15,DET,00-0039362,Giovanni Manu,T,Out,Achilles,Full Participation in Practice,Achilles
+15,DET,00-0039364,Sione Vaki,RB,Out,Concussion,Did Not Participate In Practice,Concussion
+15,DET,00-0039660,Thomas Harper,S,Out,Ankle,Full Participation in Practice,Ankle
+15,DET,00-0039862,Ennis Rakestraw Jr.,CB,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+15,DET,00-0040374,Seth McLaughlin,C,,,Full Participation in Practice,Back
+15,DET,00-0041439,Blake Miller,T,Out,Knee,Did Not Participate In Practice,Knee
+15,GB,00-0035700,Josh Jacobs,RB,,,Limited Participation in Practice,Finger
+15,GB,00-0036551,Aaron Banks,G,Questionable,Elbow,Limited Participation in Practice,Elbow
+15,GB,00-0036932,Micah Parsons,LB,,,Limited Participation in Practice,Knee
+15,GB,00-0038090,Skyy Moore,WR,Questionable,Rib,Limited Participation in Practice,Rib
+15,GB,00-0038398,Karl Brooks,DT,Out,Knee,Did Not Participate In Practice,Knee
+15,GB,00-0039112,Lukas Van Ness,LB,,,Limited Participation in Practice,Toe
+15,GB,00-0039831,Kamal Hadden,CB,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+15,GB,00-0040012,Collin Oliver,LB,Out,Calf,Full Participation in Practice,Calf
+15,GB,00-0040016,Warren Brinson,DT,Out,Groin,Limited Participation in Practice,Groin
+15,GB,00-0041470,Brandon Cisse,CB,Out,Ankle,Did Not Participate In Practice,Ankle
+15,HOU,00-0032071,Trent Brown,T,Questionable,Finger,Full Participation in Practice,Finger
+15,HOU,00-0036695,Naquan Jones,DT,,,Full Participation in Practice,Hip
+15,HOU,00-0036981,Christian Barmore,DT,Questionable,Knee,Limited Participation in Practice,Knee
+15,HOU,00-0037130,Reed Blankenship,S,,,Full Participation in Practice,Elbow
+15,HOU,00-0037457,Jake Hansen,LB,Questionable,Back,Full Participation in Practice,Back
+15,HOU,00-0038127,Logan Hall,DE,Questionable,Knee,Limited Participation in Practice,Knee
+15,HOU,00-0038131,Ed Ingram,G,Out,Ankle,Did Not Participate In Practice,Ankle
+15,HOU,00-0038599,Henry To'oTo'o,LB,Questionable,Hand,Did Not Participate In Practice,Hand
+15,HOU,00-0038608,Kayshon Boutte,WR,,,Full Participation in Practice,Hip
+15,HOU,00-0038618,Xavier Hutchinson,WR,,,Full Participation in Practice,Hip
+15,HOU,00-0038977,Tank Dell,WR,,,Full Participation in Practice,Shoulder
+15,HOU,00-0039343,Kamari Lassiter,CB,,,Full Participation in Practice,Wrist
+15,HOU,00-0040745,Aireontae Ersery,T,Questionable,Groin,Full Participation in Practice,Groin
+15,HOU,00-0041472,Marlin Klein,TE,Out,Concussion,Did Not Participate In Practice,Concussion
+15,IND,00-0033952,Grover Stewart,DT,,,Full Participation in Practice,Not injury related - resting player
+15,IND,00-0034573,Charvarius Ward,CB,,,Full Participation in Practice,Not injury related - resting player
+15,IND,00-0034825,Arden Key,DE,Out,Ankle,Did Not Participate In Practice,Ankle
+15,IND,00-0035021,Ashton Dulin,WR,,,Full Participation in Practice,Toe
+15,IND,00-0037190,Sauce Gardner,CB,,,Did Not Participate In Practice,Neck
+15,IND,00-0037292,Andrew Ogletree,TE,Out,Knee,Did Not Participate In Practice,Knee
+15,IND,00-0037757,Bernhard Raimann,T,,,Full Participation in Practice,Illness
+15,IND,00-0038107,Micheal Clemons,DE,,,Full Participation in Practice,Toe
+15,IND,00-0038394,Will Mallory,TE,Out,Hamstring,Did Not Participate In Practice,Hamstring
+15,IND,00-0039816,Anthony Gould,WR,,,Full Participation in Practice,Wrist
+15,IND,00-0040139,Justin Walley,CB,,,Did Not Participate In Practice,Hip
+15,IND,00-0040347,Johnathan Edwards,CB,Questionable,Illness,Did Not Participate In Practice,Illness
+15,IND,00-0041125,Seth McGowan,RB,,,Full Participation in Practice,Hamstring
+15,JAX,00-0034473,Dennis Gardeck,LB,,,Full Participation in Practice,Neck
+15,JAX,00-0036971,Trevor Lawrence,QB,Out,Concussion,Did Not Participate In Practice,Concussion
+15,JAX,00-0038596,Antonio Johnson,S,,,Limited Participation in Practice,Shoulder
+15,JAX,00-0038606,Parker Washington,WR,,,Full Participation in Practice,Shoulder
+15,JAX,00-0038611,Chris Rodriguez Jr.,RB,,,Full Participation in Practice,Neck
+15,JAX,00-0038823,Kaevon Merriweather,S,Questionable,Foot,Limited Participation in Practice,Foot
+15,JAX,00-0040209,Jalen McLeod,LB,Out,Concussion,Did Not Participate In Practice,Concussion
+15,JAX,00-0040719,Bhayshul Tuten,RB,,,Limited Participation in Practice,Ankle
+15,KC,00-0033873,Patrick Mahomes,QB,,,Full Participation in Practice,Knee
+15,KC,00-0036374,L'Jarius Sneed,CB,Questionable,Knee,Full Participation in Practice,Knee
+15,KC,00-0036557,Jaylon Moore,T,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,KC,00-0036623,Creed Humphrey,C,,,Full Participation in Practice,Ankle
+15,KC,00-0036660,Trey Smith,G,,,Full Participation in Practice,Ankle
+15,KC,00-0037807,Joshua Ezeudu,G,,,Full Participation in Practice,Foot
+15,KC,00-0038997,Josh Downs,WR,,,Full Participation in Practice,Hip
+15,KC,00-0039067,Rashee Rice,WR,,,Full Participation in Practice,Knee
+15,KC,00-0040072,Jeffrey Bassa,LB,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,KC,00-0040748,Omarr Norman-Lott,DT,Questionable,Knee,Limited Participation in Practice,Knee
+15,KC,00-0040959,Jaydn Ott,RB,,,Full Participation in Practice,Illness
+15,KC,00-0041358,Bryson Eason,DT,Questionable,Illness,Did Not Participate In Practice,Illness
+15,LA,00-0026498,Matthew Stafford,QB,,,Full Participation in Practice,Elbow
+15,LA,00-0031388,Aaron Donald,DT,,,Did Not Participate In Practice,Not injury related - resting player
+15,LA,00-0033110,Tyler Higbee,TE,,,Did Not Participate In Practice,Not injury related - resting player
+15,LA,00-0033868,Myles Garrett,LB,Questionable,Knee,Limited Participation in Practice,Knee
+15,LA,00-0037191,Trent McDuffie,CB,,,Limited Participation in Practice,Ankle
+15,LA,00-0037840,Kyren Williams,RB,,,Full Participation in Practice,Toe
+15,LA,00-0039137,Byron Young,LB,,,Did Not Participate In Practice,Not injury related - resting player
+15,LA,00-0039772,Josh Wallace,CB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+15,LA,00-0039774,Omar Speights,LB,Out,Knee,Did Not Participate In Practice,Knee
+15,LA,00-0040590,Konata Mumpfield,WR,,,Full Participation in Practice,Chest
+15,LAC,00-0033885,David Njoku,TE,,,Limited Participation in Practice,Shoulder
+15,LAC,00-0034790,Derwin James,S,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+15,LAC,00-0038553,Daiyan Henley,LB,Out,Knee,Did Not Participate In Practice,Knee
+15,LAC,00-0038614,Scott Matlock,FB,,,Full Participation in Practice,Illness
+15,LAC,00-0039391,Kimani Vidal,RB,Out,Knee,Did Not Participate In Practice,Knee
+15,LAC,00-0040727,Tre Harris,WR,Questionable,Back,Did Not Participate In Practice,Back
+15,LAC,00-0041058,Travis Burke,T,Questionable,Shoulder,Full Participation in Practice,Shoulder
+15,LV,00-0037074,Quay Walker,LB,,,Full Participation in Practice,Hand
+15,LV,00-0037291,Jalen Nailor,WR,,,Full Participation in Practice,Knee
+15,LV,00-0037304,Connor Heyward,FB,,,Full Participation in Practice,Illness
+15,LV,00-0037615,Nakobe Dean,LB,,,Full Participation in Practice,Elbow
+15,LV,00-0037829,Spencer Burford,G,,,Full Participation in Practice,Concussion
+15,LV,00-0038594,Darrell Luter Jr.,CB,Questionable,Hamstring,Full Participation in Practice,Hamstring
+15,LV,00-0039338,Brock Bowers,TE,,,Limited Participation in Practice,Ankle
+15,LV,00-0040199,JJ Pegues,DT,Questionable,Elbow,Full Participation in Practice,Elbow
+15,LV,00-0040488,Carter Runyon,TE,,,Full Participation in Practice,Quadricep
+15,LV,00-0040729,Jack Bech,WR,Questionable,Concussion,Did Not Participate In Practice,Concussion
+15,LV,00-0040871,Trey Zuhn III,C,Questionable,Illness,Did Not Participate In Practice,Illness
+15,MIA,00-0036159,Joshua Uche,LB,,,Full Participation in Practice,Hand
+15,MIA,00-0036248,Austin Jackson,T,,,Full Participation in Practice,Knee
+15,MIA,00-0036387,Jalen Reagor,WR,,,Full Participation in Practice,Quadricep
+15,MIA,00-0036409,Jordyn Brooks,LB,,,Did Not Participate In Practice,Not injury related - resting player
+15,MIA,00-0036677,Zayne Anderson,S,Questionable,Neck,Full Participation in Practice,Neck
+15,MIA,00-0037252,Greg Dulcich,TE,,,Full Participation in Practice,Ankle
+15,MIA,00-0038128,Malik Willis,QB,Questionable,Groin,Limited Participation in Practice,Groin
+15,MIA,00-0039911,Chop Robinson,LB,,,Full Participation in Practice,Knee
+15,MIA,00-0040182,Dante Trader Jr.,S,Doubtful,Groin,Did Not Participate In Practice,Groin
+15,MIA,00-0040198,Ollie Gordon II,RB,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,MIA,00-0041522,Jacob Rodriguez,LB,,,Full Participation in Practice,Knee
+15,MIA,00-0041523,Caleb Douglas,WR,,,Full Participation in Practice,Quadricep
+15,MIA,00-0041524,Will Kacmarek,TE,,,Full Participation in Practice,Ankle
+15,MIA,00-0041526,Trey Moore,LB,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,MIN,00-0029606,Harrison Smith,S,,,Limited Participation in Practice,Not injury related - resting player
+15,MIN,00-0031360,Kyle Van Noy,LB,,,Limited Participation in Practice,Not injury related - resting player
+15,MIN,00-0034158,Brian O'Neill,T,,,Did Not Participate In Practice,Not injury related - personal matter
+15,MIN,00-0035229,T.J. Hockenson,TE,Questionable,Chest,Limited Participation in Practice,Chest
+15,MIN,00-0036222,Isaiah Rodgers,CB,,,Full Participation in Practice,Thigh
+15,MIN,00-0036322,Justin Jefferson,WR,,,Limited Participation in Practice,Not injury related - resting player
+15,MIN,00-0036616,Christian Darrisaw,T,,,Did Not Participate In Practice,Not injury related - resting player
+15,MIN,00-0040506,Myles Price,WR,,,Full Participation in Practice,Groin
+15,NE,00-0031330,Morgan Moses,T,,,Full Participation in Practice,Knee
+15,NE,00-0034417,Matt Pryor,G,,,Full Participation in Practice,Thumb
+15,NE,00-0036187,Reggie Gilliam,FB,,,Full Participation in Practice,Back
+15,NE,00-0036875,Rhamondre Stevenson,RB,,,Full Participation in Practice,Knee
+15,NE,00-0038476,Tommy DeVito,QB,Questionable,Chest,Limited Participation in Practice,Chest
+15,NE,00-0038621,DeMario Douglas,WR,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,NE,00-0038653,Cory Durden,DT,,,Full Participation in Practice,Illness
+15,NE,00-0039770,Charles Woods,CB,,,Full Participation in Practice,Ankle
+15,NE,00-0039829,Darius Muasau,LB,,,Full Participation in Practice,Shoulder
+15,NE,00-0039851,Drake Maye,QB,Out,Fibula,Did Not Participate In Practice,Fibula
+15,NE,00-0040699,Will Campbell,T,,,Full Participation in Practice,Ankle
+15,NE,00-0040734,TreVeyon Henderson,RB,Questionable,Illness,Full Participation in Practice,Illness
+15,NE,00-0041541,Caleb Lomu,T,Out,Knee,Did Not Participate In Practice,Knee
+15,NO,00-0033906,Alvin Kamara,RB,,,Full Participation in Practice,Not injury related - resting player
+15,NO,00-0035316,Kaden Elliss,LB,Questionable,Hamstring,Limited Participation in Practice,Hamstring
+15,NO,00-0035402,Carl Granderson,LB,,,Full Participation in Practice,Hip
+15,NO,00-0036927,Pete Werner,LB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+15,NO,00-0037250,Martin Emerson,CB,Out,Shin,Did Not Participate In Practice,Shin
+15,NO,00-0039229,Charlie Smyth,K,,,Full Participation in Practice,Hip
+15,NO,00-0039622,Isaiah Stalbird,LB,Questionable,Illness,Limited Participation in Practice,Illness
+15,NO,00-0040125,Kelvin Banks Jr.,T,,,Full Participation in Practice,Toe
+15,NO,00-0040166,Quincy Riley,CB,,,Full Participation in Practice,Back
+15,NO,00-0040743,Tyler Shough,QB,Out,Shoulder,Did Not Participate In Practice,Shoulder
+15,NO,00-0041099,Barion Brown,WR,Out,Knee,Did Not Participate In Practice,Knee
+15,NYG,00-0033290,Jermaine Eluemunor,T,,,Limited Participation in Practice,Chest
+15,NYG,00-0036309,Darnell Mooney,WR,Out,Knee,Did Not Participate In Practice,Knee
+15,NYG,00-0036998,Jevon Holland,S,,,Full Participation in Practice,Shoulder
+15,NYG,00-0037838,Isaiah Likely,TE,,,Full Participation in Practice,Calf
+15,NYG,00-0038496,Xavier Gipson,WR,,,Full Participation in Practice,Knee
+15,NYG,00-0039446,Bryan Hudson,C,,,Did Not Participate In Practice,Ankle
+15,NYG,00-0040243,Korie Black,CB,Questionable,Groin,Full Participation in Practice,Groin
+15,NYG,00-0040694,Darius Alexander,DT,,,Did Not Participate In Practice,Not injury related - personal matter
+15,NYG,00-0041042,Malachi Fields,WR,,,Full Participation in Practice,Quadricep
+15,NYG,00-0041505,Francis Mauigoa,T,Out,Shoulder,Did Not Participate In Practice,Shoulder
+15,NYJ,00-0034782,Harrison Phillips,DT,,,Full Participation in Practice,Ankle
+15,NYJ,00-0037526,Marcelino McCrary-Ball,LB,Questionable,Ankle,Full Participation in Practice,Ankle
+15,NYJ,00-0038114,Max Mitchell,T,Questionable,Concussion,Full Participation in Practice,Concussion
+15,NYJ,00-0039890,Adonai Mitchell,WR,,,Full Participation in Practice,Hip
+15,NYJ,00-0040196,Tyler Baron,DE,Out,Knee,Limited Participation in Practice,Knee
+15,NYJ,00-0041097,Anez Cooper,G,Out,Shoulder,Full Participation in Practice,Shoulder
+15,PHI,00-0032580,Jonathan Jones,CB,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,PHI,00-0033393,Kenny Moore II,CB,,,Full Participation in Practice,Foot
+15,PHI,00-0033787,Jake Elliott,K,,,Full Participation in Practice,Abdomen
+15,PHI,00-0034351,Dallas Goedert,TE,Out,Shoulder,Limited Participation in Practice,Shoulder
+15,PHI,00-0034993,Marcus Epps,S,,,Full Participation in Practice,Foot
+15,PHI,00-0036501,Michael Carter II,CB,,,Full Participation in Practice,Abdomen
+15,PHI,00-0036912,DeVonta Smith,WR,,,Full Participation in Practice,Glute
+15,PHI,00-0037079,Riq Woolen,CB,Out,Quadricep,Did Not Participate In Practice,Quadricep
+15,PHI,00-0038386,Jalen Carter,DT,,,Limited Participation in Practice,Neck
+15,PHI,00-0038412,Moro Ojomo,DT,,,Full Participation in Practice,Elbow
+15,PHI,00-0038978,Byron Young,DT,,,Full Participation in Practice,Knee
+15,PHI,00-0039140,Kelee Ringo,CB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+15,PHI,00-0039826,Jeremiah Trotter Jr.,LB,,,Full Participation in Practice,Concussion
+15,PHI,00-0040013,Smael Mondon Jr.,LB,,,Full Participation in Practice,Ankle
+15,PHI,00-0040024,Darius Cooper,WR,Out,Knee,Did Not Participate In Practice,Knee
+15,PHI,00-0040071,Mac McWilliams,CB,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,PHI,00-0040587,Drew Kendall,C,Questionable,Knee,Limited Participation in Practice,Knee
+15,PHI,00-0040708,Jihaad Campbell,LB,,,Limited Participation in Practice,Knee
+15,PIT,00-0027969,Cameron Heyward,DT,,,Full Participation in Practice,Not injury related - resting player
+15,PIT,00-0031136,Chris Boswell,K,Questionable,Back,Limited Participation in Practice,Back
+15,PIT,00-0033055,Jalen Ramsey,CB,,,Limited Participation in Practice,Not injury related - resting player
+15,PIT,00-0033886,T.J. Watt,LB,,,Full Participation in Practice,Not injury related - resting player
+15,PIT,00-0035239,Sean Murphy-Bunting,CB,Out,Quadricep,Did Not Participate In Practice,Quadricep
+15,PIT,00-0035286,Cole Holcomb,LB,,,Full Participation in Practice,Knee
+15,PIT,00-0036323,Patrick Queen,LB,,,Full Participation in Practice,Not injury related - resting player
+15,PIT,00-0036504,Brandin Echols,CB,,,Full Participation in Practice,Quadricep
+15,PIT,00-0038558,Darnell Washington,TE,,,Full Participation in Practice,Not injury related - resting player
+15,PIT,00-0039896,Zach Frazier,C,,,Full Participation in Practice,Knee
+15,PIT,00-0040160,Jack Sawyer,LB,Out,Knee,Limited Participation in Practice,Knee
+15,PIT,00-0040232,Donte Kent,CB,Out,Knee,Full Participation in Practice,Knee
+15,SEA,00-0031411,DeMarcus Lawrence,LB,Out,Shoulder,Did Not Participate In Practice,Shoulder
+15,SEA,00-0032387,Jarran Reed,DT,Questionable,Toe,Full Participation in Practice,Toe
+15,SEA,00-0034342,Quenton Nelson,G,,,Limited Participation in Practice,Knee
+15,SEA,00-0036994,Ernest Jones,LB,,,Full Participation in Practice,Not injury related - resting player
+15,SEA,00-0037156,Irvin Charles,WR,,,Full Participation in Practice,Concussion
+15,SEA,00-0037545,Rashid Shaheed,WR,,,Full Participation in Practice,Ankle
+15,SEA,00-0037812,Abraham Lucas,T,,,Full Participation in Practice,Ankle
+15,SEA,00-0038543,Jaxon Smith-Njigba,WR,,,Full Participation in Practice,Not injury related - resting player
+15,SEA,00-0038764,Patrick O'Connell,LB,,,Full Participation in Practice,Toe
+15,SEA,00-0038765,Ty Okada,S,Out,Knee,Did Not Participate In Practice,Knee
+15,SEA,00-0039165,Zach Charbonnet,RB,Questionable,Knee,Limited Participation in Practice,Not injury related - resting player
+15,SEA,00-0039795,Nehemiah Pritchett,CB,Out,Hamstring,Did Not Participate In Practice,Hamstring
+15,SF,00-0031408,Mike Evans,WR,Questionable,Achilles,Limited Participation in Practice,Achilles
+15,SF,00-0034391,Siran Neal,S,,,Limited Participation in Practice,Knee
+15,SF,00-0034982,Dre Greenlaw,LB,Questionable,Neck,Limited Participation in Practice,Neck
+15,SF,00-0035413,Luke Gifford,LB,,,Full Participation in Practice,Neck
+15,SF,00-0035719,Deebo Samuel Sr.,WR,Questionable,Shoulder,Limited Participation in Practice,Shoulder
+15,SF,00-0036563,Deommodore Lenoir,CB,Out,Knee,Did Not Participate In Practice,Knee
+15,SF,00-0036844,Garret Wallow,LB,,,Full Participation in Practice,Ankle
+15,SF,00-0036972,Mac Jones,QB,,,Full Participation in Practice,Ankle
+15,SF,00-0039351,Dominick Puni,G,Questionable,Knee,Limited Participation in Practice,Knee
+15,SF,00-0040152,Upton Stout,CB,,,Limited Participation in Practice,Shoulder
+15,TB,00-0033914,Alex Anzalone,LB,Questionable,Ankle,Full Participation in Practice,Ankle
+15,TB,00-0033921,Chris Godwin Jr.,WR,,,Full Participation in Practice,Shoulder
+15,TB,00-0034989,Justin Skule,T,Out,Calf,Did Not Participate In Practice,Calf
+15,TB,00-0035254,Anthony Nelson,LB,,,Full Participation in Practice,Knee
+15,TB,00-0036411,Antoine Winfield Jr.,S,Out,Ankle,Did Not Participate In Practice,Ankle
+15,TB,00-0037311,Ko Kieft,TE,,,Full Participation in Practice,Elbow
+15,TB,00-0038129,Cade Otton,TE,,,Full Participation in Practice,Thumb
+15,TB,00-0038817,Evan Deckers,LS,,,Full Participation in Practice,Shoulder
+15,TB,00-0039063,Calijah Kancey,DT,,,Full Participation in Practice,Ankle
+15,TB,00-0039361,Bucky Irving,RB,Out,Ankle,Did Not Participate In Practice,Ankle
+15,TB,00-0039846,Tykee Smith,S,,,Full Participation in Practice,Ankle
+15,TB,00-0041094,Bauer Sharp,TE,,,Full Participation in Practice,Knee
+15,TEN,00-0033870,Solomon Thomas,DT,,,Full Participation in Practice,Illness
+15,TEN,00-0034805,John Franklin-Myers,DE,,,Full Participation in Practice,Back
+15,TEN,00-0035261,Tony Pollard,RB,,,Full Participation in Practice,Ankle
+15,TEN,00-0035889,Tommy Townsend,P,Questionable,Knee,Limited Participation in Practice,Knee
+15,TEN,00-0036869,Dan Moore Jr.,T,,,Full Participation in Practice,Biceps
+15,TEN,00-0037155,Tony Adams,S,,,Full Participation in Practice,Hand
+15,TEN,00-0038514,Truman Jones,DE,Out,Hamstring,Did Not Participate In Practice,Hamstring
+15,TEN,00-0039034,Peter Skoronski,G,Questionable,Hamstring,Full Participation in Practice,Hamstring
+15,TEN,00-0039430,James Williams,LB,Questionable,Groin,Full Participation in Practice,Groin
+15,TEN,00-0039731,JC Latham,T,Questionable,Shoulder,Full Participation in Practice,Shoulder
+15,TEN,00-0040190,Jackson Slater,G,Questionable,Foot,Full Participation in Practice,Foot
+15,TEN,00-0040503,Dorian Mausi,LB,,,Full Participation in Practice,Illness
+15,WAS,00-0031588,Stefon Diggs,WR,,,Did Not Participate In Practice,Not injury related - resting player
+15,WAS,00-0033082,Lucas Patrick,C,,,Full Participation in Practice,Knee
+15,WAS,00-0033947,Deatrich Wise,DE,,,Limited Participation in Practice,Not injury related - resting player
+15,WAS,00-0034397,Tim Settle,DT,,,Did Not Participate In Practice,Not injury related - personal matter
+15,WAS,00-0035279,Charles Omenihu,DE,Out,Calf,Did Not Participate In Practice,Calf
+15,WAS,00-0036286,K'Lavon Chaisson,LB,,,Full Participation in Practice,Knee
+15,WAS,00-0036375,Amik Robertson,CB,,,Full Participation in Practice,Ankle
+15,WAS,00-0036618,Sam Cosmi,G,Questionable,Ankle,Limited Participation in Practice,Ankle
+15,WAS,00-0036626,Dyami Brown,WR,Out,Knee,Did Not Participate In Practice,Knee
+15,WAS,00-0037256,Rachaad White,RB,,,Full Participation in Practice,Illness
+15,WAS,00-0039368,Jordan Magee,LB,,,Limited Participation in Practice,Ankle
+15,WAS,00-0039686,Colson Yankoff,TE,,,Full Participation in Practice,Neck
+15,WAS,00-0039910,Jayden Daniels,QB,,,Full Participation in Practice,Elbow
+15,WAS,00-0041040,Antonio Williams,WR,Questionable,Knee,Full Participation in Practice,Knee
