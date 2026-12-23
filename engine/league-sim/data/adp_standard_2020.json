@@ -234,10 +234,11 @@
  {
   "name": "LeVeon Bell",
   "pos": "RB",
-  "team": "KC",
+  "team": "NYJ",
   "adp": 30.1,
   "stdev": 3.6,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "KC"
  },
  {
   "name": "Adam Thielen",
@@ -618,10 +619,11 @@
  {
   "name": "Jordan Howard",
   "pos": "RB",
-  "team": "PHI",
+  "team": "MIA",
   "adp": 77.1,
   "stdev": 6.9,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "PHI"
  },
  {
   "name": "Evan Engram",
@@ -1402,10 +1404,11 @@
  {
   "name": "Lamar Miller",
   "pos": "RB",
-  "team": "WAS",
+  "team": "NE",
   "adp": 159.0,
   "stdev": 17.3,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "WAS"
  },
  {
   "name": "Allen Lazard",
@@ -1426,10 +1429,11 @@
  {
   "name": "DeAndre Washington",
   "pos": "RB",
-  "team": "MIA",
+  "team": "KC",
   "adp": 160.4,
   "stdev": 13.9,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "MIA"
  },
  {
   "name": "Joshua Kelley",
@@ -1570,10 +1574,11 @@
  {
   "name": "Steven Hauschka",
   "pos": "K",
-  "team": "JAX",
+  "team": "BUF",
   "adp": 167.8,
   "stdev": 16.1,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "JAX"
  },
  {
   "name": "Hunter Renfrow",
@@ -1634,10 +1639,11 @@
  {
   "name": "Matt Gay",
   "pos": "K",
-  "team": "LAR",
+  "team": "TB",
   "adp": 172.5,
   "stdev": 5.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "LAR"
  },
  {
   "name": "Dan Bailey",

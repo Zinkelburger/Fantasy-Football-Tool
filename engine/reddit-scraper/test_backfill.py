@@ -16,7 +16,7 @@ import backfill as B
 class Searches(unittest.TestCase):
     def test_every_team_and_every_player_with_his_suffix_off(self):
         board = [("Kenneth Walker III", "RB", "KC"), ("Amon-Ra St. Brown", "WR", "DET"), ("Marvin Harrison Jr.", "WR", "ARI")]
-        with mock.patch.object(B, "board", return_value=board):
+        with mock.patch.object(B, "board", return_value=board), mock.patch.object(B, "teams", side_effect=lambda s, n, t: [t]):
             got = B.searches([2031])
         subs = {s for s, _ in got}
         self.assertTrue(set(B.SRC.TEAM_SUBS.values()) <= subs, "all 32 team subreddits, not only the drafted ones")
@@ -29,6 +29,19 @@ class Searches(unittest.TestCase):
         for season in (2021, 2025):
             teams = {t for _, _, t in B.board(season)}
             self.assertGreaterEqual(len(teams & set(B.SRC.TEAM_SUBS)), 32, season)
+
+    def test_a_man_is_searched_on_every_team_he_had_that_summer(self):
+        """The 2022 price file came with SF for McCaffrey; until October he was a Panther. Cook was
+        a Viking until June 2023 and a Jet from August."""
+        self.assertEqual({n: t for n, _, t in B.board(2022)}["Christian McCaffrey"], "CAR")
+        self.assertEqual(B.teams(2022, "Christian McCaffrey", "SF"), ["CAR"])
+        self.assertEqual(B.teams(2023, "Dalvin Cook", ""), ["NYJ", "MIN"])
+        self.assertEqual(B.teams(2022, "Nobody At All", "KC"), ["KC"])
+        got = B.searches([2023])
+        self.assertIn((B.SRC.TEAM_SUBS["NYJ"], 'title:"Cook"'), got)
+        self.assertIn((B.SRC.TEAM_SUBS["MIN"], 'title:"Cook"'), got)
+        with self.assertRaises(SystemExit):
+            B.teams(2031, "Dalvin Cook", "NYJ")
 
     def test_a_search_made_before_the_summer_was_over_is_made_again(self):
         lines = ["nfl\ta new\t250", "nfl\tb new\t10\t2031-08-01", "nfl\tc new\t10\t2031-08-02", "nfl\td new\t10\t2031-10-01", "nfl\tcut off"]

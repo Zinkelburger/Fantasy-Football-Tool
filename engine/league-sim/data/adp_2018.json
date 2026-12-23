@@ -298,10 +298,11 @@
  {
   "name": "Amari Cooper",
   "pos": "WR",
-  "team": "DAL",
+  "team": "LV",
   "adp": 36.0,
   "stdev": 4.2,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "DAL"
  },
  {
   "name": "Adam Thielen",
@@ -354,10 +355,11 @@
  {
   "name": "Josh Gordon",
   "pos": "WR",
-  "team": "NE",
+  "team": "CLE",
   "adp": 43.7,
   "stdev": 5.7,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "NE"
  },
  {
   "name": "Mark Ingram II",
@@ -394,10 +396,11 @@
  {
   "name": "Carlos Hyde",
   "pos": "RB",
-  "team": "JAX",
+  "team": "CLE",
   "adp": 48.5,
   "stdev": 5.7,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "JAX"
  },
  {
   "name": "Jimmy Graham",
@@ -418,10 +421,11 @@
  {
   "name": "Demaryius Thomas",
   "pos": "WR",
-  "team": "HOU",
+  "team": "DEN",
   "adp": 52.2,
   "stdev": 4.9,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "HOU"
  },
  {
   "name": "Kerryon Johnson",
@@ -530,10 +534,11 @@
  {
   "name": "Golden Tate",
   "pos": "WR",
-  "team": "PHI",
+  "team": "DET",
   "adp": 67.0,
   "stdev": 6.1,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "PHI"
  },
  {
   "name": "Cam Newton",
@@ -834,10 +839,11 @@
  {
   "name": "Kelvin Benjamin",
   "pos": "WR",
-  "team": "KC",
+  "team": "BUF",
   "adp": 104.4,
   "stdev": 8.7,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "KC"
  },
  {
   "name": "Philip Rivers",
@@ -858,10 +864,11 @@
  {
   "name": "CJ Anderson",
   "pos": "RB",
-  "team": "LAR",
+  "team": "CAR",
   "adp": 108.0,
   "stdev": 10.8,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "LAR"
  },
  {
   "name": "Jamison Crowder",
@@ -1002,10 +1009,11 @@
  {
   "name": "Ty Montgomery II",
   "pos": "RB",
-  "team": "BAL",
+  "team": "GB",
   "adp": 127.5,
   "stdev": 14.0,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "BAL"
  },
  {
   "name": "Alfred Morris",
@@ -1514,18 +1522,20 @@
  {
   "name": "Daniel Carlson",
   "pos": "K",
-  "team": "LV",
+  "team": "MIN",
   "adp": 168.2,
   "stdev": 27.4,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "LV"
  },
  {
   "name": "Rishard Matthews",
   "pos": "WR",
-  "team": "NYJ",
+  "team": "TEN",
   "adp": 168.5,
   "stdev": 11.2,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "NYJ"
  },
  {
   "name": "Mason Crosby",
@@ -1546,10 +1556,11 @@
  {
   "name": "Dan Bailey",
   "pos": "K",
-  "team": "MIN",
+  "team": "DAL",
   "adp": 171.4,
   "stdev": 6.5,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "MIN"
  },
  {
   "name": "Sebastian Janikowski",

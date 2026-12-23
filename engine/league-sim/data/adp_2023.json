@@ -354,10 +354,11 @@
  {
   "name": "Cam Akers",
   "pos": "RB",
-  "team": "MIN",
+  "team": "LAR",
   "adp": 42.1,
   "stdev": 3.6,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "MIN"
  },
  {
   "name": "T.J. Hockenson",
@@ -586,10 +587,11 @@
  {
   "name": "Dalvin Cook",
   "pos": "RB",
-  "team": "BAL",
+  "team": "NYJ",
   "adp": 70.3,
   "stdev": 9.1,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "BAL"
  },
  {
   "name": "Christian Kirk",

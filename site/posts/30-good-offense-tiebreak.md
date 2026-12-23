@@ -1,6 +1,6 @@
 # 30 — "Take the guy on the better offense" fails its test
 
-**Confidence: High** (23 seasons of team results, 1,414 head-to-head
+**Confidence: High** (23 seasons of team results, 1,436 head-to-head
 draft pairs over eight seasons — and the answer doesn't move under any
 version of the test)
 
@@ -38,19 +38,19 @@ all 272 games — is real information about teams.
 Then we ran the tiebreak itself, the way you'd actually face it: two
 players, same position, drafted within 6 spots of each other — a true
 draft-room coin flip — where one team's August line sat at least 1.5
-wins above the other's. Eight seasons, 1,414 such pairs:
+wins above the other's. Eight seasons, 1,436 such pairs:
 
 | position | better offense won |
 |---|---|
 | QB | 48% |
 | RB | 47% |
-| WR | 44% |
-| TE | 43% |
+| WR | 46% |
+| TE | 41% |
 | **all** | **46%** |
 
 Not one position cleared 50%. Only 2 of 8 seasons did. We re-ran it
 with wider pick windows, bigger line gaps, only early-round picks, and
-per-game scoring instead of totals: 44% to 51%, every time.
+per-game scoring instead of totals: 45% to 52%, every time.
 
 ## Why both things are true
 

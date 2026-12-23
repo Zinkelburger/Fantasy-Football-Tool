@@ -210,10 +210,11 @@
  {
   "name": "Tyreek Hill",
   "pos": "WR",
-  "team": "FA",
+  "team": "MIA",
   "adp": 26.4,
   "stdev": 4.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Brock Bowers",
@@ -242,10 +243,11 @@
  {
   "name": "Mike Evans",
   "pos": "WR",
-  "team": "SF",
+  "team": "TB",
   "adp": 30.0,
   "stdev": 4.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "SF"
  },
  {
   "name": "Joe Burrow",
@@ -354,10 +356,11 @@
  {
   "name": "DJ Moore",
   "pos": "WR",
-  "team": "BUF",
+  "team": "CHI",
   "adp": 43.5,
   "stdev": 4.7,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "BUF"
  },
  {
   "name": "George Kittle",
@@ -370,10 +373,11 @@
  {
   "name": "Kenneth Walker III",
   "pos": "RB",
-  "team": "KC",
+  "team": "SEA",
   "adp": 44.0,
   "stdev": 6.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "KC"
  },
  {
   "name": "Courtland Sutton",
@@ -490,10 +494,11 @@
  {
   "name": "David Montgomery",
   "pos": "RB",
-  "team": "HOU",
+  "team": "DET",
   "adp": 60.3,
   "stdev": 6.7,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "HOU"
  },
  {
   "name": "RJ Harvey",
@@ -546,10 +551,11 @@
  {
   "name": "Isiah Pacheco",
   "pos": "RB",
-  "team": "DET",
+  "team": "KC",
   "adp": 66.8,
   "stdev": 6.9,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "DET"
  },
  {
   "name": "Bo Nix",
@@ -562,10 +568,11 @@
  {
   "name": "Deebo Samuel Sr.",
   "pos": "WR",
-  "team": "FA",
+  "team": "WAS",
   "adp": 70.4,
   "stdev": 7.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Travis Hunter",
@@ -578,10 +585,11 @@
  {
   "name": "Jakobi Meyers",
   "pos": "WR",
-  "team": "JAX",
+  "team": "LV",
   "adp": 70.9,
   "stdev": 7.6,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "JAX"
  },
  {
   "name": "Chris Olave",
@@ -626,18 +634,20 @@
  {
   "name": "David Njoku",
   "pos": "TE",
-  "team": "FA",
+  "team": "CLE",
   "adp": 76.6,
   "stdev": 8.8,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Stefon Diggs",
   "pos": "WR",
-  "team": "FA",
+  "team": "NE",
   "adp": 77.3,
   "stdev": 7.8,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Brock Purdy",
@@ -682,10 +692,11 @@
  {
   "name": "Jauan Jennings",
   "pos": "WR",
-  "team": "FA",
+  "team": "SF",
   "adp": 83.5,
   "stdev": 8.2,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Emeka Egbuka",
@@ -698,10 +709,11 @@
  {
   "name": "Austin Ekeler",
   "pos": "RB",
-  "team": "FA",
+  "team": "WAS",
   "adp": 84.3,
   "stdev": 7.8,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Dak Prescott",
@@ -722,10 +734,11 @@
  {
   "name": "Kyler Murray",
   "pos": "QB",
-  "team": "MIN",
+  "team": "ARI",
   "adp": 86.0,
   "stdev": 11.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "MIN"
  },
  {
   "name": "Mark Andrews",
@@ -738,10 +751,11 @@
  {
   "name": "Michael Pittman Jr.",
   "pos": "WR",
-  "team": "PIT",
+  "team": "IND",
   "adp": 87.2,
   "stdev": 7.6,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "PIT"
  },
  {
   "name": "Cooper Kupp",
@@ -818,10 +832,11 @@
  {
   "name": "Travis Etienne Jr.",
   "pos": "RB",
-  "team": "NO",
+  "team": "JAX",
   "adp": 101.2,
   "stdev": 14.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "NO"
  },
  {
   "name": "Caleb Williams",
@@ -850,18 +865,20 @@
  {
   "name": "Darnell Mooney",
   "pos": "WR",
-  "team": "NYG",
+  "team": "ATL",
   "adp": 105.9,
   "stdev": 8.7,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "NYG"
  },
  {
   "name": "Rashid Shaheed",
   "pos": "WR",
-  "team": "SEA",
+  "team": "NO",
   "adp": 106.0,
   "stdev": 9.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "SEA"
  },
  {
   "name": "Tyler Warren",
@@ -898,10 +915,11 @@
  {
   "name": "Justin Fields",
   "pos": "QB",
-  "team": "KC",
+  "team": "NYJ",
   "adp": 110.4,
   "stdev": 10.6,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "KC"
  },
  {
   "name": "Drake Maye",
@@ -914,10 +932,11 @@
  {
   "name": "Joe Mixon",
   "pos": "RB",
-  "team": "FA",
+  "team": "HOU",
   "adp": 113.3,
   "stdev": 22.7,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Tucker Kraft",
@@ -938,10 +957,11 @@
  {
   "name": "Keenan Allen",
   "pos": "WR",
-  "team": "FA",
+  "team": "LAC",
   "adp": 116.5,
   "stdev": 9.9,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Jake Ferguson",
@@ -962,10 +982,11 @@
  {
   "name": "Christian Kirk",
   "pos": "WR",
-  "team": "SF",
+  "team": "HOU",
   "adp": 121.0,
   "stdev": 10.4,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "SF"
  },
  {
   "name": "Trevor Lawrence",
@@ -1010,18 +1031,20 @@
  {
   "name": "Wan'Dale Robinson",
   "pos": "WR",
-  "team": "TEN",
+  "team": "NYG",
   "adp": 127.2,
   "stdev": 11.2,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "TEN"
  },
  {
   "name": "Hollywood Brown",
   "pos": "WR",
-  "team": "FA",
+  "team": "KC",
   "adp": 127.9,
   "stdev": 10.2,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Cam Skattebo",
@@ -1058,10 +1081,11 @@
  {
   "name": "Jerome Ford",
   "pos": "RB",
-  "team": "WAS",
+  "team": "CLE",
   "adp": 130.8,
   "stdev": 17.4,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "WAS"
  },
  {
   "name": "Dallas Goedert",
@@ -1074,18 +1098,20 @@
  {
   "name": "Adam Thielen",
   "pos": "WR",
-  "team": "FA",
+  "team": "MIN",
   "adp": 131.3,
   "stdev": 20.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Romeo Doubs",
   "pos": "WR",
-  "team": "NE",
+  "team": "GB",
   "adp": 132.5,
   "stdev": 23.5,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "NE"
  },
  {
   "name": "Rashod Bateman",
@@ -1098,18 +1124,20 @@
  {
   "name": "Tank Bigsby",
   "pos": "RB",
-  "team": "PHI",
+  "team": "JAX",
   "adp": 134.3,
   "stdev": 16.4,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "PHI"
  },
  {
   "name": "Nick Chubb",
   "pos": "RB",
-  "team": "FA",
+  "team": "HOU",
   "adp": 136.1,
   "stdev": 22.9,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Dalton Kincaid",
@@ -1122,18 +1150,20 @@
  {
   "name": "Rachaad White",
   "pos": "RB",
-  "team": "WAS",
+  "team": "TB",
   "adp": 138.4,
   "stdev": 17.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "WAS"
  },
  {
   "name": "Tua Tagovailoa",
   "pos": "QB",
-  "team": "ATL",
+  "team": "MIA",
   "adp": 138.5,
   "stdev": 11.4,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "ATL"
  },
  {
   "name": "Tyjae Spears",
@@ -1146,10 +1176,11 @@
  {
   "name": "Matt Gay",
   "pos": "K",
-  "team": "LV",
+  "team": "WAS",
   "adp": 140.5,
   "stdev": 17.5,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "LV"
  },
  {
   "name": "Joshua Palmer",
@@ -1266,10 +1297,11 @@
  {
   "name": "Chris Rodriguez Jr.",
   "pos": "RB",
-  "team": "JAX",
+  "team": "WAS",
   "adp": 148.0,
   "stdev": 26.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "JAX"
  },
  {
   "name": "Braelon Allen",
@@ -1290,18 +1322,20 @@
  {
   "name": "Brian Robinson Jr.",
   "pos": "RB",
-  "team": "FA",
+  "team": "SF",
   "adp": 149.0,
   "stdev": 31.5,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Geno Smith",
   "pos": "QB",
-  "team": "NYJ",
+  "team": "LV",
   "adp": 149.6,
   "stdev": 14.4,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "NYJ"
  },
  {
   "name": "Matthew Stafford",
@@ -1314,10 +1348,11 @@
  {
   "name": "Zach Ertz",
   "pos": "TE",
-  "team": "FA",
+  "team": "WAS",
   "adp": 149.8,
   "stdev": 22.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Dont'e Thornton Jr.",
@@ -1330,10 +1365,11 @@
  {
   "name": "Isaiah Likely",
   "pos": "TE",
-  "team": "NYG",
+  "team": "BAL",
   "adp": 150.2,
   "stdev": 36.9,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "NYG"
  },
  {
   "name": "Hunter Henry",
@@ -1402,10 +1438,11 @@
  {
   "name": "Jonnu Smith",
   "pos": "TE",
-  "team": "FA",
+  "team": "PIT",
   "adp": 152.9,
   "stdev": 21.9,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Michael Penix Jr.",
@@ -1434,18 +1471,20 @@
  {
   "name": "Najee Harris",
   "pos": "RB",
-  "team": "FA",
+  "team": "LAC",
   "adp": 153.9,
   "stdev": 20.6,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Tyler Allgeier",
   "pos": "RB",
-  "team": "ARI",
+  "team": "ATL",
   "adp": 154.5,
   "stdev": 21.6,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "ARI"
  },
  {
   "name": "Evan McPherson",
@@ -1458,10 +1497,11 @@
  {
   "name": "Chig Okonkwo",
   "pos": "TE",
-  "team": "WAS",
+  "team": "TEN",
   "adp": 154.7,
   "stdev": 22.6,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "WAS"
  },
  {
   "name": "Tre' Harris",
@@ -1522,10 +1562,11 @@
  {
   "name": "Amari Cooper",
   "pos": "WR",
-  "team": "FA",
+  "team": "LV",
   "adp": 159.4,
   "stdev": 24.7,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Cam Ward",
@@ -1578,18 +1619,20 @@
  {
   "name": "Tyler Lockett",
   "pos": "WR",
-  "team": "FA",
+  "team": "TEN",
   "adp": 163.5,
   "stdev": 15.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Aaron Rodgers",
   "pos": "QB",
-  "team": "FA",
+  "team": "PIT",
   "adp": 163.6,
   "stdev": 27.8,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Brandon McManus",
@@ -1626,10 +1669,11 @@
  {
   "name": "Younghoe Koo",
   "pos": "K",
-  "team": "FA",
+  "team": "ATL",
   "adp": 166.1,
   "stdev": 16.4,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Andrei Iosivas",
@@ -1642,18 +1686,20 @@
  {
   "name": "Joshua Karty",
   "pos": "K",
-  "team": "ARI",
+  "team": "LAR",
   "adp": 166.5,
   "stdev": 11.3,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "ARI"
  },
  {
   "name": "DeAndre Hopkins",
   "pos": "WR",
-  "team": "FA",
+  "team": "BAL",
   "adp": 166.5,
   "stdev": 22.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Sam Darnold",
@@ -1698,26 +1744,29 @@
  {
   "name": "Calvin Austin III",
   "pos": "WR",
-  "team": "NYG",
+  "team": "PIT",
   "adp": 167.7,
   "stdev": 10.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "NYG"
  },
  {
   "name": "Ray-Ray McCloud III",
   "pos": "WR",
-  "team": "FA",
+  "team": "ATL",
   "adp": 167.8,
   "stdev": 24.3,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Darren Waller",
   "pos": "TE",
-  "team": "FA",
+  "team": "MIA",
   "adp": 168.4,
   "stdev": 21.5,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Cade Otton",
@@ -1746,26 +1795,29 @@
  {
   "name": "Jake Moody",
   "pos": "K",
-  "team": "WAS",
+  "team": "SF",
   "adp": 170.3,
   "stdev": 16.8,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "WAS"
  },
  {
   "name": "Rico Dowdle",
   "pos": "RB",
-  "team": "PIT",
+  "team": "CAR",
   "adp": 171.1,
   "stdev": 21.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "PIT"
  },
  {
   "name": "Daniel Carlson",
   "pos": "K",
-  "team": "FA",
+  "team": "LV",
   "adp": 171.1,
   "stdev": 11.3,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Jaylen Wright",
@@ -1786,18 +1838,20 @@
  {
   "name": "Kareem Hunt",
   "pos": "RB",
-  "team": "FA",
+  "team": "KC",
   "adp": 173.8,
   "stdev": 17.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "FA"
  },
  {
   "name": "Keaton Mitchell",
   "pos": "RB",
-  "team": "LAC",
+  "team": "BAL",
   "adp": 174.3,
   "stdev": 20.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "LAC"
  },
  {
   "name": "Elic Ayomanor",

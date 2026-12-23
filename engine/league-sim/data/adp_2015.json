@@ -498,10 +498,11 @@
  {
   "name": "Sammy Watkins",
   "pos": "WR",
-  "team": null,
+  "team": "BUF",
   "adp": 60.7,
   "stdev": 6.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": null
  },
  {
   "name": "Russell Wilson",
@@ -1050,10 +1051,11 @@
  {
   "name": "Jonas Gray",
   "pos": "RB",
-  "team": "NE",
+  "team": "MIA",
   "adp": 129.5,
   "stdev": 12.3,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "NE"
  },
  {
   "name": "Carson Palmer",
@@ -1106,10 +1108,11 @@
  {
   "name": "Ty Montgomery II",
   "pos": "WR",
-  "team": "NO",
+  "team": "GB",
   "adp": 142.6,
   "stdev": 11.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "NO"
  },
  {
   "name": "Joe Flacco",
@@ -1186,10 +1189,11 @@
  {
   "name": "Christine Michael",
   "pos": "RB",
-  "team": "SEA",
+  "team": "DAL",
   "adp": 148.1,
   "stdev": 19.3,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "SEA"
  },
  {
   "name": "Andre Williams",
@@ -1234,10 +1238,11 @@
  {
   "name": "Percy Harvin",
   "pos": "WR",
-  "team": null,
+  "team": "BUF",
   "adp": 149.9,
   "stdev": 19.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": null
  },
  {
   "name": "Khiry Robinson",
@@ -1258,10 +1263,11 @@
  {
   "name": "Fred Jackson",
   "pos": "RB",
-  "team": null,
+  "team": "SEA",
   "adp": 152.5,
   "stdev": 18.3,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": null
  },
  {
   "name": "Cody Parkey",
@@ -1346,10 +1352,11 @@
  {
   "name": "James Jones",
   "pos": "WR",
-  "team": "LV",
+  "team": "GB",
   "adp": 157.2,
   "stdev": 21.5,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "LV"
  },
  {
   "name": "Cody Latimer",

@@ -394,10 +394,11 @@
  {
   "name": "Cam Akers",
   "pos": "RB",
-  "team": "MIN",
+  "team": "LAR",
   "adp": 48.6,
   "stdev": 5.5,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "MIN"
  },
  {
   "name": "Christian Watson",
@@ -1338,10 +1339,11 @@
  {
   "name": "Donovan Peoples-Jones",
   "pos": "WR",
-  "team": "DET",
+  "team": "CLE",
   "adp": 157.7,
   "stdev": 14.0,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "DET"
  },
  {
   "name": "Jordan Love",
@@ -1394,10 +1396,11 @@
  {
   "name": "Graham Gano",
   "pos": "K",
-  "team": "CAR",
+  "team": "NYG",
   "adp": 163.1,
   "stdev": 25.5,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "CAR"
  },
  {
   "name": "Wan'Dale Robinson",
@@ -1410,10 +1413,11 @@
  {
   "name": "Chase Claypool",
   "pos": "WR",
-  "team": "MIA",
+  "team": "CHI",
   "adp": 164.0,
   "stdev": 10.7,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "MIA"
  },
  {
   "name": "Joshua Kelley",

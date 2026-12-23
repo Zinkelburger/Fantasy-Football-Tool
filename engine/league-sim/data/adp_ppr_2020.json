@@ -274,10 +274,11 @@
  {
   "name": "LeVeon Bell",
   "pos": "RB",
-  "team": "KC",
+  "team": "NYJ",
   "adp": 34.5,
   "stdev": 5.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "KC"
  },
  {
   "name": "Leonard Fournette",
@@ -650,10 +651,11 @@
  {
   "name": "Jordan Howard",
   "pos": "RB",
-  "team": "PHI",
+  "team": "MIA",
   "adp": 80.0,
   "stdev": 7.2,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "PHI"
  },
  {
   "name": "Drew Brees",
@@ -1370,10 +1372,11 @@
  {
   "name": "DeAndre Washington",
   "pos": "RB",
-  "team": "MIA",
+  "team": "KC",
   "adp": 161.4,
   "stdev": 16.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "MIA"
  },
  {
   "name": "Mike Williams",
@@ -1434,10 +1437,11 @@
  {
   "name": "Matt Gay",
   "pos": "K",
-  "team": "LAR",
+  "team": "TB",
   "adp": 166.0,
   "stdev": 5.2,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "LAR"
  },
  {
   "name": "Zane Gonzalez",

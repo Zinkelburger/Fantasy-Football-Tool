@@ -94,6 +94,9 @@ Most role reports still make no line. A line is a pointer to check, not a comple
   point a game; the whole summer's reports together correlate +0.17 with beating price.
 - Titles only. Matthew Golden's best evidence was in post bodies: opening line-ups typed out in
   practice threads. `summers.jsonl` keeps the bodies; nothing reads them yet.
+- Rechecked on 2026-12-22 with every team a player was on that summer searched (the saved price files had
+  listed some players under the team they were traded to later). 291 missed titles were added; no headline
+  result moved by more than about 0.02 (OUT -0.44 to -0.45, CAMPPLAY +0.22 to +0.23).
 
 ## Files
 

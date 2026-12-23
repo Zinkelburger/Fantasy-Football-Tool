@@ -2098,10 +2098,11 @@
  {
   "name": "Diontae Johnson",
   "pos": "WR",
-  "team": "",
+  "team": "CLE",
   "adp": 263.0,
   "stdev": 25.31,
-  "source": "fantasypros-wayback"
+  "source": "fantasypros-wayback",
+  "team_later": ""
  },
  {
   "name": "Trevor Etienne",
@@ -2354,10 +2355,11 @@
  {
   "name": "Khalil Herbert",
   "pos": "RB",
-  "team": "",
+  "team": "IND",
   "adp": 297.0,
   "stdev": 28.48,
-  "source": "fantasypros-wayback"
+  "source": "fantasypros-wayback",
+  "team_later": ""
  },
  {
   "name": "Marquez Valdes-Scantling",
@@ -2386,10 +2388,11 @@
  {
   "name": "Damien Martinez",
   "pos": "RB",
-  "team": "",
+  "team": "SEA",
   "adp": 301.0,
   "stdev": 28.86,
-  "source": "fantasypros-wayback"
+  "source": "fantasypros-wayback",
+  "team_later": ""
  },
  {
   "name": "KeAndre Lambert-Smith",

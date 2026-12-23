@@ -18,10 +18,11 @@
  {
   "name": "Christian McCaffrey",
   "pos": "RB",
-  "team": "SF",
+  "team": "CAR",
   "adp": 2.6,
   "stdev": 0.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "SF"
  },
  {
   "name": "Dalvin Cook",
@@ -618,18 +619,20 @@
  {
   "name": "Chase Edmonds",
   "pos": "RB",
-  "team": "DEN",
+  "team": "MIA",
   "adp": 73.8,
   "stdev": 8.2,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "DEN"
  },
  {
   "name": "Melvin Gordon III",
   "pos": "RB",
-  "team": "KC",
+  "team": "DEN",
   "adp": 75.3,
   "stdev": 7.5,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "KC"
  },
  {
   "name": "Clyde Edwards-Helaire",
@@ -730,10 +733,11 @@
  {
   "name": "T.J. Hockenson",
   "pos": "TE",
-  "team": "MIN",
+  "team": "DET",
   "adp": 90.1,
   "stdev": 10.6,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "MIN"
  },
  {
   "name": "Dameon Pierce",
@@ -770,10 +774,11 @@
  {
   "name": "James Robinson",
   "pos": "RB",
-  "team": "NYJ",
+  "team": "JAX",
   "adp": 93.6,
   "stdev": 7.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "NYJ"
  },
  {
   "name": "Trey Lance",
@@ -842,10 +847,11 @@
  {
   "name": "Darrell Henderson Jr.",
   "pos": "RB",
-  "team": "JAX",
+  "team": "LAR",
   "adp": 102.6,
   "stdev": 7.4,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "JAX"
  },
  {
   "name": "Allen Lazard",
@@ -874,10 +880,11 @@
  {
   "name": "Kadarius Toney",
   "pos": "WR",
-  "team": "KC",
+  "team": "NYG",
   "adp": 107.2,
   "stdev": 7.2,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "KC"
  },
  {
   "name": "Christian Kirk",
@@ -930,10 +937,11 @@
  {
   "name": "Nyheim Hines",
   "pos": "RB",
-  "team": "BUF",
+  "team": "IND",
   "adp": 114.3,
   "stdev": 8.7,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "BUF"
  },
  {
   "name": "Alexander Mattison",
@@ -1058,10 +1066,11 @@
  {
   "name": "Chase Claypool",
   "pos": "WR",
-  "team": "CHI",
+  "team": "PIT",
   "adp": 130.0,
   "stdev": 12.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "CHI"
  },
  {
   "name": "Jamaal Williams",
@@ -1442,9 +1451,10 @@
  {
   "name": "Rodrigo Blankenship",
   "pos": "K",
-  "team": "ARI",
+  "team": "IND",
   "adp": 166.0,
   "stdev": 13.7,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "ARI"
  }
 ]

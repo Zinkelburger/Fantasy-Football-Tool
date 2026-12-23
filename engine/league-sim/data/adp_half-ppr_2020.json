@@ -258,10 +258,11 @@
  {
   "name": "LeVeon Bell",
   "pos": "RB",
-  "team": "KC",
+  "team": "NYJ",
   "adp": 33.0,
   "stdev": 3.9,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "KC"
  },
  {
   "name": "Allen Robinson II",
@@ -618,10 +619,11 @@
  {
   "name": "Jordan Howard",
   "pos": "RB",
-  "team": "PHI",
+  "team": "MIA",
   "adp": 76.1,
   "stdev": 7.1,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "PHI"
  },
  {
   "name": "Tyler Boyd",
@@ -1330,10 +1332,11 @@
  {
   "name": "DeAndre Washington",
   "pos": "RB",
-  "team": "MIA",
+  "team": "KC",
   "adp": 156.8,
   "stdev": 17.6,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "MIA"
  },
  {
   "name": "Ryan Tannehill",
@@ -1482,10 +1485,11 @@
  {
   "name": "Matt Gay",
   "pos": "K",
-  "team": "LAR",
+  "team": "TB",
   "adp": 168.9,
   "stdev": 5.2,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "LAR"
  },
  {
   "name": "Ka'imi Fairbairn",

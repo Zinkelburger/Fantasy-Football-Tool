@@ -306,10 +306,11 @@
  {
   "name": "Davante Adams",
   "pos": "WR",
-  "team": "NYJ",
+  "team": "LV",
   "adp": 36.8,
   "stdev": 5.6,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "NYJ"
  },
  {
   "name": "Jalen Hurts",
@@ -378,10 +379,11 @@
  {
   "name": "Amari Cooper",
   "pos": "WR",
-  "team": "BUF",
+  "team": "CLE",
   "adp": 45.9,
   "stdev": 3.6,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "BUF"
  },
  {
   "name": "Malik Nabers",
@@ -706,10 +708,11 @@
  {
   "name": "DeAndre Hopkins",
   "pos": "WR",
-  "team": "KC",
+  "team": "TEN",
   "adp": 87.1,
   "stdev": 4.1,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "KC"
  },
  {
   "name": "Jaylen Warren",
@@ -818,10 +821,11 @@
  {
   "name": "Diontae Johnson",
   "pos": "WR",
-  "team": "BAL",
+  "team": "CAR",
   "adp": 97.5,
   "stdev": 9.3,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "BAL"
  },
  {
   "name": "Jaxon Smith-Njigba",
@@ -914,10 +918,11 @@
  {
   "name": "Mike Williams",
   "pos": "WR",
-  "team": "PIT",
+  "team": "NYJ",
   "adp": 110.2,
   "stdev": 7.8,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "PIT"
  },
  {
   "name": "Curtis Samuel",
@@ -1066,10 +1071,11 @@
  {
   "name": "Ezekiel Elliott",
   "pos": "RB",
-  "team": "LAC",
+  "team": "DAL",
   "adp": 129.5,
   "stdev": 11.8,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "LAC"
  },
  {
   "name": "Taysom Hill",
@@ -1106,10 +1112,11 @@
  {
   "name": "Khalil Herbert",
   "pos": "RB",
-  "team": "CIN",
+  "team": "CHI",
   "adp": 134.9,
   "stdev": 7.3,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "CIN"
  },
  {
   "name": "Jerry Jeudy",

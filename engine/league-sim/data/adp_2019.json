@@ -186,10 +186,11 @@
  {
   "name": "Antonio Brown",
   "pos": "WR",
-  "team": "NE",
+  "team": "LV",
   "adp": 23.3,
   "stdev": 3.0,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "NE"
  },
  {
   "name": "Damien Williams",
@@ -410,10 +411,11 @@
  {
   "name": "Josh Gordon",
   "pos": "WR",
-  "team": "SEA",
+  "team": "NE",
   "adp": 50.4,
   "stdev": 4.6,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "SEA"
  },
  {
   "name": "T.Y. Hilton",
@@ -642,10 +644,11 @@
  {
   "name": "Kenyan Drake",
   "pos": "RB",
-  "team": "ARI",
+  "team": "MIA",
   "adp": 78.5,
   "stdev": 6.8,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "ARI"
  },
  {
   "name": "Darwin Thompson",
@@ -698,10 +701,11 @@
  {
   "name": "Emmanuel Sanders",
   "pos": "WR",
-  "team": "SF",
+  "team": "DEN",
   "adp": 86.0,
   "stdev": 7.1,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "SF"
  },
  {
   "name": "Devin Singletary",
@@ -994,10 +998,11 @@
  {
   "name": "Donte Moncrief",
   "pos": "WR",
-  "team": "CAR",
+  "team": "PIT",
   "adp": 127.1,
   "stdev": 8.7,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "CAR"
  },
  {
   "name": "Dak Prescott",
@@ -1258,10 +1263,11 @@
  {
   "name": "CJ Anderson",
   "pos": "RB",
-  "team": "FA",
+  "team": "DET",
   "adp": 156.8,
   "stdev": 13.4,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "FA"
  },
  {
   "name": "Marquise Goodwin",
@@ -1402,10 +1408,11 @@
  {
   "name": "Mohamed Sanu",
   "pos": "WR",
-  "team": "NE",
+  "team": "ATL",
   "adp": 170.1,
   "stdev": 10.6,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "NE"
  },
  {
   "name": "Matt Prater",

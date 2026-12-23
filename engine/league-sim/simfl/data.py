@@ -214,6 +214,7 @@ def load_adp(year: int, fmt: str | None = None, fetch: bool = False) -> list[dic
         source = FFC_URL.format(year=year, fmt=fmt or "standard")
     cache.write_text(json.dumps(players, indent=1))
     _write_meta(cache, source=source, players=len(players))
+    print(f"{cache.name}: the teams are today's, not {year}'s. Run: python -m simfl.summer_teams --season {year}")
     return players
 
 

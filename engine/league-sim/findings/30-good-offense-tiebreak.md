@@ -2,7 +2,7 @@
 
 **Confidence: High** on both halves. The team-level signal is positive
 in 23 of 23 seasons. The player-level null is stable across every
-threshold we tried (1,414 close-ADP pairs, eight boards).
+threshold we tried (1,436 close-ADP pairs, eight boards).
 
 Two questions, opposite answers.
 
@@ -15,7 +15,7 @@ against the bottom-8's 18.0.
 Should you therefore break a draft tie toward the player on the better
 offense? No. Among same-position players drafted within 6 ADP slots of
 each other whose teams' lines sat 1.5+ wins apart, the better-offense
-player finished with more points **46%** of the time (646/1414,
+player finished with more points **46%** of the time (667/1436,
 2018-2025). At or below a coin flip in every position and under every
 variant tested.
 
@@ -70,7 +70,7 @@ season-long team signal that graded out.
 ## Player level: the tiebreak fails
 
 Design: every drafted QB/RB/WR/TE on the 2018-2025 ADP boards (top
-180, n=1,370 player-seasons matched to rosters), season totals under
+180, n=1,371 player-seasons matched to rosters), season totals under
 league-exact standard scoring; a drafted player with no season row
 counts as zero, not missing. Take all same-position, same-season pairs
 drafted within 6 ADP slots of each other — a genuine draft-room
@@ -80,17 +80,17 @@ ask who actually finished with more points.
 | slice | better offense won |
 |---|---|
 | QB | 38/80 (48%) |
-| RB | 314/666 (47%) |
-| WR | 271/615 (44%) |
-| TE | 23/53 (43%) |
-| **all** | **646/1414 (46%)** |
+| RB | 323/683 (47%) |
+| WR | 283/617 (46%) |
+| TE | 23/56 (41%) |
+| **all** | **667/1436 (46%)** |
 
-Per season it clears 50% in only 2 of 8 seasons: 53% at best, 35% at
+Per season it clears 50% in only 2 of 8 seasons: 54% at best, 35% at
 worst. Robustness — widening the ADP window to 12, demanding a 2.5 or
 3-win gap, cutting to ADP ≤ 100, scoring per-game with an 8-game
-minimum — moves the number between 44% and 51%, never meaningfully
+minimum — moves the number between 45% and 52%, never meaningfully
 above the flip. (The naive binomial p for "beats a coin flip" is
-0.9995; overlapping pairs share players, so that p is
+0.9967; overlapping pairs share players, so that p is
 anti-conservative and the per-season signs are the honest read.)
 
 ADP is set by drafters who can all read the same Vegas lines, so team
@@ -100,6 +100,11 @@ misses runs the *other* way: bad teams concentrate their volume on
 fewer mouths ([finding 08](08-bad-team-wr1-edge.md)), and 46% < 50%
 hints the market may even overpay a touch for good-offense
 association. We claim the null, not the fade.
+
+> **Corrected 2026-12-22.** The saved price files named the team a player
+> had when the file was downloaded, not at the draft (Christian McCaffrey
+> 2022: SF, not CAR). Rerun with draft-day teams
+> (`simfl/summer_teams.py`); it was 646/1414 before. Same answer.
 
 ## What this changes
 

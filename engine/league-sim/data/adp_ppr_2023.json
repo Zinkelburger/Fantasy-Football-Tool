@@ -514,10 +514,11 @@
  {
   "name": "Cam Akers",
   "pos": "RB",
-  "team": "MIN",
+  "team": "LAR",
   "adp": 63.1,
   "stdev": 7.3,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "MIN"
  },
  {
   "name": "Mike Williams",
@@ -1330,10 +1331,11 @@
  {
   "name": "Donovan Peoples-Jones",
   "pos": "WR",
-  "team": "DET",
+  "team": "CLE",
   "adp": 156.0,
   "stdev": 13.9,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "DET"
  },
  {
   "name": "Wan'Dale Robinson",
@@ -1506,17 +1508,19 @@
  {
   "name": "Graham Gano",
   "pos": "K",
-  "team": "CAR",
+  "team": "NYG",
   "adp": 167.1,
   "stdev": 16.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "CAR"
  },
  {
   "name": "Chase Claypool",
   "pos": "WR",
-  "team": "MIA",
+  "team": "CHI",
   "adp": 169.1,
   "stdev": 10.0,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "MIA"
  }
 ]

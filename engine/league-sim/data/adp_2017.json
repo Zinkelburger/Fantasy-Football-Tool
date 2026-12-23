@@ -90,10 +90,11 @@
  {
   "name": "Jay Ajayi",
   "pos": "RB",
-  "team": "PHI",
+  "team": "MIA",
   "adp": 10.7,
   "stdev": 2.2,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "PHI"
  },
  {
   "name": "Jordy Nelson",
@@ -338,10 +339,11 @@
  {
   "name": "Kelvin Benjamin",
   "pos": "WR",
-  "team": "BUF",
+  "team": "CAR",
   "adp": 42.0,
   "stdev": 4.2,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "BUF"
  },
  {
   "name": "CJ Anderson",
@@ -490,10 +492,11 @@
  {
   "name": "Adrian Peterson",
   "pos": "RB",
-  "team": "ARI",
+  "team": "NO",
   "adp": 58.7,
   "stdev": 6.5,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "ARI"
  },
  {
   "name": "Brandon Marshall",
@@ -602,10 +605,11 @@
  {
   "name": "Martellus Bennett",
   "pos": "TE",
-  "team": "NE",
+  "team": "GB",
   "adp": 74.4,
   "stdev": 8.9,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "NE"
  },
  {
   "name": "Emmanuel Sanders",
@@ -1010,10 +1014,11 @@
  {
   "name": "Kenny Britt",
   "pos": "WR",
-  "team": "NE",
+  "team": "CLE",
   "adp": 125.9,
   "stdev": 10.9,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "NE"
  },
  {
   "name": "Zay Jones",
@@ -1122,10 +1127,11 @@
  {
   "name": "Jonathan Williams",
   "pos": "RB",
-  "team": "NO",
+  "team": "DEN",
   "adp": 143.1,
   "stdev": 15.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "NO"
  },
  {
   "name": "Kenny Golladay",
@@ -1490,10 +1496,11 @@
  {
   "name": "Cairo Santos",
   "pos": "K",
-  "team": "CHI",
+  "team": "KC",
   "adp": 168.8,
   "stdev": 18.3,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "CHI"
  },
  {
   "name": "Adam Vinatieri",

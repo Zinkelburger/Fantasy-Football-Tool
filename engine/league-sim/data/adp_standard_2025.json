@@ -210,10 +210,11 @@
  {
   "name": "Mike Evans",
   "pos": "WR",
-  "team": "SF",
+  "team": "TB",
   "adp": 28.4,
   "stdev": 3.7,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "SF"
  },
  {
   "name": "Ladd McConkey",
@@ -258,10 +259,11 @@
  {
   "name": "Tyreek Hill",
   "pos": "WR",
-  "team": "FA",
+  "team": "MIA",
   "adp": 33.2,
   "stdev": 4.1,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "DK Metcalf",
@@ -298,10 +300,11 @@
  {
   "name": "Kenneth Walker III",
   "pos": "RB",
-  "team": "KC",
+  "team": "SEA",
   "adp": 38.3,
   "stdev": 4.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "KC"
  },
  {
   "name": "Terry McLaurin",
@@ -410,18 +413,20 @@
  {
   "name": "DJ Moore",
   "pos": "WR",
-  "team": "BUF",
+  "team": "CHI",
   "adp": 51.3,
   "stdev": 5.3,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "BUF"
  },
  {
   "name": "David Montgomery",
   "pos": "RB",
-  "team": "HOU",
+  "team": "DET",
   "adp": 53.5,
   "stdev": 7.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "HOU"
  },
  {
   "name": "Garrett Wilson",
@@ -490,10 +495,11 @@
  {
   "name": "Isiah Pacheco",
   "pos": "RB",
-  "team": "DET",
+  "team": "KC",
   "adp": 62.4,
   "stdev": 7.0,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "DET"
  },
  {
   "name": "Aaron Jones Sr.",
@@ -514,10 +520,11 @@
  {
   "name": "Deebo Samuel Sr.",
   "pos": "WR",
-  "team": "FA",
+  "team": "WAS",
   "adp": 65.0,
   "stdev": 7.5,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "Bo Nix",
@@ -626,10 +633,11 @@
  {
   "name": "Jauan Jennings",
   "pos": "WR",
-  "team": "FA",
+  "team": "SF",
   "adp": 82.3,
   "stdev": 6.2,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "Emeka Egbuka",
@@ -666,10 +674,11 @@
  {
   "name": "Jakobi Meyers",
   "pos": "WR",
-  "team": "JAX",
+  "team": "LV",
   "adp": 85.2,
   "stdev": 9.2,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "JAX"
  },
  {
   "name": "J.K. Dobbins",
@@ -682,18 +691,20 @@
  {
   "name": "Kyler Murray",
   "pos": "QB",
-  "team": "MIN",
+  "team": "ARI",
   "adp": 86.5,
   "stdev": 13.0,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "MIN"
  },
  {
   "name": "Stefon Diggs",
   "pos": "WR",
-  "team": "FA",
+  "team": "NE",
   "adp": 87.4,
   "stdev": 8.0,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "Tucker Kraft",
@@ -706,10 +717,11 @@
  {
   "name": "Austin Ekeler",
   "pos": "RB",
-  "team": "FA",
+  "team": "WAS",
   "adp": 94.2,
   "stdev": 13.4,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "Rashee Rice",
@@ -730,10 +742,11 @@
  {
   "name": "Michael Pittman Jr.",
   "pos": "WR",
-  "team": "PIT",
+  "team": "IND",
   "adp": 96.6,
   "stdev": 7.6,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "PIT"
  },
  {
   "name": "Jordan Addison",
@@ -802,18 +815,20 @@
  {
   "name": "Christian Kirk",
   "pos": "WR",
-  "team": "SF",
+  "team": "HOU",
   "adp": 108.9,
   "stdev": 10.4,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "SF"
  },
  {
   "name": "Keenan Allen",
   "pos": "WR",
-  "team": "FA",
+  "team": "LAC",
   "adp": 108.9,
   "stdev": 10.1,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "Rhamondre Stevenson",
@@ -874,34 +889,38 @@
  {
   "name": "Romeo Doubs",
   "pos": "WR",
-  "team": "NE",
+  "team": "GB",
   "adp": 118.0,
   "stdev": 15.2,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "NE"
  },
  {
   "name": "Travis Etienne Jr.",
   "pos": "RB",
-  "team": "NO",
+  "team": "JAX",
   "adp": 118.8,
   "stdev": 13.7,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "NO"
  },
  {
   "name": "Tank Bigsby",
   "pos": "RB",
-  "team": "PHI",
+  "team": "JAX",
   "adp": 118.9,
   "stdev": 13.1,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "PHI"
  },
  {
   "name": "Justin Fields",
   "pos": "QB",
-  "team": "KC",
+  "team": "NYJ",
   "adp": 119.2,
   "stdev": 11.8,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "KC"
  },
  {
   "name": "Dallas Goedert",
@@ -914,18 +933,20 @@
  {
   "name": "Nick Chubb",
   "pos": "RB",
-  "team": "FA",
+  "team": "HOU",
   "adp": 124.0,
   "stdev": 16.7,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "Hollywood Brown",
   "pos": "WR",
-  "team": "FA",
+  "team": "KC",
   "adp": 126.0,
   "stdev": 10.4,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "Jordan Love",
@@ -1042,18 +1063,20 @@
  {
   "name": "Joe Mixon",
   "pos": "RB",
-  "team": "FA",
+  "team": "HOU",
   "adp": 144.7,
   "stdev": 15.9,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "Jerome Ford",
   "pos": "RB",
-  "team": "WAS",
+  "team": "CLE",
   "adp": 145.5,
   "stdev": 16.6,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "WAS"
  },
  {
   "name": "Braelon Allen",
@@ -1082,10 +1105,11 @@
  {
   "name": "Adam Thielen",
   "pos": "WR",
-  "team": "FA",
+  "team": "MIN",
   "adp": 157.6,
   "stdev": 13.2,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "FA"
  },
  {
   "name": "Dalton Kincaid",

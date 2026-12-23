@@ -10,10 +10,11 @@
  {
   "name": "Christian McCaffrey",
   "pos": "RB",
-  "team": "SF",
+  "team": "CAR",
   "adp": 2.4,
   "stdev": 0.9,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "SF"
  },
  {
   "name": "Austin Ekeler",
@@ -570,10 +571,11 @@
  {
   "name": "Chase Edmonds",
   "pos": "RB",
-  "team": "DEN",
+  "team": "MIA",
   "adp": 69.6,
   "stdev": 7.9,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "DEN"
  },
  {
   "name": "Dameon Pierce",
@@ -682,10 +684,11 @@
  {
   "name": "Melvin Gordon III",
   "pos": "RB",
-  "team": "KC",
+  "team": "DEN",
   "adp": 85.4,
   "stdev": 6.2,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "KC"
  },
  {
   "name": "DeVonta Smith",
@@ -778,10 +781,11 @@
  {
   "name": "Nyheim Hines",
   "pos": "RB",
-  "team": "BUF",
+  "team": "IND",
   "adp": 93.9,
   "stdev": 8.3,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "BUF"
  },
  {
   "name": "Christian Kirk",
@@ -810,10 +814,11 @@
  {
   "name": "James Robinson",
   "pos": "RB",
-  "team": "NYJ",
+  "team": "JAX",
   "adp": 101.5,
   "stdev": 9.3,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "NYJ"
  },
  {
   "name": "Raheem Mostert",
@@ -842,10 +847,11 @@
  {
   "name": "Kadarius Toney",
   "pos": "WR",
-  "team": "KC",
+  "team": "NYG",
   "adp": 102.7,
   "stdev": 8.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "KC"
  },
  {
   "name": "Derek Carr",
@@ -914,10 +920,11 @@
  {
   "name": "Darrell Henderson Jr.",
   "pos": "RB",
-  "team": "JAX",
+  "team": "LAR",
   "adp": 111.9,
   "stdev": 8.8,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "JAX"
  },
  {
   "name": "Tyler Lockett",
@@ -978,10 +985,11 @@
  {
   "name": "T.J. Hockenson",
   "pos": "TE",
-  "team": "MIN",
+  "team": "DET",
   "adp": 120.2,
   "stdev": 17.2,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "MIN"
  },
  {
   "name": "Julio Jones",
@@ -1074,10 +1082,11 @@
  {
   "name": "Chase Claypool",
   "pos": "WR",
-  "team": "CHI",
+  "team": "PIT",
   "adp": 133.7,
   "stdev": 10.6,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "CHI"
  },
  {
   "name": "Romeo Doubs",

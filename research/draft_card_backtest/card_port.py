@@ -497,7 +497,8 @@ def board_rows(pool, year, k_board=False, src="repo"):
     Board price = the season's ADP; off-board players are fallback-priced
     by the simulator's draft rank (prior-season points), priceSrc
     'sleeper' (the app's first fallback). K only with k_board; never D/ST.
-    Team = the preseason ADP board's team (pool.team is end-of-season)."""
+    Team = the ADP board's, his draft-day team since 2026-12-22 (simfl/summer_teams.py;
+    before that the files named a later team; only the handcuff label reads it)."""
     from simfl.data import load_adp
     adp = load_adp(year)
     team_by = {(e["pos"], float(e["adp"])): e.get("team", "") for e in adp}

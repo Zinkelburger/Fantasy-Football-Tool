@@ -546,10 +546,11 @@
  {
   "name": "Odell Beckham Jr.",
   "pos": "WR",
-  "team": "LAR",
+  "team": "CLE",
   "adp": 69.0,
   "stdev": 5.6,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "LAR"
  },
  {
   "name": "Justin Herbert",
@@ -882,10 +883,11 @@
  {
   "name": "Phillip Lindsay",
   "pos": "RB",
-  "team": "MIA",
+  "team": "HOU",
   "adp": 107.5,
   "stdev": 7.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "MIA"
  },
  {
   "name": "Darnell Mooney",
@@ -1322,10 +1324,11 @@
  {
   "name": "Mark Ingram II",
   "pos": "RB",
-  "team": "NO",
+  "team": "HOU",
   "adp": 154.2,
   "stdev": 17.2,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "NO"
  },
  {
   "name": "Justin Jackson",
@@ -1386,10 +1389,11 @@
  {
   "name": "Zach Ertz",
   "pos": "TE",
-  "team": "ARI",
+  "team": "PHI",
   "adp": 157.1,
   "stdev": 28.8,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "ARI"
  },
  {
   "name": "Pat Freiermuth",

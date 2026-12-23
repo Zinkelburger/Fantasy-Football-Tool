@@ -322,10 +322,11 @@
  {
   "name": "C.J. Spiller",
   "pos": "RB",
-  "team": null,
+  "team": "BUF",
   "adp": 39.7,
   "stdev": 5.4,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": null
  },
  {
   "name": "Larry Fitzgerald",
@@ -682,10 +683,11 @@
  {
   "name": "Fred Jackson",
   "pos": "RB",
-  "team": null,
+  "team": "BUF",
   "adp": 84.2,
   "stdev": 9.4,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": null
  },
  {
   "name": "Knowshon Moreno",
@@ -746,10 +748,11 @@
  {
   "name": "Carlos Hyde",
   "pos": "RB",
-  "team": "SEA",
+  "team": "SF",
   "adp": 90.2,
   "stdev": 8.7,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "SEA"
  },
  {
   "name": "Greg Olsen",
@@ -810,18 +813,20 @@
  {
   "name": "Jeremy Hill",
   "pos": "RB",
-  "team": "LV",
+  "team": "CIN",
   "adp": 97.7,
   "stdev": 10.1,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": "LV"
  },
  {
   "name": "Sammy Watkins",
   "pos": "WR",
-  "team": null,
+  "team": "BUF",
   "adp": 99.9,
   "stdev": 10.5,
-  "source": "ffc-standard"
+  "source": "ffc-standard",
+  "team_later": null
  },
  {
   "name": "Robert Griffin III",

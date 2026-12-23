@@ -546,10 +546,11 @@
  {
   "name": "Odell Beckham Jr.",
   "pos": "WR",
-  "team": "LAR",
+  "team": "CLE",
   "adp": 66.4,
   "stdev": 5.6,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "LAR"
  },
  {
   "name": "Melvin Gordon III",
@@ -874,10 +875,11 @@
  {
   "name": "Phillip Lindsay",
   "pos": "RB",
-  "team": "MIA",
+  "team": "HOU",
   "adp": 106.6,
   "stdev": 9.1,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "MIA"
  },
  {
   "name": "Alexander Mattison",
@@ -1226,10 +1228,11 @@
  {
   "name": "Zach Ertz",
   "pos": "TE",
-  "team": "ARI",
+  "team": "PHI",
   "adp": 146.3,
   "stdev": 20.9,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "ARI"
  },
  {
   "name": "Nelson Agholor",
@@ -1346,10 +1349,11 @@
  {
   "name": "Mark Ingram II",
   "pos": "RB",
-  "team": "NO",
+  "team": "HOU",
   "adp": 152.9,
   "stdev": 17.5,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "NO"
  },
  {
   "name": "Marlon Mack",
@@ -1642,10 +1646,11 @@
  {
   "name": "Michael Badgley",
   "pos": "K",
-  "team": "IND",
+  "team": "TEN",
   "adp": 168.4,
   "stdev": 14.8,
-  "source": "ffc"
+  "source": "ffc",
+  "team_later": "IND"
  },
  {
   "name": "Brandon McManus",

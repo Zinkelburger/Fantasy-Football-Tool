@@ -32,6 +32,7 @@ sys.path.insert(0, str(HERE))
 import sources as SRC  # noqa: E402
 
 OUT, DONE = HERE / "corpus" / "summers.jsonl", HERE / "corpus" / "summers_done.txt"
+TEAMS = REPO / "engine/league-sim/data/summer_teams.json"
 SKILL = ("QB", "RB", "WR", "TE")
 FULL = 200
 TERMS = ("camp", "practice", "preseason", "starter", "depth chart", "injury", "coach", "reps")
@@ -56,6 +57,15 @@ def board(season):
     return [(n, p, CODES.get(t, t)) for n, p, t in rows if p in SKILL]
 
 
+def teams(season, name, team):
+    """Every team he was on that summer: the one he was drafted on and, when he moved, the one before
+    it, whose subreddit has his June (simfl/summer_teams.py, from rosters and trades)."""
+    known = json.loads(TEAMS.read_text())
+    if str(season) not in known:
+        sys.exit(f"ERROR: no summer teams for {season}. From engine/league-sim run: python -m simfl.summer_teams --season {season}")
+    return known[str(season)].get(name) or [team]
+
+
 def bare(name):
     return re.sub(r"\s+(?:Jr\.?|Sr\.?|II|III|IV|V)$", "", name.strip())
 
@@ -66,9 +76,9 @@ def searches(seasons):
     for s in seasons:
         for name, _, team in board(s):
             n = bare(name)
-            if team in SRC.TEAM_SUBS:
-                last = n.split(" ", 1)[-1]
-                out[(SRC.TEAM_SUBS[team], f'title:"{last}"')] = True
+            for t in teams(s, name, team):
+                if t in SRC.TEAM_SUBS:
+                    out[(SRC.TEAM_SUBS[t], f'title:"{n.split(" ", 1)[-1]}"')] = True
             out[("fantasyfootball", f'title:"{n}"')] = True
             out[("nfl", f'title:"{n}"')] = True
     for sub in SRC.TEAM_SUBS.values():

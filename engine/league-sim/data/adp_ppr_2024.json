@@ -162,10 +162,11 @@
  {
   "name": "Davante Adams",
   "pos": "WR",
-  "team": "NYJ",
+  "team": "LV",
   "adp": 20.0,
   "stdev": 2.8,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "NYJ"
  },
  {
   "name": "De'Von Achane",
@@ -402,10 +403,11 @@
  {
   "name": "Amari Cooper",
   "pos": "WR",
-  "team": "BUF",
+  "team": "CLE",
   "adp": 49.2,
   "stdev": 3.7,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "BUF"
  },
  {
   "name": "C.J. Stroud",
@@ -770,10 +772,11 @@
  {
   "name": "Diontae Johnson",
   "pos": "WR",
-  "team": "BAL",
+  "team": "CAR",
   "adp": 92.1,
   "stdev": 7.7,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "BAL"
  },
  {
   "name": "Jared Goff",
@@ -786,10 +789,11 @@
  {
   "name": "Ezekiel Elliott",
   "pos": "RB",
-  "team": "LAC",
+  "team": "DAL",
   "adp": 96.2,
   "stdev": 8.3,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "LAC"
  },
  {
   "name": "Rome Odunze",
@@ -858,10 +862,11 @@
  {
   "name": "DeAndre Hopkins",
   "pos": "WR",
-  "team": "KC",
+  "team": "TEN",
   "adp": 104.5,
   "stdev": 5.9,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "KC"
  },
  {
   "name": "Dallas Goedert",
@@ -946,10 +951,11 @@
  {
   "name": "Mike Williams",
   "pos": "WR",
-  "team": "PIT",
+  "team": "NYJ",
   "adp": 116.1,
   "stdev": 8.1,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "PIT"
  },
  {
   "name": "J.K. Dobbins",
@@ -1146,10 +1152,11 @@
  {
   "name": "Khalil Herbert",
   "pos": "RB",
-  "team": "CIN",
+  "team": "CHI",
   "adp": 136.4,
   "stdev": 9.8,
-  "source": "ffc-ppr"
+  "source": "ffc-ppr",
+  "team_later": "CIN"
  },
  {
   "name": "Cole Kmet",

@@ -17,6 +17,7 @@ import polars as pl
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 sys.path[:0] = [str(HERE), str(REPO / "engine/reddit-scraper")]
+import backfill  # noqa: E402
 import sources as SRC  # noqa: E402
 from summer_outcomes import YEARS, board  # noqa: E402
 
@@ -54,7 +55,7 @@ def matcher(y, namesakes):
         fx = re.compile(rf"\b{re.escape(full)}\b(?:\s+(?:Jr|Sr|II|III)\b)?", re.I)
         alone = namesakes[(y, t)][last.lower()] <= 1 and last.lower() not in WORDS
         lx = re.compile(rf"(?<![A-Za-z])(?:([A-Z][\w]*)\s+)?({re.escape(last)}|{re.escape(last.upper())})\b(?:\s+(?:Jr|Sr|II|III)\b)?") if alone else None
-        rows.append((k, n, pos, t, r, fx, lx, first))
+        rows.append((k, n, pos, backfill.teams(y, n, t), r, fx, lx, first))
     return rows
 
 
@@ -66,7 +67,7 @@ def find(title, sub, rows):
     t, team, out = norm(title), SUB_TEAM.get(sub.lower()), []
     for k, n, pos, tm, r, fx, lx, first in rows:
         m = fx.search(t)
-        if not m and lx and tm == team:
+        if not m and lx and team in tm:
             for h in lx.finditer(t):
                 before = h.group(1)
                 if not before or before.lower() in LEADIN or before.lower() == first.lower() or before.isupper():
@@ -76,7 +77,7 @@ def find(title, sub, rows):
                     m = h
                     break
         if m:
-            out.append((k, n, pos, tm, r))
+            out.append((k, n, pos, tm[0], r))
     return out
 
 

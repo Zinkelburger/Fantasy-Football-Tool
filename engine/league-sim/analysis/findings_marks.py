@@ -55,7 +55,7 @@ research was wrong but because it came back null:
   30  dropped. Its team-level half is one of the strongest results we
       have (the preseason win line predicts offense in 23 of 23
       seasons), but the player-level half is the one a mark would sit
-      on, and that is the null: over 1,414 close-ADP pairs the better
+      on, and that is the null: over 1,436 close-ADP pairs the better
       offense won nothing, because the board already charged for it.
 
 10 came through that same re-test and got stronger: it generalizes
@@ -424,7 +424,7 @@ def f13_handcuff(draft_year, rooms, fmt="STD", ranks_dir=None):
 # top-five or bottom-five offense by Vegas's implied points. Same null,
 # same removal: finding 30's team-level half is strongly true (the win
 # line predicts offense in 23 of 23 seasons) but its player-level half
-# is the null that matters here — across 1,414 close-ADP pairs the
+# is the null that matters here — across 1,436 close-ADP pairs the
 # better offense won nothing, because the board already charged for it.
 # So the row could only ever end "and this is not a reason to move
 # him", which is the shape we are no longer willing to print.

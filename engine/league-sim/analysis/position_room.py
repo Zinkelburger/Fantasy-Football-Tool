@@ -28,6 +28,7 @@ Usage: position_room.py      (writes the three per-format CSVs)
 Output: data/market/position_room_<S>{,_half,_ppr}.csv
 """
 import csv
+import json
 import sys
 from pathlib import Path
 
@@ -39,6 +40,7 @@ sys.path.insert(0, str(ROOT))
 from simfl.pool import build_pool                       # noqa: E402
 from simfl.config import DEFAULT_SCORING                # noqa: E402
 from simfl.data import norm_name                        # noqa: E402
+from simfl.summer_teams import OUT as SUMMER            # noqa: E402
 sys.path.insert(0, str(ROOT.parent))                    # engine/
 import draft_board as dbd                               # noqa: E402
 
@@ -191,7 +193,9 @@ def room_standing(year, ppr=0.0, root=None):
     if year == board_season(root):      # the upcoming draft: the board's teams
         members = board_members(year, ppr, ros, adp, root)
     else:
-        members = {pid: {"team": dbd.norm_team(r.team), "pos": r.position, "name": r.full_name,
+        # a season's roster file has the team he ended it with; drafted men get their draft-day team
+        then = {norm_name(n): t[0] for n, t in json.loads(SUMMER.read_text()).get(str(year), {}).items()}
+        members = {pid: {"team": dbd.norm_team(then.get(norm_name(r.full_name), r.team)), "pos": r.position, "name": r.full_name,
                          "price": adp.get(pid, MISS_ADP)}
                    for pid, r in ros.iterrows()}
     name = {pid: m["name"] for pid, m in members.items()}

@@ -23,10 +23,13 @@ def leads(board):
 
 
 def ffc_teams(y):
+    """Draft-day teams: the FFC tables' own team column is from later in the season."""
     import csv
+    import json
     m = D.adp_study()
+    then = {m.norm_name(n): t[0] for n, t in json.loads((D.REPO / "engine/league-sim/data/summer_teams.json").read_text())[str(y)].items()}
     with open(m.TABLES / f"ffc_{y}.csv", newline="") as f:
-        return {m.norm_name(r["name"]): r["team"] for r in csv.DictReader(f)}
+        return {k: then.get(k, r["team"]) for r in csv.DictReader(f) for k in [m.norm_name(r["name"])]}
 
 
 def rows(only_ffc, params):

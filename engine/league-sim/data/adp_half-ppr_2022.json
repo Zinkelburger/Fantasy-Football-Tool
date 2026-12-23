@@ -10,10 +10,11 @@
  {
   "name": "Christian McCaffrey",
   "pos": "RB",
-  "team": "SF",
+  "team": "CAR",
   "adp": 2.5,
   "stdev": 0.8,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "SF"
  },
  {
   "name": "Derrick Henry",
@@ -538,10 +539,11 @@
  {
   "name": "Chase Edmonds",
   "pos": "RB",
-  "team": "DEN",
+  "team": "MIA",
   "adp": 68.2,
   "stdev": 6.9,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "DEN"
  },
  {
   "name": "Russell Wilson",
@@ -570,10 +572,11 @@
  {
   "name": "T.J. Hockenson",
   "pos": "TE",
-  "team": "MIN",
+  "team": "DET",
   "adp": 73.4,
   "stdev": 8.7,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "MIN"
  },
  {
   "name": "Darnell Mooney",
@@ -650,10 +653,11 @@
  {
   "name": "Melvin Gordon III",
   "pos": "RB",
-  "team": "KC",
+  "team": "DEN",
   "adp": 83.4,
   "stdev": 7.9,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "KC"
  },
  {
   "name": "Rashod Bateman",
@@ -754,10 +758,11 @@
  {
   "name": "Nyheim Hines",
   "pos": "RB",
-  "team": "BUF",
+  "team": "IND",
   "adp": 99.0,
   "stdev": 8.4,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "BUF"
  },
  {
   "name": "Tyler Allgeier",
@@ -818,10 +823,11 @@
  {
   "name": "Kadarius Toney",
   "pos": "WR",
-  "team": "KC",
+  "team": "NYG",
   "adp": 108.1,
   "stdev": 7.9,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "KC"
  },
  {
   "name": "Isiah Pacheco",
@@ -914,10 +920,11 @@
  {
   "name": "Darrell Henderson Jr.",
   "pos": "RB",
-  "team": "JAX",
+  "team": "LAR",
   "adp": 138.1,
   "stdev": 19.6,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "JAX"
  },
  {
   "name": "Justin Tucker",

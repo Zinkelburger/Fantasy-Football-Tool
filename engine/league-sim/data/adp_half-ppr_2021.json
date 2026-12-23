@@ -578,10 +578,11 @@
  {
   "name": "Odell Beckham Jr.",
   "pos": "WR",
-  "team": "LAR",
+  "team": "CLE",
   "adp": 70.4,
   "stdev": 5.7,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "LAR"
  },
  {
   "name": "Melvin Gordon III",
@@ -858,10 +859,11 @@
  {
   "name": "Phillip Lindsay",
   "pos": "RB",
-  "team": "MIA",
+  "team": "HOU",
   "adp": 104.5,
   "stdev": 9.5,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "MIA"
  },
  {
   "name": "Jaylen Waddle",
@@ -1434,10 +1436,11 @@
  {
   "name": "Zach Ertz",
   "pos": "TE",
-  "team": "ARI",
+  "team": "PHI",
   "adp": 160.3,
   "stdev": 24.4,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "ARI"
  },
  {
   "name": "Randall Cobb",
@@ -1562,10 +1565,11 @@
  {
   "name": "Mark Ingram II",
   "pos": "RB",
-  "team": "NO",
+  "team": "HOU",
   "adp": 168.5,
   "stdev": 24.7,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "NO"
  },
  {
   "name": "Justin Jackson",
@@ -1650,10 +1654,11 @@
  {
   "name": "Michael Badgley",
   "pos": "K",
-  "team": "IND",
+  "team": "TEN",
   "adp": 179.6,
   "stdev": 17.4,
-  "source": "ffc-half-ppr"
+  "source": "ffc-half-ppr",
+  "team_later": "IND"
  },
  {
   "name": "Carlos Hyde",
