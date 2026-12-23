@@ -1,4 +1,6 @@
-# Next: does Reddit context build a better team? (not started)
+# Next: does Reddit context build a better team?
+
+**Done on 2026-12-22 for 2025 and 2026: `../reddit-draft/README.md`.** The owner chose Opus 5.6 for both the files and the drafts. What follows is the plan as it stood before.
 
 **The owner's goal, 2026-12-22:** not beating the market with Reddit calls, but running simulated drafts in which the context is used while
 the team is being built, and ending with a better team. Winning the league is what counts.
