@@ -105,3 +105,4 @@ season,week,game_id,away,home,venue_id,roof,kickoff_utc,retrieved_utc,hours_befo
 2026,15,2026_15_NE_KC,NE,KC,KAN00,outdoor,2026-12-22T01:15+00:00,2026-12-21T23:08+00:00,2.1,NWS hourly forecast,2026-12-21T22:31:40+00:00,56,57,20.0,,0,,wind 20 mph
 2026,16,2026_16_HOU_PHI,HOU,PHI,PHI00,outdoor,2026-12-25T01:15+00:00,2026-12-23T02:39+00:00,46.6,NWS hourly forecast,2026-12-22T21:32:59+00:00,52,58,10.0,,98,,precipitation likely
 2026,16,2026_16_GB_CHI,GB,CHI,CHI98,outdoor,2026-12-25T18:00+00:00,2026-12-23T19:10+00:00,46.8,NWS hourly forecast,2026-12-23T18:21:18+00:00,30,34,20.0,,0,,wind 20 mph; freezing (30F)
+2026,16,2026_16_BUF_DEN,BUF,DEN,DEN00,outdoor,2026-12-25T21:30+00:00,2026-12-24T00:31+00:00,45.0,NWS hourly forecast,2026-12-23T18:45:56+00:00,46,53,5.0,,25,,
