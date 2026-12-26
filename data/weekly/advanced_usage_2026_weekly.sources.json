@@ -1,51 +1,51 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-22T20:37:51Z",
+  "generated_at": "2026-12-26T17:28:54Z",
   "sources": {
     "pbp_2026": {
       "status": "available",
       "error": null,
-      "rows": 38996,
-      "sha256": "b5e3d2b774465daf4119323795568835f18064c9eefadafd9ed3b39c039c1a29",
-      "cache_written_at": "2026-12-22T20:37:48.385143+00:00"
+      "rows": 39694,
+      "sha256": "57f9a384bb11f872370125764c6fc7c8c2a81dedb887e8220ae6d051506951fc",
+      "cache_written_at": "2026-12-26T17:28:50.664927+00:00"
     },
     "player_stats_2026": {
       "status": "available",
       "error": null,
-      "rows": 15504,
-      "sha256": "9c916d6dc757541df5fe53319bbdc006c82382d85e71c1fc31ae708cbd756c4d",
-      "cache_written_at": "2026-12-22T20:37:48.593143+00:00"
+      "rows": 15779,
+      "sha256": "78c48a3de16718f4ae2a7d2f1c32c1774c993223f7e53af5cf51abc3ee022195",
+      "cache_written_at": "2026-12-26T17:28:50.881927+00:00"
     },
     "ftn_2026": {
       "status": "available",
       "error": null,
-      "rows": 37678,
-      "sha256": "0ccced2b73aa1ed1348c10e89afb37ecff8c0ad36e21e9f2283293fee8a3c7ef",
-      "cache_written_at": "2026-12-22T20:37:51.217143+00:00"
+      "rows": 37857,
+      "sha256": "5fc0fd904845b944f6c2eef7b8480c728e82f433eb4117c9434c3c4da721f5a9",
+      "cache_written_at": "2026-12-26T17:28:53.868922+00:00"
     },
     "pfr_rush_week_2026": {
       "status": "available",
       "error": null,
-      "rows": 1688,
-      "sha256": "2d42d5a943709fa8b0dbc7ad6ebcb3c9565ddd19a3f1d1fbd68ce65205d52782",
-      "cache_written_at": "2026-12-22T20:37:51.357143+00:00"
+      "rows": 1794,
+      "sha256": "cd2e245a97907a460fdd09da1fadab776c8b54aefa274aa62ea8ce25d0360faa",
+      "cache_written_at": "2026-12-26T17:28:54.028922+00:00"
     },
     "pfr_ids": {
       "status": "available",
       "error": null,
-      "rows": 26513,
-      "sha256": "4c37c226a0105fcc282dcbcbc1e03b9ca2bbda0bc89475846a3288c9370f22da",
-      "cache_written_at": "2026-12-22T20:37:51.533144+00:00"
+      "rows": 26514,
+      "sha256": "96987fe413ca1ef2bd4868f5a4662c3b6309daad43ae70727055f1801f7ef64e",
+      "cache_written_at": "2026-12-26T17:28:54.212922+00:00"
     },
     "snaps_2026": {
       "status": "available",
       "error": null,
-      "rows": 20917,
-      "sha256": "87c2ad53fbdea047be2e38ff8158bb0f7f7e26fcf01154a9477b90a7df4b2ad5",
-      "cache_written_at": "2026-12-22T20:37:51.674144+00:00"
+      "rows": 21288,
+      "sha256": "2db94f46baa68722117f8e0dc43b1bfd8bede592d601caa9e0c37beaf1bc3ea0",
+      "cache_written_at": "2026-12-26T17:28:54.285922+00:00"
     }
   },
-  "output_sha256": "8944335ad38b84a90d01fb4e1faaf8c2a646a3baec07e160642fe9271fb30551",
+  "output_sha256": "9e19d5aece5496c9a773203bfedb02f1e01ee86452bbe8254c842bbae00a7af4",
   "attribution": "FTN Data via nflverse (CC-BY-SA 4.0); PFR advanced rushing and snap counts via nflverse; nflverse play-by-play/player stats",
   "source_documentation": {
     "ftn": "https://nflreadr.nflverse.com/reference/load_ftn_charting.html",
@@ -196,9 +196,18 @@
       "games": 16,
       "player_rows": 308,
       "targeted_players": 249,
-      "players_with_complete_catchability": 234,
-      "players_with_ybcon": 25,
+      "players_with_complete_catchability": 249,
+      "players_with_ybcon": 111,
       "players_with_snaps": 308
+    },
+    {
+      "week": 16,
+      "games": 4,
+      "player_rows": 70,
+      "targeted_players": 61,
+      "players_with_complete_catchability": 0,
+      "players_with_ybcon": 0,
+      "players_with_snaps": 70
     }
   ]
 }

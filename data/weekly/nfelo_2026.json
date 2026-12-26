@@ -1,7 +1,7 @@
 {
  "season": 2026,
  "week": 16,
- "retrieved_at": "2026-12-22T20:37:47Z",
+ "retrieved_at": "2026-12-26T17:28:50Z",
  "sources": {
   "elo_snapshot": "https://raw.githubusercontent.com/greerreNFL/nfelo/main/output_data/elo_snapshot.csv",
   "nfelo_games": "https://raw.githubusercontent.com/greerreNFL/nfelo/main/output_data/nfelo_games.csv"
@@ -10,7 +10,7 @@
   "elo_snapshot": null,
   "nfelo_games": null
  },
- "hfa_elo": 34.84,
+ "hfa_elo": 42.0,
  "ratings": {
   "SF": 1717.77,
   "BUF": 1685.93,
@@ -21,11 +21,11 @@
   "LA": 1603.81,
   "DET": 1598.59,
   "GB": 1589.62,
+  "DEN": 1583.68,
   "CIN": 1583.12,
   "MIN": 1563.08,
   "HOU": 1561.62,
   "CAR": 1522.06,
-  "DEN": 1520.31,
   "DAL": 1502.91,
   "NE": 1495.44,
   "TB": 1478.45,
@@ -37,11 +37,11 @@
   "CLE": 1429.81,
   "LAC": 1410.09,
   "TEN": 1401.21,
-  "ATL": 1394.64,
   "IND": 1392.67,
   "PHI": 1383.84,
   "LV": 1371.64,
   "NO": 1366.26,
+  "ATL": 1319.61,
   "MIA": 1265.37,
   "ARI": 1264.1
  }
