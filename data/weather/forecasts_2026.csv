@@ -155,3 +155,4 @@ season,week,game_id,away,home,venue_id,roof,kickoff_utc,retrieved_utc,hours_befo
 2026,17,2026_17_LV_ARI,LV,ARI,PHO00,retractable,2027-01-03T21:05+00:00,2027-01-01T23:53+00:00,45.2,NWS hourly forecast,2027-01-01T23:06:50+00:00,59,60,5.0,,0,,
 2026,17,2026_17_DET_CHI,DET,CHI,CHI98,outdoor,2027-01-03T21:25+00:00,2027-01-01T23:53+00:00,45.5,NWS hourly forecast,2027-01-01T20:00:51+00:00,43,44,20.0,,2,,wind 20 mph
 2026,17,2026_17_PHI_SF,PHI,SF,SFO01,outdoor,2027-01-03T21:25+00:00,2027-01-01T23:53+00:00,45.5,NWS hourly forecast,2027-01-01T22:41:37+00:00,56,57,9.0,,63,,precipitation likely
+2026,17,2026_17_DEN_NE,DEN,NE,BOS00,outdoor,2027-01-04T01:20+00:00,2027-01-02T06:50+00:00,42.5,NWS hourly forecast,2027-01-02T05:34:34+00:00,30,30,8.0,,0,,freezing (30F)
