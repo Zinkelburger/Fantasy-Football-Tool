@@ -1,6 +1,6 @@
 {
   "season": 2026,
-  "generated_at": "2026-12-29T21:38:51Z",
+  "generated_at": "2027-01-02T17:59:45Z",
   "source": "nflverse play-by-play (nflfastR), computed locally",
   "baseline": {
     "fit_seasons": [
@@ -124,6 +124,12 @@
       "teams": 32,
       "plays": 2037,
       "teams_above_play_floor": 32
+    },
+    {
+      "week": 17,
+      "teams": 2,
+      "plays": 140,
+      "teams_above_play_floor": 2
     }
   ]
 }
